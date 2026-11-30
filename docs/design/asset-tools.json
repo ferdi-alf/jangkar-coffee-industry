@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "checked": "2026-11-26T13:19:36.600Z",
+  "smoke": true,
+  "tools": {
+    "blender": {
+      "present": true,
+      "path": "C:\\Users\\User\\Tools\\blender\\blender-5.2.3-windows-x64\\blender.exe",
+      "version": "5.2.3",
+      "smoke": "ok",
+      "note": ""
+    },
+    "freecad": {
+      "present": true,
+      "path": "C:\\Program Files\\FreeCAD 1.1\\bin\\freecadcmd.exe",
+      "version": "1.1.4",
+      "smoke": "ok",
+      "note": ""
+    },
+    "image-generator": {
+      "present": true,
+      "path": "C:\\Users\\User\\Tools\\workbench-ai\\sd-cpp\\sd-cli.exe",
+      "version": "",
+      "smoke": "ok",
+      "note": ""
+    },
+    "cutout": {
+      "present": true,
+      "path": "C:\\Users\\User\\Tools\\workbench-ai\\py\\Scripts\\python.exe",
+      "version": "1.31.1",
+      "smoke": "ok",
+      "note": ""
+    },
+    "depth": {
+      "present": true,
+      "path": "C:\\Users\\User\\Tools\\workbench-ai\\py\\Scripts\\python.exe",
+      "version": "1.31.1",
+      "smoke": "ok",
+      "note": ""
+    },
+    "upscaler": {
+      "present": true,
+      "path": "C:\\Users\\User\\Tools\\workbench-ai\\upscale\\realesrgan-ncnn-vulkan.exe",
+      "version": "",
+      "smoke": "ok",
+      "note": ""
+    },
+    "ffmpeg": {
+      "present": true,
+      "path": "C:\\Users\\User\\AppData\\Local\\Microsoft\\WinGet\\Links\\ffmpeg.exe",
+      "version": "9.0.1",
+      "smoke": "ok",
+      "note": ""
+    }
+  },
+  "usable": [
+    "blender",
+    "freecad",
+    "image-generator",
+    "cutout",
+    "depth",
+    "upscaler",
+    "ffmpeg"
+  ]
+}

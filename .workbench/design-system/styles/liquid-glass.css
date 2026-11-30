@@ -1,0 +1,270 @@
+/*
+ * Liquid glass: clear lens-like material after Apple's iOS 26 material and
+ * rdev/liquid-glass-react. Recipe: liquid-glass.md.
+ *
+ * One material for light and dark (tokens --glass-* in base.css, only the
+ * values differ):
+ *   - a clear fill with a tonal sheen along --glass-angle;
+ *   - an inner edge: top highlight, bottom line, hairline, inner glow;
+ *   - a 1.5 px rim lit on the light side and shaded on the far side, whose
+ *     angle follows the pointer through --glass-angle;
+ *   - a layered shadow, light blur with saturation, pill controls.
+ * On light pages the glass reads like Apple's glass on white: a white bevel
+ * along the edge, a gray hairline outside it, a body slightly grayer than
+ * the page toward the bottom, and a close shadow. The page is dimmed one
+ * step so the whiter glass stands out (ADR-0025).
+ * Refraction (SVG displacement + chromatic aberration) and the elastic
+ * pointer effect come from <LiquidGlassSurface> in @workbench/ui-react/glass.
+ * `.glass` puts the material on any element in any style.
+ * Colors come from the palette; the page is flat. Treatments: ambient-glow, gradient.
+ */
+
+[data-style="liquid-glass"] {
+    --radius: 1.75rem;
+    --glass-angle: 135deg;
+    --font-sans: var(--font-family-geist);
+
+    /* Dimmed one step so the whiter glass stands out on a flat page. */
+    --background: oklch(0.935 0 0);
+    --page: var(--background);
+    --page-tint-1: oklch(0.935 0 0);
+    --page-tint-2: oklch(0.935 0 0);
+
+    --foreground: oklch(0.18 0 0);
+    --card: var(--glass-fill);
+    --card-foreground: oklch(0.18 0 0);
+    --popover: oklch(0.985 0 0 / 0.75);
+    --popover-foreground: oklch(0.18 0 0);
+    --secondary: oklch(0.9 0 0);
+    --secondary-foreground: oklch(0.22 0 0);
+    --muted: oklch(0.9 0 0);
+    --muted-foreground: oklch(0.4 0 0);
+    --accent: oklch(0.9 0 0);
+    --accent-foreground: oklch(0.22 0 0);
+    --destructive: oklch(0.47 0.2 25);
+    --border: oklch(0 0 0 / 0.09);
+    --input: oklch(0 0 0 / 0.09);
+
+    --sidebar: var(--glass-fill);
+    --sidebar-foreground: oklch(0.18 0 0);
+    /* The active item is a slightly darker pill inside the glass (Apple's tab bar). */
+    --sidebar-accent: oklch(0.9 0 0);
+    --sidebar-accent-foreground: oklch(0.18 0 0);
+    --sidebar-border: oklch(0 0 0 / 0.07);
+
+    /* The rim pseudo-elements draw the edge; the CSS border stays invisible. */
+    --surface-border: oklch(1 0 0 / 0);
+    --surface-shadow: var(--glass-edge), var(--glass-shadow);
+    --surface-raised-shadow: var(--glass-edge), 0 2px 4px oklch(0 0 0 / 0.07), 0 20px 48px -12px oklch(0 0 0 / 0.24);
+    --surface-backdrop: var(--glass-backdrop);
+    /* Borderless glass fields (ADR-0024): the fill and a soft inset mark them. */
+    --control: oklch(1 0 0 / 0.5);
+    --control-border: oklch(1 0 0 / 0);
+    --control-shadow: inset 0 1px 0 oklch(1 0 0 / 0.9), inset 0 -1px 0 oklch(0 0 0 / 0.06), inset 0 1px 3px oklch(0 0 0 / 0.05);
+    /* Focus is a thin edge, not a ring. */
+    --glass-focus-line: oklch(0 0 0 / 0.22);
+    --glass-control-edge: oklch(0 0 0 / 0.2);
+    --button-shadow:
+        inset 0 1px 0 oklch(1 0 0 / 0.45), inset 0 -1px 0 oklch(0 0 0 / 0.12),
+        0 6px 20px -6px color-mix(in oklch, var(--primary) 40%, transparent);
+}
+
+.dark [data-style="liquid-glass"],
+[data-style="liquid-glass"].dark {
+    --background: oklch(0.16 0 0);
+    --page: var(--background);
+    --page-tint-1: oklch(0.16 0 0);
+    --page-tint-2: oklch(0.16 0 0);
+
+    --foreground: oklch(0.97 0 0);
+    --card: var(--glass-fill);
+    --card-foreground: oklch(0.97 0 0);
+    --popover: oklch(0.22 0 0 / 0.72);
+    --popover-foreground: oklch(0.97 0 0);
+    --secondary: oklch(0.3 0 0);
+    --secondary-foreground: oklch(0.97 0 0);
+    --muted: oklch(0.3 0 0);
+    --muted-foreground: oklch(0.8 0 0);
+    --accent: oklch(0.32 0 0);
+    --accent-foreground: oklch(0.95 0 0);
+    --destructive: oklch(0.76 0.15 25);
+    --border: oklch(1 0 0 / 0.12);
+    --input: oklch(1 0 0 / 0.12);
+
+    --sidebar: oklch(1 0 0 / 0.05);
+    --sidebar-foreground: oklch(0.97 0 0);
+    --sidebar-accent: oklch(0.32 0 0);
+    --sidebar-accent-foreground: oklch(0.95 0 0);
+    --sidebar-border: oklch(1 0 0 / 0.1);
+
+    --surface-shadow: var(--glass-edge), var(--glass-shadow);
+    --surface-raised-shadow: var(--glass-edge), 0 16px 60px -8px oklch(0 0 0 / 0.7);
+    --control: oklch(1 0 0 / 0.06);
+    --control-border: oklch(1 0 0 / 0);
+    --control-shadow: inset 0 1px 0 oklch(1 0 0 / 0.1), inset 0 -1px 0 oklch(0 0 0 / 0.3), inset 0 1px 3px oklch(0 0 0 / 0.25);
+    --glass-focus-line: oklch(1 0 0 / 0.35);
+    --glass-control-edge: oklch(1 0 0 / 0.28);
+    --button-shadow:
+        inset 0 1px 0 oklch(1 0 0 / 0.3), inset 0 -1px 0 oklch(0 0 0 / 0.25),
+        0 6px 20px -6px oklch(0 0 0 / 0.6);
+}
+
+/* ── The material: every surface in this style, and `.glass` anywhere ── */
+
+[data-style="liquid-glass"] :is(.surface, .surface-raised, .sidebar-surface),
+.glass {
+    background-image: var(--glass-sheen);
+}
+
+.glass {
+    background-color: var(--glass-fill);
+    box-shadow: var(--glass-edge), var(--glass-shadow);
+    -webkit-backdrop-filter: var(--glass-backdrop);
+    backdrop-filter: var(--glass-backdrop);
+    border-radius: var(--radius);
+}
+
+/* Static elements need a containing block for the rim; already positioned ones keep theirs. */
+:is([data-style="liquid-glass"] :is(.surface, .surface-raised, .sidebar-surface), .glass):not(.fixed, .absolute, .sticky, .relative) {
+    position: relative;
+}
+
+:is([data-style="liquid-glass"] :is(.surface, .surface-raised, .sidebar-surface, .button-surface), .glass)::before,
+:is([data-style="liquid-glass"] :is(.surface, .surface-raised, .sidebar-surface, .button-surface), .glass)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    pointer-events: none;
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+}
+
+/* Shade: the far edges of the lens. */
+:is([data-style="liquid-glass"] :is(.surface, .surface-raised, .sidebar-surface, .button-surface), .glass)::before {
+    background: linear-gradient(var(--glass-angle, 135deg), oklch(0 0 0 / 0) 0%, oklch(0 0 0 / 0) 45%, var(--glass-rim-shade) 100%);
+}
+
+/* Light: the edge facing the light source. */
+:is([data-style="liquid-glass"] :is(.surface, .surface-raised, .sidebar-surface, .button-surface), .glass)::after {
+    background: linear-gradient(
+        var(--glass-angle, 135deg),
+        var(--glass-rim-light) 0%,
+        oklch(1 0 0 / 0) 40%,
+        oklch(1 0 0 / 0) 80%,
+        var(--glass-rim-light) 100%
+    );
+    opacity: 0.85;
+}
+
+/*
+ * Floating chrome (a sticky header, a toolbar, a tab bar) marked with
+ * data-chrome becomes glass in this style; other styles keep their own look.
+ * This is where the blur shows: content scrolls behind it.
+ */
+[data-style="liquid-glass"] [data-chrome] {
+    background-color: var(--glass-fill);
+    background-image: var(--glass-sheen);
+    -webkit-backdrop-filter: var(--glass-backdrop);
+    backdrop-filter: var(--glass-backdrop);
+}
+
+/*
+ * Glass on glass (a tab group inside a card, a menu inside a panel): the inner
+ * layer gets about half the light and almost no shadow, so the light does not
+ * stack into a thick white band; the outer layer carries the material.
+ */
+:is([data-style="liquid-glass"] :is(.surface, .surface-raised, .sidebar-surface), .glass) :is(.surface, .surface-raised, .sidebar-surface, .glass) {
+    --glass-sheen: var(--glass-nested-sheen);
+    --glass-edge: var(--glass-nested-edge);
+    --glass-shadow: var(--glass-nested-shadow);
+    --glass-rim-light: var(--glass-nested-rim-light);
+    --surface-shadow: var(--glass-nested-edge), var(--glass-nested-shadow);
+    --surface-raised-shadow: var(--glass-nested-edge), var(--glass-nested-shadow);
+}
+
+:is([data-style="liquid-glass"] :is(.surface, .surface-raised, .sidebar-surface), .glass) :is(.surface, .surface-raised, .sidebar-surface, .glass)::after {
+    opacity: 0.5;
+}
+
+/* Pills: fields and buttons take the capsule shape; checkboxes, radios, and switches keep theirs. */
+[data-style="liquid-glass"] :is(.field-control, .button-surface, button.control):not(textarea) {
+    border-radius: 999px;
+}
+
+/* Focused fields: a thin edge along the glass, no ring and no glow. */
+[data-style="liquid-glass"] .field-control:is(:focus-visible, :focus-within) {
+    box-shadow: var(--control-shadow), inset 0 0 0 1px var(--glass-focus-line);
+}
+
+[data-style="liquid-glass"] .field-control:is(:focus-visible, :focus-within):not([aria-invalid='true']) {
+    border-color: transparent;
+}
+
+/* Small controls keep a thin edge so they show while unchecked; text fields stay borderless. */
+[data-style="liquid-glass"] :is(input[type='checkbox'], input[type='radio']).control:not(:checked),
+[data-style="liquid-glass"] [role='switch'].control[aria-checked='false'] {
+    border-color: var(--glass-control-edge);
+}
+
+/* Dark glass: a soft text shadow keeps light text crisp over moving content. */
+.dark [data-style="liquid-glass"] :is(.surface, .surface-raised),
+[data-style="liquid-glass"].dark :is(.surface, .surface-raised) {
+    text-shadow: 0 2px 12px oklch(0 0 0 / 0.35);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    :root,
+    [data-style="liquid-glass"] {
+        --glass-fill: oklch(0.99 0 0);
+        --glass-backdrop: none;
+        --popover: oklch(0.99 0 0);
+        --control: oklch(0.99 0 0);
+    }
+
+    .dark,
+    .dark [data-style="liquid-glass"],
+    [data-style="liquid-glass"].dark {
+        --glass-fill: oklch(0.24 0 0);
+        --sidebar: oklch(0.21 0 0);
+        --popover: oklch(0.26 0 0);
+        --control: oklch(0.22 0 0);
+    }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root,
+    [data-style="liquid-glass"] {
+        --popover: oklch(0.99 0 0);
+    }
+
+    .dark,
+    .dark [data-style="liquid-glass"],
+    [data-style="liquid-glass"].dark {
+        --popover: oklch(0.26 0 0);
+    }
+}
+
+/* Icon badge: a small piece of the same glass (nested treatment: lighter rim, close shadow). */
+[data-style="liquid-glass"] .icon-badge[data-shape="auto"]:not([data-variant="plain"]) {
+    border-radius: 999px;
+}
+
+[data-style="liquid-glass"] .icon-badge:not([data-variant="plain"]) {
+    box-shadow: var(--glass-nested-edge), var(--glass-nested-shadow);
+    -webkit-backdrop-filter: var(--glass-backdrop);
+    backdrop-filter: var(--glass-backdrop);
+}
+
+[data-style="liquid-glass"] .icon-badge:is([data-variant="muted"], [data-variant="outline"]) {
+    background-color: var(--glass-fill);
+    background-image: var(--glass-nested-sheen);
+    border-color: transparent;
+}

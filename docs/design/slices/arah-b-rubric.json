@@ -1,0 +1,91 @@
+{
+  "page": "landing",
+  "stage": "slice",
+  "url": "http://localhost:3000/arah/b",
+  "round": 2,
+  "layout": "docs/design/slices/arah-b-layout.json",
+  "scorers": [
+    {
+      "role": "reviewer",
+      "model": "claude-opus-5-5",
+      "effort": "default",
+      "scores": {
+        "purpose": {
+          "390": 5,
+          "1440": 5,
+          "evidence": "1440 hero kiri (arah-b-1440.png): headline Disangrai di Sako utuh, lead, Lihat produk; 390 hero (arah-b-390.png): headline, mesin dominan, lead, tombol"
+        },
+        "one-idea": {
+          "390": 5,
+          "1440": 5,
+          "evidence": "1440 dan 390 hero: mesin sangrai asli dengan api di kaca intip dan debu emas, kamera masuk lima bab"
+        },
+        "signature": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "1440: adegan 3D nyata, cahaya api, nav dan kartu kaca, panel rel, alas silinder bercincin emas; bab 1 kanan tengah: corong grinder yang terang tampak di balik panel rel; reduced motion bab 2: tepi persegi poster terlihat x 335, y 848"
+        },
+        "hierarchy": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "1440 hero: grup baca kini rapat (headline, lead, tombol, bukti), mesin kanan; panel daftar asal di kiri bawah menambah kartu kedua; 390 hero: headline, mesin, lead, tombol berurutan"
+        },
+        "main-action": {
+          "390": 5,
+          "1440": 5,
+          "evidence": "1440 dan 390 hero: Lihat produk emas terang di atas marun 11,5:1, teks marun 10,5:1; tombol Navigasi di header kini bergaris tepi, tidak lagi bersaing"
+        },
+        "color": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "1440 bab 4-5 kiri: kartu kini cukup pekat, teks terbaca; bab 1 kanan tengah: label SIKLON dan GRINDER masih di atas cahaya corong grinder yang tembus panel"
+        },
+        "typography": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "1440 hero: Bricolage Grotesque 700 109 px dengan baris kedua tipis, Geist badan dan label, dua keluarga; 390 hero: kaki huruf y dan p pada baris kedua terpotong bibir corong"
+        },
+        "space": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "1440 hero kiri: celah y 570-755 antara baris bukti dan panel daftar asal; 390 hero tertata"
+        },
+        "rhythm": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "1440: hero lebar lalu bab dengan kartu kaca kiri dan panel rel kanan; slice hanya dua bagian"
+        },
+        "polish": {
+          "390": 3,
+          "1440": 3,
+          "evidence": "390 header: nama merek terpotong JANGKAR COFFEE INDUS...; 390 hero: corong memotong kaki huruf; login 1440 kiri atas: mesin terpotong tepi atas; login 390 atas: hanya ujung bawah bak yang tampak"
+        },
+        "copy": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "1440 dan 390: kalimat konkret tentang produk dan proses, sepuluh kopi dari sembilan daerah, tombol Navigasi; masih banyak kalimat berpusat pada Kami"
+        },
+        "phone": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "390: subjek di tengah dan dominan, rel menjadi nama bab dan garis progres di header, kartu menimpa objek, menu laci terancang; nama merek header terpotong, corong menyentuh headline"
+        },
+        "motion": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "1440 gulir: kamera bergerak per bab, cahaya api, rel progres menyala; reduced motion: poster statis per bab dengan kartu dan rel"
+        },
+        "truth": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "1440 hero kiri bawah dan bab corong: sepuluh kopi dari sembilan daerah cocok dengan daftar; klaim Batch kecil tidak tercatat di brief; daftar sudut diadaptasi dari REF-0052"
+        },
+        "requests": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "3D dipamerkan di hero dan lima bab di kedua lebar, palet tetap, tanpa serif; login bermerek dengan logo utuh, komposisi mesinnya masih terpotong canggung"
+        }
+      }
+    }
+  ]
+}

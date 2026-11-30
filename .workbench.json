@@ -1,0 +1,2432 @@
+{
+  "schema_version": 1,
+  "workbench": {
+    "version": "0.41.0",
+    "commit": "a3afd5deb7fad5e7cc1e96b72d8d3213f54e4e46"
+  },
+  "stack": "nextjs-express",
+  "style": "minimalism",
+  "skills": [
+    "anatomy",
+    "build-landing-page",
+    "copywriting",
+    "creative-mode",
+    "design-composition",
+    "design-direction",
+    "design-engineering",
+    "domain-discovery",
+    "feature-gap-analysis",
+    "gsap",
+    "import-skill",
+    "motion-design",
+    "orchestration",
+    "production-audit",
+    "project-kickoff",
+    "reference-analysis",
+    "search-first",
+    "security-audit",
+    "start-project",
+    "system-design",
+    "tdd-workflow",
+    "threejs",
+    "verification-loop",
+    "visual-qa",
+    "write-prd"
+  ],
+  "packages": false,
+  "synced_at": "2026-11-30T05:41:28.500Z",
+  "mcp": [
+    {
+      "name": "shadcn",
+      "sha256": "8c20aad4399c4e7eb3af12cfab57ae155c253db3df90fe1894d22dc357f178e5"
+    },
+    {
+      "name": "magicui",
+      "sha256": "9b1292f30d222bc72d169940145327d42f8918a903afc1c6f15d10862b810976"
+    },
+    {
+      "name": "playwright",
+      "sha256": "c1cd7cfe30dd11ac3df7eb82234fc453e8653c0ed60e5af5b162b1df3f51d60a"
+    }
+  ],
+  "assets": [
+    {
+      "name": "minimalism",
+      "type": "recipe",
+      "version": "0.3.0",
+      "path": "design-system/styles/minimalism.md"
+    },
+    {
+      "name": "hosting-capabilities",
+      "type": "reference",
+      "version": "0.1.1",
+      "path": "references/architecture/hosting-capabilities.md"
+    },
+    {
+      "name": "architecture-nextjs-express",
+      "type": "reference",
+      "version": "0.4.0",
+      "path": "references/architecture/nextjs-express.md"
+    },
+    {
+      "name": "architecture-nextjs-go",
+      "type": "reference",
+      "version": "0.5.0",
+      "path": "references/architecture/nextjs-go.md"
+    },
+    {
+      "name": "problem-mapping",
+      "type": "reference",
+      "version": "0.1.0",
+      "path": "references/architecture/problem-mapping.md"
+    },
+    {
+      "name": "api-contract",
+      "type": "reference",
+      "version": "0.3.0",
+      "path": "references/backend/api-contract.md"
+    },
+    {
+      "name": "caching",
+      "type": "reference",
+      "version": "0.1.1",
+      "path": "references/backend/caching.md"
+    },
+    {
+      "name": "db-conventions",
+      "type": "reference",
+      "version": "0.2.0",
+      "path": "references/backend/database-conventions.md"
+    },
+    {
+      "name": "performance",
+      "type": "reference",
+      "version": "0.1.2",
+      "path": "references/backend/performance.md"
+    },
+    {
+      "name": "realtime-and-jobs",
+      "type": "reference",
+      "version": "0.1.1",
+      "path": "references/backend/realtime.md"
+    },
+    {
+      "name": "role-scoped-data",
+      "type": "reference",
+      "version": "0.2.0",
+      "path": "references/backend/role-scoped-data.md"
+    },
+    {
+      "name": "security-checklist",
+      "type": "reference",
+      "version": "0.4.0",
+      "path": "references/backend/security-checklist.md"
+    },
+    {
+      "name": "upload-backend",
+      "type": "reference",
+      "version": "0.1.1",
+      "path": "references/backend/upload.md"
+    },
+    {
+      "name": "domain-checklist-money",
+      "type": "reference",
+      "version": "0.2.0",
+      "path": "references/domain-checklists/money.md"
+    },
+    {
+      "name": "asset-tools",
+      "type": "reference",
+      "version": "0.9.0",
+      "path": "references/frontend/asset-tools.md"
+    },
+    {
+      "name": "cinematic-layer",
+      "type": "reference",
+      "version": "0.9.0",
+      "path": "references/frontend/cinematic-layer.md"
+    },
+    {
+      "name": "composition",
+      "type": "reference",
+      "version": "0.8.0",
+      "path": "references/frontend/composition.md"
+    },
+    {
+      "name": "creative-visuals",
+      "type": "reference",
+      "version": "0.10.2",
+      "path": "references/frontend/creative-visuals.md"
+    },
+    {
+      "name": "dashboard-composition",
+      "type": "reference",
+      "version": "0.2.2",
+      "path": "references/frontend/dashboard-composition.md"
+    },
+    {
+      "name": "dashboard-signature",
+      "type": "reference",
+      "version": "0.4.0",
+      "path": "references/frontend/dashboard-signature.md"
+    },
+    {
+      "name": "data-display",
+      "type": "reference",
+      "version": "0.1.4",
+      "path": "references/frontend/data-display.md"
+    },
+    {
+      "name": "design-intelligence",
+      "type": "reference",
+      "version": "0.15.0",
+      "path": "references/frontend/design-intelligence.md"
+    },
+    {
+      "name": "detail-composition",
+      "type": "reference",
+      "version": "0.2.0",
+      "path": "references/frontend/detail-composition.md"
+    },
+    {
+      "name": "e2e-testing",
+      "type": "reference",
+      "version": "0.1.0",
+      "path": "references/frontend/e2e-testing.md"
+    },
+    {
+      "name": "motion",
+      "type": "reference",
+      "version": "0.8.0",
+      "path": "references/frontend/motion.md"
+    },
+    {
+      "name": "navigation-and-loading",
+      "type": "reference",
+      "version": "0.3.0",
+      "path": "references/frontend/navigation-and-loading.md"
+    },
+    {
+      "name": "particle-systems",
+      "type": "reference",
+      "version": "0.1.2",
+      "path": "references/frontend/particle-systems.md"
+    },
+    {
+      "name": "polish-pass",
+      "type": "reference",
+      "version": "0.1.0",
+      "path": "references/frontend/polish-pass.md"
+    },
+    {
+      "name": "quality-rubric",
+      "type": "reference",
+      "version": "0.9.0",
+      "path": "references/frontend/quality-rubric.md"
+    },
+    {
+      "name": "responsive-art-direction",
+      "type": "reference",
+      "version": "0.3.0",
+      "path": "references/frontend/responsive-art-direction.md"
+    },
+    {
+      "name": "scroll-journey",
+      "type": "reference",
+      "version": "0.3.1",
+      "path": "references/frontend/scroll-journey.md"
+    },
+    {
+      "name": "taste-profile",
+      "type": "reference",
+      "version": "0.9.0",
+      "path": "references/frontend/taste-profile.md"
+    },
+    {
+      "name": "typography",
+      "type": "reference",
+      "version": "0.2.0",
+      "path": "references/frontend/typography.md"
+    },
+    {
+      "name": "ui-behavior",
+      "type": "reference",
+      "version": "0.10.0",
+      "path": "references/frontend/ui-behavior.md"
+    },
+    {
+      "name": "ui-resources",
+      "type": "reference",
+      "version": "0.8.0",
+      "path": "references/frontend/ui-resources.md"
+    },
+    {
+      "name": "ux-laws",
+      "type": "reference",
+      "version": "0.1.0",
+      "path": "references/frontend/ux-laws.md"
+    },
+    {
+      "name": "visual-assets",
+      "type": "reference",
+      "version": "0.6.0",
+      "path": "references/frontend/visual-assets.md"
+    },
+    {
+      "name": "visual-composition",
+      "type": "reference",
+      "version": "0.6.0",
+      "path": "references/frontend/visual-composition.md"
+    },
+    {
+      "name": "thinking-tools",
+      "type": "reference",
+      "version": "0.1.0",
+      "path": "references/method/thinking-tools.md"
+    },
+    {
+      "name": "mobile-design-recipes",
+      "type": "reference",
+      "version": "0.2.1",
+      "path": "references/mobile/design-recipes.md"
+    },
+    {
+      "name": "mobile-navigation",
+      "type": "reference",
+      "version": "0.1.1",
+      "path": "references/mobile/navigation-and-back.md"
+    },
+    {
+      "name": "mobile-state-continuity",
+      "type": "reference",
+      "version": "0.1.0",
+      "path": "references/mobile/state-continuity.md"
+    },
+    {
+      "name": "mobile-patterns",
+      "type": "reference",
+      "version": "0.1.0",
+      "path": "references/patterns/mobile-patterns.md"
+    },
+    {
+      "name": "visual-patterns",
+      "type": "reference",
+      "version": "0.11.2",
+      "path": "references/patterns/visual-patterns.md"
+    },
+    {
+      "name": "agent-tool-safety",
+      "type": "rule",
+      "version": "0.2.0",
+      "path": "rules/global/agent-tool-safety.md"
+    },
+    {
+      "name": "code-quality",
+      "type": "rule",
+      "version": "0.2.1",
+      "path": "rules/global/code-quality.md"
+    },
+    {
+      "name": "context-economy",
+      "type": "rule",
+      "version": "0.1.0",
+      "path": "rules/global/context-economy.md"
+    },
+    {
+      "name": "dependency-currency",
+      "type": "rule",
+      "version": "0.1.1",
+      "path": "rules/global/dependency-currency.md"
+    },
+    {
+      "name": "engineering-principles",
+      "type": "rule",
+      "version": "0.2.2",
+      "path": "rules/global/engineering-principles.md"
+    },
+    {
+      "name": "external-resources",
+      "type": "rule",
+      "version": "0.1.0",
+      "path": "rules/global/external-resources.md"
+    },
+    {
+      "name": "security-baseline",
+      "type": "rule",
+      "version": "0.4.0",
+      "path": "rules/global/security-baseline.md"
+    },
+    {
+      "name": "writing-and-visual-style",
+      "type": "rule",
+      "version": "0.11.0",
+      "path": "rules/global/writing-and-visual-style.md"
+    },
+    {
+      "name": "anatomy",
+      "type": "skill",
+      "version": "0.2.0",
+      "path": "skills/anatomy/SKILL.md"
+    },
+    {
+      "name": "build-landing-page",
+      "type": "skill",
+      "version": "0.10.0",
+      "path": "skills/build-landing-page/SKILL.md"
+    },
+    {
+      "name": "copywriting",
+      "type": "skill",
+      "version": "0.3.0",
+      "path": "skills/copywriting/SKILL.md"
+    },
+    {
+      "name": "creative-mode",
+      "type": "skill",
+      "version": "0.13.0",
+      "path": "skills/creative-mode/SKILL.md"
+    },
+    {
+      "name": "design-composition",
+      "type": "skill",
+      "version": "0.7.1",
+      "path": "skills/design-composition/SKILL.md"
+    },
+    {
+      "name": "design-direction",
+      "type": "skill",
+      "version": "1.0.1",
+      "path": "skills/design-direction/SKILL.md"
+    },
+    {
+      "name": "design-engineering",
+      "type": "skill",
+      "version": "0.1.0",
+      "path": "skills/design-engineering/SKILL.md"
+    },
+    {
+      "name": "domain-discovery",
+      "type": "skill",
+      "version": "0.5.1",
+      "path": "skills/domain-discovery/SKILL.md"
+    },
+    {
+      "name": "feature-gap-analysis",
+      "type": "skill",
+      "version": "0.15.0",
+      "path": "skills/feature-gap-analysis/SKILL.md"
+    },
+    {
+      "name": "gsap",
+      "type": "skill",
+      "version": "0.2.0",
+      "path": "skills/gsap/SKILL.md"
+    },
+    {
+      "name": "import-skill",
+      "type": "skill",
+      "version": "0.1.0",
+      "path": "skills/import-skill/SKILL.md"
+    },
+    {
+      "name": "motion-design",
+      "type": "skill",
+      "version": "0.2.0",
+      "path": "skills/motion-design/SKILL.md"
+    },
+    {
+      "name": "orchestration",
+      "type": "skill",
+      "version": "0.8.0",
+      "path": "skills/orchestration/SKILL.md"
+    },
+    {
+      "name": "production-audit",
+      "type": "skill",
+      "version": "0.2.0",
+      "path": "skills/production-audit/SKILL.md"
+    },
+    {
+      "name": "project-kickoff",
+      "type": "skill",
+      "version": "0.7.1",
+      "path": "skills/project-kickoff/SKILL.md"
+    },
+    {
+      "name": "reference-analysis",
+      "type": "skill",
+      "version": "0.5.0",
+      "path": "skills/reference-analysis/SKILL.md"
+    },
+    {
+      "name": "search-first",
+      "type": "skill",
+      "version": "0.1.1",
+      "path": "skills/search-first/SKILL.md"
+    },
+    {
+      "name": "security-audit",
+      "type": "skill",
+      "version": "0.2.0",
+      "path": "skills/security-audit/SKILL.md"
+    },
+    {
+      "name": "start-project",
+      "type": "skill",
+      "version": "0.13.0",
+      "path": "skills/start-project/SKILL.md"
+    },
+    {
+      "name": "system-design",
+      "type": "skill",
+      "version": "0.6.0",
+      "path": "skills/system-design/SKILL.md"
+    },
+    {
+      "name": "tdd-workflow",
+      "type": "skill",
+      "version": "0.1.0",
+      "path": "skills/tdd-workflow/SKILL.md"
+    },
+    {
+      "name": "threejs",
+      "type": "skill",
+      "version": "0.5.0",
+      "path": "skills/threejs/SKILL.md"
+    },
+    {
+      "name": "verification-loop",
+      "type": "skill",
+      "version": "0.1.0",
+      "path": "skills/verification-loop/SKILL.md"
+    },
+    {
+      "name": "visual-qa",
+      "type": "skill",
+      "version": "0.15.0",
+      "path": "skills/visual-qa/SKILL.md"
+    },
+    {
+      "name": "write-prd",
+      "type": "skill",
+      "version": "0.5.0",
+      "path": "skills/write-prd/SKILL.md"
+    },
+    {
+      "name": "adr",
+      "type": "template",
+      "version": "0.2.0",
+      "path": "templates/adr.md"
+    },
+    {
+      "name": "asset-manifest",
+      "type": "template",
+      "version": "0.2.0",
+      "path": "templates/asset-manifest.md"
+    },
+    {
+      "name": "asset-request",
+      "type": "template",
+      "version": "0.1.1",
+      "path": "templates/asset-request.md"
+    },
+    {
+      "name": "before-after",
+      "type": "template",
+      "version": "0.2.0",
+      "path": "templates/before-after.md"
+    },
+    {
+      "name": "brief",
+      "type": "template",
+      "version": "0.4.1",
+      "path": "templates/brief.md"
+    },
+    {
+      "name": "component-mapping",
+      "type": "template",
+      "version": "0.4.0",
+      "path": "templates/component-mapping.md"
+    },
+    {
+      "name": "copy-deck",
+      "type": "template",
+      "version": "0.1.0",
+      "path": "templates/copy-deck.md"
+    },
+    {
+      "name": "creative-brief",
+      "type": "template",
+      "version": "0.5.0",
+      "path": "templates/creative-brief.md"
+    },
+    {
+      "name": "definition-of-done",
+      "type": "template",
+      "version": "0.4.0",
+      "path": "templates/definition-of-done.md"
+    },
+    {
+      "name": "design-direction-record",
+      "type": "template",
+      "version": "0.7.0",
+      "path": "templates/design-direction.md"
+    },
+    {
+      "name": "domain-glossary",
+      "type": "template",
+      "version": "0.2.0",
+      "path": "templates/domain/glossary.md"
+    },
+    {
+      "name": "domain-lifecycle",
+      "type": "template",
+      "version": "0.1.0",
+      "path": "templates/domain/lifecycle.md"
+    },
+    {
+      "name": "domain-rules",
+      "type": "template",
+      "version": "0.3.0",
+      "path": "templates/domain/rules.md"
+    },
+    {
+      "name": "external-services",
+      "type": "template",
+      "version": "0.1.1",
+      "path": "templates/external-services.md"
+    },
+    {
+      "name": "feature-spec",
+      "type": "template",
+      "version": "0.8.1",
+      "path": "templates/feature-spec.md"
+    },
+    {
+      "name": "gate-log",
+      "type": "template",
+      "version": "0.1.0",
+      "path": "templates/gate-log.md"
+    },
+    {
+      "name": "motion-spec",
+      "type": "template",
+      "version": "0.3.0",
+      "path": "templates/motion-spec.md"
+    },
+    {
+      "name": "navigation-contract",
+      "type": "template",
+      "version": "0.1.0",
+      "path": "templates/navigation-contract.md"
+    },
+    {
+      "name": "prd",
+      "type": "template",
+      "version": "0.3.0",
+      "path": "templates/prd.md"
+    },
+    {
+      "name": "questions-for-client",
+      "type": "template",
+      "version": "0.3.0",
+      "path": "templates/questions-for-client.md"
+    },
+    {
+      "name": "section-spec",
+      "type": "template",
+      "version": "0.4.0",
+      "path": "templates/section-spec.md"
+    },
+    {
+      "name": "system-design-doc",
+      "type": "template",
+      "version": "0.7.0",
+      "path": "templates/system-design.md"
+    }
+  ],
+  "files": [
+    {
+      "source": "design-system/compatibility.md",
+      "target": ".workbench/design-system/compatibility.md",
+      "asset": null,
+      "sha256": "1633da443424ce19d620eec92ec7c1fb0ba9a9c335cbecc359b90022df2682e8"
+    },
+    {
+      "source": "design-system/fonts/README.md",
+      "target": ".workbench/design-system/fonts/README.md",
+      "asset": null,
+      "sha256": "0e46d324cd4f43f3a216d7df041eb55b37dd48bfb21014676429f7bd23ea4470"
+    },
+    {
+      "source": "design-system/palettes/palettes.css",
+      "target": ".workbench/design-system/palettes/palettes.css",
+      "asset": null,
+      "sha256": "4d107067772e486737894fd0a150556541ded4dc978028dbee5ff53f2b58156b"
+    },
+    {
+      "source": "design-system/palettes/README.md",
+      "target": ".workbench/design-system/palettes/README.md",
+      "asset": null,
+      "sha256": "b1055f9549d402ccc95eb7fdc215ce8d8a0d9ae21dee309aad879a1a329a0c53"
+    },
+    {
+      "source": "design-system/README.md",
+      "target": ".workbench/design-system/README.md",
+      "asset": null,
+      "sha256": "644a4f8b2f565a002d316f69c3f491ac536924d4dafbd2b65e528f85e1553498"
+    },
+    {
+      "source": "design-system/styles/base.css",
+      "target": ".workbench/design-system/styles/base.css",
+      "asset": null,
+      "sha256": "ef65deae16832dc213e1677e5b9c50f5b7ade868adb68895b453b11d31313b42"
+    },
+    {
+      "source": "design-system/styles/liquid-glass.css",
+      "target": ".workbench/design-system/styles/liquid-glass.css",
+      "asset": null,
+      "sha256": "f93ce14a02cb7d7bfd89bab51f21169a7029236f4809c93f36f861cb60035330"
+    },
+    {
+      "source": "design-system/styles/liquid-glass.md",
+      "target": ".workbench/design-system/styles/liquid-glass.md",
+      "asset": null,
+      "sha256": "b49af14bed36ff85f786d49bb3278c6fb5cc5aff1aff68968f51ba202b659e17"
+    },
+    {
+      "source": "design-system/styles/minimalism.css",
+      "target": ".workbench/design-system/styles/minimalism.css",
+      "asset": null,
+      "sha256": "82c72b4118ed61b5ed52522ba8e4d8cf964a62dbbf2cebcc1b9495d26e33aa92"
+    },
+    {
+      "source": "design-system/styles/minimalism.md",
+      "target": ".workbench/design-system/styles/minimalism.md",
+      "asset": "minimalism",
+      "sha256": "f9daea18748f0cc4a25e858ad1e2d4b247cefdefab86344584441bdf990ecea7"
+    },
+    {
+      "source": "design-system/tokens/contract.json",
+      "target": ".workbench/design-system/tokens/contract.json",
+      "asset": null,
+      "sha256": "71a165484b483bf53dcc077bf2ebc6a808a82a038605c7bdc0ed6da38123e79f"
+    },
+    {
+      "source": "references/architecture/hosting-capabilities.md",
+      "target": ".workbench/references/architecture/hosting-capabilities.md",
+      "asset": "hosting-capabilities",
+      "sha256": "910912a23bc499f2cff3c331f863d81fdae3090e89c343033e7d4d4d8138c816"
+    },
+    {
+      "source": "references/architecture/laravel-inertia-react.md",
+      "target": ".workbench/references/architecture/laravel-inertia-react.md",
+      "asset": null,
+      "sha256": "4ca2cc2dc9ce536adca0f5f705e57a31a3f433349d86b2d9c74d52bfa321a4cb"
+    },
+    {
+      "source": "references/architecture/nextjs-express.md",
+      "target": ".workbench/references/architecture/nextjs-express.md",
+      "asset": "architecture-nextjs-express",
+      "sha256": "4303615ce997919a3fc753f41334c48acc6995c745320594c2b6f3ce2f16240d"
+    },
+    {
+      "source": "references/architecture/nextjs-go.md",
+      "target": ".workbench/references/architecture/nextjs-go.md",
+      "asset": "architecture-nextjs-go",
+      "sha256": "da76b179cd8ef07d1471236a6efe3e0da676cb6f9add8f624cdfeb52bc715416"
+    },
+    {
+      "source": "references/architecture/problem-mapping.md",
+      "target": ".workbench/references/architecture/problem-mapping.md",
+      "asset": "problem-mapping",
+      "sha256": "02be0a9a7b40a37318b0d75c18973bd21c2ae2fefb57f5078d45813ca0eb80e7"
+    },
+    {
+      "source": "references/backend/api-contract.md",
+      "target": ".workbench/references/backend/api-contract.md",
+      "asset": "api-contract",
+      "sha256": "1639af1d9f3a55c64b841012e1808d4e96af2cb0648f9e6267905aebe9873626"
+    },
+    {
+      "source": "references/backend/caching.md",
+      "target": ".workbench/references/backend/caching.md",
+      "asset": "caching",
+      "sha256": "6b8bd847f24bca12ca1b977a728788dae9418da5ae2e34f79d028b3871bdb288"
+    },
+    {
+      "source": "references/backend/database-conventions.md",
+      "target": ".workbench/references/backend/database-conventions.md",
+      "asset": "db-conventions",
+      "sha256": "07d95edc1957fdad2ec455741c8b90d9f7812da2be92553b2b2611174c8f68d8"
+    },
+    {
+      "source": "references/backend/performance.md",
+      "target": ".workbench/references/backend/performance.md",
+      "asset": "performance",
+      "sha256": "5775e88dd86cbc974619cac6460e6a0948fd30ced8e5e52b7458e0ae1e0b2f2e"
+    },
+    {
+      "source": "references/backend/realtime.md",
+      "target": ".workbench/references/backend/realtime.md",
+      "asset": "realtime-and-jobs",
+      "sha256": "e7b74b02bda868967d0c34afeed1a397622aaf8e74311d692d4505b52a151e5c"
+    },
+    {
+      "source": "references/backend/role-scoped-data.md",
+      "target": ".workbench/references/backend/role-scoped-data.md",
+      "asset": "role-scoped-data",
+      "sha256": "a56443f49486c8e70b3f8f855831d2a8e8ddefb22874182027c68dfd7308f02e"
+    },
+    {
+      "source": "references/backend/security-checklist.md",
+      "target": ".workbench/references/backend/security-checklist.md",
+      "asset": "security-checklist",
+      "sha256": "eae6e01efeb598ab4a99856d8c87c5eb2888e811a3d7c9c8e12901b500690345"
+    },
+    {
+      "source": "references/backend/upload.md",
+      "target": ".workbench/references/backend/upload.md",
+      "asset": "upload-backend",
+      "sha256": "0d67f24b1b2d55fdaecaf32e78067ffc23a8b239d19c67be6ed6eb4c1dc03d02"
+    },
+    {
+      "source": "references/domain-checklists/money.md",
+      "target": ".workbench/references/domain-checklists/money.md",
+      "asset": "domain-checklist-money",
+      "sha256": "0d3a940a7dc53efd9a51e1d0ce003854eb402503af54b4c552c48144796e1f88"
+    },
+    {
+      "source": "references/domain-checklists/README.md",
+      "target": ".workbench/references/domain-checklists/README.md",
+      "asset": null,
+      "sha256": "978b1a152b6049a259892c03f14adc9c75ae36eab5a5b601efb741b252b059e2"
+    },
+    {
+      "source": "references/frontend/asset-tools.md",
+      "target": ".workbench/references/frontend/asset-tools.md",
+      "asset": "asset-tools",
+      "sha256": "3fac4c75a34eeae1ee34d9969eeeb8092b80e98bf19158e4fc5bfa2632a5cb80"
+    },
+    {
+      "source": "references/frontend/cinematic-layer.md",
+      "target": ".workbench/references/frontend/cinematic-layer.md",
+      "asset": "cinematic-layer",
+      "sha256": "de45a341bc9eb14eb771f516cc5cefed1544db106d75f8b962fe64093434a526"
+    },
+    {
+      "source": "references/frontend/composition.md",
+      "target": ".workbench/references/frontend/composition.md",
+      "asset": "composition",
+      "sha256": "c33309c9641455e40b4e1edb627704c8a4d5b8471f15d44e3fb9449ae2114c23"
+    },
+    {
+      "source": "references/frontend/creative-visuals.md",
+      "target": ".workbench/references/frontend/creative-visuals.md",
+      "asset": "creative-visuals",
+      "sha256": "48847010b266318d53c3621609950c21dae0bc3c21c93181ff106e18303fc897"
+    },
+    {
+      "source": "references/frontend/dashboard-composition.md",
+      "target": ".workbench/references/frontend/dashboard-composition.md",
+      "asset": "dashboard-composition",
+      "sha256": "3d428c5fc750eb68905d4f9765d3ec6b4d7ab78a5596efadcb9e10b40f12ee92"
+    },
+    {
+      "source": "references/frontend/dashboard-signature.md",
+      "target": ".workbench/references/frontend/dashboard-signature.md",
+      "asset": "dashboard-signature",
+      "sha256": "d50aa72781c34e700f06a8c3c56060be16032975d1678865caa31afc7e6eda23"
+    },
+    {
+      "source": "references/frontend/data-display.md",
+      "target": ".workbench/references/frontend/data-display.md",
+      "asset": "data-display",
+      "sha256": "052e982d189254d9be7ab572853f8177c0386e80e266175f59b88d2fb0b7c4c7"
+    },
+    {
+      "source": "references/frontend/design-intelligence.md",
+      "target": ".workbench/references/frontend/design-intelligence.md",
+      "asset": "design-intelligence",
+      "sha256": "0bd1653d8fb466a3cf8a8e9dd8b85efd59a4f26adbcfd2c4efe11da399d3a5d4"
+    },
+    {
+      "source": "references/frontend/design-reasoning-examples.md",
+      "target": ".workbench/references/frontend/design-reasoning-examples.md",
+      "asset": null,
+      "sha256": "61a98f99fb93e76934a558747b53c51b5c8dd27e035ec503ca18d466f8035c4e"
+    },
+    {
+      "source": "references/frontend/detail-composition.md",
+      "target": ".workbench/references/frontend/detail-composition.md",
+      "asset": "detail-composition",
+      "sha256": "449b695a936c6562ae46ec79c5400e5c87d1ca98ec4f2d45b348a6fd200b6ec9"
+    },
+    {
+      "source": "references/frontend/e2e-testing.md",
+      "target": ".workbench/references/frontend/e2e-testing.md",
+      "asset": "e2e-testing",
+      "sha256": "b92fdb7c2c8bc475b37ca5eef55df664b387094c30ee121c450b195e7c269561"
+    },
+    {
+      "source": "references/frontend/form-layout.md",
+      "target": ".workbench/references/frontend/form-layout.md",
+      "asset": null,
+      "sha256": "f7126fe82d2004c3d26ddbb8be2728c9f35e6d50bb59aaeaf6bd216808166871"
+    },
+    {
+      "source": "references/frontend/motion.md",
+      "target": ".workbench/references/frontend/motion.md",
+      "asset": "motion",
+      "sha256": "5c4041426c2246b67302aee382a292e7adcc6bbf2c0b76dfd4d0415ad06ba8d6"
+    },
+    {
+      "source": "references/frontend/navigation-and-loading.md",
+      "target": ".workbench/references/frontend/navigation-and-loading.md",
+      "asset": "navigation-and-loading",
+      "sha256": "e7d9e209f5f1a4da61c6dc7b00f3d724c15290699ad69f9bf1dfe0d862f12c26"
+    },
+    {
+      "source": "references/frontend/particle-systems.md",
+      "target": ".workbench/references/frontend/particle-systems.md",
+      "asset": "particle-systems",
+      "sha256": "1fd47fafd0212543393babc3bb058c0c2973e698eea1fed9c642b9acd8669fee"
+    },
+    {
+      "source": "references/frontend/polish-pass.md",
+      "target": ".workbench/references/frontend/polish-pass.md",
+      "asset": "polish-pass",
+      "sha256": "794c8d51088ac714709b99a41b1771ceae1b379e05df6530218e5be4e64843d4"
+    },
+    {
+      "source": "references/frontend/quality-rubric.md",
+      "target": ".workbench/references/frontend/quality-rubric.md",
+      "asset": "quality-rubric",
+      "sha256": "8b54cede470606561797cc1871b8684b56b46e3b3a27755d74b24fe215747451"
+    },
+    {
+      "source": "references/frontend/responsive-art-direction.md",
+      "target": ".workbench/references/frontend/responsive-art-direction.md",
+      "asset": "responsive-art-direction",
+      "sha256": "d2613a8a96e039635e8e58dd2e8166f983519fb597bb2ecc5952f6a0d62c1dc1"
+    },
+    {
+      "source": "references/frontend/scroll-journey.md",
+      "target": ".workbench/references/frontend/scroll-journey.md",
+      "asset": "scroll-journey",
+      "sha256": "f572ba6f48ff476f19e2abdfbec9f4555406d1e0cb67b1da1727ac7f9ff8fcae"
+    },
+    {
+      "source": "references/frontend/taste-profile.md",
+      "target": ".workbench/references/frontend/taste-profile.md",
+      "asset": "taste-profile",
+      "sha256": "871f55b7b9685adeffff5f7d79207ebef5bdc513aa0fe605362092d29810e97b"
+    },
+    {
+      "source": "references/frontend/typography.md",
+      "target": ".workbench/references/frontend/typography.md",
+      "asset": "typography",
+      "sha256": "23e7049f6ec7e8f6ec5d3dbe445574db5f050ba79828871730901ac99ebc07dc"
+    },
+    {
+      "source": "references/frontend/ui-behavior.md",
+      "target": ".workbench/references/frontend/ui-behavior.md",
+      "asset": "ui-behavior",
+      "sha256": "f7e6d2f0c87ea8f3a3fcde042a8788118e3f374967c4a04bdd66bafde3788444"
+    },
+    {
+      "source": "references/frontend/ui-resources.md",
+      "target": ".workbench/references/frontend/ui-resources.md",
+      "asset": "ui-resources",
+      "sha256": "219dd3241f954bc846588d908a8368926d77e8892580eefbfb31fd47b9412811"
+    },
+    {
+      "source": "references/frontend/ux-laws.md",
+      "target": ".workbench/references/frontend/ux-laws.md",
+      "asset": "ux-laws",
+      "sha256": "5fb1b174f6f66b22632e78228bea662e72a461a2fa65fb1ddd44b8bef4a2b2c3"
+    },
+    {
+      "source": "references/frontend/visual-assets.md",
+      "target": ".workbench/references/frontend/visual-assets.md",
+      "asset": "visual-assets",
+      "sha256": "5d0b7ec5f868870e58bb165f252635611df5030b7aa4f795b743f367b55ad332"
+    },
+    {
+      "source": "references/frontend/visual-composition.md",
+      "target": ".workbench/references/frontend/visual-composition.md",
+      "asset": "visual-composition",
+      "sha256": "e25da0902f244102ac846fd3e25444711ca6a54a3d9dcdd9f041bb51c3265397"
+    },
+    {
+      "source": "references/glossary/dev-terms.md",
+      "target": ".workbench/references/glossary/dev-terms.md",
+      "asset": null,
+      "sha256": "b5bcfda30b93f6c4fffded3e3a71158dd59c89d40e6b0b1fcecd96cc2c56c034"
+    },
+    {
+      "source": "references/method/thinking-tools.md",
+      "target": ".workbench/references/method/thinking-tools.md",
+      "asset": "thinking-tools",
+      "sha256": "7935f74a335761d0cc0d55452e86b649db1634c8acde028c0a0cbada7d606359"
+    },
+    {
+      "source": "references/mobile/architecture.md",
+      "target": ".workbench/references/mobile/architecture.md",
+      "asset": null,
+      "sha256": "09ae033a17a95f2dbb272a74ffd637e956c9d9eeb037db05dc6255dd3ae61947"
+    },
+    {
+      "source": "references/mobile/design-recipes.md",
+      "target": ".workbench/references/mobile/design-recipes.md",
+      "asset": "mobile-design-recipes",
+      "sha256": "eee8c0f28e032b776d917537b81da80ee4aa893deae3d0d80b9c5298dd2c2e2c"
+    },
+    {
+      "source": "references/mobile/navigation-and-back.md",
+      "target": ".workbench/references/mobile/navigation-and-back.md",
+      "asset": "mobile-navigation",
+      "sha256": "14bf8e187565ca37561ea4de8554f6f79265f5b2d054b8203048aafef3f8aa6e"
+    },
+    {
+      "source": "references/mobile/platform-concerns.md",
+      "target": ".workbench/references/mobile/platform-concerns.md",
+      "asset": null,
+      "sha256": "ebd5cdef8ff4a1a0f7509526940c89d8d529ec733643a97264d420a01b1d903d"
+    },
+    {
+      "source": "references/mobile/state-continuity.md",
+      "target": ".workbench/references/mobile/state-continuity.md",
+      "asset": "mobile-state-continuity",
+      "sha256": "f1fe2c94e1267bc3052d7cad874c4fff6d3addafccced3a5dfa6a9901c5ad0cd"
+    },
+    {
+      "source": "references/patterns/mobile-patterns.md",
+      "target": ".workbench/references/patterns/mobile-patterns.md",
+      "asset": "mobile-patterns",
+      "sha256": "a69c22fc6a0721a4bff53d1bcf5e1c366171a7c56c70fd4724711148bc5465ba"
+    },
+    {
+      "source": "references/patterns/visual-patterns.md",
+      "target": ".workbench/references/patterns/visual-patterns.md",
+      "asset": "visual-patterns",
+      "sha256": "7d7168be449fade90a92e1a0a667c45ef4f7b9f80650ae1415074825fff5c2d8"
+    },
+    {
+      "source": "rules/global/agent-tool-safety.md",
+      "target": ".workbench/rules/global/agent-tool-safety.md",
+      "asset": "agent-tool-safety",
+      "sha256": "faa921ca676be5530cebf844cdd6e57b37e3c6bdea48f205f4d49c4cc79ffec4"
+    },
+    {
+      "source": "rules/global/code-quality.md",
+      "target": ".workbench/rules/global/code-quality.md",
+      "asset": "code-quality",
+      "sha256": "4f393de8a061f71d90db1d1c671441f9254636134b9848417bac0ca804ccb301"
+    },
+    {
+      "source": "rules/global/context-economy.md",
+      "target": ".workbench/rules/global/context-economy.md",
+      "asset": "context-economy",
+      "sha256": "1f7887f6ef8add08b4fa35dcba90583a6fef165486c712f68620210d979d7bfa"
+    },
+    {
+      "source": "rules/global/dependency-currency.md",
+      "target": ".workbench/rules/global/dependency-currency.md",
+      "asset": "dependency-currency",
+      "sha256": "86e4bcc236bf892bc9713ddcf8f48f4da1b8113d74a45a0986792b7429eee690"
+    },
+    {
+      "source": "rules/global/engineering-principles.md",
+      "target": ".workbench/rules/global/engineering-principles.md",
+      "asset": "engineering-principles",
+      "sha256": "3e3ae75915f80a7e25b5a3b896074b9959ba30d1dc1e8be63979ab8dcfbb2958"
+    },
+    {
+      "source": "rules/global/external-resources.md",
+      "target": ".workbench/rules/global/external-resources.md",
+      "asset": "external-resources",
+      "sha256": "70bae998803578d4513ef64faa3931959726baeb905d1fecf69d0c48226d5057"
+    },
+    {
+      "source": "rules/global/security-baseline.md",
+      "target": ".workbench/rules/global/security-baseline.md",
+      "asset": "security-baseline",
+      "sha256": "068ed06c41a12e794d5ed6ba704b89d9d6a2c46da8fe9d9d0c79ae46be1a3f24"
+    },
+    {
+      "source": "rules/global/writing-and-visual-style.md",
+      "target": ".workbench/rules/global/writing-and-visual-style.md",
+      "asset": "writing-and-visual-style",
+      "sha256": "cad9a842bf9cd37e68cc7033372a7a42cd0c886b092eb673fff99ca416a4b39a"
+    },
+    {
+      "source": "skills/anatomy/assets/kit/audit.mjs",
+      "target": ".workbench/skills/anatomy/assets/kit/audit.mjs",
+      "asset": "anatomy",
+      "sha256": "74e605b5d549c1f31c8a1104db7560057105cf86809bf6ced00e4ac79194c8e2"
+    },
+    {
+      "source": "skills/anatomy/assets/kit/canvas-painter.mjs",
+      "target": ".workbench/skills/anatomy/assets/kit/canvas-painter.mjs",
+      "asset": "anatomy",
+      "sha256": "1918db10279c9d9df87d7df52c7ed8c2de8acd0bbce214c8f2115a39e7f955ac"
+    },
+    {
+      "source": "skills/anatomy/assets/kit/gl-shared.mjs",
+      "target": ".workbench/skills/anatomy/assets/kit/gl-shared.mjs",
+      "asset": "anatomy",
+      "sha256": "8c3773cf3e15844df332db3ba55af940186edb2227201e5839347ecc390c039c"
+    },
+    {
+      "source": "skills/anatomy/assets/kit/gl.mjs",
+      "target": ".workbench/skills/anatomy/assets/kit/gl.mjs",
+      "asset": "anatomy",
+      "sha256": "17a477411e0b9fcb8e84e718094eaefa6be2c0b7d6ce15ee03fe8e252944130a"
+    },
+    {
+      "source": "skills/anatomy/assets/kit/iso-kit.mjs",
+      "target": ".workbench/skills/anatomy/assets/kit/iso-kit.mjs",
+      "asset": "anatomy",
+      "sha256": "6d3ecc725d30c3b0346da309cf61dfa5a65017c23620bbd4093009d4fb104018"
+    },
+    {
+      "source": "skills/anatomy/assets/kit/iso-kit.ts",
+      "target": ".workbench/skills/anatomy/assets/kit/iso-kit.ts",
+      "asset": "anatomy",
+      "sha256": "e9fc988c61a11bfac1f097e62419915ea86b2130ab091f1b50c0e019c907e253"
+    },
+    {
+      "source": "skills/anatomy/assets/kit/iso.css",
+      "target": ".workbench/skills/anatomy/assets/kit/iso.css",
+      "asset": "anatomy",
+      "sha256": "ef19bac5a42ba9be42b56b2c1cf7fc7e21d332a8060765e9ca1d987b8ab23924"
+    },
+    {
+      "source": "skills/anatomy/assets/kit/lathe.mjs",
+      "target": ".workbench/skills/anatomy/assets/kit/lathe.mjs",
+      "asset": "anatomy",
+      "sha256": "a4e7e974b1a37e603ad2b76363b6f9815cc101dfff0ad277a5d4e8f1dc56fccb"
+    },
+    {
+      "source": "skills/anatomy/assets/kit/pdf-button.mjs",
+      "target": ".workbench/skills/anatomy/assets/kit/pdf-button.mjs",
+      "asset": "anatomy",
+      "sha256": "884de49c75f11c78a102b4b413006f36b087e0e3bc9f33dc462dc44430d69342"
+    },
+    {
+      "source": "skills/anatomy/assets/kit/react/draw.tsx",
+      "target": ".workbench/skills/anatomy/assets/kit/react/draw.tsx",
+      "asset": "anatomy",
+      "sha256": "d5389bd78aa3d5424a37b1ce6f635bd102eb86faf27d064b10957716278a631c"
+    },
+    {
+      "source": "skills/anatomy/assets/kit/react/live.tsx",
+      "target": ".workbench/skills/anatomy/assets/kit/react/live.tsx",
+      "asset": "anatomy",
+      "sha256": "6d01fa12bca4ec14d1b7d7d5331d18a997dd3ee131d59dd57f83b932a1705f42"
+    },
+    {
+      "source": "skills/anatomy/assets/kit/tube.mjs",
+      "target": ".workbench/skills/anatomy/assets/kit/tube.mjs",
+      "asset": "anatomy",
+      "sha256": "bcb3cc360f6d83e6a5753f4c464b4587ab7965028b05a5d58e285abce58667c9"
+    },
+    {
+      "source": "skills/anatomy/assets/kit/turn-audit.mjs",
+      "target": ".workbench/skills/anatomy/assets/kit/turn-audit.mjs",
+      "asset": "anatomy",
+      "sha256": "e4385f1a8a388c4544b49c6677ff8ab7048f7fcfa8cd5fe653d96a4a0df62843"
+    },
+    {
+      "source": "skills/anatomy/assets/kit/turn-build.mjs",
+      "target": ".workbench/skills/anatomy/assets/kit/turn-build.mjs",
+      "asset": "anatomy",
+      "sha256": "0c088efd9f22329d1b0c2190c95e5b5b43a2c46deae6ff047b3166ef643cfa83"
+    },
+    {
+      "source": "skills/anatomy/assets/kit/turn-fixed.mjs",
+      "target": ".workbench/skills/anatomy/assets/kit/turn-fixed.mjs",
+      "asset": "anatomy",
+      "sha256": "7429b46eb7673aefb6ed90adeaf130c1dafe8e32af038cbde24a04e693d13fc7"
+    },
+    {
+      "source": "skills/anatomy/assets/kit/turn.mjs",
+      "target": ".workbench/skills/anatomy/assets/kit/turn.mjs",
+      "asset": "anatomy",
+      "sha256": "cb4b530b5e1750ba0e4fd2367d5f25e00195c0136672aa2ecd665c0622ffd1a2"
+    },
+    {
+      "source": "skills/anatomy/NOTICE.md",
+      "target": ".workbench/skills/anatomy/NOTICE.md",
+      "asset": "anatomy",
+      "sha256": "b2fa10fecc09638432251b9e0cd3c8753cf83fa8de8a0673ec7da3c7e87b38ed"
+    },
+    {
+      "source": "skills/anatomy/references/3d.md",
+      "target": ".workbench/skills/anatomy/references/3d.md",
+      "asset": "anatomy",
+      "sha256": "de58da5415b4c9fe7712b5b71e0868c4d36363d54e4e32d98a6b016363554536"
+    },
+    {
+      "source": "skills/anatomy/references/anatomy.md",
+      "target": ".workbench/skills/anatomy/references/anatomy.md",
+      "asset": "anatomy",
+      "sha256": "8351ff120b1521cd92ee29d815fa44bc71186dc288f38ac92a98c16cfc59b3ab"
+    },
+    {
+      "source": "skills/anatomy/references/craft.md",
+      "target": ".workbench/skills/anatomy/references/craft.md",
+      "asset": "anatomy",
+      "sha256": "38761fa9b81d66b30e50b05488501d4815830d3627f153d60f76ca783f598936"
+    },
+    {
+      "source": "skills/anatomy/references/kit.md",
+      "target": ".workbench/skills/anatomy/references/kit.md",
+      "asset": "anatomy",
+      "sha256": "684672e069fdb52735efabc3f4310dedd840d0c8066a8dc7784be2b7e656be71"
+    },
+    {
+      "source": "skills/anatomy/references/motion.md",
+      "target": ".workbench/skills/anatomy/references/motion.md",
+      "asset": "anatomy",
+      "sha256": "dda401ca1b4661a5f0b7c1e33dac6e7e4b8c13d51ca5d9312123a5c02dab320b"
+    },
+    {
+      "source": "skills/anatomy/references/print.md",
+      "target": ".workbench/skills/anatomy/references/print.md",
+      "asset": "anatomy",
+      "sha256": "1b4146c35214f76bf8ddc1765b3d1540d9bdfceba0c641e7b93c33229265c0be"
+    },
+    {
+      "source": "skills/anatomy/references/publish.md",
+      "target": ".workbench/skills/anatomy/references/publish.md",
+      "asset": "anatomy",
+      "sha256": "57790e740662bc8f2044ba5f0385598bad955d6a38dd2a47d56d644f21d8deb8"
+    },
+    {
+      "source": "skills/anatomy/references/react.md",
+      "target": ".workbench/skills/anatomy/references/react.md",
+      "asset": "anatomy",
+      "sha256": "76b5cee6e0a7513e3c77a832e3f58b1343806597d469774e1749f141525801fd"
+    },
+    {
+      "source": "skills/anatomy/references/verify.md",
+      "target": ".workbench/skills/anatomy/references/verify.md",
+      "asset": "anatomy",
+      "sha256": "fb81437fc5d75094a34432eb6f545644aa228e15173a27d08b3cace912033561"
+    },
+    {
+      "source": "skills/anatomy/references/walkthrough.md",
+      "target": ".workbench/skills/anatomy/references/walkthrough.md",
+      "asset": "anatomy",
+      "sha256": "4d157e0169080a6ed44d5b06de0a5de2931baf3d0fac30283d2644dd66506dfa"
+    },
+    {
+      "source": "skills/anatomy/references/webgl.md",
+      "target": ".workbench/skills/anatomy/references/webgl.md",
+      "asset": "anatomy",
+      "sha256": "fb4e2421c6a705d4ad849c8e516731ebc958bc5ff0855548ff58232b0aa01923"
+    },
+    {
+      "source": "skills/anatomy/SKILL.md",
+      "target": ".workbench/skills/anatomy/SKILL.md",
+      "asset": "anatomy",
+      "sha256": "decd892650c1a9381e0f778348247056de7f1d0ed85cfb6afe76f9d251ea49bf"
+    },
+    {
+      "source": "skills/build-landing-page/references/patterns/company-profile.md",
+      "target": ".workbench/skills/build-landing-page/references/patterns/company-profile.md",
+      "asset": "build-landing-page",
+      "sha256": "994dba4426d2888e89df58440f4ec2bc53c71f8c35c06ab320522f8d5c43d90e"
+    },
+    {
+      "source": "skills/build-landing-page/references/patterns/e-commerce.md",
+      "target": ".workbench/skills/build-landing-page/references/patterns/e-commerce.md",
+      "asset": "build-landing-page",
+      "sha256": "94e525e1014f788e78384fad17bed291d6504eec5abb927e078dfc3b1487d4b8"
+    },
+    {
+      "source": "skills/build-landing-page/references/patterns/education.md",
+      "target": ".workbench/skills/build-landing-page/references/patterns/education.md",
+      "asset": "build-landing-page",
+      "sha256": "fdf8b7bea58d257b932780c2086727df8bdd7df0f4cdfaa4c5d3312e752ebc6b"
+    },
+    {
+      "source": "skills/build-landing-page/references/patterns/saas.md",
+      "target": ".workbench/skills/build-landing-page/references/patterns/saas.md",
+      "asset": "build-landing-page",
+      "sha256": "b73d7997427f546b26a2a7243b085f10594561d32bca7aea6122b41b7891d932"
+    },
+    {
+      "source": "skills/build-landing-page/references/quality-checklist.md",
+      "target": ".workbench/skills/build-landing-page/references/quality-checklist.md",
+      "asset": "build-landing-page",
+      "sha256": "b9dbbc2eb09c29aa634487b2ae9cccf63110cfa059c8760a68da791c5d796e26"
+    },
+    {
+      "source": "skills/build-landing-page/SKILL.md",
+      "target": ".workbench/skills/build-landing-page/SKILL.md",
+      "asset": "build-landing-page",
+      "sha256": "85353f5dc4d7f0efdb66de3311a6a0d7c023b3c06120d5199aedd5194e79f9c4"
+    },
+    {
+      "source": "skills/copywriting/SKILL.md",
+      "target": ".workbench/skills/copywriting/SKILL.md",
+      "asset": "copywriting",
+      "sha256": "c304000e6cc582cfb976478c9e9852698e7f590b957a4adc43a37f915e3abe1b"
+    },
+    {
+      "source": "skills/creative-mode/scripts/asset-tools-status.mjs",
+      "target": ".workbench/skills/creative-mode/scripts/asset-tools-status.mjs",
+      "asset": "creative-mode",
+      "sha256": "bdd39399741cc424645560157b425622557e883be8f629572324d08d72c387ad"
+    },
+    {
+      "source": "skills/creative-mode/scripts/blender-model.mjs",
+      "target": ".workbench/skills/creative-mode/scripts/blender-model.mjs",
+      "asset": "creative-mode",
+      "sha256": "ce109f8942e178b617659c0729e5f76840d5c28c4d22aa125502de6a5868b807"
+    },
+    {
+      "source": "skills/creative-mode/scripts/blender/dress.py",
+      "target": ".workbench/skills/creative-mode/scripts/blender/dress.py",
+      "asset": "creative-mode",
+      "sha256": "822a195672a2d33d9568a8d911f94975e06efeb2de49220ae8d3ebc248f3fe29"
+    },
+    {
+      "source": "skills/creative-mode/scripts/blender/loop.py",
+      "target": ".workbench/skills/creative-mode/scripts/blender/loop.py",
+      "asset": "creative-mode",
+      "sha256": "f51ac24b17ef539330e52488d87679e65910ff3e7c331eae927205ed55ab11e7"
+    },
+    {
+      "source": "skills/creative-mode/scripts/blender/shell.py",
+      "target": ".workbench/skills/creative-mode/scripts/blender/shell.py",
+      "asset": "creative-mode",
+      "sha256": "9a9d1caf2e57b52d78286f96590872549bd8d3130c91e6abefddeabd06daf558"
+    },
+    {
+      "source": "skills/creative-mode/scripts/blender/swatches.py",
+      "target": ".workbench/skills/creative-mode/scripts/blender/swatches.py",
+      "asset": "creative-mode",
+      "sha256": "31b3d3f795eaf75fc0e9274e644c36cd2e6b51e7a3ab2b15d886a63a6e24ccca"
+    },
+    {
+      "source": "skills/creative-mode/scripts/blender/turned.py",
+      "target": ".workbench/skills/creative-mode/scripts/blender/turned.py",
+      "asset": "creative-mode",
+      "sha256": "b387b6f1f2f2367206e2f44b5e62783af34555c3d232387790e0d3b3dc871005"
+    },
+    {
+      "source": "skills/creative-mode/scripts/blender/wb_studio.py",
+      "target": ".workbench/skills/creative-mode/scripts/blender/wb_studio.py",
+      "asset": "creative-mode",
+      "sha256": "a39ffb8c12ff4ceeed3b52a31c63ee467408438da030954a3d77aaeefbe98e4b"
+    },
+    {
+      "source": "skills/creative-mode/scripts/check-glb.mjs",
+      "target": ".workbench/skills/creative-mode/scripts/check-glb.mjs",
+      "asset": "creative-mode",
+      "sha256": "91b8c31d0f95bf77655f3b2f34903c4ebc3db01a9decb0bcaa6238f542c158eb"
+    },
+    {
+      "source": "skills/creative-mode/scripts/freecad-model.mjs",
+      "target": ".workbench/skills/creative-mode/scripts/freecad-model.mjs",
+      "asset": "creative-mode",
+      "sha256": "d91c93b94eaa94ec4e02e6431b7ad5967da5f8a35a25b0413bedc8ae5c4a25f2"
+    },
+    {
+      "source": "skills/creative-mode/scripts/freecad/pedestal.py",
+      "target": ".workbench/skills/creative-mode/scripts/freecad/pedestal.py",
+      "asset": "creative-mode",
+      "sha256": "705debc9c6ea2e5ace9ab388dd0e7277594af9ce61e21fda9e0a0cdb217bc7d3"
+    },
+    {
+      "source": "skills/creative-mode/scripts/freecad/revolve.py",
+      "target": ".workbench/skills/creative-mode/scripts/freecad/revolve.py",
+      "asset": "creative-mode",
+      "sha256": "996e16f2d09be4f5f3bbe4b8dbd0b5aa048bc633353f31ef196dd0d6775e56ef"
+    },
+    {
+      "source": "skills/creative-mode/scripts/freecad/ribbed-arch.py",
+      "target": ".workbench/skills/creative-mode/scripts/freecad/ribbed-arch.py",
+      "asset": "creative-mode",
+      "sha256": "992dc1a92162f23b979854d1858ce10128bb9ff293025dee32ad5fc21e15cc7a"
+    },
+    {
+      "source": "skills/creative-mode/scripts/freecad/ring.py",
+      "target": ".workbench/skills/creative-mode/scripts/freecad/ring.py",
+      "asset": "creative-mode",
+      "sha256": "4daa2cfae85011660090d7bf4760a0b60ea4d794c78958482c78db1b216fe684"
+    },
+    {
+      "source": "skills/creative-mode/scripts/freecad/rounded-shell.py",
+      "target": ".workbench/skills/creative-mode/scripts/freecad/rounded-shell.py",
+      "asset": "creative-mode",
+      "sha256": "1cae7734301a69de472b4118b2a028c4767d7c38e9beddd8b3463ddd0f927579"
+    },
+    {
+      "source": "skills/creative-mode/scripts/generate-image.mjs",
+      "target": ".workbench/skills/creative-mode/scripts/generate-image.mjs",
+      "asset": "creative-mode",
+      "sha256": "d334d7f2b72c1c9cd6346871bbfd0608fdfc62302e1d0f9f70dd3cc4280397e4"
+    },
+    {
+      "source": "skills/creative-mode/scripts/image_tools.py",
+      "target": ".workbench/skills/creative-mode/scripts/image_tools.py",
+      "asset": "creative-mode",
+      "sha256": "3ee71e292924a48e7f0d623ca42ca853ade49b831184e4d4aeecc6a39f84d656"
+    },
+    {
+      "source": "skills/creative-mode/scripts/image-tools.mjs",
+      "target": ".workbench/skills/creative-mode/scripts/image-tools.mjs",
+      "asset": "creative-mode",
+      "sha256": "a5fe9526f4eeceb8513499933d3f31d7c033f264661c4276a034bdf5fa35dd4e"
+    },
+    {
+      "source": "skills/creative-mode/SKILL.md",
+      "target": ".workbench/skills/creative-mode/SKILL.md",
+      "asset": "creative-mode",
+      "sha256": "c815732ea4390bdb99ab692260cb48be476572559d1545227349c7914401b9d1"
+    },
+    {
+      "source": "skills/design-composition/references/visual-review.md",
+      "target": ".workbench/skills/design-composition/references/visual-review.md",
+      "asset": "design-composition",
+      "sha256": "1a99c0ecbbe03eaffb7eeb30c298972d3a2262aa2ccbfc9221c50ba221d4db59"
+    },
+    {
+      "source": "skills/design-composition/references/worked-examples.md",
+      "target": ".workbench/skills/design-composition/references/worked-examples.md",
+      "asset": "design-composition",
+      "sha256": "cfd0c9139b1d765029007d0a250d8be37ae8a9d415ed8899848b714477f82a03"
+    },
+    {
+      "source": "skills/design-composition/SKILL.md",
+      "target": ".workbench/skills/design-composition/SKILL.md",
+      "asset": "design-composition",
+      "sha256": "b6352402e4868bdbb75ffeb27c146634f4848e2643ed0510e7f21e8489cf08ee"
+    },
+    {
+      "source": "skills/design-direction/scripts/ui-sources.mjs",
+      "target": ".workbench/skills/design-direction/scripts/ui-sources.mjs",
+      "asset": "design-direction",
+      "sha256": "43b94456df4cbc3cdb56590298556ef4e010479439e3f387911931c8f5d153d1"
+    },
+    {
+      "source": "skills/design-direction/SKILL.md",
+      "target": ".workbench/skills/design-direction/SKILL.md",
+      "asset": "design-direction",
+      "sha256": "786fcbafcc2710bb64465e421ec0005ff2b3c5dbbcc96c6ad9b51f129e1d44e1"
+    },
+    {
+      "source": "skills/design-engineering/NOTICE.md",
+      "target": ".workbench/skills/design-engineering/NOTICE.md",
+      "asset": "design-engineering",
+      "sha256": "9b6dbcbc1b27f9cd24ba3d478e768fee0e3b7603c615ad5f961520d447418b31"
+    },
+    {
+      "source": "skills/design-engineering/references/animate-expo.md",
+      "target": ".workbench/skills/design-engineering/references/animate-expo.md",
+      "asset": "design-engineering",
+      "sha256": "c889e2902758799caf4bfdee4e90c75c3e347758b63564e9235540ba318a4098"
+    },
+    {
+      "source": "skills/design-engineering/references/animate-expo/RECIPES.md",
+      "target": ".workbench/skills/design-engineering/references/animate-expo/RECIPES.md",
+      "asset": "design-engineering",
+      "sha256": "ef9eab03381b810ca0942f4c8b0470338dec8009ce4022f9a1e42e5404ae8c77"
+    },
+    {
+      "source": "skills/design-engineering/references/animate.md",
+      "target": ".workbench/skills/design-engineering/references/animate.md",
+      "asset": "design-engineering",
+      "sha256": "982548d8b57968b1068a62759c650734c237eed7129ea03f9a2fd34a77e5443d"
+    },
+    {
+      "source": "skills/design-engineering/references/animate/RECIPES.md",
+      "target": ".workbench/skills/design-engineering/references/animate/RECIPES.md",
+      "asset": "design-engineering",
+      "sha256": "c612bb61e5865d2e392ee1e7256205b4d8687f8e685b26bdbe3b62e6845f50f9"
+    },
+    {
+      "source": "skills/design-engineering/references/animation-performance.md",
+      "target": ".workbench/skills/design-engineering/references/animation-performance.md",
+      "asset": "design-engineering",
+      "sha256": "c5b9244c8ee6d92fc76c8893bf4ffcd38ed5db6359a50fd3b432e7da9ce0a36a"
+    },
+    {
+      "source": "skills/design-engineering/references/animation-vocabulary.md",
+      "target": ".workbench/skills/design-engineering/references/animation-vocabulary.md",
+      "asset": "design-engineering",
+      "sha256": "5b71a5790734d8d3e1793134cbdf36abdfb7867e14223c9a6d88b06c3d3c984f"
+    },
+    {
+      "source": "skills/design-engineering/references/apple-design.md",
+      "target": ".workbench/skills/design-engineering/references/apple-design.md",
+      "asset": "design-engineering",
+      "sha256": "61dd42239c6dac3366a88a250e4235ea758542ce2c92b5212e1b162e2fb5598a"
+    },
+    {
+      "source": "skills/design-engineering/references/break-ui.md",
+      "target": ".workbench/skills/design-engineering/references/break-ui.md",
+      "asset": "design-engineering",
+      "sha256": "d3f89edb60ff8b4f6b17699216adf3235d1db92b6d61003d1139405ec7bc732b"
+    },
+    {
+      "source": "skills/design-engineering/references/break-ui/CATALOG.md",
+      "target": ".workbench/skills/design-engineering/references/break-ui/CATALOG.md",
+      "asset": "design-engineering",
+      "sha256": "723809a7559fce7fc989fcb0796df76f2db922d35b828444ecbab48a39353ab3"
+    },
+    {
+      "source": "skills/design-engineering/references/choreograph.md",
+      "target": ".workbench/skills/design-engineering/references/choreograph.md",
+      "asset": "design-engineering",
+      "sha256": "c293eec162d8850334d3f9f593404f6c61ee731ffd465d220faa2f6ae2f3f2d6"
+    },
+    {
+      "source": "skills/design-engineering/references/choreograph/RECIPES.md",
+      "target": ".workbench/skills/design-engineering/references/choreograph/RECIPES.md",
+      "asset": "design-engineering",
+      "sha256": "b61f03b5c47398cf71ce9db4157cc919617228981b1d74a72d6a5fa27e4aaad2"
+    },
+    {
+      "source": "skills/design-engineering/references/emil-design-eng.md",
+      "target": ".workbench/skills/design-engineering/references/emil-design-eng.md",
+      "asset": "design-engineering",
+      "sha256": "6b47f1b4d97962d75ee16580aef74a31d7285b891ce9c240ff6e7180b1c47d8a"
+    },
+    {
+      "source": "skills/design-engineering/references/find-animation-opportunities.md",
+      "target": ".workbench/skills/design-engineering/references/find-animation-opportunities.md",
+      "asset": "design-engineering",
+      "sha256": "6cbe71e8983ec10c69a6b306e0d2207552ac4d7492b7e5a7e7e3a307f3c9e80c"
+    },
+    {
+      "source": "skills/design-engineering/references/improve-animations.md",
+      "target": ".workbench/skills/design-engineering/references/improve-animations.md",
+      "asset": "design-engineering",
+      "sha256": "9162b2bfd2344d2fd2d95d39a3e008e71509463c417fcc20d366691c8be836e7"
+    },
+    {
+      "source": "skills/design-engineering/references/improve-animations/AUDIT.md",
+      "target": ".workbench/skills/design-engineering/references/improve-animations/AUDIT.md",
+      "asset": "design-engineering",
+      "sha256": "cf357e6bb78aecbad323b97251033b0366d5ebdc2630871b830cdb259f0afa28"
+    },
+    {
+      "source": "skills/design-engineering/references/improve-animations/PLAN-TEMPLATE.md",
+      "target": ".workbench/skills/design-engineering/references/improve-animations/PLAN-TEMPLATE.md",
+      "asset": "design-engineering",
+      "sha256": "5f874439c171207ce56105edcdbd5b773cbbd5c4b9929453c65a14c632a8d717"
+    },
+    {
+      "source": "skills/design-engineering/references/mobile-native.md",
+      "target": ".workbench/skills/design-engineering/references/mobile-native.md",
+      "asset": "design-engineering",
+      "sha256": "1d1c12cb33e2dadcda18153cfa3d148b8884022da2420d0d214c7cc67782ecc1"
+    },
+    {
+      "source": "skills/design-engineering/references/performance-cheatsheet.md",
+      "target": ".workbench/skills/design-engineering/references/performance-cheatsheet.md",
+      "asset": "design-engineering",
+      "sha256": "541f3f6bf921d86d0c9d3a968da5c3a3351bd207876cd79f8aa328e5bbcaddf1"
+    },
+    {
+      "source": "skills/design-engineering/references/pick-ui-library.md",
+      "target": ".workbench/skills/design-engineering/references/pick-ui-library.md",
+      "asset": "design-engineering",
+      "sha256": "7e5cfa5002e85589c7a2a9fffdd1ffdadc0eccaf0d7f56ee161b60c066168675"
+    },
+    {
+      "source": "skills/design-engineering/references/prototype.md",
+      "target": ".workbench/skills/design-engineering/references/prototype.md",
+      "asset": "design-engineering",
+      "sha256": "00850ecd00964c65c3b274f857b2f63c27810930f2d4384879abe4f8c655e8eb"
+    },
+    {
+      "source": "skills/design-engineering/references/prototype/PICKER.md",
+      "target": ".workbench/skills/design-engineering/references/prototype/PICKER.md",
+      "asset": "design-engineering",
+      "sha256": "d4fe7e331509e4660501836eb20ebcf92e6d3b3404f4131ff83d29eca16242f7"
+    },
+    {
+      "source": "skills/design-engineering/references/remove-animations.md",
+      "target": ".workbench/skills/design-engineering/references/remove-animations.md",
+      "asset": "design-engineering",
+      "sha256": "3f8f69bd67ee3d9580cfedb0d44da8a04b8795bdf97e601fbfa57ec36d8f9118"
+    },
+    {
+      "source": "skills/design-engineering/references/review-animations.md",
+      "target": ".workbench/skills/design-engineering/references/review-animations.md",
+      "asset": "design-engineering",
+      "sha256": "3a946d67b18317956a726931dcd5b91c935d07fe1a94e91f606c927329040cdd"
+    },
+    {
+      "source": "skills/design-engineering/references/review-animations/STANDARDS.md",
+      "target": ".workbench/skills/design-engineering/references/review-animations/STANDARDS.md",
+      "asset": "design-engineering",
+      "sha256": "ffb400a24a62a4dd0311ecb921a1048f4708e8c01c8b329a313d38b60967d634"
+    },
+    {
+      "source": "skills/design-engineering/references/ui-cheatsheet.md",
+      "target": ".workbench/skills/design-engineering/references/ui-cheatsheet.md",
+      "asset": "design-engineering",
+      "sha256": "d5a23c3fa6e5f8b0ab5a44df406780112b8bd494b45c47e82ad72855a4d6b004"
+    },
+    {
+      "source": "skills/design-engineering/SKILL.md",
+      "target": ".workbench/skills/design-engineering/SKILL.md",
+      "asset": "design-engineering",
+      "sha256": "8ccdfb4d302d41ebabbc4f80982d8e459c838a5162cdb51ce99641471f73176e"
+    },
+    {
+      "source": "skills/domain-discovery/SKILL.md",
+      "target": ".workbench/skills/domain-discovery/SKILL.md",
+      "asset": "domain-discovery",
+      "sha256": "39dc43c633cd8ed6116ac43e75270330262579a1abd881644a223e07a5aa359a"
+    },
+    {
+      "source": "skills/feature-gap-analysis/references/checklists.md",
+      "target": ".workbench/skills/feature-gap-analysis/references/checklists.md",
+      "asset": "feature-gap-analysis",
+      "sha256": "699b9ddd13dd0cb77b368ed3b7c2fda581b912e1569582c6f08fb209b5af6268"
+    },
+    {
+      "source": "skills/feature-gap-analysis/references/relation-scan.md",
+      "target": ".workbench/skills/feature-gap-analysis/references/relation-scan.md",
+      "asset": "feature-gap-analysis",
+      "sha256": "7f8e3e7c2c3b0b6874b916981c8e96dd30acd83d21517fdaa4eb49b8f5ce7eed"
+    },
+    {
+      "source": "skills/feature-gap-analysis/scripts/check-feature-spec.mjs",
+      "target": ".workbench/skills/feature-gap-analysis/scripts/check-feature-spec.mjs",
+      "asset": "feature-gap-analysis",
+      "sha256": "e9a81265e42c0bcaa0e699a58ceece8b69974ac4fd87945671ceb6293c78713c"
+    },
+    {
+      "source": "skills/feature-gap-analysis/SKILL.md",
+      "target": ".workbench/skills/feature-gap-analysis/SKILL.md",
+      "asset": "feature-gap-analysis",
+      "sha256": "7bad84f38553af8a02016b98caea61ad261f15166b89a57adefc210f48068150"
+    },
+    {
+      "source": "skills/gsap/NOTICE.md",
+      "target": ".workbench/skills/gsap/NOTICE.md",
+      "asset": "gsap",
+      "sha256": "ef6c0d0b465f96c777ec8bc5eedbe550eb24ace29983f30aa144314c80e622ad"
+    },
+    {
+      "source": "skills/gsap/references/gsap-core.md",
+      "target": ".workbench/skills/gsap/references/gsap-core.md",
+      "asset": "gsap",
+      "sha256": "631ffc6edad09e18dac5c4e6d1ccf82ef82e951f6a47ada33d6e430928f27a50"
+    },
+    {
+      "source": "skills/gsap/references/gsap-frameworks.md",
+      "target": ".workbench/skills/gsap/references/gsap-frameworks.md",
+      "asset": "gsap",
+      "sha256": "38c4b78af18bf7f4d257a4f71cc42b588ba89db776cb615423dc38bf30188eb4"
+    },
+    {
+      "source": "skills/gsap/references/gsap-performance.md",
+      "target": ".workbench/skills/gsap/references/gsap-performance.md",
+      "asset": "gsap",
+      "sha256": "b0fcd32251b513ff5df7cd1e2dfe1d7a2d86cb9eeb8afef92f2284de4f8130d8"
+    },
+    {
+      "source": "skills/gsap/references/gsap-plugins.md",
+      "target": ".workbench/skills/gsap/references/gsap-plugins.md",
+      "asset": "gsap",
+      "sha256": "c5f634bcba43f7e9e16d864a66274459fa8e1b7d0136fe38ac55e0762da32b69"
+    },
+    {
+      "source": "skills/gsap/references/gsap-react.md",
+      "target": ".workbench/skills/gsap/references/gsap-react.md",
+      "asset": "gsap",
+      "sha256": "d10b284c98cd3fc5f27aa1d1649a7e76909c00cf0f1ea4d7ee98c703039bd47c"
+    },
+    {
+      "source": "skills/gsap/references/gsap-scrolltrigger.md",
+      "target": ".workbench/skills/gsap/references/gsap-scrolltrigger.md",
+      "asset": "gsap",
+      "sha256": "62191be97df0b11d56ee3d16f6c1bcc1ed7729007f9f88f47803160afd4e2fe0"
+    },
+    {
+      "source": "skills/gsap/references/gsap-segmented-timeline.md",
+      "target": ".workbench/skills/gsap/references/gsap-segmented-timeline.md",
+      "asset": "gsap",
+      "sha256": "855a02638f0ef40ef4c7697077dbf88eb32848881108dbac3c914be9882bf449"
+    },
+    {
+      "source": "skills/gsap/references/gsap-timeline.md",
+      "target": ".workbench/skills/gsap/references/gsap-timeline.md",
+      "asset": "gsap",
+      "sha256": "648f5731c4874b24e9a7e6d8f29bc59e8c26447f571694a483a66ce3e32a8bfd"
+    },
+    {
+      "source": "skills/gsap/references/gsap-utils.md",
+      "target": ".workbench/skills/gsap/references/gsap-utils.md",
+      "asset": "gsap",
+      "sha256": "94b8895899f915218601aa4567ffb8d93564107b1059120249af5a707f41e481"
+    },
+    {
+      "source": "skills/gsap/SKILL.md",
+      "target": ".workbench/skills/gsap/SKILL.md",
+      "asset": "gsap",
+      "sha256": "674f54d3c3a89f4ee5288923120eeeaf2e488a4726dfc6fe20dbd0adfa11e22c"
+    },
+    {
+      "source": "skills/import-skill/SKILL.md",
+      "target": ".workbench/skills/import-skill/SKILL.md",
+      "asset": "import-skill",
+      "sha256": "f996288b9217bffe2ce77c19185165b8ebede5633b821a368396d9963e204964"
+    },
+    {
+      "source": "skills/motion-design/NOTICE.md",
+      "target": ".workbench/skills/motion-design/NOTICE.md",
+      "asset": "motion-design",
+      "sha256": "9d0990837ed192fbe47f6032a5a3936bee71cc69dc9bab7f76df69b89632599a"
+    },
+    {
+      "source": "skills/motion-design/references/motion-design.md",
+      "target": ".workbench/skills/motion-design/references/motion-design.md",
+      "asset": "motion-design",
+      "sha256": "405cb65bc33004766bc8c5c73884759fbb75e8b6a0e3436927f09a3141f61128"
+    },
+    {
+      "source": "skills/motion-design/references/motion-design/director/choreography.md",
+      "target": ".workbench/skills/motion-design/references/motion-design/director/choreography.md",
+      "asset": "motion-design",
+      "sha256": "c81257b56160b9b2f3d99f78d4b8172b425c22d9ca73be06d3ffaa7305a34deb"
+    },
+    {
+      "source": "skills/motion-design/references/motion-design/director/context-adaptation.md",
+      "target": ".workbench/skills/motion-design/references/motion-design/director/context-adaptation.md",
+      "asset": "motion-design",
+      "sha256": "550e96a1c8c369513304ee74c0e89b63168bc7287b83e9ed5685bb65609986b3"
+    },
+    {
+      "source": "skills/motion-design/references/motion-design/director/core-philosophy.md",
+      "target": ".workbench/skills/motion-design/references/motion-design/director/core-philosophy.md",
+      "asset": "motion-design",
+      "sha256": "7aaa8a065d9940dad0198cf9cfe74979008495e6daf87f46f9022fff1b6a85e9"
+    },
+    {
+      "source": "skills/motion-design/references/motion-design/director/decision-framework.md",
+      "target": ".workbench/skills/motion-design/references/motion-design/director/decision-framework.md",
+      "asset": "motion-design",
+      "sha256": "4b6758da6742475c928b4f8be8c662f4b5ed0964468ba7760df8f7635c779358"
+    },
+    {
+      "source": "skills/motion-design/references/motion-design/director/disney-principles.md",
+      "target": ".workbench/skills/motion-design/references/motion-design/director/disney-principles.md",
+      "asset": "motion-design",
+      "sha256": "18eaa8f355760bdc9433a79a4b37bf13ece2cc1111d7f06d68bc95bf10fb0a3f"
+    },
+    {
+      "source": "skills/motion-design/references/motion-design/director/emotion-mapping.md",
+      "target": ".workbench/skills/motion-design/references/motion-design/director/emotion-mapping.md",
+      "asset": "motion-design",
+      "sha256": "a279e55a3f52a9f5830d38dc54679c652d9a5c26f0dd360700c16e23766d468b"
+    },
+    {
+      "source": "skills/motion-design/references/motion-design/director/motion-personality.md",
+      "target": ".workbench/skills/motion-design/references/motion-design/director/motion-personality.md",
+      "asset": "motion-design",
+      "sha256": "66a3623b6654869482c02157ca791034a614ca6dcb02a8112049e28d292ee18a"
+    },
+    {
+      "source": "skills/motion-design/references/motion-design/director/narrative-structure.md",
+      "target": ".workbench/skills/motion-design/references/motion-design/director/narrative-structure.md",
+      "asset": "motion-design",
+      "sha256": "d49db19db40425dec027c3012d553b50fd74ed79e27ace9dec1226796469061b"
+    },
+    {
+      "source": "skills/motion-design/references/motion-design/patterns/ambient-continuous.md",
+      "target": ".workbench/skills/motion-design/references/motion-design/patterns/ambient-continuous.md",
+      "asset": "motion-design",
+      "sha256": "91d25cf6981ba5db03eaa8a136578f2284a3535a81437be2bc1760df96a70661"
+    },
+    {
+      "source": "skills/motion-design/references/motion-design/patterns/entrance-exit.md",
+      "target": ".workbench/skills/motion-design/references/motion-design/patterns/entrance-exit.md",
+      "asset": "motion-design",
+      "sha256": "70b3fc3a8d58ebe58e293e643b78fd13750d9c8ef1c8fc5fe85e52f7378cbd91"
+    },
+    {
+      "source": "skills/motion-design/references/motion-design/patterns/multi-element.md",
+      "target": ".workbench/skills/motion-design/references/motion-design/patterns/multi-element.md",
+      "asset": "motion-design",
+      "sha256": "9d94c3d1c4e165ac33844f854bb099b774c478f3d516fa9b7e2754ccc9fb7dec"
+    },
+    {
+      "source": "skills/motion-design/references/motion-design/patterns/state-feedback.md",
+      "target": ".workbench/skills/motion-design/references/motion-design/patterns/state-feedback.md",
+      "asset": "motion-design",
+      "sha256": "dac86388c2d8fcdfc2f194b4f8877caedcdc010df9ce29d27dfc99d08cf8c60e"
+    },
+    {
+      "source": "skills/motion-design/references/motion-design/reference/property-selection.md",
+      "target": ".workbench/skills/motion-design/references/motion-design/reference/property-selection.md",
+      "asset": "motion-design",
+      "sha256": "5dbc459ed84dab353fd8b376e7c462317cb8904b98342805c06725dfbbf84a3f"
+    },
+    {
+      "source": "skills/motion-design/references/motion-design/reference/quality-checklist.md",
+      "target": ".workbench/skills/motion-design/references/motion-design/reference/quality-checklist.md",
+      "asset": "motion-design",
+      "sha256": "c11bf193b700d9c9ebc5d871f1d5f193bccc441c4eccc0509b53a40d6e8dc558"
+    },
+    {
+      "source": "skills/motion-design/references/motion-design/reference/timing-easing-tables.md",
+      "target": ".workbench/skills/motion-design/references/motion-design/reference/timing-easing-tables.md",
+      "asset": "motion-design",
+      "sha256": "e478f3b99c4cac3f96eca008e20f8808d4cfae165f5799f260092baf9b6ebcff"
+    },
+    {
+      "source": "skills/motion-design/references/motion-design/reference/troubleshooting.md",
+      "target": ".workbench/skills/motion-design/references/motion-design/reference/troubleshooting.md",
+      "asset": "motion-design",
+      "sha256": "69e5aaeee108231d51187143ae3fce4db7a42936f10682908ca9462a008a047a"
+    },
+    {
+      "source": "skills/motion-design/SKILL.md",
+      "target": ".workbench/skills/motion-design/SKILL.md",
+      "asset": "motion-design",
+      "sha256": "8b29361e38f6cd26f301386c098723a8b553207ff0365918150408ba3f1ecfe5"
+    },
+    {
+      "source": "skills/orchestration/references/handoff-contract.md",
+      "target": ".workbench/skills/orchestration/references/handoff-contract.md",
+      "asset": "orchestration",
+      "sha256": "bbab26a53f00df0b37a34eccb7f0bdb078f5aa4cde526a84621f6b37fde8fe1b"
+    },
+    {
+      "source": "skills/orchestration/references/scenarios.md",
+      "target": ".workbench/skills/orchestration/references/scenarios.md",
+      "asset": "orchestration",
+      "sha256": "ce6251ca5c522a68fd350a8df868fa3fee2e84aee1d13984db6cd630ec07962f"
+    },
+    {
+      "source": "skills/orchestration/SKILL.md",
+      "target": ".workbench/skills/orchestration/SKILL.md",
+      "asset": "orchestration",
+      "sha256": "681779fe488f447636edfb0e588671ab3279dad4638dc9e531163e4e7098fef9"
+    },
+    {
+      "source": "skills/production-audit/SKILL.md",
+      "target": ".workbench/skills/production-audit/SKILL.md",
+      "asset": "production-audit",
+      "sha256": "3c4e36c05dfe309b31d418c80a6b37bd449f6f89761325adf9dd23d94bdcb35c"
+    },
+    {
+      "source": "skills/project-kickoff/references/class-b-questions.md",
+      "target": ".workbench/skills/project-kickoff/references/class-b-questions.md",
+      "asset": "project-kickoff",
+      "sha256": "98229c0723963f67b1b2ebe2847ed90ce50bcfa06352c05f4e7d53cfab44a1df"
+    },
+    {
+      "source": "skills/project-kickoff/SKILL.md",
+      "target": ".workbench/skills/project-kickoff/SKILL.md",
+      "asset": "project-kickoff",
+      "sha256": "5ba5618dc9905b0586b29afc6feb6e048d98d425ebc5169eb7177833279eb22c"
+    },
+    {
+      "source": "skills/README.md",
+      "target": ".workbench/skills/README.md",
+      "asset": null,
+      "sha256": "0da1769953f1f88e3c24766b6d3fcf85e7da10516ba15499f7b2eb5d398b32ab"
+    },
+    {
+      "source": "skills/reference-analysis/SKILL.md",
+      "target": ".workbench/skills/reference-analysis/SKILL.md",
+      "asset": "reference-analysis",
+      "sha256": "51707eeb835f78f34fe02cc5d182adf33c5412802402fa7829e3c380ef85c4f5"
+    },
+    {
+      "source": "skills/search-first/SKILL.md",
+      "target": ".workbench/skills/search-first/SKILL.md",
+      "asset": "search-first",
+      "sha256": "684db692f723a1883e3e37c7a8187884c9b512517ebffcdf21fe918536173740"
+    },
+    {
+      "source": "skills/security-audit/LICENSE",
+      "target": ".workbench/skills/security-audit/LICENSE",
+      "asset": "security-audit",
+      "sha256": "c007a58f958f8a5b2870aa35d8a17aa72a546447aecee6d2b72e19fea530890b"
+    },
+    {
+      "source": "skills/security-audit/references/ai-and-llm.md",
+      "target": ".workbench/skills/security-audit/references/ai-and-llm.md",
+      "asset": "security-audit",
+      "sha256": "2e159b1baccdfbbd4e4ba33b7f2db88f7d870713719a33d7d16b484e92525b43"
+    },
+    {
+      "source": "skills/security-audit/references/attack-classes.md",
+      "target": ".workbench/skills/security-audit/references/attack-classes.md",
+      "asset": "security-audit",
+      "sha256": "0c260191d5780685a404d7c23b732d4daf90339de25e9aa1af2a8e4a4179929c"
+    },
+    {
+      "source": "skills/security-audit/references/client-side.md",
+      "target": ".workbench/skills/security-audit/references/client-side.md",
+      "asset": "security-audit",
+      "sha256": "c7b0e95c6c7ca2e3d9e95b559672f90d47d324ee03b5e40580e6de717131b8f5"
+    },
+    {
+      "source": "skills/security-audit/references/cloud-and-deployment.md",
+      "target": ".workbench/skills/security-audit/references/cloud-and-deployment.md",
+      "asset": "security-audit",
+      "sha256": "5a7320eaffa860e5fbe1c8808816ee94449bd8be0c677c76367c04fc4a51734e"
+    },
+    {
+      "source": "skills/security-audit/references/data-isolation-and-lifecycle.md",
+      "target": ".workbench/skills/security-audit/references/data-isolation-and-lifecycle.md",
+      "asset": "security-audit",
+      "sha256": "75c2bcaf44d9011db55fc962e345ac9ca82b73216fae46794672314d2a9d3fea"
+    },
+    {
+      "source": "skills/security-audit/references/full-audit.md",
+      "target": ".workbench/skills/security-audit/references/full-audit.md",
+      "asset": "security-audit",
+      "sha256": "935970e9e0b56acd4ba2f27268182455d9367a2db333a3840399d0442143f4ab"
+    },
+    {
+      "source": "skills/security-audit/references/hunting.md",
+      "target": ".workbench/skills/security-audit/references/hunting.md",
+      "asset": "security-audit",
+      "sha256": "bef022125aa0220093fbd80089c49b957570f40d6a7e835ce9da67dab16404f4"
+    },
+    {
+      "source": "skills/security-audit/references/protocols-rpc-and-messaging.md",
+      "target": ".workbench/skills/security-audit/references/protocols-rpc-and-messaging.md",
+      "asset": "security-audit",
+      "sha256": "bb29d329da1618ac1166390aa158613d1eb28dcd953152681463e065acefcb61"
+    },
+    {
+      "source": "skills/security-audit/references/reconnaissance.md",
+      "target": ".workbench/skills/security-audit/references/reconnaissance.md",
+      "asset": "security-audit",
+      "sha256": "3e63990f001694ead868ed41982d62a61429d669451bffbad5281522b46346f6"
+    },
+    {
+      "source": "skills/security-audit/references/resource-exhaustion-and-availability.md",
+      "target": ".workbench/skills/security-audit/references/resource-exhaustion-and-availability.md",
+      "asset": "security-audit",
+      "sha256": "00ecbc8b0f10ee38100f23f37b657061edf1591c5a045eda4699c14c0817857e"
+    },
+    {
+      "source": "skills/security-audit/references/supply-chain-and-release.md",
+      "target": ".workbench/skills/security-audit/references/supply-chain-and-release.md",
+      "asset": "security-audit",
+      "sha256": "28cc60e6df573cf07acae3b6f7699b54efd770385779202399c1d846a1948b1d"
+    },
+    {
+      "source": "skills/security-audit/references/validation-and-reporting.md",
+      "target": ".workbench/skills/security-audit/references/validation-and-reporting.md",
+      "asset": "security-audit",
+      "sha256": "cdb76834012b3b0aec5805d8986ced2e9a572f27576344bc2d7e849656918960"
+    },
+    {
+      "source": "skills/security-audit/references/web-protocol-and-auth.md",
+      "target": ".workbench/skills/security-audit/references/web-protocol-and-auth.md",
+      "asset": "security-audit",
+      "sha256": "3adeb0eaff7c4242910540b8a40e8501e3552fabf40c9b86844c98f0fd2aa0ea"
+    },
+    {
+      "source": "skills/security-audit/scripts/report-schema.json",
+      "target": ".workbench/skills/security-audit/scripts/report-schema.json",
+      "asset": "security-audit",
+      "sha256": "7bea150f30dcef07df1859d33d01406953cf600f6a08250e1e59e10f252e2c4c"
+    },
+    {
+      "source": "skills/security-audit/scripts/validate-audit.mjs",
+      "target": ".workbench/skills/security-audit/scripts/validate-audit.mjs",
+      "asset": "security-audit",
+      "sha256": "d7ce8862446960d78288ed9dbeb4a4302683afd8b898bbbb9c85ed6c18e9ccb8"
+    },
+    {
+      "source": "skills/security-audit/scripts/validate-coverage-ledger.cjs",
+      "target": ".workbench/skills/security-audit/scripts/validate-coverage-ledger.cjs",
+      "asset": "security-audit",
+      "sha256": "db2d1a36031ed1552e1d45cefe1da591ef4eebf2d3f3ee3b0298d07051e3a312"
+    },
+    {
+      "source": "skills/security-audit/scripts/validate-coverage-ledger.test.cjs",
+      "target": ".workbench/skills/security-audit/scripts/validate-coverage-ledger.test.cjs",
+      "asset": "security-audit",
+      "sha256": "44dd5a6200952fb4f149a3f0dbabdbe116c402c63f0bd2858043207debe39bcc"
+    },
+    {
+      "source": "skills/security-audit/scripts/validate-findings.cjs",
+      "target": ".workbench/skills/security-audit/scripts/validate-findings.cjs",
+      "asset": "security-audit",
+      "sha256": "31dabfb5ed2454e4bfa5000fe0f2600df0df9f7ad1781a2fdb9a98a50f507963"
+    },
+    {
+      "source": "skills/security-audit/scripts/validate-findings.test.cjs",
+      "target": ".workbench/skills/security-audit/scripts/validate-findings.test.cjs",
+      "asset": "security-audit",
+      "sha256": "7c91656073b51cbb7e029e33804de97c1d8c0b52f3521fd60e3978133e8cb73a"
+    },
+    {
+      "source": "skills/security-audit/SKILL.md",
+      "target": ".workbench/skills/security-audit/SKILL.md",
+      "asset": "security-audit",
+      "sha256": "053dd3d4f93249371f44159f5b6ef0d762420887bceae8485136bb457a5f31eb"
+    },
+    {
+      "source": "skills/start-project/references/choosing-a-stack.md",
+      "target": ".workbench/skills/start-project/references/choosing-a-stack.md",
+      "asset": "start-project",
+      "sha256": "ff3bf2df9172b16678306246eac13b270f583b11a8f76dd7f6e5a0e8988c7eaf"
+    },
+    {
+      "source": "skills/start-project/references/stages.md",
+      "target": ".workbench/skills/start-project/references/stages.md",
+      "asset": "start-project",
+      "sha256": "7031f72aca9bfc961e2c1c8284d213fd5447bccfc6bf4efa79935a0258cf9508"
+    },
+    {
+      "source": "skills/start-project/SKILL.md",
+      "target": ".workbench/skills/start-project/SKILL.md",
+      "asset": "start-project",
+      "sha256": "f723fc45b3dfeae34e1ac0a9078a9f53b007e41d89ec8eabe1a4c32582c456f8"
+    },
+    {
+      "source": "skills/system-design/references/decision-matrices.md",
+      "target": ".workbench/skills/system-design/references/decision-matrices.md",
+      "asset": "system-design",
+      "sha256": "9bfe97039bae4102f2700bab99aae72e37abec8386e7416ce09c0c70a2ca6fd6"
+    },
+    {
+      "source": "skills/system-design/SKILL.md",
+      "target": ".workbench/skills/system-design/SKILL.md",
+      "asset": "system-design",
+      "sha256": "2bfbe1ca35a70c4c787cd4b0cd09b17cee31dbff16b881d95ad51cf007c625c5"
+    },
+    {
+      "source": "skills/tdd-workflow/SKILL.md",
+      "target": ".workbench/skills/tdd-workflow/SKILL.md",
+      "asset": "tdd-workflow",
+      "sha256": "8305bfaf9cba073bf5dad7558fb647b6050e08a4a031dd295dba45638247425e"
+    },
+    {
+      "source": "skills/threejs/examples/studio-floor/dist/assets/index-rn--rXrD.js",
+      "target": ".workbench/skills/threejs/examples/studio-floor/dist/assets/index-rn--rXrD.js",
+      "asset": "threejs",
+      "sha256": "d1665b7eee59ad15d97f785ebef303b57a6947ed7970ac3f332d1724d915d8b6"
+    },
+    {
+      "source": "skills/threejs/examples/studio-floor/dist/index.html",
+      "target": ".workbench/skills/threejs/examples/studio-floor/dist/index.html",
+      "asset": "threejs",
+      "sha256": "0ad3901eaefc4a1d0954d35f459134e7f88a4e8053f84eb64a5127e59140f395"
+    },
+    {
+      "source": "skills/threejs/examples/studio-floor/index.html",
+      "target": ".workbench/skills/threejs/examples/studio-floor/index.html",
+      "asset": "threejs",
+      "sha256": "49037cf57f76fe5bc6549af38e83a967377ca327cf09e06fdd5b20b0fdd82145"
+    },
+    {
+      "source": "skills/threejs/examples/studio-floor/package-lock.json",
+      "target": ".workbench/skills/threejs/examples/studio-floor/package-lock.json",
+      "asset": "threejs",
+      "sha256": "350cb66e30a074c2e33d941075ea1faa9a0426d3e9db0e639ea08a96cb5f8db5"
+    },
+    {
+      "source": "skills/threejs/examples/studio-floor/package.json",
+      "target": ".workbench/skills/threejs/examples/studio-floor/package.json",
+      "asset": "threejs",
+      "sha256": "0bc5d5b7450925aa7857dfa7c93218c76865a4ce6c181149b9c0184be3b65c96"
+    },
+    {
+      "source": "skills/threejs/examples/studio-floor/src/main.tsx",
+      "target": ".workbench/skills/threejs/examples/studio-floor/src/main.tsx",
+      "asset": "threejs",
+      "sha256": "d85430c8ce6089f7f19e50c417fc0edc01bbf7f5a1ab7ad9b1c16a3a99d25885"
+    },
+    {
+      "source": "skills/threejs/examples/studio-floor/src/Scene.tsx",
+      "target": ".workbench/skills/threejs/examples/studio-floor/src/Scene.tsx",
+      "asset": "threejs",
+      "sha256": "db502683c8e6c327d9a9c17503df58fbcb391f37ff0f4a08c02a6d498b782ac4"
+    },
+    {
+      "source": "skills/threejs/examples/studio-floor/src/StudioFloor.tsx",
+      "target": ".workbench/skills/threejs/examples/studio-floor/src/StudioFloor.tsx",
+      "asset": "threejs",
+      "sha256": "32b7cfb38963aa4016dfd6305af98ec401f3afbf551a831890375be790f0c747"
+    },
+    {
+      "source": "skills/threejs/examples/studio-floor/src/useObjectBox.ts",
+      "target": ".workbench/skills/threejs/examples/studio-floor/src/useObjectBox.ts",
+      "asset": "threejs",
+      "sha256": "4307b7453a211ec0d00e5a3441cae9bb8390221100818e6612342ceee1d82a9a"
+    },
+    {
+      "source": "skills/threejs/examples/studio-floor/tsconfig.json",
+      "target": ".workbench/skills/threejs/examples/studio-floor/tsconfig.json",
+      "asset": "threejs",
+      "sha256": "f93ad06eea7c7cf3b5a63365c0afb4933e0fffca42acdd91393515ab771818fb"
+    },
+    {
+      "source": "skills/threejs/examples/studio-floor/vite.config.ts",
+      "target": ".workbench/skills/threejs/examples/studio-floor/vite.config.ts",
+      "asset": "threejs",
+      "sha256": "099316384050c3d7218e68808140ea3c9e69d0dab29e32b34c8540a24fc11e57"
+    },
+    {
+      "source": "skills/threejs/NOTICE.md",
+      "target": ".workbench/skills/threejs/NOTICE.md",
+      "asset": "threejs",
+      "sha256": "9f22f97dc2ff4997d3a101b5d54a3c4a4f2e2a610425e8e8abea5bff53fdbfdd"
+    },
+    {
+      "source": "skills/threejs/references/particle-forms.md",
+      "target": ".workbench/skills/threejs/references/particle-forms.md",
+      "asset": "threejs",
+      "sha256": "03190c4d73126a3b2fa957cdf34920a908cb027071665169322993d28b02cf84"
+    },
+    {
+      "source": "skills/threejs/references/studio-floor.md",
+      "target": ".workbench/skills/threejs/references/studio-floor.md",
+      "asset": "threejs",
+      "sha256": "c848b3f128a4e77ab370d88df7133cfd7177d49572894711d897ea230560ea00"
+    },
+    {
+      "source": "skills/threejs/references/threejs-animation.md",
+      "target": ".workbench/skills/threejs/references/threejs-animation.md",
+      "asset": "threejs",
+      "sha256": "369483462d9fcf8791a2b765683724399d03e049a7c36fc55886618119f2075a"
+    },
+    {
+      "source": "skills/threejs/references/threejs-asset-pipeline.md",
+      "target": ".workbench/skills/threejs/references/threejs-asset-pipeline.md",
+      "asset": "threejs",
+      "sha256": "29922012dea63d2bf858f00155c3d5184e8170ff587655308870f51a41b3eca3"
+    },
+    {
+      "source": "skills/threejs/references/threejs-fundamentals.md",
+      "target": ".workbench/skills/threejs/references/threejs-fundamentals.md",
+      "asset": "threejs",
+      "sha256": "c24487d39adc92336da435fa37a1e9823392654b3a1a1b55c608355b9e96cd36"
+    },
+    {
+      "source": "skills/threejs/references/threejs-geometry.md",
+      "target": ".workbench/skills/threejs/references/threejs-geometry.md",
+      "asset": "threejs",
+      "sha256": "afbcedfc8d2a4613eb518d9422c2a03d6932d4d8354670ec9de501e662ffd8a5"
+    },
+    {
+      "source": "skills/threejs/references/threejs-interaction.md",
+      "target": ".workbench/skills/threejs/references/threejs-interaction.md",
+      "asset": "threejs",
+      "sha256": "ce1b9cba4bc56fc24e7b2735e28ce7835f9a32cda769d16db5418dc0c577ca46"
+    },
+    {
+      "source": "skills/threejs/references/threejs-lighting.md",
+      "target": ".workbench/skills/threejs/references/threejs-lighting.md",
+      "asset": "threejs",
+      "sha256": "c0b72bd15204aedbe5794d224e4c1ea5dbcc1c3dbe64fb694987689c98f2f6f0"
+    },
+    {
+      "source": "skills/threejs/references/threejs-loaders.md",
+      "target": ".workbench/skills/threejs/references/threejs-loaders.md",
+      "asset": "threejs",
+      "sha256": "07dcecc6acfb45b1b586d0d2893868580a9cfa826bb399ae8f4c0ccd06dee55b"
+    },
+    {
+      "source": "skills/threejs/references/threejs-materials.md",
+      "target": ".workbench/skills/threejs/references/threejs-materials.md",
+      "asset": "threejs",
+      "sha256": "18e453f60e40894198654303bf59a15c7255849602f0ebd67cbb2ce62ca77a68"
+    },
+    {
+      "source": "skills/threejs/references/threejs-performance.md",
+      "target": ".workbench/skills/threejs/references/threejs-performance.md",
+      "asset": "threejs",
+      "sha256": "8c9a12219f1a923ddfc630c5bd2ae92e5a9d58cfe6b482f8f3f4310b68c69430"
+    },
+    {
+      "source": "skills/threejs/references/threejs-postprocessing.md",
+      "target": ".workbench/skills/threejs/references/threejs-postprocessing.md",
+      "asset": "threejs",
+      "sha256": "00d6ad164fc418bca816d5ea3b8493062a8c45e435dfb40a6ce6e70b2f366cff"
+    },
+    {
+      "source": "skills/threejs/references/threejs-react-three-fiber.md",
+      "target": ".workbench/skills/threejs/references/threejs-react-three-fiber.md",
+      "asset": "threejs",
+      "sha256": "b7c057f51d5a5aebbb065bd3239aee390a665a35cb0168d7325f8bc9ae6462ff"
+    },
+    {
+      "source": "skills/threejs/references/threejs-shaders.md",
+      "target": ".workbench/skills/threejs/references/threejs-shaders.md",
+      "asset": "threejs",
+      "sha256": "b48211e27441bf6e05bb6403ef6dc343f84fdca352912b45bd8de653a207b600"
+    },
+    {
+      "source": "skills/threejs/references/threejs-textures.md",
+      "target": ".workbench/skills/threejs/references/threejs-textures.md",
+      "asset": "threejs",
+      "sha256": "32db19cf759417a086db584abd62f0162db6fa21db54e68136ecbea6a17043c7"
+    },
+    {
+      "source": "skills/threejs/scripts/particle-forms.mjs",
+      "target": ".workbench/skills/threejs/scripts/particle-forms.mjs",
+      "asset": "threejs",
+      "sha256": "1cfb089831ada685f5be2904fb3006b94924e84d6ea73fdd1bc4c575bf0f3ef1"
+    },
+    {
+      "source": "skills/threejs/SKILL.md",
+      "target": ".workbench/skills/threejs/SKILL.md",
+      "asset": "threejs",
+      "sha256": "7a4850f8c8c88848f2c3027cb1df403d95a3d5bcf69e25d632098249b2230b9e"
+    },
+    {
+      "source": "skills/verification-loop/SKILL.md",
+      "target": ".workbench/skills/verification-loop/SKILL.md",
+      "asset": "verification-loop",
+      "sha256": "763cd61a16a0655bb09f3021f969c2d2e9483261bfd1d96de3f0081d07fda7f3"
+    },
+    {
+      "source": "skills/visual-qa/scripts/check-layout.mjs",
+      "target": ".workbench/skills/visual-qa/scripts/check-layout.mjs",
+      "asset": "visual-qa",
+      "sha256": "434c32919d8b5412a1fa4f4db37dc74916c00897013bf528c7f62bb727d3b45a"
+    },
+    {
+      "source": "skills/visual-qa/scripts/rubric.mjs",
+      "target": ".workbench/skills/visual-qa/scripts/rubric.mjs",
+      "asset": "visual-qa",
+      "sha256": "1d7bef1bbafdc2f17b5fe171c2215e8ab4ffb4adb206cce4131e30fba9090442"
+    },
+    {
+      "source": "skills/visual-qa/scripts/storyboard.mjs",
+      "target": ".workbench/skills/visual-qa/scripts/storyboard.mjs",
+      "asset": "visual-qa",
+      "sha256": "f4c958ba77a022e7c97cc450465727cd317b9a208184839b0e8b279cce103834"
+    },
+    {
+      "source": "skills/visual-qa/scripts/with-server.mjs",
+      "target": ".workbench/skills/visual-qa/scripts/with-server.mjs",
+      "asset": "visual-qa",
+      "sha256": "8b9b7a591952fa47063f301cb49aa4e2cc5499ec1b8af3bee5d6fe96f9f20a61"
+    },
+    {
+      "source": "skills/visual-qa/SKILL.md",
+      "target": ".workbench/skills/visual-qa/SKILL.md",
+      "asset": "visual-qa",
+      "sha256": "fbf679667f59d5f1f0e520f51ce5589d38cecb6001a85f38cf59d9c1fd20081e"
+    },
+    {
+      "source": "skills/write-prd/references/role-interaction-check.md",
+      "target": ".workbench/skills/write-prd/references/role-interaction-check.md",
+      "asset": "write-prd",
+      "sha256": "6431858b4dd7c3b1e46e78e21cdd09ad83db6c3ca0c3b989b282611c1233e250"
+    },
+    {
+      "source": "skills/write-prd/references/supporting-features-checklist.md",
+      "target": ".workbench/skills/write-prd/references/supporting-features-checklist.md",
+      "asset": "write-prd",
+      "sha256": "7a12e3513a6af9dae9cf5d3494aac21f95ce44abceebfef6995c1d1c8c079aa3"
+    },
+    {
+      "source": "skills/write-prd/SKILL.md",
+      "target": ".workbench/skills/write-prd/SKILL.md",
+      "asset": "write-prd",
+      "sha256": "04cc62056d8b4e7d7be41eba45c1539c1fe03f4ab39b7a2a6641c4cbb6a05eb9"
+    },
+    {
+      "source": "templates/adr.md",
+      "target": ".workbench/templates/adr.md",
+      "asset": "adr",
+      "sha256": "f4d0b53dd5a2a90f9511424e164ef0763a7efcd3074a1d7728caceb2018daaba"
+    },
+    {
+      "source": "templates/asset-manifest.md",
+      "target": ".workbench/templates/asset-manifest.md",
+      "asset": "asset-manifest",
+      "sha256": "dd338cde16490e605a7dd7123758d0f77c2f91f0674e0ece148a55bbc5845e09"
+    },
+    {
+      "source": "templates/asset-request.md",
+      "target": ".workbench/templates/asset-request.md",
+      "asset": "asset-request",
+      "sha256": "f7a9dad4a20f8760d58595dbf4f7768551afb0c497c9ccbcc18a27fc29a3449a"
+    },
+    {
+      "source": "templates/before-after.md",
+      "target": ".workbench/templates/before-after.md",
+      "asset": "before-after",
+      "sha256": "5d48111fff8a12e7944f50e0fac4779f390ea1f6f4f32604e16793c2b2a3cbf0"
+    },
+    {
+      "source": "templates/brief.md",
+      "target": ".workbench/templates/brief.md",
+      "asset": "brief",
+      "sha256": "9a4f7639de32b9f72b3ad17ead24cfdf332d76d145fdc2e671a9cf2a9f98ae5a"
+    },
+    {
+      "source": "templates/component-mapping.md",
+      "target": ".workbench/templates/component-mapping.md",
+      "asset": "component-mapping",
+      "sha256": "14bf4c0327aec88d9195cad7430af819758ee758b96ec3c0d31ccb2d817ea943"
+    },
+    {
+      "source": "templates/copy-deck.md",
+      "target": ".workbench/templates/copy-deck.md",
+      "asset": "copy-deck",
+      "sha256": "0d8d22ccdd66a5ea6566c698606fc63b1dc77ebeb7634ecfef09038f6918fba6"
+    },
+    {
+      "source": "templates/creative-brief.md",
+      "target": ".workbench/templates/creative-brief.md",
+      "asset": "creative-brief",
+      "sha256": "e895d7efea7f0b477f93ae592d51f190060d069b38b2d844fb05818d4d70458f"
+    },
+    {
+      "source": "templates/definition-of-done.md",
+      "target": ".workbench/templates/definition-of-done.md",
+      "asset": "definition-of-done",
+      "sha256": "3459390ee4e2eeeea05a262e1875b815e48a9c94938e0184e1f444369b5b131d"
+    },
+    {
+      "source": "templates/design-direction.md",
+      "target": ".workbench/templates/design-direction.md",
+      "asset": "design-direction-record",
+      "sha256": "2d316ece6a0073883e39b6b8b747902bf55c2072374ee97fb4616bc0a037f6d1"
+    },
+    {
+      "source": "templates/domain/glossary.md",
+      "target": ".workbench/templates/domain/glossary.md",
+      "asset": "domain-glossary",
+      "sha256": "fe0165b4bf416aae587756c2a78965e5c68135e6e76de7d3379ca7268ed84931"
+    },
+    {
+      "source": "templates/domain/lifecycle.md",
+      "target": ".workbench/templates/domain/lifecycle.md",
+      "asset": "domain-lifecycle",
+      "sha256": "516c5ed25dc05b75282f9d9ff0a753072b192ff0d7556264b9d2c0dd13533bde"
+    },
+    {
+      "source": "templates/domain/rules.md",
+      "target": ".workbench/templates/domain/rules.md",
+      "asset": "domain-rules",
+      "sha256": "1c934a57989f27e037d1ca42503e283975ccc56b3272f79c885c005c4caf4385"
+    },
+    {
+      "source": "templates/external-services.md",
+      "target": ".workbench/templates/external-services.md",
+      "asset": "external-services",
+      "sha256": "77bd0dd168fab7e8adb6cac46ae129b191224df890c6f64f1491d8380d1a45cd"
+    },
+    {
+      "source": "templates/feature-spec.md",
+      "target": ".workbench/templates/feature-spec.md",
+      "asset": "feature-spec",
+      "sha256": "ceaaee4c3794fcbbfb1ff3fe27036745f4686323138171027332faccb7247cc4"
+    },
+    {
+      "source": "templates/gate-log.md",
+      "target": ".workbench/templates/gate-log.md",
+      "asset": "gate-log",
+      "sha256": "e0f94f3618babd53fb83be577210dcc878a7249fcda4b53d12dd8fba6d9a1e51"
+    },
+    {
+      "source": "templates/motion-spec.md",
+      "target": ".workbench/templates/motion-spec.md",
+      "asset": "motion-spec",
+      "sha256": "4cba654adbeb2c5250f0f12539a647172096d3284b6d58acfe3554c8fea8b60a"
+    },
+    {
+      "source": "templates/navigation-contract.md",
+      "target": ".workbench/templates/navigation-contract.md",
+      "asset": "navigation-contract",
+      "sha256": "c13d796133d75a21e6af4adca241e786b1c5917943ce2b4d7698137c951cbac5"
+    },
+    {
+      "source": "templates/prd.md",
+      "target": ".workbench/templates/prd.md",
+      "asset": "prd",
+      "sha256": "afc0f699c3a2cecf030af3b1cc00d28051c472a940944591e6879dec926b9876"
+    },
+    {
+      "source": "templates/questions-for-client.md",
+      "target": ".workbench/templates/questions-for-client.md",
+      "asset": "questions-for-client",
+      "sha256": "7e0dd8ff428921504d2556e846bb0d4bcd808fd489442183ed2f3f5fe35eded5"
+    },
+    {
+      "source": "templates/section-spec.md",
+      "target": ".workbench/templates/section-spec.md",
+      "asset": "section-spec",
+      "sha256": "a22a123ce1c75c2ff1876e1fdcb35b772bd519f0f11d9a598f8cc4ddc81aaaba"
+    },
+    {
+      "source": "templates/system-design.md",
+      "target": ".workbench/templates/system-design.md",
+      "asset": "system-design-doc",
+      "sha256": "5df8f51ca36b413b5ebe4dc92b8798425bb390e0fced4fcb9d0c4b0f0027cc9e"
+    },
+    {
+      "source": "agents/codebase-explorer.md",
+      "target": ".claude/agents/codebase-explorer.md",
+      "asset": "agent:codebase-explorer",
+      "sha256": "1b9eabbc4d97817be4a069918789132fccf470c154149482c2b43f7b4d6f89b0"
+    },
+    {
+      "source": "agents/composition-designer.md",
+      "target": ".claude/agents/composition-designer.md",
+      "asset": "agent:composition-designer",
+      "sha256": "69c3808feb88eecc00e240cc71972d72cabecef0a3e97d4c27b8363485747f7a"
+    },
+    {
+      "source": "agents/feature-builder.md",
+      "target": ".claude/agents/feature-builder.md",
+      "asset": "agent:feature-builder",
+      "sha256": "431dfca4c515aa0e6d15c30d35a23c834d7ba9478f79c0858a6b1b2613eb9c44"
+    },
+    {
+      "source": "agents/implementation-reviewer.md",
+      "target": ".claude/agents/implementation-reviewer.md",
+      "asset": "agent:implementation-reviewer",
+      "sha256": "0aa35cf9837153584dfcb527053190b7b7e028654356690baa7fdafd926c9f8e"
+    },
+    {
+      "source": "agents/visual-reviewer.md",
+      "target": ".claude/agents/visual-reviewer.md",
+      "asset": "agent:visual-reviewer",
+      "sha256": "29df09a0d6dca36c4289080670f1234b73fed3e4f52fcb20764b448671dfb976"
+    },
+    {
+      "source": "commands/wb-build.md",
+      "target": ".claude/skills/wb-build/SKILL.md",
+      "asset": "command:wb-build",
+      "sha256": "84013ebd88a67e6acf9036d9e9b337e2c6b301be3fb641ec6bf26bb3c11b2b44"
+    },
+    {
+      "source": "commands/wb-check.md",
+      "target": ".claude/skills/wb-check/SKILL.md",
+      "asset": "command:wb-check",
+      "sha256": "b819d40884e1b48c5572b2bb376df648af3142a974cd84030227a66cff340179"
+    },
+    {
+      "source": "commands/wb-feature.md",
+      "target": ".claude/skills/wb-feature/SKILL.md",
+      "asset": "command:wb-feature",
+      "sha256": "7eae4e25a94cbc8c12cd54a6f552619c241119979322bf9959e1274fc8341208"
+    },
+    {
+      "source": "commands/wb-status.md",
+      "target": ".claude/skills/wb-status/SKILL.md",
+      "asset": "command:wb-status",
+      "sha256": "6e518eb1991559c7addd4314f06a62aeb7be369c7d8448438a03fc14f5224a35"
+    }
+  ]
+}

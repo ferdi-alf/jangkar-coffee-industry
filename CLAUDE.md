@@ -292,7 +292,7 @@ konversi: sistem ini tidak mencatat satu pun transaksi, jadi grafik penjualan ha
 karangan. Jangan menambahkannya.
 
 **Kunjungan situs SEKARANG ADA**, menggantikan grafik pesan kontak masuk. Angkanya nyata dan
-dicatat `apps/web/middleware.ts`, bukan diperkirakan. Dua batasnya harus tetap tertulis di
+dicatat `apps/web/proxy.ts` (dulu `middleware.ts`, diganti nama oleh Next 16), bukan diperkirakan. Dua batasnya harus tetap tertulis di
 keterangan kartunya: ia menghitung MUAT HALAMAN bukan manusia, dan kunjungan tanpa negara adalah
 keadaan normal, bukan galat. Lihat bagian Pencatat kunjungan di bawah.
 
@@ -334,7 +334,7 @@ baris HQ.
 
 `x-vercel-ip-country` hanya BENAR pada permintaan yang langsung dari peramban ke proyek web. API
 dipanggil lewat proksi rewrite, jadi kalau API yang membacanya, yang terbaca adalah negara
-datacenter Vercel. Karena itu `apps/web/middleware.ts` yang membacanya lalu meneruskannya ke
+datacenter Vercel. Karena itu `apps/web/proxy.ts` yang membacanya lalu meneruskannya ke
 `POST /track/visit` dengan header rahasia `TRACK_SECRET`, yang harus diisi SAMA PERSIS di kedua
 proyek.
 
@@ -573,3 +573,13 @@ kesimpulannya.
 
 Catatan: `future-scope.md` §9 mengusulkan `web` + `admin` sebagai dua app tanpa Express. Repo ini
 menyimpang, satu app Next.js (publik + admin) plus API Express. Dokumen belum diperbarui.
+
+<!-- workbench:start -->
+## Engineering workbench
+
+@AGENTS.md
+
+Workflow commands (`.claude/skills/wb-*`): `/wb-feature <item>` plans a feature-loop item, `/wb-build <spec>` builds an approved spec wave by wave, `/wb-check` verifies, `/wb-status` reports the stage. `/wb-start` (new project or the next stage) is a personal skill written by the workbench bootstrap.
+
+When the `workbench` plugin is installed, the same skills run as `/workbench:<skill>`. The copies under `.workbench/skills/` are the versions this project is pinned to; prefer them when the two differ.
+<!-- workbench:end -->

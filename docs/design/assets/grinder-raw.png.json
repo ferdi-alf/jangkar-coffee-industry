@@ -1,0 +1,74 @@
+{
+  "tool": "Blender 5.2.3 LTS (headless)",
+  "template": "grinder (proyek)",
+  "script": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\tools\\blender\\grinder.py",
+  "params": {
+    "AZIMUTH": "-24",
+    "HDRI": "C:/Users/User/Desktop/jangkar-coffee-industry/tools/blender/hdri/studio_small_09_2k.hdr",
+    "ELEVATION": "8",
+    "SIZE": "2000",
+    "SAMPLES": "768"
+  },
+  "outputs": [
+    {
+      "kind": "still",
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\assets\\grinder-raw.png",
+      "kb": 2223
+    }
+  ],
+  "made": "2026-11-26T18:46:52.315Z",
+  "seconds": 108,
+  "baked": {
+    "cat-hitam": {
+      "detail": "wrinkle",
+      "maps": {
+        "normal": 1024
+      }
+    },
+    "aluminium": {
+      "detail": "streaks",
+      "maps": {
+        "roughness": 1024,
+        "normal": 1024
+      }
+    }
+  },
+  "sumber": "jangkar-roaster-grinder/grinder, 3 foto dan papan referensi Ferdi",
+  "parts": 105,
+  "lighting": "hdri",
+  "materials": {
+    "hitam-satin": "plastic",
+    "karet": "plastic",
+    "cat-hitam": "paint",
+    "jangkar-perak": "metal",
+    "stainless-terang": "metal",
+    "kaca-asap": "glass"
+  },
+  "view": "Khronos PBR Neutral",
+  "engine": "CYCLES",
+  "device": "OPTIX",
+  "samples": 768,
+  "still": {
+    "engine": "CYCLES",
+    "device": "OPTIX",
+    "samples": 768,
+    "size": 2000,
+    "width": 2000,
+    "height": 2000
+  },
+  "blender": "5.2.3 LTS",
+  "inspection": {
+    "preview": null,
+    "verdict": null,
+    "by": null,
+    "notes": null,
+    "checklist": [
+      "Silhouette: the details that make the object read as itself (rim, neck, seams, buttons), not a primitive",
+      "Material: metal reflects its surroundings, glass refracts, paint and plastic have a coat or a soft sheen",
+      "Light: long soft highlights along the form, no blown or flat areas",
+      "Grounding: a contact shadow under the object",
+      "Surface: a label, a screen, or a texture where the real object has one, sharp at the size it is shown",
+      "Color: the palette, hues that sit together, with tints and shades"
+    ]
+  }
+}

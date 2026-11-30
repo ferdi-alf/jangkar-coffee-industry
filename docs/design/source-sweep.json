@@ -1,0 +1,730 @@
+{
+  "version": 1,
+  "slots": {
+    "hero-subject": {
+      "queries": [
+        {
+          "query": "3d model viewer product scene",
+          "at": "2026-11-26T18:58:34.712Z",
+          "searched": [
+            {
+              "source": "react-bits",
+              "ok": true,
+              "items": 623,
+              "matches": 23
+            },
+            {
+              "source": "magicui",
+              "ok": true,
+              "items": 79,
+              "matches": 4
+            },
+            {
+              "source": "aceternity",
+              "ok": true,
+              "items": 313,
+              "matches": 11
+            },
+            {
+              "source": "lightswind",
+              "ok": true,
+              "items": 218,
+              "matches": 17
+            },
+            {
+              "source": "shadcn",
+              "ok": true,
+              "items": 65,
+              "matches": 0
+            }
+          ],
+          "candidates": [
+            {
+              "id": "@react-bits/ModelViewer-TS-TW",
+              "title": "ModelViewer",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@react-bits/AnimatedContent-TS-TW",
+              "title": "AnimatedContent",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@react-bits/CardSwap-TS-TW",
+              "title": "CardSwap",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@magicui/floating-3d-particles",
+              "title": "Floating 3D Particles",
+              "demo": "https://magicui.design/docs/components/floating-3d-particles"
+            },
+            {
+              "id": "@magicui/text-3d-flip",
+              "title": "Text 3D Flip",
+              "demo": "https://magicui.design/docs/components/text-3d-flip"
+            },
+            {
+              "id": "@magicui/bento-grid",
+              "title": "Bento Grid",
+              "demo": "https://magicui.design/docs/components/bento-grid"
+            },
+            {
+              "id": "@aceternity/3d-card",
+              "title": "3d-card",
+              "demo": "https://ui.aceternity.com/components/3d-card"
+            },
+            {
+              "id": "@aceternity/3d-globe",
+              "title": "3d-globe",
+              "demo": "https://ui.aceternity.com/components/3d-globe"
+            },
+            {
+              "id": "@aceternity/3d-marquee",
+              "title": "3d-marquee",
+              "demo": "https://ui.aceternity.com/components/3d-marquee"
+            },
+            {
+              "id": "@lightswind/3d-model-viewer",
+              "title": "3D Model Viewer",
+              "demo": "https://lightswind.com/components/3d-model-viewer"
+            },
+            {
+              "id": "@lightswind/3d-beam-circle",
+              "title": "3D Beam Circle",
+              "demo": "https://lightswind.com/components/3d-beam-circle"
+            },
+            {
+              "id": "@lightswind/3d-bend-carousel",
+              "title": "3D Bend Carousel",
+              "demo": "https://lightswind.com/components/3d-bend-carousel"
+            }
+          ]
+        }
+      ]
+    },
+    "text-effect": {
+      "queries": [
+        {
+          "query": "text reveal line mask headline",
+          "at": "2026-11-26T18:58:34.930Z",
+          "searched": [
+            {
+              "source": "react-bits",
+              "ok": true,
+              "items": 623,
+              "matches": 53
+            },
+            {
+              "source": "magicui",
+              "ok": true,
+              "items": 79,
+              "matches": 18
+            },
+            {
+              "source": "aceternity",
+              "ok": true,
+              "items": 313,
+              "matches": 26
+            },
+            {
+              "source": "lightswind",
+              "ok": true,
+              "items": 218,
+              "matches": 9
+            },
+            {
+              "source": "shadcn",
+              "ok": true,
+              "items": 65,
+              "matches": 0
+            }
+          ],
+          "candidates": [
+            {
+              "id": "@react-bits/BlurText-TS-TW",
+              "title": "BlurText",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@react-bits/DecryptedText-TS-TW",
+              "title": "DecryptedText",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@react-bits/EchoText-TS-TW",
+              "title": "EchoText",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@magicui/line-shadow-text",
+              "title": "Line Shadow Text",
+              "demo": "https://magicui.design/docs/components/line-shadow-text"
+            },
+            {
+              "id": "@magicui/dia-text-reveal",
+              "title": "Dia Text Reveal",
+              "demo": "https://magicui.design/docs/components/dia-text-reveal"
+            },
+            {
+              "id": "@magicui/text-reveal",
+              "title": "Text Reveal",
+              "demo": "https://magicui.design/docs/components/text-reveal"
+            },
+            {
+              "id": "@aceternity/text-reveal-card",
+              "title": "text-reveal-card",
+              "demo": "https://ui.aceternity.com/components/text-reveal-card"
+            },
+            {
+              "id": "@aceternity/features-with-hover-and-text-animation",
+              "title": "features-with-hover-and-text-animation",
+              "demo": "https://ui.aceternity.com/components/features-with-hover-and-text-animation"
+            },
+            {
+              "id": "@aceternity/text-highlight-illustration",
+              "title": "text-highlight-illustration",
+              "demo": "https://ui.aceternity.com/components/text-highlight-illustration"
+            },
+            {
+              "id": "@lightswind/aurora-text-effect",
+              "title": "Aurora Text Effect",
+              "demo": "https://lightswind.com/components/aurora-text-effect"
+            },
+            {
+              "id": "@lightswind/image-reveal",
+              "title": "Image Reveal",
+              "demo": "https://lightswind.com/components/image-reveal"
+            },
+            {
+              "id": "@lightswind/rolling-text-3d",
+              "title": "Rolling Text 3D",
+              "demo": "https://lightswind.com/components/rolling-text-3d"
+            }
+          ]
+        },
+        {
+          "query": "text reveal line mask headline",
+          "at": "2026-11-26T18:58:39.871Z",
+          "searched": [
+            {
+              "source": "react-bits",
+              "ok": true,
+              "items": 623,
+              "matches": 53
+            },
+            {
+              "source": "magicui",
+              "ok": true,
+              "items": 79,
+              "matches": 18
+            },
+            {
+              "source": "aceternity",
+              "ok": true,
+              "items": 313,
+              "matches": 26
+            },
+            {
+              "source": "lightswind",
+              "ok": true,
+              "items": 218,
+              "matches": 9
+            },
+            {
+              "source": "shadcn",
+              "ok": true,
+              "items": 65,
+              "matches": 0
+            }
+          ],
+          "candidates": [
+            {
+              "id": "@react-bits/BlurText-TS-TW",
+              "title": "BlurText",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@react-bits/DecryptedText-TS-TW",
+              "title": "DecryptedText",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@react-bits/EchoText-TS-TW",
+              "title": "EchoText",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@magicui/line-shadow-text",
+              "title": "Line Shadow Text",
+              "demo": "https://magicui.design/docs/components/line-shadow-text"
+            },
+            {
+              "id": "@magicui/dia-text-reveal",
+              "title": "Dia Text Reveal",
+              "demo": "https://magicui.design/docs/components/dia-text-reveal"
+            },
+            {
+              "id": "@magicui/text-reveal",
+              "title": "Text Reveal",
+              "demo": "https://magicui.design/docs/components/text-reveal"
+            },
+            {
+              "id": "@aceternity/text-reveal-card",
+              "title": "text-reveal-card",
+              "demo": "https://ui.aceternity.com/components/text-reveal-card"
+            },
+            {
+              "id": "@aceternity/features-with-hover-and-text-animation",
+              "title": "features-with-hover-and-text-animation",
+              "demo": "https://ui.aceternity.com/components/features-with-hover-and-text-animation"
+            },
+            {
+              "id": "@aceternity/text-highlight-illustration",
+              "title": "text-highlight-illustration",
+              "demo": "https://ui.aceternity.com/components/text-highlight-illustration"
+            },
+            {
+              "id": "@lightswind/aurora-text-effect",
+              "title": "Aurora Text Effect",
+              "demo": "https://lightswind.com/components/aurora-text-effect"
+            },
+            {
+              "id": "@lightswind/image-reveal",
+              "title": "Image Reveal",
+              "demo": "https://lightswind.com/components/image-reveal"
+            },
+            {
+              "id": "@lightswind/rolling-text-3d",
+              "title": "Rolling Text 3D",
+              "demo": "https://lightswind.com/components/rolling-text-3d"
+            }
+          ]
+        }
+      ]
+    },
+    "section-background": {
+      "queries": [
+        {
+          "query": "soft radial light background grain",
+          "at": "2026-11-26T18:58:35.120Z",
+          "searched": [
+            {
+              "source": "react-bits",
+              "ok": true,
+              "items": 623,
+              "matches": 145
+            },
+            {
+              "source": "magicui",
+              "ok": true,
+              "items": 79,
+              "matches": 17
+            },
+            {
+              "source": "aceternity",
+              "ok": true,
+              "items": 313,
+              "matches": 51
+            },
+            {
+              "source": "lightswind",
+              "ok": true,
+              "items": 218,
+              "matches": 19
+            },
+            {
+              "source": "shadcn",
+              "ok": true,
+              "items": 65,
+              "matches": 0
+            }
+          ],
+          "candidates": [
+            {
+              "id": "@react-bits/LightPillar-TS-TW",
+              "title": "LightPillar",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@react-bits/LightRays-TS-TW",
+              "title": "LightRays",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@react-bits/LightTunnel-TS-TW",
+              "title": "LightTunnel",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@magicui/light-rays",
+              "title": "Light Rays",
+              "demo": "https://magicui.design/docs/components/light-rays"
+            },
+            {
+              "id": "@magicui/warp-background",
+              "title": "Warp Background",
+              "demo": "https://magicui.design/docs/components/warp-background"
+            },
+            {
+              "id": "@magicui/animated-beam",
+              "title": "Animated Beam",
+              "demo": "https://magicui.design/docs/components/animated-beam"
+            },
+            {
+              "id": "@aceternity/team-section-with-light-background",
+              "title": "team-section-with-light-background",
+              "demo": "https://ui.aceternity.com/components/team-section-with-light-background"
+            },
+            {
+              "id": "@aceternity/background-dots",
+              "title": "background-dots",
+              "demo": "https://ui.aceternity.com/components/background-dots"
+            },
+            {
+              "id": "@aceternity/background-dots-masked",
+              "title": "background-dots-masked",
+              "demo": "https://ui.aceternity.com/components/background-dots-masked"
+            },
+            {
+              "id": "@lightswind/animated-grain",
+              "title": "Animated Grain",
+              "demo": "https://lightswind.com/components/animated-grain"
+            },
+            {
+              "id": "@lightswind/aurora-background",
+              "title": "Aurora Background",
+              "demo": "https://lightswind.com/components/aurora-background"
+            },
+            {
+              "id": "@lightswind/beam-grid-background",
+              "title": "Beam Grid Background",
+              "demo": "https://lightswind.com/components/beam-grid-background"
+            }
+          ]
+        }
+      ]
+    },
+    "card": {
+      "queries": [
+        {
+          "query": "product card bento grid",
+          "at": "2026-11-26T18:58:35.310Z",
+          "searched": [
+            {
+              "source": "react-bits",
+              "ok": true,
+              "items": 623,
+              "matches": 39
+            },
+            {
+              "source": "magicui",
+              "ok": true,
+              "items": 79,
+              "matches": 12
+            },
+            {
+              "source": "aceternity",
+              "ok": true,
+              "items": 313,
+              "matches": 87
+            },
+            {
+              "source": "lightswind",
+              "ok": true,
+              "items": 218,
+              "matches": 21
+            },
+            {
+              "source": "shadcn",
+              "ok": true,
+              "items": 65,
+              "matches": 2
+            }
+          ],
+          "candidates": [
+            {
+              "id": "@react-bits/MagicBento-TS-TW",
+              "title": "MagicBento",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@react-bits/ChromaGrid-TS-TW",
+              "title": "ChromaGrid",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@react-bits/BounceCards-TS-TW",
+              "title": "BounceCards",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@magicui/bento-grid",
+              "title": "Bento Grid",
+              "demo": "https://magicui.design/docs/components/bento-grid"
+            },
+            {
+              "id": "@magicui/animated-grid-pattern",
+              "title": "Animated Grid Pattern",
+              "demo": "https://magicui.design/docs/components/animated-grid-pattern"
+            },
+            {
+              "id": "@magicui/client-tweet-card",
+              "title": "Client Tweet Card",
+              "demo": "https://magicui.design/docs/components/client-tweet-card"
+            },
+            {
+              "id": "@aceternity/infinite-card-grid",
+              "title": "Infinite Card Grid",
+              "demo": "https://ui.aceternity.com/components/infinite-card-grid"
+            },
+            {
+              "id": "@aceternity/feature-grid-with-illustrations-and-bento",
+              "title": "feature-grid-with-illustrations-and-bento",
+              "demo": "https://ui.aceternity.com/components/feature-grid-with-illustrations-and-bento"
+            },
+            {
+              "id": "@aceternity/bento-grid-example-three",
+              "title": "bento-grid-example-three",
+              "demo": "https://ui.aceternity.com/components/bento-grid-example-three"
+            },
+            {
+              "id": "@lightswind/3d-perspective-card",
+              "title": "3D Perspective Card",
+              "demo": "https://lightswind.com/components/3d-perspective-card"
+            },
+            {
+              "id": "@lightswind/beam-grid-background",
+              "title": "Beam Grid Background",
+              "demo": "https://lightswind.com/components/beam-grid-background"
+            },
+            {
+              "id": "@lightswind/card",
+              "title": "Card",
+              "demo": "https://lightswind.com/components/card"
+            },
+            {
+              "id": "@shadcn/card",
+              "title": "card",
+              "demo": "https://ui.shadcn.com/docs/components/card"
+            },
+            {
+              "id": "@shadcn/hover-card",
+              "title": "hover-card",
+              "demo": "https://ui.shadcn.com/docs/components/hover-card"
+            }
+          ]
+        }
+      ]
+    },
+    "cta": {
+      "queries": [
+        {
+          "query": "shimmer button call to action",
+          "at": "2026-11-26T18:58:35.501Z",
+          "searched": [
+            {
+              "source": "react-bits",
+              "ok": true,
+              "items": 623,
+              "matches": 21
+            },
+            {
+              "source": "magicui",
+              "ok": true,
+              "items": 79,
+              "matches": 6
+            },
+            {
+              "source": "aceternity",
+              "ok": true,
+              "items": 313,
+              "matches": 6
+            },
+            {
+              "source": "lightswind",
+              "ok": true,
+              "items": 218,
+              "matches": 14
+            },
+            {
+              "source": "shadcn",
+              "ok": true,
+              "items": 65,
+              "matches": 2
+            }
+          ],
+          "candidates": [
+            {
+              "id": "@react-bits/FuseButton-TS-TW",
+              "title": "FuseButton",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@react-bits/CallChip-TS-TW",
+              "title": "CallChip",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@react-bits/FlyingButton-TS-TW",
+              "title": "FlyingButton",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@magicui/shimmer-button",
+              "title": "Shimmer Button",
+              "demo": "https://magicui.design/docs/components/shimmer-button"
+            },
+            {
+              "id": "@magicui/pulsating-button",
+              "title": "Pulsating Button",
+              "demo": "https://magicui.design/docs/components/pulsating-button"
+            },
+            {
+              "id": "@magicui/rainbow-button",
+              "title": "Rainbow Button",
+              "demo": "https://magicui.design/docs/components/rainbow-button"
+            },
+            {
+              "id": "@aceternity/pixel-prompt-button",
+              "title": "Pixel Prompt Button",
+              "demo": "https://ui.aceternity.com/components/pixel-prompt-button"
+            },
+            {
+              "id": "@aceternity/magnetic-button",
+              "title": "magnetic-button",
+              "demo": "https://ui.aceternity.com/components/magnetic-button"
+            },
+            {
+              "id": "@aceternity/stateful-button",
+              "title": "stateful-button",
+              "demo": "https://ui.aceternity.com/components/stateful-button"
+            },
+            {
+              "id": "@lightswind/animated-copy-button",
+              "title": "Animated Copy Button",
+              "demo": "https://lightswind.com/components/animated-copy-button"
+            },
+            {
+              "id": "@lightswind/button",
+              "title": "Button",
+              "demo": "https://lightswind.com/components/button"
+            },
+            {
+              "id": "@lightswind/confetti-button",
+              "title": "Confetti Button",
+              "demo": "https://lightswind.com/components/confetti-button"
+            },
+            {
+              "id": "@shadcn/button",
+              "title": "button",
+              "demo": "https://ui.shadcn.com/docs/components/button"
+            },
+            {
+              "id": "@shadcn/button-group",
+              "title": "button-group",
+              "demo": "https://ui.shadcn.com/docs/components/button-group"
+            }
+          ]
+        }
+      ]
+    },
+    "annotation": {
+      "queries": [
+        {
+          "query": "callout label pointer line",
+          "at": "2026-11-26T18:58:35.708Z",
+          "searched": [
+            {
+              "source": "react-bits",
+              "ok": true,
+              "items": 623,
+              "matches": 23
+            },
+            {
+              "source": "magicui",
+              "ok": true,
+              "items": 79,
+              "matches": 3
+            },
+            {
+              "source": "aceternity",
+              "ok": true,
+              "items": 313,
+              "matches": 8
+            },
+            {
+              "source": "lightswind",
+              "ok": true,
+              "items": 218,
+              "matches": 1
+            },
+            {
+              "source": "shadcn",
+              "ok": true,
+              "items": 65,
+              "matches": 1
+            }
+          ],
+          "candidates": [
+            {
+              "id": "@react-bits/ThoughtLine-TS-TW",
+              "title": "ThoughtLine",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@react-bits/LineSidebar-TS-TW",
+              "title": "LineSidebar",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@react-bits/LineWaves-TS-TW",
+              "title": "LineWaves",
+              "demo": "https://reactbits.dev"
+            },
+            {
+              "id": "@magicui/line-shadow-text",
+              "title": "Line Shadow Text",
+              "demo": "https://magicui.design/docs/components/line-shadow-text"
+            },
+            {
+              "id": "@magicui/pointer",
+              "title": "Pointer",
+              "demo": "https://magicui.design/docs/components/pointer"
+            },
+            {
+              "id": "@magicui/dither",
+              "title": "Dither",
+              "demo": "https://magicui.design/docs/components/dither"
+            },
+            {
+              "id": "@aceternity/following-pointer",
+              "title": "following-pointer",
+              "demo": "https://ui.aceternity.com/components/following-pointer"
+            },
+            {
+              "id": "@aceternity/label",
+              "title": "label",
+              "demo": "https://ui.aceternity.com/components/label"
+            },
+            {
+              "id": "@aceternity/moving-line",
+              "title": "moving-line",
+              "demo": "https://ui.aceternity.com/components/moving-line"
+            },
+            {
+              "id": "@lightswind/label",
+              "title": "Label",
+              "demo": "https://lightswind.com/components/label"
+            },
+            {
+              "id": "@shadcn/label",
+              "title": "label",
+              "demo": "https://ui.shadcn.com/docs/components/label"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

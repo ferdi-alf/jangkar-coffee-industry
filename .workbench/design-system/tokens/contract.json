@@ -1,0 +1,243 @@
+{
+  "$comment": "Tokens every visual style defines for light and dark (after inheritance), and the contrast pairs checked by scripts/check-styles.mjs for every style x palette x mode. Exceptions need an ADR. See contract.md.",
+  "colors": [
+    "background",
+    "foreground",
+    "card",
+    "card-foreground",
+    "popover",
+    "popover-foreground",
+    "primary",
+    "primary-foreground",
+    "secondary",
+    "secondary-foreground",
+    "muted",
+    "muted-foreground",
+    "accent",
+    "accent-foreground",
+    "destructive",
+    "border",
+    "input",
+    "ring",
+    "sidebar",
+    "sidebar-foreground",
+    "sidebar-primary",
+    "sidebar-primary-foreground",
+    "sidebar-accent",
+    "sidebar-accent-foreground",
+    "sidebar-border",
+    "sidebar-ring",
+    "success",
+    "success-foreground",
+    "warning",
+    "warning-foreground",
+    "info",
+    "info-foreground",
+    "surface",
+    "surface-foreground",
+    "surface-border",
+    "control",
+    "control-border",
+    "page-tint-1",
+    "page-tint-2",
+    "brand-secondary",
+    "brand-secondary-foreground",
+    "brand-accent",
+    "brand-accent-foreground"
+  ],
+  "values": [
+    "radius",
+    "page",
+    "surface-border-width",
+    "surface-shadow",
+    "surface-raised-shadow",
+    "surface-backdrop",
+    "control-shadow",
+    "button-shadow"
+  ],
+  "translucent": [
+    "card",
+    "popover",
+    "surface",
+    "sidebar",
+    "control",
+    "border",
+    "input",
+    "surface-border",
+    "sidebar-border"
+  ],
+  "contrast": [
+    {
+      "text": "foreground",
+      "on": "background",
+      "min": 4.5
+    },
+    {
+      "text": "card-foreground",
+      "on": "card",
+      "min": 4.5
+    },
+    {
+      "text": "popover-foreground",
+      "on": "popover",
+      "min": 4.5
+    },
+    {
+      "text": "surface-foreground",
+      "on": "surface",
+      "min": 4.5
+    },
+    {
+      "text": "muted-foreground",
+      "on": "background",
+      "min": 4.5
+    },
+    {
+      "text": "foreground",
+      "on": "page-tint-1",
+      "min": 4.5
+    },
+    {
+      "text": "foreground",
+      "on": "page-tint-2",
+      "min": 4.5
+    },
+    {
+      "text": "muted-foreground",
+      "on": "page-tint-1",
+      "min": 4.5
+    },
+    {
+      "text": "muted-foreground",
+      "on": "page-tint-2",
+      "min": 4.5
+    },
+    {
+      "text": "muted-foreground",
+      "on": "surface",
+      "min": 4.5
+    },
+    {
+      "text": "primary-foreground",
+      "on": "primary",
+      "min": 4.5
+    },
+    {
+      "text": "secondary-foreground",
+      "on": "secondary",
+      "min": 4.5
+    },
+    {
+      "text": "accent-foreground",
+      "on": "accent",
+      "min": 4.5
+    },
+    {
+      "text": "destructive",
+      "on": "background",
+      "min": 4.5
+    },
+    {
+      "text": "sidebar-foreground",
+      "on": "sidebar",
+      "min": 4.5
+    },
+    {
+      "text": "sidebar-accent-foreground",
+      "on": "sidebar-accent",
+      "min": 4.5
+    },
+    {
+      "text": "sidebar-primary-foreground",
+      "on": "sidebar-primary",
+      "min": 4.5
+    },
+    {
+      "text": "success-foreground",
+      "on": "success",
+      "min": 4.5
+    },
+    {
+      "text": "warning-foreground",
+      "on": "warning",
+      "min": 4.5
+    },
+    {
+      "text": "info-foreground",
+      "on": "info",
+      "min": 4.5
+    },
+    {
+      "text": "success",
+      "on": "background",
+      "min": 4.5
+    },
+    {
+      "text": "control-border",
+      "on": "background",
+      "min": 3
+    },
+    {
+      "text": "ring",
+      "on": "background",
+      "min": 3
+    },
+    {
+      "text": "primary",
+      "on": "background",
+      "min": 4.5
+    },
+    {
+      "text": "brand-secondary-foreground",
+      "on": "brand-secondary",
+      "min": 4.5
+    },
+    {
+      "text": "brand-accent-foreground",
+      "on": "brand-accent",
+      "min": 4.5
+    },
+    {
+      "text": "brand-secondary",
+      "on": "background",
+      "min": 3
+    },
+    {
+      "text": "brand-accent",
+      "on": "background",
+      "min": 3
+    }
+  ],
+  "exceptions": [
+    {
+      "style": "soft-bento",
+      "adr": "0024",
+      "reason": "Borderless filled inputs (Ferdi's review): the fill marks the field instead of a 3:1 border.",
+      "translucent": [
+        "control-border"
+      ],
+      "replace": {
+        "control-border on background": {
+          "text": "control",
+          "on": "card",
+          "min": 1.2
+        }
+      }
+    },
+    {
+      "style": "liquid-glass",
+      "adr": "0024",
+      "reason": "Borderless glass inputs (Ferdi's review): the translucent fill and a soft inset mark the field.",
+      "translucent": [
+        "control-border"
+      ],
+      "replace": {
+        "control-border on background": {
+          "text": "control",
+          "on": "background",
+          "min": 1.05
+        }
+      }
+    }
+  ]
+}

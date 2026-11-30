@@ -1,0 +1,91 @@
+{
+  "page": "landing",
+  "stage": "slice",
+  "url": "http://localhost:3000/arah/a",
+  "round": 2,
+  "layout": "docs/design/slices/arah-a-layout.json",
+  "scorers": [
+    {
+      "role": "reviewer",
+      "model": "claude-opus-5-5",
+      "effort": "default",
+      "scores": {
+        "purpose": {
+          "390": 5,
+          "1440": 5,
+          "evidence": "1440 hero kiri (arah-a-1440.png): Roastery Jangkar Sako Palembang, Disangrai di Sako dari Gayo sampai Wamena, lead untuk diseduh di rumah, Lihat produk; 390 hero (arah-a-390.png): urutan sama dengan mesin utuh di tengah"
+        },
+        "one-idea": {
+          "390": 4,
+          "1440": 5,
+          "evidence": "1440 hero kanan dan bab 1-6: mesin sangrai Jangkar beranotasi lalu diurai per bagian; 390 hero membawa mesin beranotasi (CORONG BIJI, BAK PENDINGIN), tetapi bab 1 di 390 tanpa satu pun label padahal 1440 punya lima"
+        },
+        "signature": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "1440: objek 3D nyata, panggung bertingkat, alas silinder bercincin emas menggantikan kotak, potongan liar hilang; kanvas hidup masih tanpa bayangan kontak di bawah mesin (hero kanan bawah, bab 1); reduced motion bab 2: poster dengan bayangan berbentuk persegi bertepi keras x 700, y 840"
+        },
+        "hierarchy": {
+          "390": 4,
+          "1440": 5,
+          "evidence": "1440 hero: headline, mesin, tombol, satu fokus; 390 hero: headline, mesin, lead, tombol berurutan, baris bukti tiga kolom rapat di tepi bawah y 745-825"
+        },
+        "main-action": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "1440 dan 390 hero: Lihat produk emas antik teks marun 5,6:1, isi terhadap latar #FBFAF8 3,10:1 (lolos tipis), Navigasi bergaris tepi tidak bersaing"
+        },
+        "color": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "1440 hero dan bab: putih hangat, marun, satu aksen emas, biru hanya motor siklon; emas juga di cincin alas, titik label, garis bawah sehingga aksen agak tersebar"
+        },
+        "typography": {
+          "390": 4,
+          "1440": 5,
+          "evidence": "1440 hero: Archivo 700 dengan baris kedua tipis, Geist untuk badan dan label, dua keluarga (diperiksa dari font terhitung); 390 hero: lead abu kecil di atas krem dan baris bukti rapat"
+        },
+        "space": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "1440 hero seimbang, ruang krem bab berperan sebagai panggung; 390 hero padat tetapi tertata, area kosong lama di bawah mesin sudah hilang"
+        },
+        "rhythm": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "1440: hero teks kiri objek kanan, bab objek kiri kartu kanan, kartu mengikuti isi (daftar dua kolom di corong, tautan di grinder); slice hanya dua bagian"
+        },
+        "polish": {
+          "390": 2,
+          "1440": 2,
+          "evidence": "login 1440 dan 390 kiri atas: wordmark JANGKAR COFFEE INDUSTRY masih tercetak di atas gambar crest; login 390 y 230 garis dinding lantai keras; nav 1440 Produk masih ditebalkan di beranda"
+        },
+        "copy": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "1440 dan 390: kalimat konkret tentang produk dan proses, angka kini sepuluh kopi dari sembilan daerah, tombol ponsel bernama Navigasi; masih banyak kalimat berpusat pada Kami"
+        },
+        "phone": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "390 hero: desain sama diadaptasi, mesin di tengah di atas panggung bertingkat, dua label tetap; bab 2-6 kartu menimpa objek; bab 1 di 390 kehilangan semua label tanpa alasan terlihat; menu overlay indeks terancang"
+        },
+        "motion": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "1440 detik 1,5: headline masuk, kanvas hidup; gulir: mesin terurai per bab dengan kamera halus; reduced motion: poster statis dan kartu lengkap"
+        },
+        "truth": {
+          "390": 4,
+          "1440": 4,
+          "evidence": "1440 hero dan bab corong: sepuluh kopi dari sembilan daerah cocok dengan daftar (Gayo dua kali); klaim Batch kecil tidak tercatat di brief; panggung bertingkat diadaptasi dari REF-0052"
+        },
+        "requests": {
+          "390": 3,
+          "1440": 3,
+          "evidence": "3D dipamerkan di kedua lebar dan palet ditaati, tetapi login yang diminta mendapat perhatian khusus masih menampilkan logo rusak (login 1440 dan 390 kiri atas: teks menimpa crest)"
+        }
+      }
+    }
+  ]
+}

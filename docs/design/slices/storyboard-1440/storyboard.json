@@ -1,0 +1,116 @@
+{
+  "url": "http://localhost:3000/arah/a",
+  "width": 1440,
+  "height": 900,
+  "reduced": false,
+  "made": "2026-11-26T19:16:59.639Z",
+  "scrollHeight": 8196,
+  "sheet": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\slices\\storyboard-1440\\sheet.png",
+  "frames": [
+    {
+      "y": 0,
+      "section": null,
+      "share": 0,
+      "fill": 0.44,
+      "rest": false,
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\slices\\storyboard-1440\\frame-01.png"
+    },
+    {
+      "y": 900,
+      "section": "annotated",
+      "share": 12,
+      "fill": 0.03,
+      "rest": false,
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\slices\\storyboard-1440\\frame-02.png"
+    },
+    {
+      "y": 1042,
+      "section": null,
+      "share": 14,
+      "fill": 0.04,
+      "rest": false,
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\slices\\storyboard-1440\\frame-03.png"
+    },
+    {
+      "y": 2085,
+      "section": null,
+      "share": 29,
+      "fill": 0.04,
+      "rest": false,
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\slices\\storyboard-1440\\frame-04.png"
+    },
+    {
+      "y": 3127,
+      "section": null,
+      "share": 43,
+      "fill": 0.02,
+      "rest": false,
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\slices\\storyboard-1440\\frame-05.png"
+    },
+    {
+      "y": 4169,
+      "section": null,
+      "share": 57,
+      "fill": 0.04,
+      "rest": false,
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\slices\\storyboard-1440\\frame-06.png"
+    },
+    {
+      "y": 5211,
+      "section": null,
+      "share": 71,
+      "fill": 0.45,
+      "rest": false,
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\slices\\storyboard-1440\\frame-07.png"
+    },
+    {
+      "y": 5400,
+      "section": "bento",
+      "share": 74,
+      "fill": 0.49,
+      "rest": false,
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\slices\\storyboard-1440\\frame-08.png"
+    },
+    {
+      "y": 6254,
+      "section": null,
+      "share": 86,
+      "fill": 0.33,
+      "rest": false,
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\slices\\storyboard-1440\\frame-09.png"
+    },
+    {
+      "y": 6439,
+      "section": "stage",
+      "share": 88,
+      "fill": 0.31,
+      "rest": false,
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\slices\\storyboard-1440\\frame-10.png"
+    },
+    {
+      "y": 7206,
+      "section": "timeline",
+      "share": 99,
+      "fill": 0.12,
+      "rest": false,
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\slices\\storyboard-1440\\frame-11.png"
+    },
+    {
+      "y": 7296,
+      "section": "band",
+      "share": 100,
+      "fill": 0.11,
+      "rest": false,
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\slices\\storyboard-1440\\frame-12.png"
+    }
+  ],
+  "warnings": [
+    "frame 2: isi 3% dari layar (di bawah 15%)",
+    "frame 3: isi 4% dari layar (di bawah 15%)",
+    "frame 4: isi 4% dari layar (di bawah 15%)",
+    "frame 5: isi 2% dari layar (di bawah 15%)",
+    "frame 6: isi 4% dari layar (di bawah 15%)",
+    "frame 11: isi 12% dari layar (di bawah 15%)",
+    "frame 12: isi 11% dari layar (di bawah 15%)"
+  ]
+}

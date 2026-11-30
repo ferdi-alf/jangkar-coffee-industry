@@ -1,0 +1,136 @@
+/*
+ * Brand palettes (ADR-0023). Colors are a project decision, not part of a
+ * visual style: every recipe uses the same --brand tokens, so one palette
+ * works with every style. Set one on the root or any wrapper:
+ *   <html data-style="soft-bento" data-palette="green">
+ * A project with its own colors sets the same variables (inline or in its
+ * CSS) instead of using a preset. --primary, --ring, and the sidebar
+ * primary follow --brand (design-system/styles/base.css).
+ *
+ *   --brand             main action, links, focus ring, active navigation
+ *   --brand-secondary   second data series, secondary highlights
+ *   --brand-accent      additional color (tags, third series)
+ *
+ * Every pair is checked by `npm run check:styles` against every style in
+ * light and dark: foregrounds 4.5:1 on their color, colors 3:1 on the page.
+ */
+
+/* neutral: Black on light, white on dark (the default). */
+[data-palette="neutral"] {
+    --brand: oklch(0.205 0 0);
+    --brand-foreground: oklch(0.985 0 0);
+    --brand-secondary: oklch(0.42 0 0);
+    --brand-secondary-foreground: oklch(0.985 0 0);
+    --brand-accent: oklch(0.55 0 0);
+    --brand-accent-foreground: oklch(0.985 0 0);
+}
+
+.dark [data-palette="neutral"],
+[data-palette="neutral"].dark {
+    --brand: oklch(0.985 0 0);
+    --brand-foreground: oklch(0.205 0 0);
+    --brand-secondary: oklch(0.8 0 0);
+    --brand-secondary-foreground: oklch(0.205 0 0);
+    --brand-accent: oklch(0.68 0 0);
+    --brand-accent-foreground: oklch(0.205 0 0);
+}
+
+/* blue: Blue, with teal and violet. */
+[data-palette="blue"] {
+    --brand: oklch(0.48 0.18 260);
+    --brand-foreground: oklch(0.99 0 0);
+    --brand-secondary: oklch(0.5 0.1 200);
+    --brand-secondary-foreground: oklch(0.99 0 0);
+    --brand-accent: oklch(0.5 0.17 300);
+    --brand-accent-foreground: oklch(0.99 0 0);
+}
+
+.dark [data-palette="blue"],
+[data-palette="blue"].dark {
+    --brand: oklch(0.76 0.12 255);
+    --brand-foreground: oklch(0.18 0 0);
+    --brand-secondary: oklch(0.78 0.1 200);
+    --brand-secondary-foreground: oklch(0.18 0 0);
+    --brand-accent: oklch(0.76 0.12 300);
+    --brand-accent-foreground: oklch(0.18 0 0);
+}
+
+/* green: Green, with teal and olive. */
+[data-palette="green"] {
+    --brand: oklch(0.47 0.13 155);
+    --brand-foreground: oklch(0.99 0 0);
+    --brand-secondary: oklch(0.5 0.09 195);
+    --brand-secondary-foreground: oklch(0.99 0 0);
+    --brand-accent: oklch(0.5 0.11 120);
+    --brand-accent-foreground: oklch(0.99 0 0);
+}
+
+.dark [data-palette="green"],
+[data-palette="green"].dark {
+    --brand: oklch(0.76 0.14 155);
+    --brand-foreground: oklch(0.18 0 0);
+    --brand-secondary: oklch(0.78 0.1 195);
+    --brand-secondary-foreground: oklch(0.18 0 0);
+    --brand-accent: oklch(0.8 0.13 120);
+    --brand-accent-foreground: oklch(0.18 0 0);
+}
+
+/* orange: Burnt orange, with rose and slate blue. */
+[data-palette="orange"] {
+    --brand: oklch(0.5 0.16 42);
+    --brand-foreground: oklch(0.99 0 0);
+    --brand-secondary: oklch(0.5 0.15 10);
+    --brand-secondary-foreground: oklch(0.99 0 0);
+    --brand-accent: oklch(0.5 0.1 250);
+    --brand-accent-foreground: oklch(0.99 0 0);
+}
+
+.dark [data-palette="orange"],
+[data-palette="orange"].dark {
+    --brand: oklch(0.76 0.14 50);
+    --brand-foreground: oklch(0.18 0 0);
+    --brand-secondary: oklch(0.76 0.12 10);
+    --brand-secondary-foreground: oklch(0.18 0 0);
+    --brand-accent: oklch(0.76 0.1 250);
+    --brand-accent-foreground: oklch(0.18 0 0);
+}
+
+/* violet: Violet, with pink and sky blue. */
+[data-palette="violet"] {
+    --brand: oklch(0.48 0.2 295);
+    --brand-foreground: oklch(0.99 0 0);
+    --brand-secondary: oklch(0.5 0.17 345);
+    --brand-secondary-foreground: oklch(0.99 0 0);
+    --brand-accent: oklch(0.5 0.11 230);
+    --brand-accent-foreground: oklch(0.99 0 0);
+}
+
+.dark [data-palette="violet"],
+[data-palette="violet"].dark {
+    --brand: oklch(0.76 0.14 295);
+    --brand-foreground: oklch(0.18 0 0);
+    --brand-secondary: oklch(0.76 0.13 345);
+    --brand-secondary-foreground: oklch(0.18 0 0);
+    --brand-accent: oklch(0.78 0.1 230);
+    --brand-accent-foreground: oklch(0.18 0 0);
+}
+
+/* red: Red, with slate blue and amber. */
+[data-palette="red"] {
+    --brand: oklch(0.5 0.2 25);
+    --brand-foreground: oklch(0.99 0 0);
+    --brand-secondary: oklch(0.45 0.1 260);
+    --brand-secondary-foreground: oklch(0.99 0 0);
+    --brand-accent: oklch(0.5 0.12 60);
+    --brand-accent-foreground: oklch(0.99 0 0);
+}
+
+.dark [data-palette="red"],
+[data-palette="red"].dark {
+    --brand: oklch(0.72 0.17 25);
+    --brand-foreground: oklch(0.18 0 0);
+    --brand-secondary: oklch(0.76 0.1 260);
+    --brand-secondary-foreground: oklch(0.18 0 0);
+    --brand-accent: oklch(0.8 0.13 70);
+    --brand-accent-foreground: oklch(0.18 0 0);
+}

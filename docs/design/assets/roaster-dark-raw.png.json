@@ -1,0 +1,91 @@
+{
+  "tool": "Blender 5.2.3 LTS (headless)",
+  "template": "roaster (proyek)",
+  "script": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\tools\\blender\\roaster.py",
+  "params": {
+    "BAKE": "2048",
+    "THEME": "light",
+    "POINTS": "docs/design/assets/roaster-dark.points.json",
+    "AZIMUTH": "-22",
+    "HDRI": "C:/Users/User/Desktop/jangkar-coffee-industry/tools/blender/hdri/studio_small_09_2k.hdr",
+    "ELEVATION": "6",
+    "SIZE": "2400",
+    "SAMPLES": "1024"
+  },
+  "outputs": [
+    {
+      "kind": "still",
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\assets\\roaster-dark-raw.png",
+      "kb": 3141
+    }
+  ],
+  "made": "2026-11-26T14:13:23.842Z",
+  "seconds": 181,
+  "baked": {
+    "cat-hitam": {
+      "detail": "wrinkle",
+      "maps": {
+        "normal": 2048
+      }
+    },
+    "stainless": {
+      "detail": "streaks",
+      "maps": {
+        "roughness": 2048,
+        "normal": 2048
+      }
+    }
+  },
+  "sumber": "jangkar-roaster-grinder/roaster, 8 foto dan blueprint Ferdi",
+  "parts": 210,
+  "lighting": "hdri",
+  "materials": {
+    "stainless": "metal",
+    "karet": "plastic",
+    "tombol-oranye": "plastic",
+    "cat-hitam": "paint",
+    "hitam-satin": "plastic",
+    "stainless-terang": "metal",
+    "kuningan": "metal",
+    "kaca-intip": "glass",
+    "kayu": "plastic",
+    "corong-hitam": "plastic",
+    "tombol-merah": "plastic",
+    "plastik-abu": "plastic",
+    "layar-pucat": "coated",
+    "led-merah": "coated",
+    "led-hijau": "coated",
+    "tinta-label": "plastic",
+    "muka-panel": "plastic",
+    "lantai-berlubang": "metal",
+    "motor-biru": "metal",
+    "muka-pengukur": "ceramic"
+  },
+  "view": "Khronos PBR Neutral",
+  "engine": "CYCLES",
+  "device": "OPTIX",
+  "samples": 1024,
+  "still": {
+    "engine": "CYCLES",
+    "device": "OPTIX",
+    "samples": 1024,
+    "size": 2400,
+    "width": 2400,
+    "height": 2400
+  },
+  "blender": "5.2.3 LTS",
+  "inspection": {
+    "preview": "docs/design/assets/roaster-sheet.png",
+    "verdict": "lolos",
+    "by": "Opus 5.5 (builder), dicocokkan dengan foto asli dan koreksi Ferdi",
+    "notes": "Siluet mengikuti 8 foto dan foto sisi kiri: corong kerucut besar, pelat depan lengkung berbingkai stainless dan berbaut, cincin pintu drum, papan timbul dengan jangkar emas dan tulisan JANGKAR, kaca intip kuningan, pintu biji berbingkai dan talang, gagang sampel kayu, bak pendingin stainless berlantai berlubang dengan lengan pengaduk, kotak panel kendali menempel di sisi kiri dengan profil jajar genjang meruncing di bawah dan muka miring 7 derajat ke belakang (muka stainless, pengendali suhu, keypad, sakelar putar, tombol darurat), pengukur gas dan manifold kuningan di sisi kiri belakang, siklon di belakang tengah dengan motor biru di puncaknya, tanpa pipa perak, roda oranye. Material: cat kerut hitam, stainless sikat, kuningan, kaca; HDRI studio CC0. Bayangan kontak ada.",
+    "checklist": [
+      "Silhouette: the details that make the object read as itself (rim, neck, seams, buttons), not a primitive",
+      "Material: metal reflects its surroundings, glass refracts, paint and plastic have a coat or a soft sheen",
+      "Light: long soft highlights along the form, no blown or flat areas",
+      "Grounding: a contact shadow under the object",
+      "Surface: a label, a screen, or a texture where the real object has one, sharp at the size it is shown",
+      "Color: the palette, hues that sit together, with tints and shades"
+    ]
+  }
+}

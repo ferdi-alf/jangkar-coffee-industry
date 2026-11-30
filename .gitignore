@@ -26,9 +26,12 @@ next-env.d.ts
 # prototypes/ adalah repositori git tersendiri dengan remote sendiri.
 # secrets/ memuat kredensial dan tidak boleh ter-commit, selamanya.
 # jangkar-coffee-reference/ adalah aset sumber mentah (~9MB).
+# jangkar-roaster-grinder/ adalah foto dan blueprint mesin sangrai dan grinder
+# untuk model 3D atau 2.5D di tahap 5 (~13MB), alasan yang sama.
 prototypes/
 secrets/
 jangkar-coffee-reference/
+jangkar-roaster-grinder/
 
 # ── backup situs ───────────────────────────────────────────────
 # Aturan tetap proyek: backup sebelum setiap perubahan, ke subfolder
@@ -47,3 +50,9 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# HDRI CC0 Poly Haven untuk render Blender (6 MB), diunduh ulang dari URL di docs/design/asset-manifest.md.
+tools/blender/hdri/
+
+# Cache Python dari skrip Blender
+__pycache__/
