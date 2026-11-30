@@ -26,15 +26,21 @@
 @custom-variant dark (&:is(.dark *));
 @plugin 'lightswind/plugin';
 /* ══════════════════════════════════════════════════════════════════════════
-   PALET, Cap Jangkar 999 (`crest`)
-   Dipilih client bersama konsep desain 06 Arus.
-   Nilai diambil dari piksel jangkar-coffee-reference/logo-3.PNG.
+   PALET, Cap Jangkar 999 (`crest`), dengan strategi warna arah A
+   "Lantai sangrai" (tahap 5, dipilih Ferdi 2026-11-27; diterapkan tahap 6,
+   2026-11-30). Sumber: docs/design/tokens.json dan direction.md.
+
+   Yang berubah dari konsep 06 Arus: teks utama tidak lagi maroon, tetapi tinta
+   netral hangat #1F1A18 (strategi `neutral`). Maroon crest #320505 kini hanya
+   di lambang, teks di atas emas (--on-red), dan panel merek (--brand). Emas
+   dan perannya tidak berubah. Radius kecil dan tegas: 3px tombol, 4px kartu.
 
    TOKEN INI ADALAH PERAN, BUKAN WARNA HARFIAH:
      --ink-900 … --ink-700   ground & permukaan (paling TERANG di palet ini)
      --ink-600 … --ink-400   border & dekoratif; --ink-400 dekoratif saja
      --ink-300 / --ink-200   teks sekunder & muted
-     --paper                 teks utama (GELAP, maroon crest)
+     --paper                 teks utama (GELAP, tinta netral hangat)
+     --brand                 maroon crest: lambang dan panel merek saja
      --red / -lift / -deep   keluarga AKSEN; di palet ini berisi GOLD
      --red-deep              fill hover; lebih TERANG, selalu bawa --on-red
      --on-red                fg di atas panel aksen (maroon, bukan putih)
@@ -46,25 +52,27 @@
    Putih di atas gold hanya 3.3:1, itu sebabnya --on-red ada.
 
    Verifikasi kontras (vs --ink-900, kecuali disebut lain):
-     paper 17.36  ·  ink-200 10.88  ·  ink-300 6.71  ·  red 3.10
-     red-lift 4.76  ·  signal 10.78  ·  on-red/red 5.60  ·  on-red/deep 10.55
+     paper 16.51  ·  ink-200 10.13  ·  ink-300 7.27  ·  red 3.10
+     red-lift 5.45 (4.84 di plester --ink-850)  ·  signal 10.78
+     on-red/red 5.60  ·  on-red/deep 10.55  ·  ink-900/brand 17.36
    ══════════════════════════════════════════════════════════════════════════ */
 :root {
   --ink-900: #FBFAF8;
-  --ink-850: #F2EDEA;
+  --ink-850: #F1ECE4;
   --ink-800: #FCFAF9;
   --ink-700: #FFFFFF;
-  --ink-600: #E4D9D5;
-  --ink-500: #CFBDB8;
-  --ink-400: #9C7A72;
-  --ink-300: #7A4E44;
-  --ink-200: #5A2E24;
-  --paper: #320505;
-  --paper-lift: #4A1210;
+  --ink-600: #E6DED4;
+  --ink-500: #D6CBC0;
+  --ink-400: #9A8C82;
+  --ink-300: #5C524D;
+  --ink-200: #463D39;
+  --paper: #1F1A18;
+  --paper-lift: #3A322E;
+  --brand: #320505;
   --white: #FFFFFF;
 
   --red: #B08A16;
-  --red-lift: #8A6C10;
+  --red-lift: #7F630E;
   --red-deep: #E8C244;
   --red-shine: #6B5309;
   --on-red: #320505;
@@ -78,17 +86,18 @@
 
   --veil: rgba(251, 250, 248, 0.88);
   --chip-bg: rgba(251, 250, 248, 0.8);
-  --chip-bd: rgba(50, 5, 5, 0.26);
-  --shadow: rgba(50, 5, 5, 0.24);
+  --chip-bd: rgba(31, 26, 24, 0.26);
+  --shadow: rgba(31, 26, 24, 0.24);
   --blend: multiply;
 
   /* triplet untuk rgba(var(--x-rgb), α) */
   --ink-900-rgb: 251, 250, 248;
-  --paper-rgb: 50, 5, 5;
+  --paper-rgb: 31, 26, 24;
+  --brand-rgb: 50, 5, 5;
   /* Dipakai latar kisi seksi About, yang butuh garis beropasitas rendah. */
-  --ink-500-rgb: 207, 189, 184;
+  --ink-500-rgb: 214, 203, 192;
   --red-rgb: 176, 138, 22;
-  --red-lift-rgb: 138, 108, 16;
+  --red-lift-rgb: 127, 99, 14;
   --red-deep-rgb: 232, 194, 68;
   --on-red-rgb: 50, 5, 5;
 
@@ -119,7 +128,9 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
+  --radius: 4px;
+  --r-card: 4px;
+  --r-btn: 3px;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -150,7 +161,9 @@
 
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-display);
+  --font-display: var(--font-display);
+  --color-brand: var(--brand);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -230,6 +243,27 @@
    Penyebabnya perambatan overflow dari elemen akar ke viewport: begitu nilai
    html merambat naik, kotak html sendiri dianggap visible kembali, dan yang
    mengurus kliping di tingkat dokumen justru body. */
+/* Display arah A: Archivo, bobot 800, hanya untuk judul dan nama merek. Body
+   tetap Geist 400. Lebar 104 sampai 118 (direction.md) baru dipakai saat seksi
+   dibangun ulang dengan tata letak arah A di tahap 7; tata letak Arus yang masih
+   berjalan diukur untuk lebar normal, dan Archivo lebar membuatnya meluber di
+   360px.
+
+   `.hero-headline` SENGAJA tidak ikut. Judul pembuka Arus dipecah per kata
+   untuk animasinya dan dipusatkan vertikal; dengan Archivo ia memanjang satu
+   baris dan naik ke balik dock di 1440px (terukur tahap 6). Pembuka diganti
+   seluruhnya oleh F-01. */
+.section-heading,
+.chain-heading,
+.brand-name,
+.footer-name,
+.mnav-item,
+.stat-value,
+.outlet-name {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  font-stretch: 100%;
+}
+
 html,
 body {
   overflow-x: clip;
@@ -321,7 +355,9 @@ body {
   width: 30px;
   height: 30px;
   flex: none;
-  background-color: currentColor;
+  /* Maroon crest: di arah A maroon hanya hidup di lambang. Semua tempat lambang
+     ini duduk (dock, footer, sidebar, login) berlatar terang, 17.36:1. */
+  background-color: var(--brand, #320505);
   -webkit-mask: url("/brand/jangkar-mark.webp") center / contain no-repeat;
   mask: url("/brand/jangkar-mark.webp") center / contain no-repeat;
 }
@@ -496,7 +532,7 @@ body {
   z-index: 95;
   display: none;
   place-items: center;
-  background: var(--paper);
+  background: var(--brand);
   visibility: hidden;
   clip-path: circle(0 at var(--mnav-x, calc(100% - 70px)) var(--mnav-y, 45px));
   /* visibility ditunda sampai clip-path selesai saat menutup, dan seketika saat
@@ -1018,7 +1054,7 @@ body {
      "dan memang harus, karena sudut tajam berkelahi dengan kosakata ini".
      Sempat dipasang 0 di sini dengan komentar yang justru membalik arti aturan
      itu. Amandemen formalnya ada di design-system.md §5. */
-  border-radius: 16px;
+  border-radius: var(--r-card);
 }
 
 .chain-title {
@@ -1221,7 +1257,7 @@ body {
   gap: clamp(14px, 1.6vw, 20px);
   overflow: hidden;
   border: 1px solid var(--ink-600);
-  border-radius: 16px;
+  border-radius: var(--r-card);
   background:
     radial-gradient(120% 90% at 100% 0%, rgba(var(--red-rgb), 0.09), transparent 58%),
     linear-gradient(180deg, var(--ink-700), var(--ink-800));
@@ -1331,7 +1367,7 @@ body {
   position: relative;
   padding: clamp(16px, 1.9vw, 22px);
   border: 1px solid var(--ink-600);
-  border-radius: 16px;
+  border-radius: var(--r-card);
   background:
     radial-gradient(120% 90% at 100% 0%, rgba(var(--red-rgb), 0.07), transparent 58%),
     linear-gradient(180deg, var(--ink-700), var(--ink-800));
@@ -1434,7 +1470,7 @@ body {
   break-inside: avoid;
   margin-bottom: 14px;
   padding: clamp(20px, 2.4vw, 28px);
-  border-radius: 16px;
+  border-radius: var(--r-card);
   border: 1px solid var(--ink-600);
   background: linear-gradient(180deg, rgba(var(--paper-rgb), 0.045), rgba(var(--paper-rgb), 0.012));
   position: relative;
@@ -1590,7 +1626,7 @@ body {
   display: flex;
   flex-direction: column;
   padding: 10px;
-  border-radius: 20px;
+  border-radius: var(--r-card);
   overflow: hidden;
   isolation: isolate;
   container-type: inline-size;
@@ -1660,7 +1696,7 @@ body {
 .product-media {
   position: relative;
   aspect-ratio: 1 / 1;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   overflow: hidden;
   background:
     radial-gradient(90% 70% at 50% 100%, rgba(var(--red-rgb), 0.16), transparent 70%),
@@ -1697,7 +1733,7 @@ body {
 .product-sku {
   align-self: flex-start;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--r-btn);
   background: var(--ink-850);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.6rem;
@@ -1780,7 +1816,7 @@ body {
   justify-content: center;
   gap: 8px;
   padding: 8px 12px;
-  border-radius: 10px;
+  border-radius: var(--r-card);
   color: #ffffff;
   font-size: 0.82rem;
   font-weight: 600;
@@ -1867,7 +1903,7 @@ body {
   position: relative;
   margin-top: clamp(28px, 3.4vw, 44px);
   padding: clamp(20px, 2.6vw, 30px) clamp(20px, 3vw, 36px);
-  border-radius: 18px;
+  border-radius: var(--r-card);
   overflow: hidden;
   border: 1px solid var(--ink-600);
   background:
@@ -1919,7 +1955,7 @@ body {
   position: relative;
   margin-top: clamp(36px, 5vw, 60px);
   padding: clamp(22px, 2.6vw, 32px);
-  border-radius: 18px;
+  border-radius: var(--r-card);
   overflow: hidden;
   border: 1px solid var(--ink-600);
   background: linear-gradient(180deg, rgba(var(--paper-rgb), 0.055), rgba(var(--paper-rgb), 0.016));
@@ -1997,7 +2033,7 @@ body {
 }
 .outlet-map-holder {
   aspect-ratio: 4 / 3;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   overflow: hidden;
   border: 1px solid var(--ink-600);
   background: var(--ink-850);
@@ -2091,7 +2127,7 @@ body {
 }
 .keliling-panel {
   padding: clamp(24px, 3vw, 36px);
-  border-radius: 18px;
+  border-radius: var(--r-card);
   border: 1px solid var(--ink-600);
   background: var(--ink-800);
 }
@@ -2147,7 +2183,7 @@ body {
 .origin-media {
   position: relative;
   aspect-ratio: 3 / 2;
-  border-radius: 18px;
+  border-radius: var(--r-card);
   overflow: hidden;
   border: 1px solid var(--ink-600);
   background: var(--ink-850);
@@ -2211,7 +2247,7 @@ body {
   overflow: hidden;
   text-align: left;
   border: 1px solid var(--ink-600);
-  border-radius: 16px;
+  border-radius: var(--r-card);
   background:
     radial-gradient(120% 90% at 100% 0%, rgba(var(--red-rgb), 0.08), transparent 58%),
     linear-gradient(180deg, var(--ink-700), var(--ink-800));
@@ -2272,7 +2308,7 @@ body {
   min-height: 44px;
   padding: 11px 13px;
   border: 1px solid var(--ink-500);
-  border-radius: 10px;
+  border-radius: var(--r-card);
   background: var(--ink-900);
   font-family: inherit;
   font-size: 0.94rem;
@@ -2755,7 +2791,7 @@ body {
   padding: 5px;
   list-style: none;
   border: 1px solid var(--chip-bd);
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background: var(--veil);
   backdrop-filter: blur(20px) saturate(150%);
   box-shadow: 0 18px 44px -18px var(--shadow);
@@ -2787,7 +2823,7 @@ body {
   /* 44px, lantai sasaran sentuh. */
   min-height: 44px;
   padding: 8px 10px;
-  border-radius: 10px;
+  border-radius: var(--r-card);
   font-size: 0.84rem;
   font-weight: 500;
   color: var(--ink-200);

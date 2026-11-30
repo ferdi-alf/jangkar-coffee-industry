@@ -3,6 +3,7 @@ import type { NextFunction, Request, Response } from "express";
 import { sendError } from "../contracts/envelope.js";
 import { getSupabase } from "../db/supabase.js";
 import { ACCESS_COOKIE } from "../constants/cookies.js";
+import { hasPermission, type Permission, type Role } from "../constants/permissions.js";
 
 /**
  * Otorisasi panel admin.
@@ -20,7 +21,7 @@ import { ACCESS_COOKIE } from "../constants/cookies.js";
  * diperiksa di sini, jadi menonaktifkan seseorang langsung berlaku pada
  * permintaan berikutnya tanpa menunggu tokennya kedaluwarsa.
  */
-export type Role = "owner" | "staff";
+export type { Role };
 
 export interface AuthUser {
   id: string;
@@ -153,6 +154,27 @@ export function requireRole(...roles: Role[]) {
       return;
     }
     if (!roles.includes(req.user.role)) {
+      sendError(res, 403, "FORBIDDEN", "Peran Anda tidak berwenang untuk tindakan ini.");
+      return;
+    }
+    next();
+  };
+}
+
+/**
+ * Pagar permission, pengganti requireRole untuk rute baru (matriks di
+ * `docs/02-system-design.md`, peta di `shared/constants/permissions.ts`).
+ *
+ * Dipasang SESUDAH requireAuth. Tanpa req.user jawabannya 401, bukan 403, karena
+ * permintaan itu memang belum terautentikasi.
+ */
+export function requirePermission(key: Permission) {
+  return (req: Request, res: Response, next: NextFunction): void => {
+    if (!req.user) {
+      sendError(res, 401, "UNAUTHENTICATED", "Sesi tidak ditemukan. Silakan masuk lagi.");
+      return;
+    }
+    if (!hasPermission(req.user.role, key)) {
       sendError(res, 403, "FORBIDDEN", "Peran Anda tidak berwenang untuk tindakan ini.");
       return;
     }

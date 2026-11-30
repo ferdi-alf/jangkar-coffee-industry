@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Suspense, useState } from "react";
@@ -89,68 +90,84 @@ function LoginForm() {
   });
 
   return (
-    <div className="adm-login">
-      <form
-        className="adm-login-card"
-        noValidate
-        onSubmit={handleSubmit((values) => {
-          setFormError(null);
-          mutation.mutate(values);
-        })}
-      >
-        <div className="adm-login-brand">
-          <span className="brand-mark" aria-hidden="true" style={{ width: 30, height: 30 }} />
-          <strong>Jangkar Coffee Industry</strong>
-        </div>
-
-        <h1>Masuk ke panel</h1>
-        <p>Panel ini hanya untuk pengelola. Sesi berlaku sampai Anda keluar.</p>
-
-        <TextField
-          id="login-email"
-          label="Email"
-          type="email"
-          autoComplete="username"
-          placeholder="nama@contoh.com"
-          error={errors.email?.message}
-          {...register("email", { required: "Email wajib diisi." })}
+    <main className="adm-login">
+      {/* Dinding roastery dan mesin sangrai, arah A "Lantai sangrai" (slice /arah/a/login). Di
+          ponsel ia menjadi pita atas dan form naik menumpanginya, jadi keduanya tidak saling
+          menutupi. */}
+      <div className="adm-login-art">
+        <Link className="adm-login-brand" href="/id" aria-label="Jangkar Coffee Industry, kembali ke situs">
+          <span className="brand-mark" aria-hidden="true" />
+          <span>
+            <strong>Jangkar</strong>
+            <span>Coffee Industry</span>
+          </span>
+        </Link>
+        <Image
+          className="adm-login-machine"
+          src="/arah/roaster-34.webp"
+          alt=""
+          width={1600}
+          height={1600}
+          sizes="(max-width: 900px) 100vw, 55vw"
+          loading="eager"
+          fetchPriority="high"
         />
+        <p className="adm-login-caption">Mesin sangrai di roastery Sako</p>
+      </div>
 
-        <PasswordField
-          id="login-password"
-          label="Kata sandi"
-          autoComplete="current-password"
-          placeholder="Kata sandi"
-          error={errors.password?.message}
-          {...register("password", { required: "Kata sandi wajib diisi." })}
-        />
-
-        {/* Galat tingkat form diumumkan lewat aria-live, jadi pembaca layar
-            mendengarnya tanpa harus menjelajah ulang halaman. */}
-        <p className="adm-error" role="status" aria-live="polite" style={{ minHeight: 18 }}>
-          {formError ?? ""}
-        </p>
-
-        <button
-          className="adm-btn"
-          data-variant="primary"
-          type="submit"
-          disabled={mutation.isPending}
+      <div className="adm-login-side">
+        <form
+          className="adm-login-card"
+          noValidate
+          onSubmit={handleSubmit((values) => {
+            setFormError(null);
+            mutation.mutate(values);
+          })}
         >
-          {mutation.isPending ? "Memeriksa..." : "Masuk"}
-        </button>
+          <h1>Masuk ke panel</h1>
+          <p className="adm-login-lede">Kelola isi situs dan menu Jangkar. Sesi berlaku sampai Anda keluar.</p>
 
-        <p className="adm-hint" style={{ marginTop: 14, textAlign: "center" }}>
-          {/* Menyeberang ke route group (site), jadi Next melakukan muat
-              dokumen penuh dengan sendirinya. Itu memang yang dibutuhkan:
-              `<html lang>` situs publik mengikuti locale, dan atribut itu
-              dirender layout akar yang berbeda. */}
-          <Link href="/id" style={{ color: "inherit" }}>
-            Kembali ke situs
-          </Link>
-        </p>
-      </form>
-    </div>
+          <TextField
+            id="login-email"
+            label="Email"
+            type="email"
+            autoComplete="username"
+            placeholder="nama@contoh.com"
+            error={errors.email?.message}
+            {...register("email", { required: "Email wajib diisi." })}
+          />
+
+          <PasswordField
+            id="login-password"
+            label="Kata sandi"
+            autoComplete="current-password"
+            placeholder="Kata sandi"
+            error={errors.password?.message}
+            {...register("password", { required: "Kata sandi wajib diisi." })}
+          />
+
+          {/* Galat tingkat form diumumkan lewat aria-live, jadi pembaca layar
+              mendengarnya tanpa harus menjelajah ulang halaman. */}
+          <p className="adm-error" role="status" aria-live="polite" style={{ minHeight: 18 }}>
+            {formError ?? ""}
+          </p>
+
+          <button className="adm-btn" data-variant="primary" type="submit" disabled={mutation.isPending}>
+            {mutation.isPending ? "Memeriksa..." : "Masuk"}
+          </button>
+
+          <p className="adm-login-note">Lupa kata sandi? Minta owner mengatur ulang dari halaman Pengguna.</p>
+
+          <p className="adm-login-back">
+            {/* Menyeberang ke route group (site), jadi Next melakukan muat
+                dokumen penuh dengan sendirinya. Itu memang yang dibutuhkan:
+                `<html lang>` situs publik mengikuti locale, dan atribut itu
+                dirender layout akar yang berbeda. */}
+            <Link href="/id">Kembali ke situs</Link>
+          </p>
+        </form>
+      </div>
+    </main>
   );
 }
 
@@ -161,7 +178,7 @@ function LoginForm() {
  */
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="adm-login" />}>
+    <Suspense fallback={<main className="adm-login" />}>
       <LoginForm />
     </Suspense>
   );

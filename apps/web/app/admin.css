@@ -7,46 +7,50 @@
    panel di globals.css berarti setiap pengunjung mengunduh CSS dashboard yang
    tidak pernah dipakainya. Berkas ini hanya diimpor app/(admin)/layout.tsx.
 
-   PALET: permukaan netral, aksen crest. Pilihan pemilik proyek.
-   Ground dan kartu memakai skala abu netral supaya tabel padat dan grafik tetap
-   nyaman dibaca berjam-jam, sementara gold crest dipakai hanya untuk aksi utama,
-   tautan aktif, dan seri grafik. Sidebar tetap maroon gelap supaya mark Jangkar
-   punya rumah dan alat kerja ini tetap terasa milik brand yang sama.
+   PALET: arah A "Lantai sangrai" dengan resep minimalism (tahap 6, 2026-11-30).
+   Ground putih hangat, permukaan putih, garis rambut hangat, tinta netral hangat.
+   Gold crest dipakai hanya untuk aksi utama, tautan aktif, dan seri grafik; maroon
+   hanya di lambang dan teks di atas gold. Sidebar satu nada lebih gelap dari
+   halaman (plester), bukan lagi maroon gelap: resep minimalism dan strategi warna
+   `neutral` di docs/design/direction.md. Token sumber: docs/design/tokens.json.
 
    Seluruhnya dicakup di bawah [data-admin], jadi tidak ada satu pun aturan di
    sini yang bisa menggeser situs publik.
    ══════════════════════════════════════════════════════════════════════════ */
 
 [data-admin] {
-  /* Permukaan netral. Kontras terukur di atas --a-surface putih:
-       --a-text    #1B1D21   16.4 : 1
-       --a-text-2  #5A6069    6.34 : 1
-       --a-text-3  #6E757F    4.65 : 1
-     Ketiganya lulus lantai 4.5:1 untuk teks isi. Nada #868D97 yang lebih terang
-     sempat dipakai untuk --a-text-3 lalu dibuang: ia hanya 3.35:1, cukup untuk
-     UI tapi gagal untuk teks, dan label tabel adalah teks. */
-  --a-bg: #F3F4F6;
+  /* Permukaan netral hangat. Kontras terukur di atas --a-surface putih:
+       --a-text         #1F1A18   17.22 : 1
+       --a-text-2       #5C524D    7.58 : 1
+       --a-text-3       #6B605A    6.09 : 1  (5.84 di atas --a-bg)
+       --a-line-strong  #8C7F76    3.88 : 1  batas input dan kontrol, lantai UI 3:1
+     --a-line hanya pemisah dekoratif, tidak pernah satu-satunya batas kontrol. */
+  --a-bg: #FBFAF8;
   --a-surface: #FFFFFF;
-  --a-surface-2: #FAFAFB;
-  --a-line: #E4E6EA;
-  --a-line-strong: #CBD0D8;
-  --a-text: #1B1D21;
-  --a-text-2: #5A6069;
-  --a-text-3: #6E757F;
+  --a-surface-2: #F7F4F0;
+  --a-line: #E6DED4;
+  --a-line-strong: #8C7F76;
+  --a-text: #1F1A18;
+  --a-text-2: #5C524D;
+  --a-text-3: #6B605A;
 
   /* Aksen crest. Gold antik yang sama dengan situs publik, dan aturan warna
      depannya juga sama: di atas gold selalu maroon, tidak pernah putih.
-     Terukur 5.60:1 untuk --on-red di atas --a-accent. */
+     Terukur 5.60:1 untuk maroon di atas --a-accent, 10.55:1 di atas hover. */
   --a-accent: #B08A16;
-  --a-accent-hover: #96760F;
+  --a-accent-hover: #E8C244;
   --a-on-accent: #320505;
   --a-accent-soft: rgba(176, 138, 22, 0.12);
   --a-accent-line: rgba(176, 138, 22, 0.4);
+  --a-gold-text: #7F630E;
+  --a-brand: #320505;
 
-  --a-sidebar: #241012;
-  --a-sidebar-2: #2E1618;
-  --a-sidebar-text: #E8E6E4;
-  --a-sidebar-muted: #B29B98;
+  /* Sidebar plester. Tinta 14.65:1 dan teks sekunder 6.45:1 di atas #F1ECE4;
+     hover dan aktif #E8E0D3 tetap 13.15:1 dan 5.79:1. */
+  --a-sidebar: #F1ECE4;
+  --a-sidebar-2: #E8E0D3;
+  --a-sidebar-text: #1F1A18;
+  --a-sidebar-muted: #5C524D;
 
   --a-danger: #A3231C;
   --a-danger-soft: rgba(163, 35, 28, 0.1);
@@ -55,8 +59,9 @@
   --a-warn: #8A5A05;
   --a-warn-soft: rgba(138, 90, 5, 0.12);
 
-  --a-radius: 12px;
-  --a-radius-sm: 8px;
+  /* Radius arah A: 4px kartu dan panel, 3px tombol dan input. */
+  --a-radius: 4px;
+  --a-radius-sm: 3px;
   --a-shadow: 0 1px 2px rgba(16, 18, 22, 0.06), 0 8px 24px -12px rgba(16, 18, 22, 0.18);
   --a-e: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -142,8 +147,10 @@
   height: 26px;
 }
 .adm-brand-name {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
   font-size: 0.9rem;
   font-weight: 800;
+  font-stretch: 118%;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   line-height: 1;
@@ -268,15 +275,17 @@
   align-items: center;
   gap: 12px;
   padding: 14px clamp(16px, 3vw, 28px);
-  background: rgba(243, 244, 246, 0.86);
+  background: rgba(251, 250, 248, 0.88);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--a-line);
 }
 .adm-top h1 {
   margin: 0;
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
 }
 .adm-top-sub {
   margin: 2px 0 0;
@@ -343,7 +352,8 @@
   border: 1px solid var(--a-line);
   border-radius: var(--a-radius);
   background: var(--a-surface);
-  box-shadow: var(--a-shadow);
+  /* Datar: resep minimalism hanya memberi bayangan pada dialog dan menu. */
+  box-shadow: none;
   overflow: hidden;
 }
 /* Tinggi dikunci di sini, dan isinya yang menggulung. Inilah aturan grid
@@ -713,7 +723,7 @@
   z-index: 71;
   display: flex;
   flex-direction: column;
-  border-radius: 16px 16px 0 0;
+  border-radius: var(--a-radius) var(--a-radius) 0 0;
   background: var(--a-surface);
   box-shadow: 0 -24px 60px -30px rgba(16, 18, 22, 0.45);
   animation: adm-slide-up 320ms var(--a-e);
@@ -787,47 +797,150 @@
 /* ── kerangka muat ───────────────────────────────────────────────────────── */
 .adm-skel {
   height: 14px;
-  border-radius: 6px;
+  border-radius: var(--a-radius-sm);
   background: linear-gradient(90deg, var(--a-line) 25%, var(--a-surface-2) 37%, var(--a-line) 63%);
   background-size: 400% 100%;
   animation: adm-shimmer 1.4s ease infinite;
 }
 @keyframes adm-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
 
-/* ── halaman masuk ───────────────────────────────────────────────────────── */
+/* ── halaman masuk ───────────────────────────────────────────────────────────
+   Arah A: dinding roastery terang dengan mesin di lantainya di kiri, form di
+   kanan. Di ponsel mesin menjadi pita atas dan form naik menumpanginya, jadi
+   form tidak pernah menutupi mesin dan mesin tidak pernah menutupi form. */
 .adm-login {
   min-height: 100dvh;
   display: grid;
-  place-items: center;
-  padding: 24px;
-  background: var(--a-sidebar);
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  background: var(--a-bg);
 }
-.adm-login-card {
-  width: min(400px, 100%);
-  padding: 28px;
-  border-radius: 16px;
-  background: var(--a-surface);
-  box-shadow: 0 30px 90px -40px rgba(0, 0, 0, 0.7);
+.adm-login-art {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 50% at 46% 8%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 70%),
+    linear-gradient(180deg, #F1ECE4 0%, #F1ECE4 62%, #E4DACB 82%, #DACFBD 100%);
+}
+.adm-login-machine {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: min(82%, 78dvh);
+  height: auto;
+  transform: translateX(-48%);
 }
 .adm-login-brand {
+  position: absolute;
+  top: 28px;
+  left: clamp(20px, 4vw, 64px);
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 20px;
+  min-height: 44px;
   color: var(--a-text);
+  text-decoration: none;
 }
-.adm-login-card h1 {
-  margin: 0 0 4px;
-  font-size: 1.2rem;
+.adm-login-brand .brand-mark { width: 34px; height: 34px; }
+.adm-login-brand strong {
+  display: block;
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  font-size: 1rem;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  font-stretch: 118%;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1;
 }
-.adm-login-card > p {
-  margin: 0 0 20px;
-  font-size: 0.82rem;
+.adm-login-brand strong + span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--a-text-2);
 }
-.adm-login-card .adm-btn { width: 100%; min-height: 48px; }
+.adm-login-caption {
+  position: absolute;
+  left: clamp(20px, 4vw, 64px);
+  bottom: 28px;
+  margin: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--a-text-2);
+}
+.adm-login-side {
+  display: grid;
+  align-content: center;
+  padding: 48px clamp(24px, 6vw, 96px);
+  background: var(--a-bg);
+}
+.adm-login-card {
+  width: 100%;
+  max-width: 400px;
+}
+.adm-login-card h1 {
+  margin: 0;
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.adm-login-lede {
+  margin: 12px 0 24px;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--a-text-2);
+}
+.adm-login-card .adm-btn { width: 100%; min-height: 52px; margin-top: 8px; }
+.adm-login-note {
+  margin: 18px 0 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--a-text-2);
+}
+.adm-login-back {
+  margin: 20px 0 0;
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+.adm-login-back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--a-text);
+  text-underline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .adm-login {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .adm-login-art {
+    height: 38dvh;
+    min-height: 260px;
+  }
+  .adm-login-machine {
+    width: min(108%, 64dvh);
+    bottom: -38%;
+  }
+  .adm-login-caption { display: none; }
+  .adm-login-side {
+    position: relative;
+    margin-top: -28px;
+    border-radius: var(--a-radius) var(--a-radius) 0 0;
+    padding: 32px 22px 40px;
+    align-content: start;
+    box-shadow: 0 -12px 30px -20px rgb(50 5 5 / 0.35);
+  }
+}
 
 /* ── gerak dikurangi ─────────────────────────────────────────────────────── */
 /* Wajib menurut CLAUDE.md, dan panel tidak dikecualikan. Yang dimatikan adalah

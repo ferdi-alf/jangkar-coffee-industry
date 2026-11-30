@@ -4,7 +4,10 @@ import { DEFAULT_LOCALE, isLocale } from "@/i18n/config";
 import { isAdminRoute, isPublicAdminRoute } from "@/shared/constants/routes";
 
 /**
- * Middleware locale DAN penjaga rute admin.
+ * Proxy locale DAN penjaga rute admin.
+ *
+ * Dulu `middleware.ts`. Next 16 mengganti nama konvensi itu jadi `proxy` dan
+ * menjalankannya di runtime Node; perilakunya tidak berubah (tahap 6, 2026-11-30).
  *
  *   1. segmen pertama ada di ADMIN_ROUTES  -> lewati locale, periksa sesi
  *   2. sudah berprefiks /id atau /en       -> teruskan
@@ -15,8 +18,8 @@ import { isAdminRoute, isPublicAdminRoute } from "@/shared/constants/routes";
  * berprefiks locale, padahal aturan produk melarangnya.
  *
  * PENJAGA DI SINI HANYA MELIHAT ADA ATAU TIDAKNYA COOKIE, dan itu memang
- * batasnya. Middleware Next berjalan di edge dan tidak boleh memanggil basis
- * data pada setiap navigasi; memverifikasi JWT di sini berarti satu permintaan
+ * batasnya. Proxy berjalan di depan setiap navigasi dan tidak boleh memanggil
+ * basis data setiap kali; memverifikasi JWT di sini berarti satu permintaan
  * jaringan tambahan untuk setiap klik. Jadi lapis ini murah dan kasar: ia
  * memulangkan pengunjung yang jelas belum masuk sebelum satu byte halaman pun
  * dirender.
@@ -115,9 +118,14 @@ function pickLocale(header: string | null): string {
   return DEFAULT_LOCALE;
 }
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const segment = pathname.split("/")[1] ?? "";
+
+  /* Slice arah desain tahap 5 (`app/(arah)`). Ferdi memilih A dan meminta B
+     tetap ada sebagai bahan evaluasi (gate log 2026-11-27), jadi keduanya tetap
+     dilayani tanpa locale dan tanpa pencatat kunjungan. */
+  if (segment === "arah") return NextResponse.next();
 
   if (isAdminRoute(segment)) {
     const hasSession = Boolean(request.cookies.get(SESSION_COOKIE)?.value);

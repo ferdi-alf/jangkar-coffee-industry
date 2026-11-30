@@ -3,6 +3,7 @@ import type { Request, Response } from "express";
 import { sendData, sendError } from "../../shared/contracts/envelope.js";
 import { ACCESS_COOKIE, REFRESH_COOKIE, sessionCookie } from "../../shared/constants/cookies.js";
 import { getSupabase } from "../../shared/db/supabase.js";
+import { permissionsFor } from "../../shared/constants/permissions.js";
 
 import type { LoginInput } from "./auth.schema.js";
 import type { LoginResult } from "./auth.contract.js";
@@ -93,6 +94,8 @@ export async function postLogout(req: Request, res: Response): Promise<void> {
 }
 
 export function getMe(req: Request, res: Response): void {
-  /* requireAuth sudah menjamin req.user ada saat sampai ke sini. */
-  sendData(res, 200, { user: req.user });
+  /* requireAuth sudah menjamin req.user ada saat sampai ke sini. Daftar permission ikut
+     supaya panel merender menu dan tombol dari matriks yang sama dengan pagar server. */
+  const user = req.user!;
+  sendData(res, 200, { user, permissions: permissionsFor(user.role) });
 }

@@ -15,6 +15,19 @@ export interface SessionUser {
 }
 
 /**
+ * Kunci permission dari matriks di `apps/api/src/shared/constants/permissions.ts`. Panel hanya
+ * memakainya untuk merender menu dan tombol; pagarnya tetap di server.
+ */
+export type Permission = string;
+
+interface MeResponse {
+  user: SessionUser;
+  permissions: Permission[];
+}
+
+const NO_PERMISSIONS: readonly Permission[] = [];
+
+/**
  * Sesi yang sedang berjalan.
  *
  * Sumbernya SERVER, lewat GET /auth/me, bukan cookie yang dibaca sendiri.
@@ -27,7 +40,7 @@ export interface SessionUser {
 export function useSession() {
   const query = useQuery({
     queryKey: qk.session,
-    queryFn: () => api.get<{ user: SessionUser }>("/auth/me").then((d) => d.user),
+    queryFn: () => api.get<MeResponse>("/auth/me"),
     retry: false,
     staleTime: 5 * 60 * 1000,
   });
@@ -35,5 +48,14 @@ export function useSession() {
   const unauthenticated =
     query.error instanceof ApiError && (query.error.status === 401 || query.error.status === 403);
 
-  return { user: query.data, isLoading: query.isLoading, unauthenticated, error: query.error };
+  const permissions = query.data?.permissions ?? NO_PERMISSIONS;
+
+  return {
+    user: query.data?.user,
+    permissions,
+    can: (key: Permission) => permissions.includes(key),
+    isLoading: query.isLoading,
+    unauthenticated,
+    error: query.error,
+  };
 }

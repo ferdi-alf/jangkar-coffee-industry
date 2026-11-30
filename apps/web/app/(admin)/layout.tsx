@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Geist, Geist_Mono } from "next/font/google";
 
 import "../globals.css";
 import "../admin.css";
@@ -26,6 +26,9 @@ import { Providers } from "@/modules/admin/components/Providers";
  */
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+/* Display arah A "Lantai sangrai": Archivo dengan sumbu lebar, hanya untuk judul halaman dan nama
+   merek di sidebar. Body tetap Geist (docs/design/tokens.json). */
+const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Panel Admin · Jangkar Coffee Industry",
@@ -34,7 +37,7 @@ export const metadata: Metadata = {
 
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${geist.variable} ${mono.variable}`}>
+    <html lang="id" data-style="minimalism" className={`${geist.variable} ${mono.variable} ${display.variable}`}>
       <body data-admin>
         <Providers>{children}</Providers>
       </body>

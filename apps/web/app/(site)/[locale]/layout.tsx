@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 
 import "../../globals.css";
@@ -44,6 +44,13 @@ import { getSiteSettings } from "@/modules/home/lib/site-settings";
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans", display: "optional" });
 
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+
+/**
+ * Display arah A "Lantai sangrai": Archivo dengan sumbu lebar, untuk judul dan nama merek saja.
+ * `optional` dengan alasan yang sama dengan Geist di atas: judul yang berganti lebar setelah paint
+ * pertama menggeser seluruh isi di bawahnya, dan judul pembuka adalah kandidat LCP.
+ */
+const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display", display: "optional" });
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -164,7 +171,7 @@ export default async function LocaleLayout({
   const dict = await getSiteDictionary(locale);
 
   return (
-    <html lang={locale} className={cn(mono.variable, "font-sans", geist.variable)}>
+    <html lang={locale} data-style="minimalism" className={cn(mono.variable, "font-sans", geist.variable, display.variable)}>
       <body>
         <SiteHeader dict={dict} locale={locale as Locale} />
         {children}

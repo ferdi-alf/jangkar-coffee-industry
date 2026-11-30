@@ -112,7 +112,7 @@ export default function DashboardPage() {
           icon={Coffee}
         />
         <StatCard
-          label="Produk ecommerce"
+          label="Produk roastery"
           value={isLoading ? "..." : data?.counts.ecommerceProducts ?? 0}
           note={`${data?.counts.soldOutProducts ?? 0} ditandai habis`}
           icon={Boxes}

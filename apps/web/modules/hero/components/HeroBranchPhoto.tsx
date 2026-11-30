@@ -40,7 +40,8 @@ export function HeroBranchPhoto() {
             alt=""
             width={BRANCH_PHOTO.width}
             height={BRANCH_PHOTO.height}
-            priority
+            loading="eager"
+            fetchPriority="high"
             /* Lebar foto ditentukan TINGGINYA lewat aspect-ratio, bukan lebar
                viewport, jadi sizes harus dinyatakan dalam vh. Menyatakannya dalam
                vw membuat Next menyajikan varian yang lebih besar dari yang

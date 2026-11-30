@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useState, useSyncExternalStore, type ReactNode } from "react";
 import { toast } from "sonner";
 
-import { ADMIN_NAV, ADMIN_PAGE_TITLE } from "@/modules/admin/constants/nav";
+import { ADMIN_PAGE_TITLE, navFor } from "@/modules/admin/constants/nav";
 import { useSession } from "@/modules/admin/hooks/useSession";
 import { api } from "@/shared/lib/api-client";
 
@@ -74,7 +74,7 @@ const navClosedStore = {
  *
  * DUA LAPIS PENJAGA, dan keduanya perlu.
  *
- *   1. `middleware.ts` menolak lebih awal, sebelum halaman dirender, hanya
+ *   1. `proxy.ts` menolak lebih awal, sebelum halaman dirender, hanya
  *      dengan melihat ADA atau TIDAKNYA cookie sesi. Murah, tapi ia tidak
  *      memverifikasi apa pun: cookie basi tetap lolos.
  *   2. Komponen ini menanyakan GET /auth/me ke server. Inilah yang benar-benar
@@ -88,7 +88,7 @@ const navClosedStore = {
 export function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, isLoading, unauthenticated } = useSession();
+  const { user, permissions, isLoading, unauthenticated } = useSession();
   const [open, setOpen] = useState(false);
   const navId = useId();
 
@@ -153,10 +153,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   if (!user) return null;
 
-  const groups = ADMIN_NAV.map((group) => ({
-    ...group,
-    items: group.items.filter((item) => !item.roles || item.roles.includes(user.role)),
-  })).filter((group) => group.items.length > 0);
+  const groups = navFor(permissions);
 
   return (
     <div className="adm-shell">
