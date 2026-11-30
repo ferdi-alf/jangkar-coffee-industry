@@ -11,9 +11,12 @@ import { RevealA } from "./RevealA";
  * punya pratinjau halaman lain dan seksi khusus beranda). Semua isi dari data nyata proyek: produk dan
  * harga dari katalog kemasan, menu dari menu cetak outlet, alamat dan jam dari HQ (menu-data.ts).
  *
- * Grinder tampil di seksi menu sebagai still 2.5D, karena tempatnya memang di bar outlet. Tiap seksi punya
+ * Grinder tampil di seksi menu sebagai still 2.5D dari depan kanan, supaya lencana MANGKOCAK dan emblem jangkarnya
+ * terlihat (butir 7 perbaikan tahap 6), tanpa alas kotak di bawahnya (butir 6). Tiap seksi punya
  * bentuk visual sendiri (taste S-32): bento produk dengan satu produk unggulan, panggung grinder dengan
- * daftar minuman, rantai bertitik untuk pratinjau Tentang, dan pita kontak.
+ * daftar minuman, rantai bertitik untuk pratinjau Tentang, dan pita kontak, dan satu koreografi masuk sendiri
+ * (butir 8): kartu produk terbuka dari bawah, grinder naik dan garis harga tergambar, garis rantai tergambar
+ * lalu titiknya menyala bergiliran, dan fakta kontak tersusun di bawah garisnya.
  */
 const SIGNATURE = OUTLET_MENU.find((c) => c.id === "signature")?.items ?? [];
 const MENU_COUNT = OUTLET_MENU.reduce((n, c) => n + c.items.length, 0);
@@ -32,16 +35,16 @@ export function SectionsA() {
       <RevealA />
 
       {/* Produk: satu produk unggulan besar, dua lainnya bertumpuk, daftar asal di sampingnya. */}
-      <section className="aa-sec aa-products" data-ground="ground-step" data-check="section" data-form="bento" data-motion-mode="regular" aria-labelledby="aa-products-h">
-        <header className="aa-sec-head aa-reveal">
+      <section className="aa-sec aa-products" data-ground="ground-step" data-check="section" data-form="bento" data-motion-mode="regular" data-enter="bento" aria-labelledby="aa-products-h">
+        <header className="aa-sec-head">
           <p className="aa-place aa-mono">Untuk dibawa pulang</p>
           <h2 id="aa-products-h" className="aa-display">
-            <span>Kopi sangrai kami,</span>
-            <span>dalam kemasan.</span>
+            <span className="aa-mline"><span>Kopi sangrai kami,</span></span>
+            <span className="aa-mline"><span>dalam kemasan.</span></span>
           </h2>
         </header>
         <div className="aa-bento">
-          <article className="aa-product aa-product-main aa-reveal">
+          <article className="aa-product aa-product-main">
             <div className="aa-product-img">
               <Image src={GOLD.image} alt={`Kemasan ${GOLD.name}`} fill sizes="(max-width: 1023px) 92vw, 44vw" />
             </div>
@@ -51,7 +54,7 @@ export function SectionsA() {
             </div>
           </article>
           {[MEDIUM, SMALL].map((p) => (
-            <article key={p.sku} className="aa-product aa-reveal">
+            <article key={p.sku} className="aa-product">
               <div className="aa-product-img">
                 <Image src={p.image} alt={`Kemasan ${p.name}`} fill sizes="(max-width: 1023px) 44vw, 20vw" />
               </div>
@@ -61,7 +64,7 @@ export function SectionsA() {
               </div>
             </article>
           ))}
-          <aside className="aa-origin-list aa-reveal" aria-label="Sepuluh kopi dari sembilan daerah">
+          <aside className="aa-origin-list" aria-label="Sepuluh kopi dari sembilan daerah">
             <p className="aa-mono">Sepuluh kopi, sembilan daerah</p>
             <dl>
               <dt>Robusta</dt>
@@ -77,23 +80,23 @@ export function SectionsA() {
       </section>
 
       {/* Menu outlet: grinder sebagai still 2.5D di atas alas pamer, minuman unggulan di sampingnya. */}
-      <section className="aa-sec aa-menu" data-ground="light-pool" data-check="section" data-form="stage" data-motion-mode="regular" aria-labelledby="aa-menu-h">
-        <div className="aa-menu-stage aa-reveal" data-asset="apps/web/public/arah/grinder.webp">
-          <div className="aa-menu-plinth" aria-hidden="true" />
+      <section className="aa-sec aa-menu" data-ground="light-pool" data-check="section" data-form="stage" data-motion-mode="regular" data-enter="stage" aria-labelledby="aa-menu-h">
+        <div className="aa-menu-stage" data-asset="apps/web/public/arah/grinder-kanan.webp">
+          <div className="aa-menu-floor" aria-hidden="true" />
           <Image
-            src="/arah/grinder.webp"
-            alt="Grinder Jangkar di bar outlet: badan hitam, corong kaca gelap, emblem jangkar perak di kolomnya"
+            src="/arah/grinder-kanan.webp"
+            alt="Grinder di bar outlet Jangkar: badan hitam doff, corong kaca gelap, lencana segitiga MANGKOCAK di rumah motor, dan emblem jangkar krom bertali di kolomnya"
             width={1200}
             height={1200}
             sizes="(max-width: 1023px) 80vw, 36vw"
           />
           <span className="aa-menu-tag aa-mono">Grinder di bar outlet Sako</span>
         </div>
-        <div className="aa-menu-copy aa-reveal">
+        <div className="aa-menu-copy">
           <p className="aa-place aa-mono">Menu outlet</p>
           <h2 id="aa-menu-h" className="aa-display">
-            <span>Digiling sesaat</span>
-            <span>sebelum diseduh.</span>
+            <span className="aa-mline"><span>Digiling sesaat</span></span>
+            <span className="aa-mline"><span>sebelum diseduh.</span></span>
           </h2>
           <p className="aa-sec-lede">
             Biji yang sama dari roastery kami, digiling di bar outlet HQ Sako. {MENU_COUNT} minuman di menu, harga sama di armada
@@ -115,24 +118,24 @@ export function SectionsA() {
       </section>
 
       {/* Tentang: rantai Jangkar dari kebun sampai armada, satu garis yang menghubungkan empat titik. */}
-      <section className="aa-sec aa-chain" data-ground="plaster" data-check="section" data-form="timeline" data-motion-mode="regular" aria-labelledby="aa-chain-h">
-        <header className="aa-sec-head aa-reveal">
+      <section className="aa-sec aa-chain" data-ground="plaster" data-check="section" data-form="timeline" data-motion-mode="regular" data-enter="chain" aria-labelledby="aa-chain-h">
+        <header className="aa-sec-head">
           <p className="aa-place aa-mono">Jangkar Coffee Industry</p>
           <h2 id="aa-chain-h" className="aa-display">
-            <span>Roastery dulu,</span>
-            <span>lalu sampai ke gelas.</span>
+            <span className="aa-mline"><span>Roastery dulu,</span></span>
+            <span className="aa-mline"><span>lalu sampai ke gelas.</span></span>
           </h2>
         </header>
         <ol className="aa-chain-line">
           {CHAIN.map((c) => (
-            <li key={c.title} className="aa-reveal">
+            <li key={c.title}>
               <i aria-hidden="true" />
               <h3>{c.title}</h3>
               <p>{c.body}</p>
             </li>
           ))}
         </ol>
-        <div className="aa-chain-foot aa-reveal">
+        <div className="aa-chain-foot">
           <Image src="/brand/keliling-logo.webp" alt="Logo Jangkar Keliling" width={96} height={96} />
           <Link className="aa-link" href="/id/tentang">
             Kenali Jangkar
@@ -141,15 +144,15 @@ export function SectionsA() {
       </section>
 
       {/* Kontak: pita alamat, jam, dan kanal, dengan satu aksi. */}
-      <section className="aa-sec aa-contact" data-ground="floor" data-check="section" data-form="band" data-motion-mode="regular" aria-labelledby="aa-contact-h">
-        <div className="aa-contact-head aa-reveal">
+      <section className="aa-sec aa-contact" data-ground="floor" data-check="section" data-form="band" data-motion-mode="regular" data-enter="band" aria-labelledby="aa-contact-h">
+        <div className="aa-contact-head">
           <p className="aa-place aa-mono">HQ {HQ.name}</p>
           <h2 id="aa-contact-h" className="aa-display">
-            <span>Mampir ke roastery</span>
-            <span>dan outlet kami.</span>
+            <span className="aa-mline"><span>Mampir ke roastery</span></span>
+            <span className="aa-mline"><span>dan outlet kami.</span></span>
           </h2>
         </div>
-        <dl className="aa-contact-facts aa-reveal">
+        <dl className="aa-contact-facts">
           <div>
             <dt>Alamat</dt>
             <dd>{HQ.address}</dd>
@@ -171,7 +174,7 @@ export function SectionsA() {
             </dd>
           </div>
         </dl>
-        <div className="aa-contact-actions aa-reveal">
+        <div className="aa-contact-actions">
           <Link className="aa-btn" href="/id/kontak">
             Hubungi kami
           </Link>

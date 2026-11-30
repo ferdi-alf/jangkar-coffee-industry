@@ -1,0 +1,102 @@
+{
+  "tool": "Blender 5.2.3 LTS (headless)",
+  "template": "roaster (proyek)",
+  "script": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\tools\\blender\\roaster.py",
+  "params": {
+    "BAKE": "1024",
+    "THEME": "light",
+    "SAVE_BLEND": "tools/blender/out/roaster-final.blend",
+    "AZIMUTH": "-40",
+    "HDRI": "C:/Users/User/Desktop/jangkar-coffee-industry/tools/blender/hdri/studio_small_09_2k.hdr",
+    "ELEVATION": "6",
+    "WIDTH": "3600",
+    "HEIGHT": "2400",
+    "SAMPLES": "1024"
+  },
+  "outputs": [
+    {
+      "kind": "still",
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\assets\\roaster-final.png",
+      "kb": 4623
+    }
+  ],
+  "made": "2026-11-30T21:14:08.585Z",
+  "seconds": 303,
+  "baked": {
+    "cat-hitam": {
+      "detail": "wrinkle",
+      "maps": {
+        "normal": 1024
+      }
+    },
+    "stainless": {
+      "detail": "streaks",
+      "maps": {
+        "roughness": 1024,
+        "normal": 1024
+      }
+    },
+    "logam-panas": {
+      "detail": "heat",
+      "maps": {
+        "base_color": 512
+      }
+    }
+  },
+  "weighted_normals": 219,
+  "sumber": "jangkar-roaster-grinder/roaster, 8 foto dan blueprint Ferdi",
+  "parts": 219,
+  "lighting": "hdri",
+  "materials": {
+    "stainless": "metal",
+    "karet": "plastic",
+    "tombol-oranye": "plastic",
+    "cat-hitam": "paint",
+    "hitam-satin": "plastic",
+    "stainless-terang": "metal",
+    "logam-panas": "metal",
+    "stainless-cermin": "metal",
+    "muka-pengukur": "ceramic",
+    "tombol-merah": "plastic",
+    "kuningan": "metal",
+    "motor-biru": "metal",
+    "kaca-intip": "glass",
+    "kayu": "plastic",
+    "corong-hitam": "plastic",
+    "plastik-abu": "plastic",
+    "layar-pucat": "coated",
+    "led-merah": "coated",
+    "led-hijau": "coated",
+    "tinta-label": "plastic",
+    "muka-panel": "plastic",
+    "lantai-berlubang": "metal"
+  },
+  "view": "Khronos PBR Neutral",
+  "engine": "CYCLES",
+  "device": "OPTIX",
+  "samples": 1024,
+  "still": {
+    "engine": "CYCLES",
+    "device": "OPTIX",
+    "samples": 1024,
+    "size": 2048,
+    "width": 3600,
+    "height": 2400
+  },
+  "blender": "5.2.3 LTS",
+  "blend": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\tools\\blender\\out\\roaster-final.blend",
+  "inspection": {
+    "preview": null,
+    "verdict": null,
+    "by": null,
+    "notes": null,
+    "checklist": [
+      "Silhouette: the details that make the object read as itself (rim, neck, seams, buttons), not a primitive",
+      "Material: metal reflects its surroundings, glass refracts, paint and plastic have a coat or a soft sheen",
+      "Light: long soft highlights along the form, no blown or flat areas",
+      "Grounding: a contact shadow under the object",
+      "Surface: a label, a screen, or a texture where the real object has one, sharp at the size it is shown",
+      "Color: the palette, hues that sit together, with tints and shades"
+    ]
+  }
+}

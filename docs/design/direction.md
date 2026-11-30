@@ -127,13 +127,15 @@ Kata-kata Ferdi, verbatim, untuk learning loop:
 - 3D tidak boleh sia-sia: "pastikan 3d yang kita buat tidak sia sia yang tampil hanya seolah gambar antara mesin roadter dan grindernya, dari kedua arah gunakan creative design intellegence anda meletakkannya".
 - Realisme model: "harap pastikan hasil 3d mesin itu realistis dari bentuk dan texture, manfaatkan nvidia rtx 4050 saya"; "periksa gambar foto saya dengan seksama untuk bentuknya, blueprint hanya menggambarkan secara garis besarnya saja"; koreksi siklon, motor biru, pipa perak, panel menempel dan miring, tutup panel jajar genjang meruncing.
 
-Yang ditolak: beranda yang seluruhnya sinematik (berlaku juga untuk B), teks atau tombol yang melintas di atas objek 3D yang sedang beranimasi di ponsel, dan 3D yang hanya tampil seperti gambar diam.
+- Ruang dan gerak (2026-12-01): "ruang tersebut bermain di cahaya dan bayangan kedalaman, tidak ada dinding dan lain lain dan warnanya menyesuaikan dengan warna utama web ini"; "pov kamera pertama bawah serong sisi kanan roaster, jangan membuat cinematic yang memisahkan komponent mesin roaster, cukup memainkan dikamera dan gerak saja"; "kunci kecepatannya agar seberapa cepat orang scroll, jalannya animasi tetap sama".
+
+Yang ditolak: beranda yang seluruhnya sinematik (berlaku juga untuk B), teks atau tombol yang melintas di atas objek 3D yang sedang beranimasi di ponsel, 3D yang hanya tampil seperti gambar diam, ruang 3D yang meniru ruangan sungguhan (lantai beton, dinding, jendela), mesin yang diurai per bagian, dan animasi gulir yang mengikuti kecepatan jari atau roda.
 
 ### Pola per halaman utama
 
 | Halaman | Komposisi | Pola layout | Catatan |
 | --- | --- | --- | --- |
-| Beranda | Pembuka split (teks kiri, mesin 3D kanan di panggung plester bertingkat), lalu anatomi sinematik singkat, lalu seksi biasa | `sections`; sinematik hanya di anatomi | Urutan: pembuka, anatomi (uraian, corong, drum, bak pendingin, siklon), produk, menu dengan grinder, rantai Jangkar, kontak |
+| Beranda | Pembuka split (teks kiri, mesin 3D kanan di ruang kosong bercahaya), lalu anatomi sinematik singkat dengan kamera saja, lalu seksi biasa | `sections`; sinematik hanya di anatomi | Urutan: pembuka, anatomi (uraian, corong, drum, bak pendingin, siklon), produk, menu dengan grinder, rantai Jangkar, kontak |
 | Produk | Bento produk dengan satu produk unggulan, daftar asal kopi | Grid bervariasi | Diturunkan dari seksi produk beranda |
 | Menu | Panggung grinder 2.5D dan daftar minuman berharga | Split | Tab Outlet dan Keliling (Q-027) |
 | Tentang | Rantai Jangkar bergaris penghubung | Linimasa | Tahun timeline masih karangan (CLAUDE.md) |

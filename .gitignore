@@ -56,3 +56,6 @@ tools/blender/hdri/
 
 # Cache Python dari skrip Blender
 __pycache__/
+
+# Berkas kerja Blender (.blend dengan tekstur dikemas), terlalu besar untuk git
+tools/blender/out/

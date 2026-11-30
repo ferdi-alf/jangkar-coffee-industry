@@ -91,9 +91,10 @@ function LoginForm() {
 
   return (
     <main className="adm-login">
-      {/* Dinding roastery dan mesin sangrai, arah A "Lantai sangrai" (slice /arah/a/login). Di
-          ponsel ia menjadi pita atas dan form naik menumpanginya, jadi keduanya tidak saling
-          menutupi. */}
+      {/* Rantai Jangkar di dinding roastery (perbaikan gate tahap 6, butir 10): ranting kopi dari kebun, mesin
+          sangrai roastery Sako, dan grinder bar outlet berdiri di lantai yang sama, lalu satu garis rantai sampai
+          Jangkar Keliling. Mesin tetap ada, tetapi hanya salah satu unsur. Di ponsel adegannya menjadi pita atas dan
+          form naik menumpanginya, jadi keduanya tidak saling menutupi. */}
       <div className="adm-login-art">
         <Link className="adm-login-brand" href="/id" aria-label="Jangkar Coffee Industry, kembali ke situs">
           <span className="brand-mark" aria-hidden="true" />
@@ -102,17 +103,29 @@ function LoginForm() {
             <span>Coffee Industry</span>
           </span>
         </Link>
-        <Image
-          className="adm-login-machine"
-          src="/arah/roaster-34.webp"
-          alt=""
-          width={1600}
-          height={1600}
-          sizes="(max-width: 900px) 100vw, 55vw"
-          loading="eager"
-          fetchPriority="high"
-        />
-        <p className="adm-login-caption">Mesin sangrai di roastery Sako</p>
+        <div className="adm-login-scene" aria-hidden="true">
+          <Image className="adm-login-branch" src="/hero/ranting-kopi.webp" alt="" width={1024} height={1536} sizes="(max-width: 900px) 34vw, 20vw" loading="eager" />
+          <Image
+            className="adm-login-roaster"
+            src="/arah/roaster-34.webp"
+            alt=""
+            width={1600}
+            height={1600}
+            sizes="(max-width: 900px) 64vw, 34vw"
+            loading="eager"
+            fetchPriority="high"
+          />
+          <Image className="adm-login-grinder" src="/arah/grinder-kanan.webp" alt="" width={1200} height={1200} sizes="(max-width: 900px) 30vw, 16vw" loading="eager" />
+        </div>
+        <ol className="adm-login-chain" aria-label="Rantai Jangkar dari kebun sampai gelas">
+          <li>Kebun</li>
+          <li>Roastery Sako</li>
+          <li>Bar outlet</li>
+          <li>
+            <Image src="/brand/keliling-mark.webp" alt="" width={28} height={28} />
+            Jangkar Keliling
+          </li>
+        </ol>
       </div>
 
       <div className="adm-login-side">

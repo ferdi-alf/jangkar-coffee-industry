@@ -13,6 +13,10 @@ Sumbu: depan mesin menghadap -Y (kamera AZIMUTH 0), X ke kanan, Z ke atas, lanta
 Parameter tambahan (environment):
   BAKE     ukuran peta tekstur cat kerut, 0 untuk mematikan (bawaan 1024)
   POINTS   berkas JSON tempat posisi layar bagian mesin ditulis untuk still terakhir, untuk label anotasi
+  SAVE_BLEND  jalur berkas .blend yang disimpan sesudah semua keluaran (tekstur dikemas di dalamnya)
+
+Sisi mesin mengikuti penamaan foto Ferdi: foto right-*.jpeg memperlihatkan sisi -X (pengukur gas, kisi udara,
+panel kendali), foto left.jpeg sisi +X.
 """
 import json
 import math
@@ -44,6 +48,12 @@ def materials():
     m["black-satin"] = wb.material("hitam-satin", "satin", color="#202022")
     m["steel"] = wb.material("stainless", "brushed-metal", bake=BAKE or None)
     m["steel-bright"] = wb.material("stainless-terang", "polished-steel")
+    # Dinding rumah drum di foto kanan dan kiri adalah stainless poles cermin yang memantulkan ruangan.
+    m["steel-mirror"] = wb.material("stainless-cermin", "polished-steel")
+    bsdf = m["steel-mirror"].node_tree.nodes.get("Principled BSDF")
+    bsdf.inputs["Roughness"].default_value = 0.07
+    # Logam tahan panas dengan warna temper di pipa bakar bawah.
+    m["heat"] = wb.material("logam-panas", "polished-steel", bake=BAKE or None, heat=True)
     m["gold"] = wb.material("kuningan", "painted-metal", color=GOLD)
     m["blue"] = wb.material("motor-biru", "painted-metal", color=BLUE)
     m["alu"] = wb.material("aluminium", "aluminium")
@@ -193,16 +203,22 @@ def cabinet(m):
     # Sisi kiri (foto sisi kiri): dua pintu servis dan pipa bundar di bawah.
     parts += side_door(m, "pintu-kiri-belakang", 30, 290, 125, 440)
     parts += side_door(m, "pintu-kiri-depan", -300, -110, 125, 330)
-    parts.append(cylinder("pipa-bawah", 52, 70, m["black-satin"], (-322, -40, 165), rot=(0, -90, 0), segments=40))
-    parts.append(ring("pipa-bawah-bibir", 56, 46, 6, m["steel-bright"], (-388, -40, 165), rot=(0, -90, 0), segments=40))
+    parts.append(cylinder("pipa-bawah", 52, 70, m["heat"], (-322, -40, 165), rot=(0, -90, 0), segments=40))
+    parts.append(ring("pipa-bawah-bibir", 56, 46, 6, m["heat"], (-388, -40, 165), rot=(0, -90, 0), segments=40))
     return parts
 
 
 def housing(m):
     parts = []
     # Rumah drum: prisma lengkung stainless sepanjang Y, seperti foto sisi kiri dan kanan.
-    body = slab_from_outline("rumah-drum", arch(600, 420), 560, m["steel"], -280, 630, bevel=4)
+    body = slab_from_outline("rumah-drum", arch(600, 420), 560, m["steel-mirror"], -280, 630, bevel=4)
     parts.append(body)
+    # Kisi udara di sisi kanan (-X) rumah drum, foto right-center: tiga kolom, tiga baris celah membulat,
+    # di sepertiga bawah dinding, condong ke belakang.
+    for y in (220, 145, 70):
+        for z in (688, 706, 724):
+            slot = box("kisi-udara", 62, 3, 8, m["black-satin"], (0, 0, 0), radius=4, edge=0.6)
+            parts.append(place(slot, (-300.4, y, z), rot=(0, 0, 90)))
     # Pelat depan hitam yang membawa emblem, sedikit lebih besar dari rumah drum.
     parts.append(slab_from_outline("pelat-depan", arch(680, 400), 26, m["black"], -306, 620, bevel=3))
     parts.append(slab_from_outline("pelat-belakang", arch(640, 410), 22, m["black"], 280, 625, bevel=3))
@@ -519,8 +535,8 @@ def cyclone(m):
 
 
 def gauges(m):
-    """Dua pengukur tekanan gas, manifold kuningan, dan katup solenoid di sisi kiri bagian belakang
-    (foto sisi kiri). Selang gas hitam turun dari ujung manifold ke lantai."""
+    """Dua pengukur tekanan gas, manifold kuningan, dan katup solenoid di sisi -X bagian belakang
+    (foto right-center). Selang gas hitam turun dari ujung manifold ke lantai."""
     parts = []
     for i, (gy, gz) in enumerate(((250, 590), (120, 600))):
         parts.append(cylinder(f"pengukur-belakang-{i}", 40, 6, m["black-satin"], (-322, gy, gz), rot=(0, -90, 0), segments=40))
@@ -621,6 +637,7 @@ def main():
     for part in parts:
         if part.parent and part.parent.name == "grup-rumah" and part.name.split(".")[0] in ("pelat-depan", "bingkai-pelat", "baut"):
             part.parent = pelat
+    weighted_normals(parts)
     for p in parts:
         if any(slot.material and slot.material.get("wb_tile_mm") for slot in p.material_slots):
             wb.detail_uv(p)
@@ -644,6 +661,29 @@ def main():
     points = wb.param("POINTS")
     if points and bpy.context.scene.camera:
         write_points(points)
+    blend = wb.param("SAVE_BLEND")
+    if blend:
+        os.makedirs(os.path.dirname(os.path.abspath(blend)), exist_ok=True)
+        bpy.ops.file.pack_all()
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(blend), compress=True, copy=True)
+        wb.note(blend=os.path.abspath(blend))
+        wb.write_meta()
+
+
+def weighted_normals(parts):
+    """Normal berbobot luas muka di setiap bagian, tepi tajam dipertahankan: bidang datar yang lebar tetap rata
+    dan bevel kecil menangkap cahaya tanpa noda bayangan di permukaan besarnya. Diterapkan supaya ikut ke GLB."""
+    done = 0
+    for obj in parts:
+        if obj.type != "MESH" or not obj.data.polygons:
+            continue
+        mod = obj.modifiers.new("normal-berbobot", "WEIGHTED_NORMAL")
+        mod.mode = "FACE_AREA"
+        mod.weight = 50
+        mod.keep_sharp = True
+        wb.apply_modifiers(obj)
+        done += 1
+    wb.note(weighted_normals=done)
 
 
 

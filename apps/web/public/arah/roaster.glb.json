@@ -3,17 +3,19 @@
   "template": "roaster (proyek)",
   "script": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\tools\\blender\\roaster.py",
   "params": {
-    "BAKE": "512"
+    "BAKE": "512",
+    "THEME": "light",
+    "HDRI": "C:/Users/User/Desktop/jangkar-coffee-industry/tools/blender/hdri/studio_small_09_2k.hdr"
   },
   "outputs": [
     {
       "kind": "glb",
       "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\apps\\web\\public\\arah\\roaster.glb",
-      "kb": 1723
+      "kb": 1784
     }
   ],
-  "made": "2026-11-26T15:15:58.079Z",
-  "seconds": 5,
+  "made": "2026-11-30T21:05:45.797Z",
+  "seconds": 6,
   "baked": {
     "cat-hitam": {
       "detail": "wrinkle",
@@ -27,11 +29,18 @@
         "roughness": 512,
         "normal": 512
       }
+    },
+    "logam-panas": {
+      "detail": "heat",
+      "maps": {
+        "base_color": 256
+      }
     }
   },
+  "weighted_normals": 219,
   "sumber": "jangkar-roaster-grinder/roaster, 8 foto dan blueprint Ferdi",
-  "parts": 210,
-  "lighting": "softboxes",
+  "parts": 219,
+  "lighting": "hdri",
   "materials": {
     "stainless": "metal",
     "karet": "plastic",
@@ -39,6 +48,8 @@
     "cat-hitam": "paint",
     "hitam-satin": "plastic",
     "stainless-terang": "metal",
+    "logam-panas": "metal",
+    "stainless-cermin": "metal",
     "muka-pengukur": "ceramic",
     "tombol-merah": "plastic",
     "kuningan": "metal",
@@ -60,10 +71,10 @@
     "images": "WEBP"
   },
   "inspection": {
-    "preview": "docs/design/assets/roaster-sheet.png",
-    "verdict": "lolos",
-    "by": "Opus 5.5 (builder), dicocokkan dengan foto asli",
-    "notes": "Siluet mengikuti 8 foto dan foto sisi kiri, termasuk semua koreksi Ferdi 2026-11-26. Bagian dikelompokkan grup-corong, grup-pelat (termasuk pelat depan, bingkai, dan baut), grup-panel, grup-bak, grup-siklon, grup-rumah untuk exploded view.",
+    "preview": null,
+    "verdict": null,
+    "by": null,
+    "notes": null,
     "checklist": [
       "Silhouette: the details that make the object read as itself (rim, neck, seams, buttons), not a primitive",
       "Material: metal reflects its surroundings, glass refracts, paint and plastic have a coat or a soft sheen",

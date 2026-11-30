@@ -3,21 +3,21 @@
   "template": "grinder (proyek)",
   "script": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\tools\\blender\\grinder.py",
   "params": {
-    "AZIMUTH": "-24",
+    "AZIMUTH": "56",
     "HDRI": "C:/Users/User/Desktop/jangkar-coffee-industry/tools/blender/hdri/studio_small_09_2k.hdr",
-    "ELEVATION": "8",
+    "ELEVATION": "7",
     "SIZE": "2000",
-    "SAMPLES": "768"
+    "SAMPLES": "512"
   },
   "outputs": [
     {
       "kind": "still",
       "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\assets\\grinder-raw.png",
-      "kb": 2223
+      "kb": 2308
     }
   ],
-  "made": "2026-11-26T18:46:52.315Z",
-  "seconds": 108,
+  "made": "2026-11-30T21:01:30.660Z",
+  "seconds": 93,
   "baked": {
     "cat-hitam": {
       "detail": "wrinkle",
@@ -33,25 +33,31 @@
       }
     }
   },
+  "tali": {
+    "panjang_mm": 164,
+    "serat": 3
+  },
   "sumber": "jangkar-roaster-grinder/grinder, 3 foto dan papan referensi Ferdi",
-  "parts": 105,
+  "parts": 91,
   "lighting": "hdri",
   "materials": {
     "hitam-satin": "plastic",
     "karet": "plastic",
     "cat-hitam": "paint",
     "jangkar-perak": "metal",
+    "lencana-mangkocak": "metal",
     "stainless-terang": "metal",
+    "skala-cetak": "plastic",
     "kaca-asap": "glass"
   },
   "view": "Khronos PBR Neutral",
   "engine": "CYCLES",
   "device": "OPTIX",
-  "samples": 768,
+  "samples": 512,
   "still": {
     "engine": "CYCLES",
     "device": "OPTIX",
-    "samples": 768,
+    "samples": 512,
     "size": 2000,
     "width": 2000,
     "height": 2000

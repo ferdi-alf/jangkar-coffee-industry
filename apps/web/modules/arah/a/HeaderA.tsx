@@ -27,9 +27,17 @@ export function HeaderA() {
         if (!el) return;
         const y = window.scrollY;
         el.dataset.scrolled = String(y > 24);
-        // Kembali di puncak halaman, saat gulir naik, dan saat fokus keyboard ada di dalamnya.
-        const hide = y > 120 && y > last && !el.contains(document.activeElement);
-        el.dataset.hidden = String(hide);
+        // Kembali di puncak halaman, saat gulir naik, dan saat fokus keyboard ada di dalamnya. Arah baru dihitung
+        // sesudah gulir menempuh 8 px: di ujung babak yang melambat dua frame bisa bernilai sama, dan membaca itu
+        // sebagai "berhenti turun" membuat header keluar-masuk (Ferdi, 2026-12-01).
+        const focused = el.contains(document.activeElement);
+        if (y <= 120 || focused) {
+          el.dataset.hidden = "false";
+          last = y;
+          return;
+        }
+        if (Math.abs(y - last) < 8) return;
+        el.dataset.hidden = String(y > last);
         last = y;
       });
     };

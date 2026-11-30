@@ -3,64 +3,80 @@
   "template": "grinder (proyek)",
   "script": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\tools\\blender\\grinder.py",
   "params": {
+    "AZIMUTH": "38",
     "HDRI": "C:/Users/User/Desktop/jangkar-coffee-industry/tools/blender/hdri/studio_small_09_2k.hdr",
-    "PREVIEW_SIZE": "512",
-    "PREVIEW_SAMPLES": "64"
+    "ELEVATION": "9",
+    "SIZE": "2000",
+    "SAMPLES": "512"
   },
   "outputs": [
     {
       "kind": "glb",
       "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\apps\\web\\public\\arah\\grinder.glb",
-      "kb": 768
+      "kb": 1138
     },
     {
-      "kind": "preview",
-      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\assets\\grinder-sheet.png",
-      "kb": 1142
+      "kind": "still",
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\assets\\grinder-raw.png",
+      "kb": 2286
     }
   ],
-  "made": "2026-11-26T14:38:08.163Z",
-  "seconds": 11,
+  "made": "2026-11-30T08:10:26.924Z",
+  "seconds": 95,
   "baked": {
     "cat-hitam": {
       "detail": "wrinkle",
       "maps": {
-        "normal": 512
+        "normal": 1024
       }
     },
     "aluminium": {
       "detail": "streaks",
       "maps": {
-        "roughness": 512,
-        "normal": 512
+        "roughness": 1024,
+        "normal": 1024
       }
     }
   },
+  "tali": {
+    "panjang_mm": 164,
+    "serat": 3
+  },
   "sumber": "jangkar-roaster-grinder/grinder, 3 foto dan papan referensi Ferdi",
-  "parts": 105,
+  "parts": 91,
   "lighting": "hdri",
   "materials": {
     "hitam-satin": "plastic",
     "karet": "plastic",
     "cat-hitam": "paint",
     "jangkar-perak": "metal",
+    "lencana-mangkocak": "metal",
     "stainless-terang": "metal",
+    "skala-cetak": "plastic",
     "kaca-asap": "glass"
   },
   "view": "Khronos PBR Neutral",
   "engine": "CYCLES",
   "device": "OPTIX",
-  "samples": 64,
+  "samples": 512,
+  "still": {
+    "engine": "CYCLES",
+    "device": "OPTIX",
+    "samples": 512,
+    "size": 2000,
+    "width": 2000,
+    "height": 2000
+  },
   "blender": "5.2.3 LTS",
   "glb": {
     "draco": true,
     "images": "WEBP"
   },
   "inspection": {
-    "preview": "docs/design/assets/grinder-sheet.png",
-    "verdict": "lolos",
-    "by": "Opus 5.5 (builder), dicocokkan dengan foto asli",
-    "notes": "Siluet mengikuti 3 foto grinder: alas pelat hitam, kolom limas terpancung yang puncaknya sedikit ke belakang, emblem jangkar perak di sisi kanan kolom, rumah motor silinder mendatar dengan tutup belakang membulat dan baut stainless, kepala penggiling dengan cincin bergerigi dan kenop stainless, tuas samping, corong keluar bubuk dan tuas penahan, leher dan corong kaca asap berbentuk mangkuk dengan tutup hitam. Logo segitiga pabrikan grinder sengaja tidak ditiru. Material: cat kerut hitam, satin, stainless, kaca asap.",
+    "preview": null,
+    "verdict": null,
+    "by": null,
+    "notes": null,
     "checklist": [
       "Silhouette: the details that make the object read as itself (rim, neck, seams, buttons), not a primitive",
       "Material: metal reflects its surroundings, glass refracts, paint and plastic have a coat or a soft sheen",

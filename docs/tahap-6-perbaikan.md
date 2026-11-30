@@ -23,6 +23,23 @@ Berkas utama: `apps/web/modules/arah/a/JourneyA.tsx`, `arah-a.css`, `apps/web/mo
 | 9 | Semua harus siap dari awal: saat pertama dibuka bayangan tampil lalu hilang sepersekian detik dan tekstur 3D berubah | Muat GLB, tekstur, HDRI, dan Draco lebih dulu (preload), tampilkan kanvas hanya setelah semuanya siap, dan samakan poster dengan render pertama supaya tidak ada lompatan bayangan atau tekstur |
 | 10 | Login jangan cuma mesin roaster, supaya Jangkar tidak terlihat terlalu memamerkan mesinnya | Ganti atau perkaya panel kiri: misalnya rantai Jangkar (biji, sangrai, kemasan, cangkir), kemasan produk, atau komposisi beberapa aset; mesin boleh tetap ada sebagai salah satu unsur, bukan satu-satunya |
 
+## Koreksi Ferdi 2026-12-01 (sesi lanjutan)
+
+Sesi sebelumnya dihentikan Ferdi karena melenceng: ruang 3D dibuat seperti ruangan sungguhan (lantai beton, dua dinding, jendela berjeruji) dan mesin masih diurai. Pesan lengkap di `input.md`. Yang berlaku sekarang, menggantikan arah butir 2 dan 4 di tabel atas:
+
+| Koreksi | Keputusan | Status |
+| --- | --- | --- |
+| Ruang | Ruang kosong tanpa dinding, hanya cahaya dan bayangan, warna situs. Latar dan kolam cahaya di CSS (`--aa-void`, `.aa-glow`), kanvas transparan hanya membawa mesin, kolam cahaya lantai, dan bayangannya | Selesai |
+| Kamera | Pembuka dari bawah, serong, lebih dekat di desktop (sisi kamera diubah di putaran 2, lihat bawah). Mesin tidak diurai; cerita lewat kamera dan gerak (biji ke corong, api di drum, pengaduk di bak) | Selesai |
+| Batas warna di bawah layar ponsel | Panggung dikunci ke tinggi layar kecil, jadi saat bilah alamat menyusut terbuka pita latar lain yang bergetar. Panggung kini `100lvh`, latar perjalanan dan awal seksi berikutnya sewarna `--aa-void` | Selesai |
+| Kecepatan terkunci | Pemutar babak di `JourneyA.tsx`: satu gerakan gulir (roda, usapan, tombol) = satu babak dengan durasi tetap (1,7 s desktop, 1,35 s ponsel), gulir selama babak berputar ditelan, ujung dilepas ke gulir biasa. Lenis dicabut | Selesai |
+| Grinder: sudut pandang dan logo | Still lama sudah memuat kedua logo, tetapi berkas berganti isi dengan nama yang sama sehingga cache gambar Next menyajikan versi lama. Dirender ulang menghadap sisi berlogo (AZIMUTH 56) sebagai `grinder-kanan.webp` | Selesai |
+| Putaran 2 (Ferdi, 2026-12-01): bayangan aneh | Bayangan lampu sorot memanjang jadi garis tipis di belakang teks dan bertepi keras di ponsel. Diganti bayangan kontak lembut (ContactShadows, dihitung sekali), tanpa peta bayangan | Selesai |
+| Putaran 2: POV pembuka "kurang cocok" | Mesin di kanan layar menghadap keluar layar. Kamera pindah ke depan sisi +X (azimuth 40, elevasi -5), muka mesin menghadap judul; ponsel sedikit lebih tinggi supaya kolam cahaya lantai tidak memipih jadi garis | Selesai |
+| Putaran 2: biji hijau ke corong | Dicabut | Selesai |
+| Putaran 2: navbar keluar-masuk saat animasi | Header membaca dua frame bernilai sama di ujung babak sebagai berhenti turun. Arah kini dihitung sesudah 8 px | Selesai |
+| Model roaster profesional | Stainless cermin di rumah drum dan kisi udara 3x3 di sisi kanan (foto right-center), logam tahan panas di pipa bakar, weighted normals di 219 bagian, render final Cycles OptiX dan `.blend` di `tools/blender/out/` (tidak di git) | Selesai |
+
 ## Yang sudah selesai di tahap 6, tidak perlu diulang
 
 Matriks izin dan `/auth/me` berisi permission, sidebar per permission, token arah A di panel dan situs, login berlayout arah A (isi panel kirinya yang diperbaiki di butir 10), `.env.example`, Vitest dan Supertest, kenaikan dependensi (ADR-0008, 0009, 0010 menahan sisanya), `proxy.ts`. Lihat memori `jangkar-revamp-pipeline` dan commit tahap 6.
