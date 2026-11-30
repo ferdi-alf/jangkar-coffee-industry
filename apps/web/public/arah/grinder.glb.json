@@ -1,0 +1,73 @@
+{
+  "tool": "Blender 5.2.3 LTS (headless)",
+  "template": "grinder (proyek)",
+  "script": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\tools\\blender\\grinder.py",
+  "params": {
+    "HDRI": "C:/Users/User/Desktop/jangkar-coffee-industry/tools/blender/hdri/studio_small_09_2k.hdr",
+    "PREVIEW_SIZE": "512",
+    "PREVIEW_SAMPLES": "64"
+  },
+  "outputs": [
+    {
+      "kind": "glb",
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\apps\\web\\public\\arah\\grinder.glb",
+      "kb": 768
+    },
+    {
+      "kind": "preview",
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\docs\\design\\assets\\grinder-sheet.png",
+      "kb": 1142
+    }
+  ],
+  "made": "2026-11-26T14:38:08.163Z",
+  "seconds": 11,
+  "baked": {
+    "cat-hitam": {
+      "detail": "wrinkle",
+      "maps": {
+        "normal": 512
+      }
+    },
+    "aluminium": {
+      "detail": "streaks",
+      "maps": {
+        "roughness": 512,
+        "normal": 512
+      }
+    }
+  },
+  "sumber": "jangkar-roaster-grinder/grinder, 3 foto dan papan referensi Ferdi",
+  "parts": 105,
+  "lighting": "hdri",
+  "materials": {
+    "hitam-satin": "plastic",
+    "karet": "plastic",
+    "cat-hitam": "paint",
+    "jangkar-perak": "metal",
+    "stainless-terang": "metal",
+    "kaca-asap": "glass"
+  },
+  "view": "Khronos PBR Neutral",
+  "engine": "CYCLES",
+  "device": "OPTIX",
+  "samples": 64,
+  "blender": "5.2.3 LTS",
+  "glb": {
+    "draco": true,
+    "images": "WEBP"
+  },
+  "inspection": {
+    "preview": "docs/design/assets/grinder-sheet.png",
+    "verdict": "lolos",
+    "by": "Opus 5.5 (builder), dicocokkan dengan foto asli",
+    "notes": "Siluet mengikuti 3 foto grinder: alas pelat hitam, kolom limas terpancung yang puncaknya sedikit ke belakang, emblem jangkar perak di sisi kanan kolom, rumah motor silinder mendatar dengan tutup belakang membulat dan baut stainless, kepala penggiling dengan cincin bergerigi dan kenop stainless, tuas samping, corong keluar bubuk dan tuas penahan, leher dan corong kaca asap berbentuk mangkuk dengan tutup hitam. Logo segitiga pabrikan grinder sengaja tidak ditiru. Material: cat kerut hitam, satin, stainless, kaca asap.",
+    "checklist": [
+      "Silhouette: the details that make the object read as itself (rim, neck, seams, buttons), not a primitive",
+      "Material: metal reflects its surroundings, glass refracts, paint and plastic have a coat or a soft sheen",
+      "Light: long soft highlights along the form, no blown or flat areas",
+      "Grounding: a contact shadow under the object",
+      "Surface: a label, a screen, or a texture where the real object has one, sharp at the size it is shown",
+      "Color: the palette, hues that sit together, with tints and shades"
+    ]
+  }
+}

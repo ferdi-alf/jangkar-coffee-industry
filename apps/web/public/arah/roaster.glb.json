@@ -1,0 +1,76 @@
+{
+  "tool": "Blender 5.2.3 LTS (headless)",
+  "template": "roaster (proyek)",
+  "script": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\tools\\blender\\roaster.py",
+  "params": {
+    "BAKE": "512"
+  },
+  "outputs": [
+    {
+      "kind": "glb",
+      "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\apps\\web\\public\\arah\\roaster.glb",
+      "kb": 1723
+    }
+  ],
+  "made": "2026-11-26T15:15:58.079Z",
+  "seconds": 5,
+  "baked": {
+    "cat-hitam": {
+      "detail": "wrinkle",
+      "maps": {
+        "normal": 512
+      }
+    },
+    "stainless": {
+      "detail": "streaks",
+      "maps": {
+        "roughness": 512,
+        "normal": 512
+      }
+    }
+  },
+  "sumber": "jangkar-roaster-grinder/roaster, 8 foto dan blueprint Ferdi",
+  "parts": 210,
+  "lighting": "softboxes",
+  "materials": {
+    "stainless": "metal",
+    "karet": "plastic",
+    "tombol-oranye": "plastic",
+    "cat-hitam": "paint",
+    "hitam-satin": "plastic",
+    "stainless-terang": "metal",
+    "muka-pengukur": "ceramic",
+    "tombol-merah": "plastic",
+    "kuningan": "metal",
+    "motor-biru": "metal",
+    "kaca-intip": "glass",
+    "kayu": "plastic",
+    "corong-hitam": "plastic",
+    "plastik-abu": "plastic",
+    "layar-pucat": "coated",
+    "led-merah": "coated",
+    "led-hijau": "coated",
+    "tinta-label": "plastic",
+    "muka-panel": "plastic",
+    "lantai-berlubang": "metal"
+  },
+  "blender": "5.2.3 LTS",
+  "glb": {
+    "draco": true,
+    "images": "WEBP"
+  },
+  "inspection": {
+    "preview": "docs/design/assets/roaster-sheet.png",
+    "verdict": "lolos",
+    "by": "Opus 5.5 (builder), dicocokkan dengan foto asli",
+    "notes": "Siluet mengikuti 8 foto dan foto sisi kiri, termasuk semua koreksi Ferdi 2026-11-26. Bagian dikelompokkan grup-corong, grup-pelat (termasuk pelat depan, bingkai, dan baut), grup-panel, grup-bak, grup-siklon, grup-rumah untuk exploded view.",
+    "checklist": [
+      "Silhouette: the details that make the object read as itself (rim, neck, seams, buttons), not a primitive",
+      "Material: metal reflects its surroundings, glass refracts, paint and plastic have a coat or a soft sheen",
+      "Light: long soft highlights along the form, no blown or flat areas",
+      "Grounding: a contact shadow under the object",
+      "Surface: a label, a screen, or a texture where the real object has one, sharp at the size it is shown",
+      "Color: the palette, hues that sit together, with tints and shades"
+    ]
+  }
+}
