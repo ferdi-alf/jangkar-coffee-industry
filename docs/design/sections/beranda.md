@@ -183,7 +183,7 @@ Gerak `regular`: grinder naik 24 px dan memudar, lalu garis titik harga tergamba
 
 | Elemen | Inti | Desktop | Ponsel | Penempatan | Alasan |
 | --- | --- | --- | --- | --- | --- |
-| Grinder | Ya | Kiri | Atas, 80 persen lebar | Susun (`stack`) | Subjek masuk lebih dulu, lalu harga |
+| Grinder | Ya | Kiri | Atas, selebar isi (sampai 480 px), tanpa label tempat (Ferdi 2026-12-01) | Susun (`stack`) | Subjek masuk lebih dulu, lalu harga |
 | Daftar harga | Ya | Kanan | Di bawah grinder | Susun (`stack`) | Harga sejajar kanan tetap terbaca di 360 px |
 | Tag grinder | Tidak | Di alas | Di alas, 14 px | Muat (`fit`) | Pendek |
 

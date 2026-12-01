@@ -41,7 +41,7 @@ export function MenuPreview({ copy, drinks, count, locale }: MenuPreviewProps) {
           alt={copy.grinderAlt}
           width={1200}
           height={1200}
-          sizes="(max-width: 1023px) 80vw, 36vw"
+          sizes="(max-width: 1023px) 100vw, 36vw"
         />
         <span className="aa-menu-tag aa-mono">{copy.grinderTag}</span>
       </div>

@@ -102,10 +102,15 @@
     grid-template-columns: 1fr;
   }
 
-  /* Grinder di atas pada 80 persen lebar, daftar di bawahnya. */
+  /* Grinder di atas selebar isi, daftar di bawahnya. Lebih besar dan tanpa label di ponsel (Ferdi, 2026-12-01):
+     label hanya hiasan, dan nama tempatnya sudah dibawa lede seksi. */
   .aa-menu-stage {
-    width: min(80%, 420px);
+    width: min(100%, 480px);
     justify-self: center;
+  }
+
+  .aa-menu-tag {
+    display: none;
   }
 }
 
