@@ -118,9 +118,16 @@ export function fillTemplate(
   return kept.join(" ").trim();
 }
 
-/** Kalimat jam buka; hilang sendiri bila jam belum diisi. */
+/**
+ * Kalimat jam buka; hilang sendiri bila jam belum diisi.
+ *
+ * Templat sudah membawa kata "Buka"/"Open", sedangkan medan jam outlet di panel
+ * biasa diisi utuh ("Buka Setiap Hari, 08.00 sampai 20.00"). Kata pembuka di
+ * awal jam dibuang supaya situs tidak menulis "Buka Buka Setiap Hari".
+ */
 export function hoursSentence(template: string, hours: string | null): string {
-  return fillTemplate(template, { hours });
+  const trimmed = hours?.replace(/^\s*(buka|open)\b[\s,:]*/i, "") ?? null;
+  return fillTemplate(template, { hours: trimmed });
 }
 
 export type WholesaleLink =

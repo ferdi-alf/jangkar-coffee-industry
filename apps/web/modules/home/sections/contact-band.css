@@ -70,6 +70,14 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* Satu kolom di ponsel, seperti slice /arah/a. Dua kolom 150 px mematahkan handle Instagram di tengah
+     kata ("@jangkarcoffeeind ustry", 360 px, 2026-12-01). */
+  @media (max-width: 599px) {
+    .aa-contact-facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
   /* Tombol selebar layar dan 52 px, target sentuh tombol utama ponsel. */
   .aa-contact-actions .aa-btn {
     display: flex;

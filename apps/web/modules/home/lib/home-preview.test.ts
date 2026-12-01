@@ -163,6 +163,15 @@ describe("V7 wholesaleHref, fillTemplate, hoursSentence", () => {
     expect(hoursSentence(t, null)).toBe("Menu lengkap diseduh setiap hari.");
   });
 
+  it("hoursSentence tidak mengulang kata Buka dari data outlet", () => {
+    const t = "Menu lengkap diseduh setiap hari. Buka {hours}.";
+    expect(hoursSentence(t, "Buka Setiap Hari, 08.00 sampai 20.00")).toBe(
+      "Menu lengkap diseduh setiap hari. Buka Setiap Hari, 08.00 sampai 20.00.",
+    );
+    expect(hoursSentence("Open {hours}.", "Open daily, 8 to 20")).toBe("Open daily, 8 to 20.");
+    expect(hoursSentence(t, "Buka")).toBe("Menu lengkap diseduh setiap hari.");
+  });
+
   it("fillTemplate dengan count 0 dan 30", () => {
     const t =
       "Biji yang sama dari roastery kami, digiling di bar outlet HQ Sako. {count} item di menu outlet.";
