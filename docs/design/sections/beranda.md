@@ -155,7 +155,7 @@ Satu babak 1,7 s desktop dan 1,35 s ponsel apa pun kecepatan gulirnya; tidak ada
 | --- | --- | --- |
 | 1 | Plester satu nada lebih gelap (`--aa-plaster`) dan butiran | Selebar seksi |
 | 2 | Judul dua bobot di kiri atas | h2 56 px |
-| 3 | Kemasan besar 6 kolom dua baris; dua kecil 3 kolom; sel asal 3 kolom dua baris | Grid 12 kolom |
+| 3 | Kemasan besar di kiri setinggi dua baris; dua kecil berdampingan; sel asal di bawah dua kecil, selebar keduanya (seperti slice `/arah/a`, dikoreksi Ferdi 2026-12-01) | Grid 3 kolom 1,35fr 1fr 1fr |
 
 Komponen: ProductTile (gambar `next/image` rasio 4:5, nama, harga), OriginList (`dl` Robusta dan Arabika, tombol "Lihat semua produk"). Gerak `regular`: kartu terbuka dari bawah (clip-path dan naik 16 px), 600 ms, jeda 90 ms, sekali.
 
@@ -163,7 +163,7 @@ Komponen: ProductTile (gambar `next/image` rasio 4:5, nama, harga), OriginList (
 | --- | --- | --- | --- | --- | --- |
 | Kemasan besar | Ya | 6 kolom | Selebar layar | Susun (`stack`) | Produk unggulan tetap paling besar |
 | Dua kemasan kecil | Ya | 3 kolom masing-masing | Dua berdampingan | Muat (`fit`) | Dua kemasan muat di 360 px dengan nama dua baris |
-| Daftar asal dan tombol | Ya | Sel kanan | Di bawah kemasan, selebar layar | Susun (`stack`) | Tombol tetap di akhir seksi |
+| Daftar asal dan tombol | Ya | Di bawah dua kemasan kecil | Di bawah kemasan, selebar layar | Susun (`stack`) | Tombol tetap di akhir seksi |
 
 Kosong: tanpa produk, grid hanya berisi sel asal selebar konten. QA: tidak ada "Rp 0"; alt "Kemasan {nama}".
 

@@ -6,14 +6,16 @@
   background: linear-gradient(180deg, var(--aa-void) 0, var(--aa-ground) 220px, var(--aa-ground) 100%);
 }
 
-/* Bento 12 kolom: unggulan 6 kolom dua baris, dua kecil 3 kolom, sel asal 3 kolom dua baris.
+/* Bento seperti slice /arah/a yang disetujui: unggulan di kiri setinggi dua baris, dua kecil berdampingan, dan
+   daftar asal DI BAWAH dua kecil itu (Ferdi, 2026-12-01: sel asal di samping adalah cacat, bukan pilihan).
    Area bernama supaya produk yang kurang dari tiga tidak menggeser sel lain. */
 .aa-bento {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
   grid-template-areas:
-    "main main main main main main a a a o o o"
-    "main main main main main main b b b o o o";
+    "main a b"
+    "main o o";
+  align-items: start;
   gap: 20px;
 }
 
