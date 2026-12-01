@@ -12,6 +12,13 @@
  */
 const id = {
   nav: {
+    // Header arah A (F-01).
+    products: "Produk",
+    menu: "Menu",
+    about: "Tentang",
+    open: "Navigasi",
+    close: "Tutup",
+    home: "Jangkar Coffee Industry, ke beranda",
     aria: "Navigasi utama",
     items: {
       industri: "Industri",
@@ -171,7 +178,12 @@ const id = {
     },
   },
   footer: {
-    tagline: "Industri kopi Palembang, dari kebun Semendo sampai armada keliling.",
+    // Footer arah A (F-01).
+    tagline: "Roastery kopi di Sako, Palembang.",
+    pages: "Halaman",
+    visit: "Kunjungi",
+    follow: "Ikuti",
+    rights: "© {year} Jangkar Coffee Industry",
     explore: "Jelajahi",
     places: "Tempat",
     contact: "Kontak",
@@ -182,6 +194,152 @@ const id = {
     shopNote: "Tautan tokonya menyusul.",
   },
   marquee: ["Semendo", "Roastery", "Outlet", "Keliling", "Halal Indonesia", "Small batch"],
+  /**
+   * Beranda arah A (F-01). CADANGAN untuk seksi isi `home` di basis data
+   * (migrasi 20261201_0100_home_content.sql); nilai basis data menimpanya lewat
+   * jalur `home.<kunci>`. Sumbernya docs/design/copy.md. Teks dalam kurung
+   * kurawal (`{count}`, `{hours}`) diisi kode dari data.
+   */
+  home: {
+    hero: {
+      place: "Roastery Jangkar · Sako, Palembang",
+      strong: "Disangrai di Sako,",
+      light: "dari Gayo sampai Wamena.",
+      lede: "Kami menyangrai sepuluh kopi robusta dan arabika dari sembilan daerah di mesin kami sendiri, lalu mengemasnya untuk diseduh di rumah.",
+      primary: "Lihat produk",
+      secondary: "Lihat menu outlet",
+      facts: {
+        origins: {
+          value: "6 robusta, 4 arabika",
+          label: "dari sembilan daerah",
+        },
+        batch: {
+          value: "Batch kecil",
+          label: "profil sangrai kami atur sendiri",
+        },
+        served: {
+          value: "Outlet dan Keliling",
+          label: "diseduh di Sako dan di jalan",
+        },
+      },
+      machineAlt: "Mesin sangrai Jangkar dilihat dari bawah sisi kanan: badan hitam, corong kerucut di atas, emblem jangkar emas di pelat depan, bak pendingin stainless di depannya",
+    },
+    process: {
+      // Label menempel di mesin, hanya hiasan (aria-hidden); tidak ada di basis data.
+      panelLabel: "Panel kendali",
+      strong: "Satu batch,",
+      light: "dari corong sampai siklon.",
+      intro: "Mesin sangrai kami di roastery Sako, kami telusuri per bagian mengikuti jalan biji.",
+      steps: {
+        corong: {
+          label: "Corong biji",
+          title: "Biji hijau masuk lewat corong",
+          body: "Biji hijau robusta dan arabika dari sembilan daerah dituang ke corong, lalu turun ke drum lewat gerbang biji.",
+        },
+        drum: {
+          label: "Drum dan kaca intip",
+          title: "Drum berputar di atas api",
+          body: "Biji diaduk terus di dalam drum panas. Lewat kaca intip dan sonde suhu, kami menentukan kapan sangrai selesai.",
+        },
+        bak: {
+          label: "Bak pendingin",
+          title: "Turun ke bak pendingin",
+          body: "Pintu drum dibuka, biji jatuh ke bak dan diaduk lengan berputar supaya cepat dingin dan matangnya berhenti.",
+        },
+        siklon: {
+          label: "Siklon dan kipas",
+          title: "Siklon menarik sekam dan asap",
+          body: "Kipas bermotor biru di puncak siklon menarik asap dan kulit ari yang lepas saat sangrai. Sekamnya jatuh ke wadah di bawah siklon, jadi yang masuk kemasan hanya bijinya.",
+        },
+      },
+      end: {
+        label: "Sesudah sangrai",
+        title: "Lalu dikemas untuk dibawa pulang",
+        body: "Biji yang sudah dingin dan bersih dari sekam kami kemas utuh atau giling bubuk, untuk dibeli di outlet dan toko daring kami.",
+      },
+    },
+    products: {
+      place: "Untuk dibawa pulang",
+      strong: "Kopi sangrai kami,",
+      light: "dalam kemasan.",
+      originsTitle: "Sepuluh kopi, sembilan daerah",
+      robustaLabel: "Robusta",
+      robusta: [
+        "Pagar Alam",
+        "Kerinci",
+        "Gayo",
+        "Temanggung",
+        "Sidikalang",
+        "Bengkulu",
+      ],
+      arabikaLabel: "Arabika",
+      arabika: [
+        "Gayo",
+        "Wamena",
+        "Toraja Sapan",
+        "Semendo",
+      ],
+      cta: "Lihat semua produk",
+    },
+    menu: {
+      place: "Menu outlet",
+      strong: "Digiling sesaat",
+      light: "sebelum diseduh.",
+      lede: "Biji yang sama dari roastery kami, digiling di bar outlet HQ Sako. {count} item di menu outlet.",
+      soldOut: "Habis",
+      grinderTag: "Grinder di bar outlet Sako",
+      grinderAlt: "Grinder di bar outlet Jangkar: badan hitam doff, corong kaca gelap, lencana segitiga MANGKOCAK di rumah motor, dan emblem jangkar krom bertali di kolomnya",
+      cta: "Lihat menu outlet",
+    },
+    industry: {
+      place: "Jangkar Coffee Industry",
+      strong: "Dari satu roastery,",
+      light: "empat jalan ke cangkir.",
+      hubTitle: "Roastery Sako",
+      hubBody: "Tempat semua kopi kami disangrai.",
+      outlet: {
+        title: "Outlet HQ Sako",
+        body: "Menu lengkap diseduh setiap hari. Buka {hours}.",
+      },
+      keliling: {
+        title: "Jangkar Keliling",
+        body: "Menu inti kami dibawa armada ke titik-titik kota. Jadwal titik henti menyusul.",
+        cta: "Lihat menu keliling",
+      },
+      wholesale: {
+        title: "Grosir dan reseller",
+        body: "Biji dan bubuk dalam jumlah besar. Tanya harga dan jumlahnya lewat WhatsApp.",
+        cta: "Tanya lewat WhatsApp",
+        message: "Halo Jangkar, saya ingin bertanya soal pembelian grosir atau reseller.",
+      },
+      marketplace: {
+        title: "Shopee dan Tokopedia",
+        body: "Kopi kemasan kami juga dijual di toko daring.",
+        cta: "Lihat cara membeli",
+      },
+    },
+    about: {
+      place: "Tentang Jangkar",
+      strong: "Roastery dulu,",
+      light: "lalu sampai ke gelas.",
+      body: "Jangkar Coffee Industry adalah roastery di Sako, Palembang. Kami menyangrai kopi sendiri, mengemasnya, lalu menyeduhnya di outlet kami dan di armada Jangkar Keliling.",
+      proofs: [
+        "Disangrai dalam batch kecil",
+        "Kemasan berkatup satu arah",
+        "Pelopor kopi keliling di Palembang",
+      ],
+      cta: "Kenali Jangkar",
+    },
+    contact: {
+      strong: "Mampir ke roastery",
+      light: "dan outlet kami.",
+      address: "Alamat",
+      hours: "Buka",
+      phone: "Telepon dan WhatsApp",
+      social: "Instagram",
+      cta: "Hubungi kami",
+    },
+  },
   meta: {
     title: "Jangkar Coffee Industry, Kopi Robusta Semendo, Palembang",
     description:

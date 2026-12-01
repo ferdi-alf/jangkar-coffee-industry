@@ -1,0 +1,115 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
+
+import type { Locale } from "./config";
+import idDictionary from "./dictionaries/id";
+import enDictionary from "./dictionaries/en";
+import { getSiteDictionary } from "./site-dictionary";
+
+function stubApi(data: Record<string, string>) {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => ({ ok: true, json: async () => ({ success: true, data }) })),
+  );
+}
+
+async function home(locale: Locale, data: Record<string, string>) {
+  stubApi(data);
+  const dict = await getSiteDictionary(locale);
+  return dict.home;
+}
+
+describe("getSiteDictionary", () => {
+  let warn: ReturnType<typeof vi.spyOn>;
+
+  beforeEach(() => {
+    warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("menimpa teks dangkal dan teks bersarang dengan nilai dari basis data", async () => {
+    const result = await home("id", {
+      "home.hero.lede": "Lede baru dari panel",
+      "home.process.steps.drum.body": "Isi drum baru",
+    });
+
+    expect(result.hero.lede).toBe("Lede baru dari panel");
+    expect(result.process.steps.drum.body).toBe("Isi drum baru");
+    expect(result.process.steps.drum.title).toBe(idDictionary.home.process.steps.drum.title);
+  });
+
+  it("memecah medan daftar per baris, memangkas spasi, dan membuang baris kosong", async () => {
+    const result = await home("id", {
+      "home.about.proofs": "A\nB\n\nC ",
+      "home.products.robusta": "Pagar Alam\nKerinci",
+    });
+
+    expect(result.about.proofs).toEqual(["A", "B", "C"]);
+    expect(result.products.robusta).toEqual(["Pagar Alam", "Kerinci"]);
+  });
+
+  it("mengabaikan jalur yang tidak ada di kamus dan tidak membuatnya", async () => {
+    stubApi({
+      "home.hero.unknown": "x",
+      "home.nope.deep": "y",
+      "nothing.at.all": "z",
+    });
+    const dict = (await getSiteDictionary("id")) as unknown as Record<string, Record<string, unknown>>;
+
+    expect(dict.home).toBeDefined();
+    expect(dict.home?.hero).not.toHaveProperty("unknown");
+    expect(dict.home).not.toHaveProperty("nope");
+    expect(dict).not.toHaveProperty("nothing");
+  });
+
+  it("tidak menghancurkan cabang objek ketika jalur berhenti di sebuah objek", async () => {
+    const result = await home("id", { "home.hero.facts": "teks salah tempat" });
+
+    expect(result.hero.facts).toEqual(idDictionary.home.hero.facts);
+  });
+
+  it("memakai teks kamus ketika nilai dari basis data kosong atau hanya spasi", async () => {
+    const result = await home("id", { "home.hero.strong": "  ", "home.hero.light": "" });
+
+    expect(result.hero.strong).toBe(idDictionary.home.hero.strong);
+    expect(result.hero.light).toBe(idDictionary.home.hero.light);
+  });
+
+  it("tidak membocorkan timpaan ke permintaan berikutnya maupun ke locale lain", async () => {
+    const first = await home("id", { "home.hero.lede": "Timpaan satu permintaan" });
+    expect(first.hero.lede).toBe("Timpaan satu permintaan");
+
+    const second = await home("id", {});
+    expect(second.hero.lede).toBe(idDictionary.home.hero.lede);
+
+    const english = await home("en", {});
+    expect(english.hero.lede).toBe(enDictionary.home.hero.lede);
+
+    expect(idDictionary.home.hero.lede).not.toBe("Timpaan satu permintaan");
+  });
+
+  it("memakai kamus statis dan mencatat peringatan ketika fetch ditolak", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("jaringan mati"); }));
+
+    const dict = await getSiteDictionary("id");
+
+    expect(dict.home.hero.lede).toBe(idDictionary.home.hero.lede);
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(String(warn.mock.calls[0]?.[0])).toContain("[content]");
+  });
+
+  it("memakai kamus statis dan mencatat peringatan ketika respons tidak ok", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: false, status: 500, json: async () => ({}) })));
+
+    const dict = await getSiteDictionary("en");
+
+    expect(dict.home.hero.lede).toBe(enDictionary.home.hero.lede);
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(String(warn.mock.calls[0]?.[0])).toContain("[content]");
+  });
+});

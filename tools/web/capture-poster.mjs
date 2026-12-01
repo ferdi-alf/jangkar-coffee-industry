@@ -3,14 +3,14 @@
  * Mengambil poster beranda arah A dari render 3D-nya sendiri (perbaikan gate tahap 6, butir 9).
  *
  * Poster lama adalah still Cycles, jadi saat kanvas WebGL menggantikannya bayangan dan tekstur melompat. Sekarang
- * poster adalah tangkapan kanvas itu sendiri pada bidikan pembuka (mode poster JourneyA, hanya di dev): kamera,
+ * poster adalah tangkapan kanvas itu sendiri pada bidikan pembuka (mode poster beranda di modules/home/journey/HomeJourney.tsx, hanya di dev): kamera,
  * ruang, cahaya, bayangan, dan tekstur berbenih tetap sama persis, jadi peralihannya tidak terlihat.
  *
  * Butuh server dev berjalan (npm run dev). Dari akar proyek:
  *     node tools/web/capture-poster.mjs [--base http://localhost:3000]
  * Keluaran: apps/web/public/arah/a-pembuka.webp (3120 x 1200, zoom 1) dan a-pembuka-ponsel.webp (1050 x 1400,
  * zoom 0.7), TRANSPARAN seperti kanvasnya: latar ruang dan kolam cahaya milik CSS halaman, jadi poster hanya
- * membawa mesin dan bayangannya. Ukuran dan zoom harus sama dengan POSTERS di modules/arah/a/JourneyA.tsx.
+ * membawa mesin dan bayangannya. Ukuran dan zoom harus sama dengan POSTERS di modules/home/journey/HomeJourney.tsx.
  */
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -41,7 +41,7 @@ try {
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-    await page.goto(`${base}/arah/a?poster=${v.name}`, { waitUntil: "load" });
+    await page.goto(`${base}/id?poster=${v.name}`, { waitUntil: "load" });
     await page.waitForFunction(() => document.documentElement.dataset.aaPoster === "ready", null, { timeout: 180_000 });
     // Kanvas memudar masuk 480 ms; tunggu sampai penuh.
     await page.waitForTimeout(900);

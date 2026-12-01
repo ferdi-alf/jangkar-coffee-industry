@@ -12,6 +12,13 @@ import type { Dictionary } from "./id";
  */
 const en: Dictionary = {
   nav: {
+    // Header arah A (F-01).
+    products: "Products",
+    menu: "Menu",
+    about: "About",
+    open: "Navigation",
+    close: "Close",
+    home: "Jangkar Coffee Industry, go to home",
     aria: "Main navigation",
     items: {
       industri: "Industry",
@@ -162,7 +169,12 @@ const en: Dictionary = {
     },
   },
   footer: {
-    tagline: "A Palembang coffee industry, from the Semendo farm to the mobile fleet.",
+    // Footer arah A (F-01).
+    tagline: "A coffee roastery in Sako, Palembang.",
+    pages: "Pages",
+    visit: "Visit",
+    follow: "Follow",
+    rights: "© {year} Jangkar Coffee Industry",
     explore: "Explore",
     places: "Places",
     contact: "Contact",
@@ -173,6 +185,152 @@ const en: Dictionary = {
     shopNote: "Store links coming soon.",
   },
   marquee: ["Semendo", "Roastery", "Outlet", "Mobile", "Halal Indonesia", "Small batch"],
+  /**
+   * Beranda arah A (F-01). CADANGAN untuk seksi isi `home` di basis data
+   * (migrasi 20261201_0100_home_content.sql); nilai basis data menimpanya lewat
+   * jalur `home.<kunci>`. Sumbernya docs/design/copy.md. Teks dalam kurung
+   * kurawal (`{count}`, `{hours}`) diisi kode dari data.
+   */
+  home: {
+    hero: {
+      place: "Jangkar roastery · Sako, Palembang",
+      strong: "Roasted in Sako,",
+      light: "from Gayo to Wamena.",
+      lede: "We roast ten robusta and arabica coffees from nine regions on our own machine, then pack them for brewing at home.",
+      primary: "See products",
+      secondary: "See the outlet menu",
+      facts: {
+        origins: {
+          value: "6 robusta, 4 arabica",
+          label: "from nine regions",
+        },
+        batch: {
+          value: "Small batches",
+          label: "roast profiles we set ourselves",
+        },
+        served: {
+          value: "Outlet and Keliling",
+          label: "brewed in Sako and on the street",
+        },
+      },
+      machineAlt: "The Jangkar roasting machine seen from low on its right side: black body, cone hopper on top, gold anchor emblem on the front plate, stainless cooling tray in front",
+    },
+    process: {
+      // Label menempel di mesin, hanya hiasan (aria-hidden); tidak ada di basis data.
+      panelLabel: "Control panel",
+      strong: "One batch,",
+      light: "from hopper to cyclone.",
+      intro: "Our roasting machine at the Sako roastery, part by part, along the path of the beans.",
+      steps: {
+        corong: {
+          label: "Bean hopper",
+          title: "Green beans go in through the hopper",
+          body: "Green robusta and arabica beans from nine regions are poured into the hopper, then drop into the drum through the bean gate.",
+        },
+        drum: {
+          label: "Drum and sight glass",
+          title: "The drum turns over the flame",
+          body: "The beans keep tumbling inside the hot drum. Through the sight glass and the temperature probe, we decide when the roast is done.",
+        },
+        bak: {
+          label: "Cooling tray",
+          title: "Down to the cooling tray",
+          body: "The drum door opens, the beans fall into the tray, and a turning arm stirs them so they cool fast and stop roasting.",
+        },
+        siklon: {
+          label: "Cyclone and fan",
+          title: "The cyclone draws off chaff and smoke",
+          body: "A fan with a blue motor on top of the cyclone draws off the smoke and the chaff that comes loose while roasting. The chaff falls into a bin under the cyclone, so only the beans go into the pack.",
+        },
+      },
+      end: {
+        label: "After roasting",
+        title: "Then packed to take home",
+        body: "Once cool and free of chaff, the beans are packed whole or ground, for sale at our outlet and in our online stores.",
+      },
+    },
+    products: {
+      place: "To take home",
+      strong: "Our roasted coffee,",
+      light: "in a pack.",
+      originsTitle: "Ten coffees, nine regions",
+      robustaLabel: "Robusta",
+      robusta: [
+        "Pagar Alam",
+        "Kerinci",
+        "Gayo",
+        "Temanggung",
+        "Sidikalang",
+        "Bengkulu",
+      ],
+      arabikaLabel: "Arabica",
+      arabika: [
+        "Gayo",
+        "Wamena",
+        "Toraja Sapan",
+        "Semendo",
+      ],
+      cta: "See all products",
+    },
+    menu: {
+      place: "Outlet menu",
+      strong: "Ground moments",
+      light: "before brewing.",
+      lede: "The same beans from our roastery, ground at the bar of our HQ Sako outlet. {count} items on the outlet menu.",
+      soldOut: "Sold out",
+      grinderTag: "Grinder at the Sako outlet bar",
+      grinderAlt: "The grinder at the Jangkar outlet bar: matte black body, dark glass hopper, a triangular MANGKOCAK badge on the motor housing, and a corded chrome anchor emblem on its column",
+      cta: "See the outlet menu",
+    },
+    industry: {
+      place: "Jangkar Coffee Industry",
+      strong: "From one roastery,",
+      light: "four ways to the cup.",
+      hubTitle: "The Sako roastery",
+      hubBody: "Where all our coffee is roasted.",
+      outlet: {
+        title: "HQ outlet, Sako",
+        body: "The full menu, brewed every day. Open {hours}.",
+      },
+      keliling: {
+        title: "Jangkar Keliling",
+        body: "Our core menu travels the city by fleet. Stop schedules are coming.",
+        cta: "See the Keliling menu",
+      },
+      wholesale: {
+        title: "Wholesale and resellers",
+        body: "Beans and ground coffee in bulk. Ask about prices and quantities on WhatsApp.",
+        cta: "Ask on WhatsApp",
+        message: "Hello Jangkar, I would like to ask about wholesale or reseller orders.",
+      },
+      marketplace: {
+        title: "Shopee and Tokopedia",
+        body: "Our packaged coffee is also sold online.",
+        cta: "See how to buy",
+      },
+    },
+    about: {
+      place: "About Jangkar",
+      strong: "Roastery first,",
+      light: "then on to the glass.",
+      body: "Jangkar Coffee Industry is a roastery in Sako, Palembang. We roast our own coffee, pack it, and brew it at our outlet and on the Jangkar Keliling fleet.",
+      proofs: [
+        "Roasted in small batches",
+        "Packed in one-way valve bags",
+        "A pioneer of mobile coffee in Palembang",
+      ],
+      cta: "Get to know Jangkar",
+    },
+    contact: {
+      strong: "Visit our roastery",
+      light: "and outlet.",
+      address: "Address",
+      hours: "Open",
+      phone: "Phone and WhatsApp",
+      social: "Instagram",
+      cta: "Contact us",
+    },
+  },
   meta: {
     title: "Jangkar Coffee Industry, Semendo Robusta Coffee, Palembang",
     description:

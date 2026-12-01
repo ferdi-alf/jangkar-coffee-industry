@@ -1,0 +1,833 @@
+/* Pembuka dan proses sangrai beranda (F-01, T7), dilipat dari slice /arah/a yang lulus gate tahap 5
+   dan 6. Aturan dasar (token, .aa-place, .aa-btn, .aa-link) ada di modules/navigation/site-shell.css;
+   yang di sini hanya milik perjalanan. Perubahan dari slice: angka z-index menjadi token --z-*,
+   teks kalimat di ponsel dinaikkan ke 14 px dan label ke 12 px (sections/beranda.md, design system),
+   tautan di kartu akhir dicabut. */
+
+/* Label tempat pembuka memakai jarak bawah slice, lebih lega dari kepala seksi tenang. */
+.aa-hero .aa-place {
+  margin: 0 0 22px;
+  /* Emas tekstur lebih gelap dari --aa-gold-text: di atas kolam cahaya panggung yang lebih gelap
+     dari dinding, label 12 px butuh 4,5:1 (check-layout mengukur 4,1:1 dengan warna dasar). */
+  color: #6b5309;
+}
+/* ---------------------------------------------------------------- perjalanan: pembuka + anatomi */
+
+.aa-journey {
+  position: relative;
+  /* Sewarna tepi ruang panggung: di mana pun panggung berakhir, tidak ada pita warna lain di sebelahnya. */
+  background: var(--aa-void);
+}
+
+/* panggung 3D melekat di belakang seluruh perjalanan */
+.aa-stage-track {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-stage);
+  pointer-events: none;
+}
+
+/* Panggung adalah ruang kosong: latar hangat rata di tepi dan kolam cahaya di belakang mesin, tanpa mask dan
+   tanpa pudar keluar. Kanvas 3D transparan di atasnya hanya membawa mesin dan bayangannya. Tingginya layar BESAR
+   (lvh): saat bilah alamat ponsel menyusut, panggung tetap menutup layar dan tidak membuka pita di bawahnya.
+   Di akhir perjalanan ia berhenti melekat dan ikut tergulir ke atas bersama halaman. */
+.aa-stage3d {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--aa-void);
+  --aa-poster-zoom: 1;
+  --aa-poster-aspect: 2.6;
+}
+
+/* Kolam cahaya: lingkaran lembut yang titik tengahnya ditulis kanvas tiap frame (hanya transform). Memudar habis
+   ke --aa-void sebelum tepinya, jadi tidak pernah ada garis. */
+.aa-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.aa-glow::before {
+  content: "";
+  position: absolute;
+  left: -60vmax;
+  top: -48vmax;
+  width: 120vmax;
+  height: 96vmax;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    var(--aa-void-light) 0%,
+    rgb(250 247 241 / 0.94) 20%,
+    rgb(244 238 229 / 0.66) 44%,
+    rgb(236 229 219 / 0.3) 70%,
+    rgb(228 219 206 / 0) 100%
+  );
+}
+
+@media (max-width: 1023px) {
+  .aa-glow::before {
+    left: -70vmax;
+    top: -56vmax;
+    width: 140vmax;
+    height: 112vmax;
+  }
+}
+
+/* Poster = render pembuka kanvas itu sendiri pada zoom --aa-poster-zoom tanpa geser. Kamera kanvas memperbesar
+   gambar sebesar zoom/poster-zoom di sekitar pusat layar lalu menggesernya, jadi poster diperlakukan sama. */
+.aa-poster {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: calc(100% * var(--aa-zoom, 1) / var(--aa-poster-zoom));
+  aspect-ratio: var(--aa-poster-aspect);
+  transform: translate(calc(-50% + var(--aa-shift-x, 0px)), calc(-50% + var(--aa-shift-y, 0px)));
+  transition: opacity 1ms linear 520ms;
+}
+
+.aa-poster-img,
+.aa-poster-img img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.aa-stage3d .machine-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 480ms var(--aa-e);
+}
+
+.aa-stage3d .machine-canvas div,
+.aa-stage3d .machine-canvas canvas {
+  pointer-events: none !important;
+}
+
+.aa-stage3d[data-ready="true"] .machine-canvas {
+  opacity: 1;
+}
+
+/* Poster baru dilepas sesudah kanvas selesai muncul di atasnya: tidak ada satu frame pun tanpa gambar. */
+.aa-stage3d[data-ready="true"] .aa-poster {
+  opacity: 0;
+}
+
+@media (max-width: 1023px) {
+  .aa-stage3d {
+    --aa-poster-zoom: 0.7;
+    --aa-poster-aspect: 0.75;
+  }
+}
+
+/* Mode poster (dev): panggung memenuhi jendela, tanpa teks dan tanpa latar, untuk diambil
+   tools/web/capture-poster.mjs sebagai gambar transparan seperti kanvasnya. */
+.aa-poster-mode .aa-stage3d {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  background: transparent;
+}
+
+html[data-aa-poster],
+html[data-aa-poster] body,
+html[data-aa-poster] .aa,
+html[data-aa-poster] .aa-journey {
+  background: transparent !important;
+}
+
+html[data-aa-poster] .aa-header,
+html[data-aa-poster] .aa-after,
+.aa-poster-mode .aa-poster,
+.aa-poster-mode .aa-glow,
+.aa-poster-mode .aa-tags,
+.aa-poster-mode .aa-rail {
+  display: none;
+}
+
+/* Rel babak (desktop): empat bagian mengikuti jalan biji, yang sedang diceritakan menyala. */
+.aa-rail {
+  position: absolute;
+  left: var(--aa-gutter);
+  bottom: 28px;
+  z-index: var(--z-labels);
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 10px 18px;
+  list-style: none;
+  border: 1px solid var(--aa-line);
+  border-radius: 999px;
+  background: rgb(251 250 248 / 0.9);
+  box-shadow: 0 14px 30px -22px rgb(50 5 5 / 0.45);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 360ms var(--aa-e), transform 360ms var(--aa-e);
+}
+
+.aa-rail[data-on="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.aa-rail li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--aa-ink-2);
+  transition: color 240ms var(--aa-e);
+}
+
+.aa-rail li + li::before {
+  content: "";
+  width: 28px;
+  height: 1.5px;
+  margin: 0 12px;
+  background: linear-gradient(90deg, var(--aa-gold) 50%, var(--aa-line) 50%) right / 200% 100%;
+  transition: background-position 420ms var(--aa-e);
+}
+
+.aa-rail li[data-state="done"] + li::before {
+  background-position: left;
+}
+
+.aa-rail i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--aa-ink-2);
+  transition: background-color 240ms var(--aa-e), border-color 240ms var(--aa-e), transform 240ms var(--aa-e);
+}
+
+.aa-rail li[data-state="done"] i {
+  border-color: var(--aa-gold);
+  background: var(--aa-gold);
+}
+
+.aa-rail li[data-state="now"] {
+  color: var(--aa-ink);
+}
+
+.aa-rail li[data-state="now"] i {
+  border-color: var(--aa-gold);
+  background: var(--aa-gold);
+  transform: scale(1.35);
+}
+
+@media (max-width: 1023px) {
+  .aa-rail {
+    display: none;
+  }
+}
+
+/* label yang menempel di bagian mesin; posisi dan opasitas ditulis panggung 3D tiap frame */
+.aa-tags {
+  position: absolute;
+  inset: 0;
+}
+
+.aa-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.aa-stage3d[data-ready="false"] .aa-tag {
+  opacity: 0 !important;
+}
+
+.aa-tag i {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--aa-gold);
+  background: var(--aa-ground);
+  box-shadow: 0 0 0 6px rgb(176 138 22 / 0.16);
+}
+
+.aa-tag b {
+  position: absolute;
+  top: 0;
+  left: 26px;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  padding: 6px 10px;
+  border: 1px solid var(--aa-line);
+  border-radius: 999px;
+  background: rgb(251 250 248 / 0.94);
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--aa-ink);
+}
+
+.aa-tag b::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 20px;
+  height: 1px;
+  background: var(--aa-ink);
+}
+
+.aa-tag[data-side="left"] b {
+  left: auto;
+  right: 26px;
+}
+
+.aa-tag[data-side="left"] b::before {
+  right: auto;
+  left: 100%;
+}
+
+.aa-tag[data-on="true"] i {
+  background: var(--aa-gold);
+}
+
+/* pembuka */
+.aa-hero {
+  position: relative;
+  height: var(--aa-vh, 100svh);
+  min-height: 620px;
+  padding: 96px var(--aa-gutter) 0;
+  max-width: 1520px;
+  margin: 0 auto;
+}
+
+.aa-copy {
+  position: relative;
+  z-index: var(--z-copy);
+  width: min(50%, 700px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 6vh;
+}
+
+.aa-h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 4.6vw, 4.8rem);
+  line-height: 0.98;
+  font-variation-settings: "wdth" 104;
+  letter-spacing: -0.012em;
+  color: var(--aa-ink);
+}
+
+.aa-h1 .aa-strong {
+  font-weight: 800;
+}
+
+.aa-h1 .aa-light {
+  font-weight: 300;
+}
+
+/* Baris judul naik dari balik topeng, sekali saat dimuat (motion.md aturan 3 dan 6: transform saja). */
+.aa-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.aa-line > span {
+  display: block;
+  animation: aa-line-in 1000ms var(--aa-e) both;
+}
+
+.aa-line > span {
+  animation-delay: 120ms;
+}
+
+.aa-line + .aa-line > span {
+  animation-delay: 250ms;
+}
+
+/* Masuknya pembuka, satu frasa gerak: garis tempat tergambar, judul naik dari balik topeng baris demi baris,
+   lalu lede, aksi, garis fakta, dan tiap fakta menyusul. Transform saja, jadi teks selalu terbaca. */
+.aa-hero .aa-place {
+  animation: aa-slide 700ms var(--aa-e) both;
+}
+
+.aa-hero .aa-place::before {
+  transform-origin: left;
+  animation: aa-draw 700ms var(--aa-e) both;
+}
+
+.aa-lede {
+  animation: aa-rise 820ms var(--aa-e) 420ms both;
+}
+
+.aa-actions {
+  animation: aa-rise 820ms var(--aa-e) 520ms both;
+}
+
+.aa-facts li {
+  animation: aa-rise 700ms var(--aa-e) 660ms both;
+}
+
+.aa-facts li:nth-child(2) {
+  animation-delay: 740ms;
+}
+
+.aa-facts li:nth-child(3) {
+  animation-delay: 820ms;
+}
+
+@keyframes aa-slide {
+  from {
+    transform: translateX(-12px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes aa-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes aa-rise {
+  from {
+    transform: translateY(22px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes aa-line-in {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.aa-lede {
+  margin: 24px 0 0;
+  max-width: 44ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--aa-ink-2);
+}
+
+.aa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: 32px;
+}
+
+
+.aa-facts {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aa-facts::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--aa-line);
+  transform-origin: left;
+  animation: aa-draw 900ms var(--aa-e) 600ms both;
+}
+
+.aa-facts li {
+  padding: 16px 16px 0 0;
+}
+
+.aa-facts li + li {
+  padding-left: 16px;
+  border-left: 1px solid var(--aa-line);
+}
+
+.aa-facts strong {
+  display: block;
+  font-family: var(--font-display-a), sans-serif;
+  font-variation-settings: "wdth" 112;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.aa-facts span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--aa-ink-2);
+}
+
+/* anatomi: tiap babak setinggi layar, kartu di kanan, mesin terurai di kiri */
+.aa-anatomy {
+  position: relative;
+}
+
+.aa-chapter {
+  position: relative;
+  height: var(--aa-vh, 100svh);
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 0 var(--aa-gutter);
+  display: grid;
+  align-items: center;
+  justify-items: end;
+}
+
+.aa-card {
+  position: relative;
+  z-index: var(--z-copy);
+  width: min(440px, 40%);
+  padding: 28px 30px;
+  border: 1px solid var(--aa-line);
+  border-radius: 4px;
+  background: rgb(251 250 248 / 0.92);
+  box-shadow: 0 24px 50px -36px rgb(50 5 5 / 0.45);
+}
+
+.aa-card h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+
+.aa-card h2 span {
+  display: block;
+  font-weight: 800;
+}
+
+.aa-card h2 span + span {
+  font-weight: 300;
+}
+
+.aa-step-part {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--aa-gold-text);
+}
+
+.aa-card h3 {
+  margin: 8px 0 0;
+  font-family: var(--font-display-a), sans-serif;
+  font-variation-settings: "wdth" 112;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.aa-card p {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--aa-ink-2);
+}
+
+.aa-origins {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 24px;
+  margin: 14px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--aa-line);
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--aa-ink);
+}
+
+.aa-origins b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--aa-gold-text);
+}
+
+/* Kartu babak tersusun saat tiba di tengah layar dan bubar saat pergi (butir 8): bingkai naik, lalu label
+   bagian dengan garisnya, judul, dan isi menyusul. Hanya bila skrip berjalan; tanpa skrip semua terbaca. */
+.aa-journey[data-js="on"] .aa-card {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 420ms var(--aa-e), transform 640ms var(--aa-e);
+}
+
+.aa-journey[data-js="on"] .aa-card > * {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 380ms var(--aa-e), transform 560ms var(--aa-e);
+}
+
+.aa-journey[data-js="on"] .aa-chapter[data-active="true"] .aa-card,
+.aa-journey[data-js="on"] .aa-chapter[data-active="true"] .aa-card > * {
+  opacity: 1;
+  transform: none;
+}
+
+.aa-chapter[data-active="true"] .aa-card > :nth-child(2) {
+  transition-delay: 90ms;
+}
+
+.aa-chapter[data-active="true"] .aa-card > :nth-child(3) {
+  transition-delay: 170ms;
+}
+
+.aa-chapter[data-active="true"] .aa-card > :nth-child(4) {
+  transition-delay: 250ms;
+}
+
+.aa-step-part {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.aa-step-part::before {
+  content: "";
+  width: 22px;
+  height: 1.5px;
+  background: var(--aa-gold);
+  transform-origin: left;
+  transition: transform 520ms var(--aa-e) 140ms;
+}
+
+.aa-journey[data-js="on"] .aa-chapter:not([data-active="true"]) .aa-step-part::before {
+  transform: scaleX(0);
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  /* Sisa pengaman: data-js tidak dipasang saat gerak dikurangi, jadi aturan ini jarang berlaku. */
+  .aa-journey[data-js="on"] .aa-card,
+  .aa-journey[data-js="on"] .aa-card > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  /* Ponsel: judul di atas, mesin di tengah layar lewat panggung, lede dan aksi di bawah. */
+  .aa-hero {
+    padding: 76px var(--aa-gutter) 0;
+    min-height: 0;
+  }
+  .aa-copy {
+    width: auto;
+    justify-content: flex-start;
+    padding-bottom: 0;
+  }
+  .aa-foot {
+    margin-top: auto;
+  }
+  .aa-place {
+    margin-bottom: 12px;
+  }
+  .aa-h1 {
+    font-size: clamp(2rem, 9.4vw, 3rem);
+  }
+  .aa-lede {
+    margin-top: 0;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .aa-actions {
+    margin-top: 16px;
+    gap: 8px 18px;
+  }
+  .aa-actions .aa-btn {
+    padding: 0 20px;
+  }
+  /* Ponsel tanpa baris fakta (Ferdi, gate F-01): ruangnya diberikan ke mesin pembuka. Fakta yang sama dibawa
+     seksi proses dan produk di bawahnya. */
+  .aa-facts {
+    display: none;
+  }
+  .aa-facts li {
+    padding: 10px 8px 0 0;
+  }
+  .aa-facts li + li {
+    padding-left: 8px;
+  }
+  .aa-facts strong {
+    font-size: 14px;
+  }
+  .aa-facts span {
+    font-size: 14px;
+  }
+  .aa-chapter {
+    align-items: end;
+    justify-items: stretch;
+    padding-bottom: 16px;
+  }
+  .aa-card {
+    width: auto;
+    padding: 18px 20px;
+  }
+  .aa-card h2 {
+    font-size: 1.5rem;
+  }
+  .aa-card h3 {
+    font-size: 20px;
+  }
+  .aa-card p {
+    font-size: 15px;
+  }
+  .aa-origins {
+    font-size: 14px;
+  }
+  .aa-tag b {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+}
+
+/* 360 px: tombol dan tautan tetap satu baris, supaya teks bawah lebih pendek dan mesin pembuka mendapat ruang. */
+@media (max-width: 380px) {
+  .aa-actions {
+    column-gap: 12px;
+  }
+  .aa-actions .aa-btn {
+    padding: 0 16px;
+  }
+}
+
+/* reduced motion: poster diam, tanpa label bergerak, semua kartu tetap terbaca */
+@media (prefers-reduced-motion: reduce) {
+  .aa *,
+  .aa *::before,
+  .aa *::after {
+    transition-duration: 1ms !important;
+  }
+  .aa-line > span,
+  .aa-place,
+  .aa-place::before,
+  .aa-lede,
+  .aa-actions,
+  .aa-facts::before,
+  .aa-facts li,
+  .aa-overlay {
+    animation: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------- ponsel: pembuka tertahan, mesin 3D sejak awal */
+
+@media (max-width: 1023px) {
+  /* Mesin 3D di tengah sejak awal. Saat digulir judul keluar ke atas dan teks bawah keluar ke bawah, menjauh
+     dari mesin, sambil memudar. Tidak ada teks yang melintasi mesin. */
+  .aa-hero {
+    height: var(--aa-vh, 100svh);
+    min-height: 0;
+    padding: 0;
+  }
+  .aa-copy {
+    position: relative;
+    width: auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 64px var(--aa-gutter) 0;
+  }
+  .aa-place,
+  .aa-h1 {
+    transform: translateY(calc(var(--aa-hero-p, 0) * -60px));
+    opacity: calc(1 - var(--aa-hero-p, 0) * 2.2);
+  }
+  /* Transform tempat dipegang gulir di ponsel, jadi animasi masuknya (yang mengisi transform) dimatikan. */
+  .aa-hero .aa-place {
+    animation: none;
+  }
+  .aa-lede,
+  .aa-facts strong,
+  .aa-facts span {
+    color: var(--aa-ink);
+  }
+  .aa-lede,
+  .aa-facts,
+  .aa-actions .aa-link {
+    text-shadow: 0 0 14px rgb(236 229 219 / 0.95), 0 0 3px rgb(236 229 219 / 0.9);
+  }
+  /* Tanpa mask dan tanpa pita gradien: teks bawah berdiri langsung di ruang panggung yang terang, dengan tinta
+     pekat dan cahaya lembut di belakang hurufnya. */
+  .aa-foot {
+    margin: auto 0 0;
+    padding: 0 0 18px;
+    animation: none;
+    /* diimbangi gulirnya sendiri: bergerak turun sambil memudar, tidak pernah naik melintasi mesin */
+    transform: translateY(calc(var(--aa-hero-s, 0px) * 1.25));
+    opacity: calc(1 - var(--aa-hero-p, 0) * 2.2);
+  }
+  /* Hanya saat pemutar jalan (`data-js`); mode statis membiarkan kartu sebagai artikel biasa (K13).
+     Selama animasi hanya teks pendek yang TETAP di kanan bawah: nama bagian dan judul, tanpa paragraf.
+     Keterangan tidak ikut tergulir, jadi tidak pernah melintas di atas mesin; hanya babak aktif yang tampil. */
+  .aa-journey[data-js="on"] .aa-chapter .aa-card {
+    position: fixed;
+    right: 12px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    z-index: var(--z-labels);
+    width: auto;
+    max-width: min(62%, 250px);
+    padding: 10px 12px;
+    border-color: #c9bcae;
+    border-radius: 6px;
+    box-shadow: 0 10px 26px -14px rgb(50 5 5 / 0.45);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 280ms var(--aa-e), transform 280ms var(--aa-e);
+    pointer-events: none;
+  }
+  .aa-journey[data-js="on"] .aa-chapter[data-active="true"] .aa-card {
+    opacity: 1;
+    transform: none;
+  }
+  .aa-journey[data-js="on"] .aa-card p,
+  .aa-journey[data-js="on"] .aa-card .aa-origins {
+    display: none;
+  }
+  .aa-journey[data-js="on"] .aa-card h2 {
+    font-size: 1rem;
+  }
+  .aa-journey[data-js="on"] .aa-card h3 {
+    margin-top: 2px;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  .aa-journey[data-js="on"] .aa-step-part {
+    font-size: 12px;
+  }
+}
+

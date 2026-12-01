@@ -160,7 +160,42 @@ seluruh proyek, termasuk kode kita sendiri.
 
 ## Desain terpilih
 
-Client memilih konsep **06 Arus** dengan palet **Cap Jangkar 999** (`crest`).
+**Sejak revamp (tahap 5, 2026-11-27) arah terpilih adalah A "Lantai sangrai"**, palet tetap
+**Cap Jangkar 999** (`crest`) dengan strategi `neutral`: tinta netral hangat `#1F1A18` untuk teks,
+maroon hanya di lambang dan teks di atas emas, Archivo lebar untuk display. Sumber kebenarannya
+`docs/design/direction.md`, `tokens.json`, dan `docs/tahap-6-perbaikan.md` (ruang kosong cahaya dan
+bayangan, kamera saja tanpa uraian mesin, pemutar babak berkecepatan tetap). Konsep 06 Arus di
+bawah ini adalah SEJARAH; komponennya dicabut dari beranda di F-01.
+
+### Beranda arah A (F-01, branch `revamp-situs`)
+
+- `app/(site)/[locale]/page.tsx` menyusun tujuh seksi: pembuka dan proses sangrai
+  (`modules/home/journey/`, satu-satunya bagian sinematik), lalu produk, menu outlet, Coffee
+  Industry, Tentang, Kontak (`modules/home/sections/`, satu berkas CSS per seksi).
+- Header, menu ponsel, pengalih bahasa, dan footer arah A ada di `modules/navigation/`, dengan CSS
+  dasar situs (token `--aa-*`, `--z-*`, `.aa-btn`, `.aa-link`, kerangka seksi) di
+  `modules/navigation/site-shell.css`. `<body class="aa">` membawa tokennya. Awalan `aa-` berarti
+  arah A, dibawa dari slice supaya kode lipatan tidak perlu diganti nama.
+- Alamat publik dua bahasa ada di `shared/constants/site-routes.ts` (`pathFor`, `pairOf`). Slug
+  Indonesia dan Inggris sengaja berbeda (`/id/produk`, `/en/products`).
+- Teks beranda dari seksi isi `home` (migrasi `20261201_0100_home_content.sql`, kunci bersarang
+  `home.hero.lede`), cadangannya kamus `home`. Seksi lama `hero` dan `chain` diarsipkan lalu dihapus
+  pada hari rilis (Q-072), bukan sebelumnya.
+- Panggung mesin bersama ada di `modules/machine/` (dipakai beranda dan `/arah/b`).
+- **Mode statis**: gerak dikurangi, Save-Data, atau WebGL gagal mematikan pemutar babak; kartu proses
+  jadi artikel biasa. `data-js="on"` di `.aa-journey` hanya dipasang saat pemutar jalan, dan CSS
+  keterangan ponsel bergantung padanya. Jangan memasangnya tanpa syarat.
+- **Mesin pembuka di ponsel tidak berukuran tetap.** `fitPhoneOpening` (`journey/stage/timeline.ts`) memasangnya
+  di pita antara bawah judul dan atas teks bawah, diukur ulang saat font dimuat. Menambah teks di pembuka ponsel
+  mengecilkan mesin, bukan menumpuk di atasnya. Baris fakta sengaja disembunyikan di ponsel (gate F-01).
+- **Jangan jalankan `next start` lama berdampingan dengan build baru di folder `.next` yang sama.**
+  Server lama menulis ulang HTML ISR dengan kode lamanya (terjadi 2026-12-01: `/en` kembali ke
+  beranda Arus).
+- Prefetch tautan header ke halaman yang belum dibangun (F-02 sampai F-06) menghasilkan 404, dan
+  `check-layout.mjs` menunggu `networkidle` selamanya. Sampai F-06 selesai, jalankan dengan prefetch
+  itu diblokir (`docs/design/slices/beranda-layout.md`).
+
+### Konsep 06 Arus (sejarah)
 
 Prototipe sumber: `prototypes/06-arus.html`, **di luar git repo ini** (repositori sendiri, lihat
 di bawah). Homepage berupa satu halaman anchor-scroll dengan sembilan seksi; produksi memecahnya

@@ -1,93 +1,150 @@
+/* eslint-disable @next/next/no-img-element -- logo 34 px berukuran tetap. */
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
-import { MobileNavButton, MobileNavPanel } from "@/components/ui/mobile-nav";
-import { LocaleSwitcher } from "@/components/ui/locale-switcher";
 import type { Locale } from "@/i18n/config";
-import type { Dictionary } from "@/i18n/dictionaries/id";
-import {
-  BRAND,
-  NAV_SECTION_IDS,
-  navCta,
-  navItems,
-} from "@/modules/navigation/constants/nav-items";
-import { useActiveSection } from "@/modules/navigation/hooks/useActiveSection";
+import { pairOf, pathFor, type SitePage } from "@/shared/constants/site-routes";
+
+import { LanguageSwitch } from "./LanguageSwitch";
+import { PhoneMenu, type NavLink } from "./PhoneMenu";
+
+export interface HeaderLabels {
+  products: string;
+  menu: string;
+  about: string;
+  contact: string;
+  open: string;
+  close: string;
+  home: string;
+  aria: string;
+  language: string;
+}
+
+/** Empat halaman di header, urut seperti peta navigasi tahap 5. Produk adalah aksi utama situs. */
+const PAGES: { page: SitePage; key: keyof HeaderLabels; main?: true }[] = [
+  { page: "products", key: "products", main: true },
+  { page: "menu", key: "menu" },
+  { page: "about", key: "about" },
+  { page: "contact", key: "contact" },
+];
 
 /**
- * Dock mengambang, bentuk navigasi konsep 06 Arus.
+ * Header situs publik arah A (F-01, U2), dipakai semua halaman lewat layout locale.
  *
- * Nama merek tampil lengkap, disusun dua baris supaya muat di dock tanpa
- * memaksa lebarnya. `aria-label` pada tautannya membawa nama utuh dalam satu
- * kalimat untuk pembaca layar.
+ * Desktop: bar terpisah, logo kiri, empat tautan di tengah, pengalih bahasa di kanan, TANPA
+ * tombol aksi (S-54); Produk ditekankan lewat bobot dan garis emas. Ponsel: bar `autohide` yang
+ * menyingkir saat gulir turun dan kembali saat gulir naik, dengan tombol "Navigasi" yang membuka
+ * menu `overlay`.
  *
- * Penanda seksi aktif tidak dibawa warna saja. `aria-current` ikut berpindah,
- * jadi maknanya tetap sampai tanpa persepsi warna.
- *
- * STATE HAMBURGER ADA DI SINI, bukan di dalam komponennya. Pemilik proyek
- * meminta tombolnya masuk ke dalam navbar, sementara panelnya tidak boleh jadi
- * keturunan `.dock` karena `backdrop-filter` dock akan menjadikannya containing
- * block bagi elemen `position: fixed` dan panelnya runtuh. Jadi tombol dan
- * panel dirender di dua tempat berbeda, dan yang menyatukan keduanya adalah
- * state plus ref di komponen ini. Penjelasan lengkapnya di mobile-nav.tsx.
+ * Status gulir ditulis ke data-attribute lewat ref, bukan state React, supaya gulir tidak memicu
+ * render ulang. Arah gulir baru dihitung sesudah 8 px: di ujung babak proses yang melambat, dua
+ * frame bisa bernilai sama, dan membacanya sebagai "berhenti" membuat header keluar-masuk
+ * (Ferdi, 2026-12-01).
  */
-export function SiteHeader({ dict, locale }: { dict: Dictionary; locale: Locale }) {
-  const active = useActiveSection(NAV_SECTION_IDS);
-  const items = navItems(locale, dict);
-  const cta = navCta(locale, dict);
+export function SiteHeader({ locale, labels }: { locale: Locale; labels: HeaderLabels }) {
+  const pathname = usePathname() ?? `/${locale}`;
+  const ref = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
 
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const menuPanelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let last = window.scrollY;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const el = ref.current;
+        if (!el) return;
+        const y = window.scrollY;
+        el.dataset.scrolled = String(y > 24);
+        if (y <= 120 || el.contains(document.activeElement)) {
+          el.dataset.hidden = "false";
+          last = y;
+          return;
+        }
+        if (Math.abs(y - last) < 8) return;
+        el.dataset.hidden = String(y > last);
+        last = y;
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
-  const closeMenu = useCallback(() => setMenuOpen(false), []);
-  const toggleMenu = useCallback(() => setMenuOpen((value) => !value), []);
+  const currentPage = pairOf(pathname).page;
+  const links: (NavLink & { main?: true })[] = PAGES.map(({ page, key, main }) => ({
+    href: pathFor(page, locale),
+    label: labels[key],
+    // Menu keliling adalah tab di dalam Menu, jadi tautan Menu ikut menyala di sana.
+    current: currentPage === page || (page === "menu" && currentPage === "keliling"),
+    main,
+  }));
+  const homeHref = pathFor("home", locale);
 
   return (
-    <header className="site-header">
-      <div className="dock">
-        <a className="dock-brand" href={`/${locale}`} aria-label={BRAND.full}>
-          <span className="brand-mark" aria-hidden="true" />
-          <span className="brand-text" aria-hidden="true">
-            <span className="brand-name">{BRAND.name}</span>
-            <span className="brand-qualifier">{BRAND.qualifier}</span>
-          </span>
-        </a>
-
-        <nav className="dock-nav" aria-label={dict.nav.aria}>
-          {items.map((item) => (
-            <a
-              key={item.key}
-              href={item.href}
-              aria-current={active === item.section ? "true" : undefined}
+    <>
+      <header ref={ref} className="aa-header" data-nav-bar="autohide" data-hidden="false" data-scrolled="false">
+        <div className="aa-header-row">
+          <Link className="aa-brand" href={homeHref} data-nav-brand aria-label={labels.home}>
+            <img src="/brand/jangkar-mark.webp" alt="" width={34} height={34} />
+            <span className="aa-brand-name">
+              <strong>Jangkar</strong>
+              <span>Coffee Industry</span>
+            </span>
+          </Link>
+          <nav aria-label={labels.aria}>
+            <ul className="aa-links">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={link.current ? "page" : undefined}
+                    data-main={link.main ? "true" : undefined}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="aa-header-end">
+            <LanguageSwitch locale={locale} pathname={pathname} label={labels.language} />
+            <button
+              ref={toggleRef}
+              type="button"
+              className="aa-menu-btn"
+              data-check="nav-toggle"
+              aria-expanded={open}
+              aria-controls="aa-menu"
+              onClick={() => setOpen(true)}
             >
-              <span>{item.label}</span>
-            </a>
-          ))}
-        </nav>
+              {labels.open}
+              <span aria-hidden="true">
+                <i />
+                <i />
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
 
-        <LocaleSwitcher locale={locale} dict={dict} />
-
-        <a className="dock-cta" href={cta.href}>
-          {cta.label}
-        </a>
-
-        <MobileNavButton
-          open={menuOpen}
-          onToggle={toggleMenu}
-          dict={dict}
-          buttonRef={menuButtonRef}
-        />
-      </div>
-
-      <MobileNavPanel
-        open={menuOpen}
-        onClose={closeMenu}
-        dict={dict}
+      <PhoneMenu
+        open={open}
+        onClose={() => setOpen(false)}
+        opener={toggleRef}
+        links={links}
         locale={locale}
-        buttonRef={menuButtonRef}
-        panelRef={menuPanelRef}
+        pathname={pathname}
+        labels={{ close: labels.close, home: labels.home, aria: labels.aria, language: labels.language }}
+        homeHref={homeHref}
       />
-    </header>
+    </>
   );
 }

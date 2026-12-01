@@ -1,0 +1,701 @@
+/* Dasar situs publik arah A "Lantai sangrai" (F-01): token, tipografi, tombol, tautan, header, menu
+   ponsel, dan footer. Seksi beranda punya berkas CSS sendiri yang diimpor komponennya.
+
+   Awalan `aa-` berarti arah A. Nama itu dibawa dari slice /arah/a yang lulus gate tahap 5 dan 6,
+   supaya kode yang dilipat dari sana tidak perlu diganti nama satu per satu. Lingkup token ada di
+   `.aa`, yang dipasang di <body> situs publik. */
+
+.aa {
+  --aa-ground: #fbfaf8;
+  --aa-plaster: #f1ece4;
+  --aa-plaster-2: #e8e0d3;
+  --aa-floor: #e4dacb;
+  /* Ruang kosong panggung 3D (Ferdi, 2026-12-01): tanpa dinding, hanya cahaya dan bayangan. */
+  --aa-void: #e4dbce;
+  --aa-void-light: #fdfbf7;
+  --aa-ink: #1f1a18;
+  --aa-ink-2: #5c524d;
+  --aa-line: #d6cbc0;
+  --aa-gold: #b08a16;
+  --aa-gold-text: #7f630e;
+  --aa-gold-bright: #e8c244;
+  --aa-maroon: #320505;
+  --aa-signal: #6b2218;
+  --aa-e: cubic-bezier(0.2, 0, 0, 1);
+  --aa-gutter: clamp(20px, 4vw, 64px);
+  --aa-max: 1440px;
+  /* Archivo dipasang layout situs sebagai --font-display; kode slice memakai nama --font-display-a. */
+  --font-display-a: var(--font-display);
+
+  /* Lapisan. Satu-satunya tempat angka z-index situs publik; komponen hanya memakai token ini. */
+  --z-stage: 1;
+  --z-copy: 3;
+  --z-labels: 4;
+  --z-header: 40;
+  --z-menu: 60;
+
+  background: var(--aa-ground);
+  color: var(--aa-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+.aa a {
+  color: inherit;
+}
+
+.aa :focus-visible {
+  outline: 2px solid var(--aa-signal);
+  outline-offset: 3px;
+}
+
+.aa-display {
+  font-family: var(--font-display-a), var(--font-sans), sans-serif;
+  font-stretch: 118%;
+  font-variation-settings: "wdth" 118;
+}
+
+.aa-mono {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* Label tempat di atas judul seksi: garis emas pendek lalu teks huruf kapital kecil. */
+.aa-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--aa-gold-text);
+}
+
+.aa-place::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--aa-gold);
+}
+
+/* ---------------------------------------------------------------- seksi tenang beranda (3 sampai 7)
+
+   Kerangka bersama: seksi selebar layar dengan latarnya sendiri, isi dalam lebar baca lewat padding,
+   kepala seksi berisi label tempat, judul dua bobot, dan lede. Markup judul:
+
+     <h2 class="aa-display"><span class="aa-mline"><span>tebal</span></span>
+                            <span class="aa-mline"><span>terang</span></span></h2>
+
+   Setiap seksi menambah latar dan koreografi masuknya di berkas CSS-nya sendiri. */
+
+.aa-sec {
+  position: relative;
+  padding: clamp(72px, 11vh, 132px) max(var(--aa-gutter), calc((100% - 1392px) / 2));
+}
+
+.aa-sec h2 {
+  margin: 0;
+  font-size: clamp(2rem, 3.4vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  font-variation-settings: "wdth" 108;
+  text-wrap: balance;
+}
+
+.aa-sec h2 > span {
+  display: block;
+  font-weight: 800;
+}
+
+.aa-sec h2 > span + span {
+  font-weight: 300;
+}
+
+.aa-sec-head {
+  max-width: 720px;
+  margin-bottom: 40px;
+}
+
+.aa-sec-head .aa-place {
+  margin-bottom: 16px;
+}
+
+.aa-sec-lede {
+  margin: 18px 0 0;
+  max-width: 48ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--aa-ink-2);
+}
+
+.aa-mline {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.aa-mline > span {
+  display: block;
+}
+
+/* Masuknya seksi, dipicu sekali oleh HomeReveal: `[data-enter]` mendapat `data-shown` saat masuk
+   layar, dan `html[data-reveal="on"]` dipasang hanya bila skrip jalan. Keadaan tersembunyi hanya
+   ada tanpa permintaan kurangi gerak, jadi reduced motion dan tanpa skrip selalu menampilkan
+   semuanya. Judul naik dari balik topeng baris demi baris, lalu label tempat dan lede menyusul. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter] .aa-mline > span {
+    transition: transform 900ms var(--aa-e);
+  }
+
+  [data-enter] .aa-mline + .aa-mline > span {
+    transition-delay: 110ms;
+  }
+
+  html[data-reveal="on"] [data-enter]:not([data-shown]) .aa-mline > span {
+    transform: translateY(108%);
+  }
+
+  [data-enter] .aa-place,
+  [data-enter] .aa-sec-lede {
+    transition: opacity 600ms var(--aa-e), transform 760ms var(--aa-e);
+  }
+
+  [data-enter] .aa-sec-lede {
+    transition-delay: 220ms;
+  }
+
+  html[data-reveal="on"] [data-enter]:not([data-shown]) :is(.aa-place, .aa-sec-lede) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* ---------------------------------------------------------------- tombol dan tautan */
+
+.aa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 3px;
+  /* Tepi emas tua: di ruang panggung (--aa-void) isi emas hanya 2,4:1 terhadap latarnya, jadi batas
+     tombol dibawa tepi ini (4,3:1), bukan oleh isinya saja (WCAG 1.4.11). */
+  border: 1px solid var(--aa-gold-text);
+  background: var(--aa-gold);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 10px 24px -14px rgb(50 5 5 / 0.6);
+  transition: background-color 200ms var(--aa-e), transform 200ms var(--aa-e);
+}
+
+/* Teks di atas emas selalu maroon: putih di atas emas hanya 3,3:1. */
+.aa .aa-btn {
+  color: var(--aa-maroon);
+}
+
+.aa-btn:hover {
+  background: var(--aa-gold-bright);
+}
+
+.aa-btn:active {
+  transform: translateY(1px);
+}
+
+.aa-btn svg {
+  transition: transform 200ms var(--aa-e);
+}
+
+.aa-btn:hover svg {
+  transform: translateX(3px);
+}
+
+.aa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: underline;
+  text-decoration-color: var(--aa-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 200ms var(--aa-e), color 200ms var(--aa-e);
+}
+
+.aa-link:hover {
+  text-decoration-color: var(--aa-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aa-btn,
+  .aa-btn svg,
+  .aa-link {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------- header */
+
+.aa-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-header);
+  transition: transform 260ms var(--aa-e), background-color 260ms var(--aa-e);
+}
+
+.aa-header[data-hidden="true"] {
+  transform: translateY(-100%);
+}
+
+.aa-header[data-scrolled="true"] {
+  background: rgb(251 250 248 / 0.9);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 var(--aa-line);
+}
+
+.aa-header-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 72px;
+  padding: 0 var(--aa-gutter);
+  max-width: 1520px;
+  margin: 0 auto;
+}
+
+.aa-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  min-height: 44px;
+  justify-self: start;
+}
+
+.aa-brand img {
+  width: 34px;
+  height: 34px;
+}
+
+.aa-brand-name {
+  display: grid;
+  line-height: 1.05;
+}
+
+.aa-brand-name strong {
+  font-family: var(--font-display-a), sans-serif;
+  font-variation-settings: "wdth" 118;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--aa-maroon);
+}
+
+.aa-brand-name span {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--aa-ink-2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.aa-links {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.aa-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--aa-ink-2);
+  position: relative;
+}
+
+.aa-links a:hover,
+.aa-links a[aria-current="page"] {
+  color: var(--aa-ink);
+}
+
+/* Produk adalah aksi utama situs, tetapi header tanpa tombol (S-54): penekanannya bobot dan garis emas. */
+.aa-links a[data-main="true"] {
+  color: var(--aa-ink);
+  font-weight: 700;
+}
+
+.aa-links a[data-main="true"]::after,
+.aa-links a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 8px;
+  height: 1.5px;
+  background: var(--aa-gold);
+}
+
+.aa-header-end {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.aa-lang {
+  display: inline-flex;
+  border: 1px solid var(--aa-line);
+  border-radius: 999px;
+  padding: 3px;
+  background: rgb(251 250 248 / 0.7);
+}
+
+.aa-lang a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  min-width: 44px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--aa-ink-2);
+}
+
+.aa-lang a[aria-current="true"] {
+  background: var(--aa-ink);
+  color: var(--aa-ground);
+}
+
+.aa-lang img {
+  width: 16px;
+  height: 12px;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+.aa-menu-btn {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  /* Emas seperti tombol utama (Ferdi, gate F-01): teks maroon, tepi emas tua untuk batas 3:1 di atas latar. */
+  border: 1px solid var(--aa-gold-text);
+  border-radius: 999px;
+  background: var(--aa-gold);
+  color: var(--aa-maroon);
+  font: 600 15px/1 var(--font-sans), sans-serif;
+  cursor: pointer;
+  transition: background-color 200ms var(--aa-e);
+}
+
+.aa-menu-btn:hover {
+  background: var(--aa-gold-bright);
+}
+
+.aa-menu-btn span[aria-hidden] {
+  display: grid;
+  gap: 4px;
+}
+
+.aa-menu-btn span[aria-hidden] i {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+}
+
+@media (max-width: 960px) {
+  .aa-header-row {
+    grid-template-columns: 1fr auto;
+    height: 64px;
+  }
+  .aa-header-row > nav,
+  .aa-header-end .aa-lang {
+    display: none;
+  }
+  .aa-menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aa-header {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------- menu layar penuh di ponsel */
+
+.aa-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  background: var(--aa-plaster);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 0 var(--aa-gutter) max(24px, env(safe-area-inset-bottom));
+  overflow: hidden;
+  animation: aa-overlay-in 320ms var(--aa-e) both;
+}
+
+.aa-overlay[hidden] {
+  display: none;
+}
+
+@keyframes aa-overlay-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aa-overlay {
+    animation: none;
+  }
+}
+
+.aa-overlay-machine {
+  position: absolute;
+  right: -18%;
+  bottom: -4%;
+  width: 92%;
+  max-width: 520px;
+  height: auto;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.aa-overlay-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+  position: relative;
+}
+
+.aa-overlay-top .aa-menu-btn {
+  display: inline-flex;
+}
+
+.aa-overlay nav {
+  position: relative;
+  align-self: center;
+}
+
+.aa-overlay ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.aa-overlay li a {
+  display: flex;
+  align-items: baseline;
+  min-height: 64px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--aa-line);
+  text-decoration: none;
+  font-family: var(--font-display-a), sans-serif;
+  font-variation-settings: "wdth" 118;
+  font-weight: 800;
+  font-size: clamp(32px, 10vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.aa-overlay li a[aria-current="page"] {
+  color: var(--aa-gold-text);
+}
+
+.aa-overlay .aa-lang {
+  position: relative;
+  justify-self: start;
+}
+
+/* ---------------------------------------------------------------- footer */
+
+.aa-footer {
+  background: var(--aa-ink);
+  color: var(--aa-ground);
+  padding: 72px var(--aa-gutter) max(32px, env(safe-area-inset-bottom));
+}
+
+.aa-footer-grid {
+  max-width: var(--aa-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr 1fr;
+  gap: 40px 32px;
+}
+
+.aa-footer .aa-brand-name strong {
+  color: var(--aa-ground);
+}
+
+.aa-footer .aa-brand-name span {
+  color: #cfc4bb;
+}
+
+.aa-footer-marks {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.aa-footer-marks img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.aa-footer-tagline {
+  margin: 20px 0 0;
+  max-width: 30ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #e4dbd3;
+}
+
+.aa-footer h2 {
+  margin: 0 0 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--aa-gold-bright);
+}
+
+.aa-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.aa-footer ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  text-decoration: none;
+  color: #f1ece4;
+}
+
+.aa-footer ul a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--aa-gold-bright);
+  text-underline-offset: 5px;
+}
+
+.aa-footer address {
+  font-style: normal;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #f1ece4;
+}
+
+.aa-footer address p {
+  margin: 0 0 8px;
+}
+
+.aa-footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aa-footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #5c524d;
+  border-radius: 999px;
+  color: #f1ece4;
+  transition: border-color 200ms var(--aa-e), color 200ms var(--aa-e);
+}
+
+.aa-footer-social a:hover {
+  border-color: var(--aa-gold-bright);
+  color: var(--aa-gold-bright);
+}
+
+.aa-footer :focus-visible {
+  outline-color: var(--aa-gold-bright);
+}
+
+.aa-footer-rights {
+  max-width: var(--aa-max);
+  margin: 56px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid #3a322e;
+  font-size: 14px;
+  color: #cfc4bb;
+}
+
+@media (max-width: 960px) {
+  .aa-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .aa-footer-grid > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .aa-footer {
+    padding-top: 56px;
+  }
+  .aa-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* ---------------------------------------------------------------- treatment `grain` (tokens.json)
+
+   Butiran halus memberi tekstur plester pada permukaan datar tanpa menambah benda. Satu SVG
+   feTurbulence kecil yang diulang, 5 persen, multiply, tidak menangkap klik. Hanya di seksi tenang;
+   panggung mesin punya cahayanya sendiri dan tidak diberi butiran. */
+[data-treatment~="grain"] .aa-sec {
+  isolation: isolate;
+}
+
+[data-treatment~="grain"] .aa-sec::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

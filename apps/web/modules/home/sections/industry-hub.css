@@ -1,0 +1,246 @@
+/* Seksi Coffee Industry beranda (F-01, T10): graph hub. Dasar seksi di site-shell.css. */
+
+.aa-industry {
+  /* Dari ujung bawah seksi menu (#f4efe7) ke dinding terang, dengan butiran halus treatment `grain`. */
+  background:
+    radial-gradient(42% 50% at 50% 55%, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0) 70%),
+    linear-gradient(180deg, #f4efe7 0, var(--aa-ground) 260px, var(--aa-ground) calc(100% - 200px), #f4efe7 100%);
+}
+
+.aa-hub {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
+  grid-template-areas:
+    "nw . ne"
+    ". core ."
+    "sw . se";
+  row-gap: 40px;
+  column-gap: 32px;
+  max-width: 1200px;
+  margin: 24px auto 0;
+}
+
+.aa-hub-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.aa-hub-lines line {
+  stroke: var(--aa-gold);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.aa-hub-core {
+  grid-area: core;
+  position: relative;
+  justify-self: center;
+  align-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 28px 24px;
+  text-align: center;
+  /* Latar sewarna dinding menutup ujung garis, jadi garis tampak keluar dari tepi simpul pusat. */
+  background: var(--aa-ground);
+  border: 1px solid var(--aa-line);
+  border-radius: 4px;
+}
+
+.aa-hub-core i {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--aa-gold);
+  box-shadow: 0 0 0 6px rgb(176 138 22 / 0.16);
+}
+
+.aa-hub-core-title {
+  margin: 8px 0 0;
+  font-family: var(--font-display-a), var(--font-sans), sans-serif;
+  font-variation-settings: "wdth" 112;
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.aa-hub-core-body {
+  margin: 0;
+  max-width: 24ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--aa-ink-2);
+}
+
+.aa-hub-node {
+  position: relative;
+  max-width: 34ch;
+  padding: 20px 22px 16px;
+  background: var(--aa-ground);
+  border: 1px solid var(--aa-line);
+  border-radius: 4px;
+}
+
+.aa-hub-node[data-pos="nw"] {
+  grid-area: nw;
+}
+
+.aa-hub-node[data-pos="ne"] {
+  grid-area: ne;
+  justify-self: end;
+}
+
+.aa-hub-node[data-pos="sw"] {
+  grid-area: sw;
+}
+
+.aa-hub-node[data-pos="se"] {
+  grid-area: se;
+  justify-self: end;
+}
+
+.aa-hub-node h3 {
+  margin: 0;
+  font-family: var(--font-display-a), var(--font-sans), sans-serif;
+  font-variation-settings: "wdth" 112;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.aa-hub-node p {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--aa-ink-2);
+}
+
+.aa-hub-node .aa-link {
+  margin-top: 6px;
+}
+
+.aa-hub-mark {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  object-fit: contain;
+}
+
+/* Ponsel: satu tulang tegak dari simpul pusat, cabang pendek ke tiap simpul di sisi kanannya. */
+@media (max-width: 1023px) {
+  .aa-hub {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+    row-gap: 20px;
+    padding-left: 28px;
+    margin-top: 8px;
+  }
+
+  .aa-hub::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 24px;
+    bottom: 40px;
+    width: 1px;
+    background: var(--aa-gold);
+    transform-origin: top;
+  }
+
+  .aa-hub-lines {
+    display: none;
+  }
+
+  .aa-hub-core,
+  .aa-hub-node[data-pos] {
+    grid-area: auto;
+    justify-self: stretch;
+    max-width: none;
+  }
+
+  .aa-hub-core {
+    justify-items: start;
+    text-align: left;
+    padding: 0 0 4px;
+    border: 0;
+    background: none;
+  }
+
+  .aa-hub-core i {
+    position: absolute;
+    left: -28px;
+    top: 4px;
+  }
+
+  .aa-hub-core-title {
+    margin-top: 0;
+  }
+
+  .aa-hub-node::before {
+    content: "";
+    position: absolute;
+    left: -22px;
+    top: 30px;
+    width: 22px;
+    height: 1px;
+    background: var(--aa-gold);
+  }
+}
+
+/* Masuk sekali: garis tergambar dari pusat 700 ms, lalu simpul muncul bergiliran 100 ms. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter="graph"] .aa-hub-lines line {
+    transition: stroke-dashoffset 700ms var(--aa-e) 200ms;
+  }
+
+  html[data-reveal="on"] [data-enter="graph"]:not([data-shown]) .aa-hub-lines line {
+    stroke-dashoffset: 1;
+  }
+
+  [data-enter="graph"] :is(.aa-hub-core, .aa-hub-node) {
+    transition: opacity 600ms var(--aa-e), transform 700ms var(--aa-e);
+  }
+
+  [data-enter="graph"] .aa-hub-core {
+    transition-delay: 120ms;
+  }
+
+  [data-enter="graph"] .aa-hub-node[data-pos="nw"] {
+    transition-delay: 700ms;
+  }
+
+  [data-enter="graph"] .aa-hub-node[data-pos="ne"] {
+    transition-delay: 800ms;
+  }
+
+  [data-enter="graph"] .aa-hub-node[data-pos="sw"] {
+    transition-delay: 900ms;
+  }
+
+  [data-enter="graph"] .aa-hub-node[data-pos="se"] {
+    transition-delay: 1000ms;
+  }
+
+  html[data-reveal="on"] [data-enter="graph"]:not([data-shown]) :is(.aa-hub-core, .aa-hub-node) {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  [data-enter="graph"].aa-industry .aa-hub::before {
+    transition: transform 700ms var(--aa-e) 150ms;
+  }
+
+  html[data-reveal="on"] [data-enter="graph"]:not([data-shown]) .aa-hub::before {
+    transform: scaleY(0);
+  }
+}

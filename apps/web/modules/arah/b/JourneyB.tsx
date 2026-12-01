@@ -6,10 +6,10 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
 import { HERO, ORIGINS, PART_LABEL, STEPS } from "../shared/content";
-import type { Journey } from "../shared/machine/MachineStage";
-import { CHAPTERS, POSTER_BOX_B as POSTER_BOX } from "../shared/machine/scene";
+import type { Journey } from "@/modules/machine/MachineStage";
+import { CHAPTERS, POSTER_BOX_B as POSTER_BOX } from "@/modules/machine/scene";
 
-const MachineStage = dynamic(() => import("../shared/machine/MachineStage"), { ssr: false });
+const MachineStage = dynamic(() => import("@/modules/machine/MachineStage"), { ssr: false });
 
 /**
  * Pembuka dan seksi babak arah B dalam satu perjalanan. Panggung (poster, kanvas 3D, bara) melekat di

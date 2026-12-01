@@ -79,6 +79,10 @@ Hal yang sudah diketahui dari sistem yang berjalan tidak ditanyakan lagi (misaln
 | Q-067 | 4 | Operasional dan hosting | Cara cadangan tanpa biaya | ya, sebelum system design | dijawab: ekspor manual mingguan |
 | Q-068 | 4 | Aturan BI | Pembagian potongan pesanan ke produk | ya, sebelum fitur laba per produk (F-36) | terbuka |
 | Q-069 | 4 | Operasional dan hosting | Syarat non-komersial paket Hobby Vercel | ya, sebelum rilis BI (tahap 8) | terbuka |
+| Q-070 | 7 | Rilis situs | Kapan beranda baru boleh tayang | ya, sebelum build F-01 | dijawab: usulan |
+| Q-071 | 7 | Data | Migrasi isi beranda ke basis data produksi | ya, sebelum T1 F-01 | dijawab: usulan |
+| Q-072 | 7 | Data | Seksi isi lama `hero` dan `chain` | ya, sebelum rilis situs | dijawab: usulan |
+| Q-073 | 7 | Isi dan merek | Fakta mesin dan grinder yang dibaca dari foto | tidak | terbuka |
 
 Jumlah blocking per batch: batch 1 berisi 15 (14 dijawab; Q-018 terbuka karena owner belum bisa mengirim contoh laporan), batch 2 berisi 21 (semua dijawab), batch 3 berisi 11 (semua dijawab). Q-041 sampai Q-056 ditambahkan di tahap 2 (2026-11-26) dan aturan yang menautnya ada di `docs/domain/rules.md`. Jawaban tahap 2 diberikan Ferdi di dialog pada hari yang sama. Q-057 sampai Q-064 ditambahkan di tahap 3 (2026-11-26).
 
@@ -1105,4 +1109,62 @@ Ditambahkan di tahap 4 (2026-11-26). Q-065 sampai Q-067 ditanyakan dan dijawab d
   - [ ] Tetap Hobby, risiko diterima owner
   - [ ] Pindah ke Pro
   - [ ] Lainnya: _(tulis jawaban)_
+- **Status:** terbuka
+
+### Q-070: Kapan beranda baru boleh tayang
+
+- **Tahap:** Feature loop (F-01)
+- **Kelas:** scope
+- **Blocking:** ya, sebelum build F-01
+- **Pertanyaan:** Situs lama sedang tayang dari basis data produksi. Beranda baru menaut ke Produk, Menu, Tentang, Kontak, dan Menu keliling, yang baru dibangun di F-02 sampai F-06. Kode F-01 masuk ke mana, dan kapan beranda baru boleh tayang?
+- **Kenapa ditanyakan:** Kalau beranda baru masuk `main` dan `main` dideploy, pengunjung mendapat empat tautan header yang berujung 404 sampai halaman lain selesai. Ini keputusan rilis, bukan teknis.
+- **Pilihan lain:** Kerjakan langsung di `main` tanpa push sampai F-06 selesai. Atau tayangkan beranda baru lebih dulu dengan tautan sementara ke seksi beranda lama.
+- **Usulan jawaban:** Kerjakan F-01 sampai F-09 di branch `revamp-situs`, lalu gabung ke `main` sekaligus setelah F-06 dan F-07 lulus gate.
+- **Jawaban klien:**
+  - [x] Setuju dengan usulan (Ferdi, 2026-12-01, gate F-01)
+  - [ ] Diubah: _(tulis jawaban)_
+- **Status:** dijawab: branch `revamp-situs`
+
+### Q-071: Migrasi isi beranda ke basis data produksi
+
+- **Tahap:** Feature loop (F-01)
+- **Kelas:** data
+- **Blocking:** ya, sebelum tugas T1 F-01
+- **Pertanyaan:** Bolehkah migrasi `20261201_0100_home_content.sql` dijalankan ke basis data Supabase produksi?
+- **Kenapa ditanyakan:** Proyek hanya punya satu basis data, dan aturan `secrets/ACCESS.md` meminta persetujuan untuk setiap penulisan. Migrasinya hanya menambah satu seksi isi `home` (sekitar 75 medan, id dan en); seksi dan teks yang sedang tayang tidak disentuh, jadi situs lama tidak berubah.
+- **Pilihan lain:** Tunda sampai hari rilis; selama itu beranda baru di lokal tampil dari kamus cadangan dan panel belum bisa menyunting isinya.
+- **Usulan jawaban:** Jalankan saat T1, setelah Ferdi membaca SQL-nya.
+- **Jawaban klien:**
+  - [x] Setuju dengan usulan (Ferdi, 2026-12-01, gate F-01)
+  - [ ] Diubah: _(tulis jawaban)_
+- **Status:** dijawab: dijalankan saat T1 setelah SQL dibaca
+
+### Q-072: Seksi isi lama `hero` dan `chain`
+
+- **Tahap:** Feature loop (F-01)
+- **Kelas:** data
+- **Blocking:** ya, sebelum rilis situs
+- **Pertanyaan:** Setelah beranda baru tayang, apa yang dilakukan pada seksi isi lama `hero` dan `chain` di panel `/content`?
+- **Kenapa ditanyakan:** Tidak ada komponen yang membacanya lagi, jadi panel akan menyunting teks yang tidak terlihat pengunjung, kegagalan yang sudah dua kali diperbaiki di proyek ini (Keliling dan outlet). Teks `hero` di basis data adalah suntingan owner yang sedang tayang ("Caffein Supply and Micro Roastery").
+- **Pilihan lain:** Biarkan dan beri label "tidak dipakai" di panel (butuh perubahan F-20).
+- **Usulan jawaban:** Simpan nilai keduanya ke `docs/discovery/isi-lama.md` sebagai arsip, lalu hapus kedua seksi dengan migrasi yang dijalankan pada hari rilis. Seksi lama lain (menu, roastery, outlet, keliling, origin, about, contact) diputuskan di fitur halamannya masing-masing.
+- **Jawaban klien:**
+  - [x] Setuju dengan usulan (Ferdi, 2026-12-01, gate F-01)
+  - [ ] Diubah: _(tulis jawaban)_
+- **Status:** dijawab: diarsipkan lalu dihapus saat rilis
+
+### Q-073: Fakta mesin dan grinder yang dibaca dari foto
+
+- **Tahap:** Feature loop (F-01)
+- **Kelas:** isi
+- **Blocking:** tidak; hanya tiga kalimat di bawah, yang tetap tayang dengan usulan sampai dijawab
+- **Pertanyaan:** Benarkah tiga hal ini? Centang yang benar.
+  - [ ] Drum punya kaca intip dan sonde suhu, dan sangrai dihentikan berdasarkan keduanya
+  - [ ] Kipas bermotor biru di puncak siklon menarik asap dan sekam
+  - [ ] Grinder di foto ada di bar outlet HQ Sako dan dipakai untuk menu outlet
+- **Kenapa ditanyakan:** Ketiganya dibaca dari foto mesin, bukan ditulis owner (R-085). Beranda menyebutnya di seksi proses dan menu.
+- **Usulan jawaban:** Benar semua, karena terlihat jelas di foto.
+- **Jawaban klien:**
+  - [ ] Setuju dengan usulan
+  - [ ] Diubah: _(tulis jawaban)_
 - **Status:** terbuka

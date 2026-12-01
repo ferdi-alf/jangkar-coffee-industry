@@ -1,6 +1,8 @@
-# Copy deck: beranda dan login (slice tahap 5)
+# Copy deck: beranda (F-01) dan login
 
-Dipakai kedua arah. Copy lengkap untuk halaman lain ditulis di tahap 7 per fitur.
+Tahap 5 menulis pembuka, seksi mesin, dan login untuk slice. Tahap 7 (F-01, 2026-12-01) melengkapi seluruh beranda dalam dua bahasa: produk, menu, Coffee Industry, Tentang, kontak, header, dan footer. Copy halaman lain ditulis di fitur masing-masing (F-02 sampai F-06).
+
+Setiap baris beranda di bawah punya kunci isi (`home.<jalur>`). Kunci itu menjadi baris `page_content` seksi `home` (migrasi F-01) dan entri kamus cadangan `home` di `apps/web/i18n/dictionaries/{id,en}.ts`. Nilai basis data menimpa kamus menurut jalur bertitik, seperti seksi lain (`site-dictionary.ts`).
 
 ## Message house
 
@@ -9,12 +11,12 @@ Dipakai kedua arah. Copy lengkap untuk halaman lain ditulis di tahap 7 per fitur
   1. Sepuluh kopi dari sembilan daerah, dari owner: enam robusta (Pagar Alam, Kerinci, Gayo, Temanggung, Sidikalang, Bengkulu) dan empat arabika (Gayo, Wamena, Toraja Sapan, Semendo). Gayo muncul dua kali (robusta dan arabika), jadi daerahnya sembilan, bukan sepuluh.
   2. Disangrai di mesin kami sendiri di roastery Sako, batch kecil, profilnya kami atur sendiri (sudah tertulis di situs sekarang, ditulis owner).
   3. Kopinya diseduh juga di outlet HQ Sako dan Jangkar Keliling.
-- **Bukti yang bisa dipertanggungjawabkan:** mesin sangrai yang tampil adalah model 3D dari foto mesin asli. Tidak ada tahun berdiri, kapasitas, jumlah batch, ulasan, atau sertifikat halal yang ditulis (Q-022).
+- **Bukti yang bisa dipertanggungjawabkan:** mesin sangrai yang tampil adalah model 3D dari foto mesin asli. Klaim yang dipakai hanya yang owner konfirmasi di Q-022: batch kecil, kemasan berkatup satu arah, pelopor kopi keliling di Palembang. Tidak ada tahun berdiri, kapasitas, jumlah batch, ulasan, atau sertifikat halal (Q-022, Q-036).
 - **Satu tindakan:** Lihat produk (`/id/produk`).
 
 ## Suara
 
-Kata ganti: **kami** untuk Jangkar, pembaca tidak disapa langsung di judul. Kalimat aktif, kata sehari-hari.
+Kata ganti: **kami** untuk Jangkar, pembaca tidak disapa langsung di judul. Kalimat aktif, kata sehari-hari. Inggris: "we" untuk Jangkar, kalimat pendek, nama daerah dan produk tidak diterjemahkan.
 
 | Kami terdengar | Contoh | Kami tidak pernah terdengar | Contoh |
 | --- | --- | --- | --- |
@@ -26,38 +28,188 @@ Kata ganti: **kami** untuk Jangkar, pembaca tidak disapa langsung di judul. Kali
 
 | | Sudut | Headline (maks. 8 kata) | Baris bawah (maks. 20 kata) | Aksi |
 | --- | --- | --- | --- | --- |
-| **1 (rekomendasi)** | Produk dan asal | Disangrai di Sako, dari Gayo sampai Wamena. | Kami menyangrai sepuluh kopi robusta dan arabika dari sembilan daerah di mesin kami sendiri, lalu mengemasnya untuk diseduh di rumah. | Lihat produk |
+| **1 (dipakai)** | Produk dan asal | Disangrai di Sako, dari Gayo sampai Wamena. | Kami menyangrai sepuluh kopi robusta dan arabika dari sembilan daerah di mesin kami sendiri, lalu mengemasnya untuk diseduh di rumah. | Lihat produk |
 | 2 | Hasil untuk pembeli | Kopi sangrai sendiri, siap diseduh di rumah. | Biji dan bubuk dari roastery Jangkar di Sako: sepuluh kopi robusta dan arabika dari sembilan daerah. | Lihat produk |
 | 3 | Masalah yang dihilangkan | Tahu asal biji dan siapa yang menyangrainya. | Sembilan daerah asal, satu roastery di Sako, dan mesin yang kami jalankan sendiri dari corong sampai kemasan. | Lihat produk |
 
-Rekomendasi opsi 1: paling konkret, memuat dua alasan percaya sekaligus (tempat dan rentang asal kopi dari Aceh sampai Papua), dan sejalan dengan positioning roastery 80 persen tanpa menonjolkan Semendo. Versi awal "dari sepuluh daerah asal" dikoreksi reviewer: Gayo dua kali, jadi daerahnya sembilan.
+Opsi 1 sudah tayang di slice yang lulus gate tahap 5 dan 6. Ia paling konkret, memuat dua alasan percaya sekaligus (tempat dan rentang asal kopi dari Aceh sampai Papua), dan sejalan dengan positioning roastery 80 persen tanpa menonjolkan Semendo.
 
-## Seksi
+## Beranda per seksi
 
-**Pembuka.** Label tempat "Roastery Jangkar · Sako, Palembang". Aksi utama "Lihat produk", aksi kedua "Lihat menu outlet" (`/id/menu`). Tiga fakta: "6 robusta, 4 arabika / dari sembilan daerah", "Batch kecil / profil sangrai kami atur sendiri", "Outlet dan Keliling / diseduh di Sako dan di jalan". Teks alternatif mesin: "Mesin sangrai Jangkar: badan hitam, corong kerucut di atas, emblem jangkar emas dan tulisan JANGKAR di pelat depan, bak pendingin stainless di depannya".
+Kolom Jenis mengikuti `page_content.kind`: `text` satu baris, `longtext` paragraf, `list` satu butir per baris. Teks dalam kurung kurawal diisi kode dari data (`{count}`, `{hours}`).
 
-**Seksi mesin (A: "Satu batch, dari corong sampai bak pendingin."; B: empat babak).** Pertanyaan pengunjung: bagaimana kopinya disangrai.
+### 1. Pembuka (`home.hero`)
 
-| Bagian | Judul | Isi |
+Pertanyaan pengunjung: ini tempat apa, dan apa yang bisa saya dapat?
+
+| Kunci | Jenis | Indonesia | English |
+| --- | --- | --- | --- |
+| `hero.place` | text | Roastery Jangkar · Sako, Palembang | Jangkar roastery · Sako, Palembang |
+| `hero.strong` | text | Disangrai di Sako, | Roasted in Sako, |
+| `hero.light` | text | dari Gayo sampai Wamena. | from Gayo to Wamena. |
+| `hero.lede` | longtext | Kami menyangrai sepuluh kopi robusta dan arabika dari sembilan daerah di mesin kami sendiri, lalu mengemasnya untuk diseduh di rumah. | We roast ten robusta and arabica coffees from nine regions on our own machine, then pack them for brewing at home. |
+| `hero.primary` | text | Lihat produk | See products |
+| `hero.secondary` | text | Lihat menu outlet | See the outlet menu |
+| `hero.facts.origins.value` | text | 6 robusta, 4 arabika | 6 robusta, 4 arabica |
+| `hero.facts.origins.label` | text | dari sembilan daerah | from nine regions |
+| `hero.facts.batch.value` | text | Batch kecil | Small batches |
+| `hero.facts.batch.label` | text | profil sangrai kami atur sendiri | roast profiles we set ourselves |
+| `hero.facts.served.value` | text | Outlet dan Keliling | Outlet and Keliling |
+| `hero.facts.served.label` | text | diseduh di Sako dan di jalan | brewed in Sako and on the street |
+| `hero.machineAlt` | text | Mesin sangrai Jangkar dilihat dari bawah sisi kanan: badan hitam, corong kerucut di atas, emblem jangkar emas di pelat depan, bak pendingin stainless di depannya | The Jangkar roasting machine seen from low on its right side: black body, cone hopper on top, gold anchor emblem on the front plate, stainless cooling tray in front |
+
+### 2. Proses sangrai (`home.process`)
+
+Pertanyaan pengunjung: bagaimana kopinya disangrai, dan benarkah mereka menyangrai sendiri?
+
+| Kunci | Jenis | Indonesia | English |
+| --- | --- | --- | --- |
+| `process.strong` | text | Satu batch, | One batch, |
+| `process.light` | text | dari corong sampai siklon. | from hopper to cyclone. |
+| `process.intro` | longtext | Mesin sangrai kami di roastery Sako, kami telusuri per bagian mengikuti jalan biji. | Our roasting machine at the Sako roastery, part by part, along the path of the beans. |
+| `process.steps.corong.label` | text | Corong biji | Bean hopper |
+| `process.steps.corong.title` | text | Biji hijau masuk lewat corong | Green beans go in through the hopper |
+| `process.steps.corong.body` | longtext | Biji hijau robusta dan arabika dari sembilan daerah dituang ke corong, lalu turun ke drum lewat gerbang biji. | Green robusta and arabica beans from nine regions are poured into the hopper, then drop into the drum through the bean gate. |
+| `process.steps.drum.label` | text | Drum dan kaca intip | Drum and sight glass |
+| `process.steps.drum.title` | text | Drum berputar di atas api | The drum turns over the flame |
+| `process.steps.drum.body` | longtext | Biji diaduk terus di dalam drum panas. Lewat kaca intip dan sonde suhu, kami menentukan kapan sangrai selesai. | The beans keep tumbling inside the hot drum. Through the sight glass and the temperature probe, we decide when the roast is done. |
+| `process.steps.bak.label` | text | Bak pendingin | Cooling tray |
+| `process.steps.bak.title` | text | Turun ke bak pendingin | Down to the cooling tray |
+| `process.steps.bak.body` | longtext | Pintu drum dibuka, biji jatuh ke bak dan diaduk lengan berputar supaya cepat dingin dan matangnya berhenti. | The drum door opens, the beans fall into the tray, and a turning arm stirs them so they cool fast and stop roasting. |
+| `process.steps.siklon.label` | text | Siklon dan kipas | Cyclone and fan |
+| `process.steps.siklon.title` | text | Siklon menarik sekam dan asap | The cyclone draws off chaff and smoke |
+| `process.steps.siklon.body` | longtext | Kipas bermotor biru di puncak siklon menarik asap dan kulit ari yang lepas saat sangrai. Sekamnya jatuh ke wadah di bawah siklon, jadi yang masuk kemasan hanya bijinya. | A fan with a blue motor on top of the cyclone draws off the smoke and the chaff that comes loose while roasting. The chaff falls into a bin under the cyclone, so only the beans go into the pack. |
+| `process.end.label` | text | Sesudah sangrai | After roasting |
+| `process.end.title` | text | Lalu dikemas untuk dibawa pulang | Then packed to take home |
+| `process.end.body` | longtext | Biji yang sudah dingin dan bersih dari sekam kami kemas utuh atau giling bubuk, untuk dibeli di outlet dan toko daring kami. | Once cool and free of chaff, the beans are packed whole or ground, for sale at our outlet and in our online stores. |
+
+Kartu "Sesudah sangrai" di slice punya tautan "Lihat produk kemasan". Di beranda produksi tautan itu dicabut: seksi produk datang tepat sesudahnya, jadi tautan itu mengulang aksi utama tanpa alasan dari alur (taste S-54).
+
+### 3. Produk (`home.products`)
+
+Pertanyaan pengunjung: apa yang bisa saya beli untuk dibawa pulang, dan berapa harganya?
+
+| Kunci | Jenis | Indonesia | English |
+| --- | --- | --- | --- |
+| `products.place` | text | Untuk dibawa pulang | To take home |
+| `products.strong` | text | Kopi sangrai kami, | Our roasted coffee, |
+| `products.light` | text | dalam kemasan. | in a pack. |
+| `products.originsTitle` | text | Sepuluh kopi, sembilan daerah | Ten coffees, nine regions |
+| `products.robusta` | list | Pagar Alam, Kerinci, Gayo, Temanggung, Sidikalang, Bengkulu (satu per baris) | sama |
+| `products.arabika` | list | Gayo, Wamena, Toraja Sapan, Semendo (satu per baris) | sama |
+| `products.robustaLabel` | text | Robusta | Robusta |
+| `products.arabikaLabel` | text | Arabika | Arabica |
+| `products.cta` | text | Lihat semua produk | See all products |
+
+Nama, harga, dan gambar kemasan datang dari katalog (`/products?ecommerce=true`), bukan dari copy ini.
+
+### 4. Menu outlet (`home.menu`)
+
+Pertanyaan pengunjung: apa yang bisa saya pesan di outlet, dan berapa harganya?
+
+| Kunci | Jenis | Indonesia | English |
+| --- | --- | --- | --- |
+| `menu.place` | text | Menu outlet | Outlet menu |
+| `menu.strong` | text | Digiling sesaat | Ground moments |
+| `menu.light` | text | sebelum diseduh. | before brewing. |
+| `menu.lede` | longtext | Biji yang sama dari roastery kami, digiling di bar outlet HQ Sako. {count} item di menu outlet. | The same beans from our roastery, ground at the bar of our HQ Sako outlet. {count} items on the outlet menu. |
+| `menu.soldOut` | text | Habis | Sold out |
+| `menu.grinderTag` | text | Grinder di bar outlet Sako | Grinder at the Sako outlet bar |
+| `menu.grinderAlt` | text | Grinder di bar outlet Jangkar: badan hitam doff, corong kaca gelap, lencana segitiga MANGKOCAK di rumah motor, dan emblem jangkar krom bertali di kolomnya | The grinder at the Jangkar outlet bar: matte black body, dark glass hopper, a triangular MANGKOCAK badge on the motor housing, and a corded chrome anchor emblem on its column |
+| `menu.cta` | text | Lihat menu outlet | See the outlet menu |
+
+Minuman yang tampil: kategori pertama menurut urutan kategori di panel (hari ini Signature Series), paling banyak enam, dengan harga. Item habis dicoret dan dilabeli "Habis" (R-078).
+
+### 5. Coffee Industry (`home.industry`)
+
+Pertanyaan pengunjung: di mana saja saya bisa mendapat kopi Jangkar, dan bisakah saya membeli dalam jumlah besar? Input §4 dan Q-023: outlet, keliling, grosir dan reseller lewat WhatsApp, marketplace. Tanpa jasa sangrai untuk pihak lain.
+
+| Kunci | Jenis | Indonesia | English |
+| --- | --- | --- | --- |
+| `industry.place` | text | Jangkar Coffee Industry | Jangkar Coffee Industry |
+| `industry.strong` | text | Dari satu roastery, | From one roastery, |
+| `industry.light` | text | empat jalan ke cangkir. | four ways to the cup. |
+| `industry.hubTitle` | text | Roastery Sako | The Sako roastery |
+| `industry.hubBody` | text | Tempat semua kopi kami disangrai. | Where all our coffee is roasted. |
+| `industry.outlet.title` | text | Outlet HQ Sako | HQ outlet, Sako |
+| `industry.outlet.body` | text | Menu lengkap diseduh setiap hari. Buka {hours}. | The full menu, brewed every day. Open {hours}. |
+| `industry.keliling.title` | text | Jangkar Keliling | Jangkar Keliling |
+| `industry.keliling.body` | text | Menu inti kami dibawa armada ke titik-titik kota. Jadwal titik henti menyusul. | Our core menu travels the city by fleet. Stop schedules are coming. |
+| `industry.keliling.cta` | text | Lihat menu keliling | See the Keliling menu |
+| `industry.wholesale.title` | text | Grosir dan reseller | Wholesale and resellers |
+| `industry.wholesale.body` | text | Biji dan bubuk dalam jumlah besar. Tanya harga dan jumlahnya lewat WhatsApp. | Beans and ground coffee in bulk. Ask about prices and quantities on WhatsApp. |
+| `industry.wholesale.cta` | text | Tanya lewat WhatsApp | Ask on WhatsApp |
+| `industry.wholesale.message` | text | Halo Jangkar, saya ingin bertanya soal pembelian grosir atau reseller. | Hello Jangkar, I would like to ask about wholesale or reseller orders. |
+| `industry.marketplace.title` | text | Shopee dan Tokopedia | Shopee and Tokopedia |
+| `industry.marketplace.body` | text | Kopi kemasan kami juga dijual di toko daring. | Our packaged coffee is also sold online. |
+| `industry.marketplace.cta` | text | Lihat cara membeli | See how to buy |
+
+"Lihat cara membeli" menuju `/id/produk#cara-membeli`, bagian cara membeli di halaman Produk (F-02). Tautan per toko daring hidup di halaman itu, mengikuti R-082. `{hours}` diambil dari data outlet HQ; bila kosong, kalimat kedua tidak tampil.
+
+### 6. Tentang (`home.about`)
+
+Pertanyaan pengunjung: siapa Jangkar, dan bisakah saya percaya pada mereka?
+
+| Kunci | Jenis | Indonesia | English |
+| --- | --- | --- | --- |
+| `about.place` | text | Tentang Jangkar | About Jangkar |
+| `about.strong` | text | Roastery dulu, | Roastery first, |
+| `about.light` | text | lalu sampai ke gelas. | then on to the glass. |
+| `about.body` | longtext | Jangkar Coffee Industry adalah roastery di Sako, Palembang. Kami menyangrai kopi sendiri, mengemasnya, lalu menyeduhnya di outlet kami dan di armada Jangkar Keliling. | Jangkar Coffee Industry is a roastery in Sako, Palembang. We roast our own coffee, pack it, and brew it at our outlet and on the Jangkar Keliling fleet. |
+| `about.proofs` | list | Disangrai dalam batch kecil / Kemasan berkatup satu arah / Pelopor kopi keliling di Palembang (satu per baris) | Roasted in small batches / Packed in one-way valve bags / A pioneer of mobile coffee in Palembang (one per line) |
+| `about.cta` | text | Kenali Jangkar | Get to know Jangkar |
+
+Ketiga klaim di `about.proofs` adalah klaim yang owner konfirmasi di Q-022, dipakai persis sejauh owner menulisnya.
+
+### 7. Kontak (`home.contact`)
+
+Pertanyaan pengunjung: di mana tempatnya, kapan buka, dan bagaimana menghubungi?
+
+| Kunci | Jenis | Indonesia | English |
+| --- | --- | --- | --- |
+| `contact.strong` | text | Mampir ke roastery | Visit our roastery |
+| `contact.light` | text | dan outlet kami. | and outlet. |
+| `contact.address` | text | Alamat | Address |
+| `contact.hours` | text | Buka | Open |
+| `contact.phone` | text | Telepon dan WhatsApp | Phone and WhatsApp |
+| `contact.social` | text | Instagram | Instagram |
+| `contact.cta` | text | Hubungi kami | Contact us |
+
+Label tempat seksi ini adalah "HQ {nama outlet}" dari data outlet. Alamat, jam, telepon, dan Instagram datang dari data outlet dan setelan kontak, bukan dari copy ini.
+
+### Header dan footer (kamus kode, bukan basis data)
+
+Label navigasi dan teks footer tetap di kode (`CLAUDE.md`, status proyek).
+
+| Kunci kamus | Indonesia | English |
 | --- | --- | --- |
-| Corong | Biji hijau masuk lewat corong | Biji hijau robusta dan arabika dari sembilan daerah dituang ke corong, lalu turun ke drum lewat gerbang biji. |
-| Drum | Drum berputar di atas api | Biji diaduk terus di dalam drum panas. Lewat kaca intip dan sonde suhu, kami menentukan kapan sangrai selesai. |
-| Bak pendingin | Turun ke bak pendingin | Pintu drum dibuka, biji jatuh ke bak dan diaduk lengan berputar supaya cepat dingin dan matangnya berhenti. |
-| Siklon | Siklon menarik sekam dan asap | Kipas bermotor biru di puncak siklon menarik asap dan kulit ari yang lepas saat sangrai. Sekamnya jatuh ke wadah di bawah siklon, jadi yang masuk kemasan hanya bijinya. |
+| `nav.products` | Produk | Products |
+| `nav.menu` | Menu | Menu |
+| `nav.about` | Tentang | About |
+| `nav.contact` | Kontak | Contact |
+| `nav.open` | Navigasi | Navigation |
+| `nav.close` | Tutup | Close |
+| `nav.home` | Jangkar Coffee Industry, ke beranda | Jangkar Coffee Industry, go to home |
+| `footer.tagline` | Roastery kopi di Sako, Palembang. | A coffee roastery in Sako, Palembang. |
+| `footer.pages` | Halaman | Pages |
+| `footer.visit` | Kunjungi | Visit |
+| `footer.follow` | Ikuti | Follow |
+| `footer.rights` | © {year} Jangkar Coffee Industry | © {year} Jangkar Coffee Industry |
 
-| Grinder | Digiling di bar outlet | Biji sangrai kami digiling di grinder ini sesaat sebelum diseduh untuk menu outlet. Untuk dibawa pulang, tersedia biji utuh dan kopi bubuk. |
+Footer lama memuat Semendo dan kata berjalan (marquee). Keduanya keluar dari beranda baru (Q-025; aturan visual 12).
 
-Aksi seksi (A): "Baca cerita roastery kami" ke `/id/tentang`, di kartu grinder.
+## Login
 
-**Login.** "Masuk ke panel" / "Kelola isi situs, menu, dan angka bisnis Jangkar." / Email / Kata sandi / Masuk / "Lupa kata sandi? Minta owner mengatur ulang dari halaman Pengguna." (Q-057) / "Kembali ke situs".
+"Masuk ke panel" / "Kelola isi situs, menu, dan angka bisnis Jangkar." / Email / Kata sandi / Masuk / "Lupa kata sandi? Minta owner mengatur ulang dari halaman Pengguna." (Q-057) / "Kembali ke situs".
 
 ## Hasil uji
 
 | Uji | Hasil |
 | --- | --- |
 | Lima detik | Lolos: roastery, di Sako, kopi kemasan, tombol Lihat produk |
-| Tanpa animasi | Lolos: semua teks berdiri sendiri |
-| Tanpa meta-copy | Lolos: tidak ada kalimat tentang halaman atau efeknya |
-| Benar hari ini | Lolos dengan catatan: "kaca intip dan sonde suhu", "kipas di puncak siklon", dan "grinder di bar outlet" dibaca dari foto (grinder difoto di meja bar bersama toples biji dan layar kasir); minta owner memastikan saat gate |
-| Bahasa alami | Lolos: kalimat Indonesia, huruf kapital kalimat |
+| Tanpa animasi | Lolos: semua teks berdiri sendiri, termasuk kartu proses saat reduced motion |
+| Tanpa meta-copy | Lolos: tidak ada kalimat tentang halaman atau efeknya. `process.intro` menyebut mesinnya, bukan animasinya |
+| Benar hari ini | Lolos dengan catatan: "kaca intip dan sonde suhu", "kipas di puncak siklon", dan "grinder di bar outlet" dibaca dari foto. Ditanyakan ke owner di Q-073 |
+| Klaim (R-085) | Lolos: hanya tiga klaim Q-022 di `about.proofs` dan "batch kecil" di pembuka; tanpa halal, tahun, angka penjualan, atau "specialty" |
+| Bahasa alami | Lolos: kalimat Indonesia, huruf kapital kalimat. Versi Inggris draf dari developer, tidak memuat klaim baru |
 | Label EN di panel mesin (DRUM TEMP, AIR FLOW) | Ditiru dari foto panel asli, bukan copy situs |

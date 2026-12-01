@@ -1,0 +1,93 @@
+/* Seksi Tentang (6): editorial di atas plester terang. Dasar `.aa-sec`, `.aa-place`, `.aa-mline`,
+   `.aa-sec-lede`, dan `.aa-link` datang dari site-shell.css. Gradien berakhir di --aa-plaster
+   karena seksi Kontak sesudahnya mulai dari warna itu, jadi tidak ada sambungan yang terlihat. */
+
+.aa-about {
+  background: linear-gradient(180deg, #f4efe7 0%, var(--aa-plaster) 100%);
+}
+
+/* Kolom teks 8 dari 12 kolom dari kiri di desktop, selebar layar di ponsel. */
+.aa-about-col {
+  max-width: calc(100% * 8 / 12);
+}
+
+.aa-about-body {
+  margin-top: 28px;
+  max-width: 60ch;
+  font-size: 18px;
+  color: var(--aa-ink);
+}
+
+.aa-about-proofs {
+  list-style: none;
+  margin: 40px 0 36px;
+  padding: 0;
+  max-width: 60ch;
+}
+
+/* Garis rambut emas di atas tiap baris dibuat dari pseudo-elemen supaya bisa digambar dengan
+   scaleX tanpa menggeser teks. Satu klaim per baris, kalimat penuh, tanpa label atau ikon. */
+.aa-about-proof {
+  position: relative;
+  padding: 18px 0 20px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--aa-ink);
+}
+
+.aa-about-proof::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--aa-gold);
+  transform-origin: left center;
+}
+
+.aa-about-proof > span {
+  display: block;
+}
+
+.aa-about-link {
+  margin-top: 4px;
+}
+
+@media (max-width: 760px) {
+  .aa-about-col {
+    max-width: none;
+  }
+}
+
+/* Gerak regular: garis tergambar dulu, lalu teks naik 12 px; baris bergiliran 90 ms. Badan dan
+   tautan mengikuti waktu lede. Keadaan tersembunyi hanya ada saat skrip jalan dan gerak diizinkan. */
+@media (prefers-reduced-motion: no-preference) {
+  .aa-about-proof::before {
+    transition: transform 700ms var(--aa-e);
+    transition-delay: calc(var(--proof-i, 0) * 90ms);
+  }
+
+  .aa-about-proof > span {
+    transition: opacity 600ms var(--aa-e), transform 700ms var(--aa-e);
+    transition-delay: calc(var(--proof-i, 0) * 90ms + 260ms);
+  }
+
+  .aa-about-link {
+    transition: opacity 600ms var(--aa-e), transform 760ms var(--aa-e),
+      text-decoration-color 200ms var(--aa-e), color 200ms var(--aa-e);
+    transition-delay: 220ms, 220ms, 0s, 0s;
+  }
+
+  html[data-reveal="on"] [data-enter]:not([data-shown]) .aa-about-proof::before {
+    transform: scaleX(0);
+  }
+
+  html[data-reveal="on"] [data-enter]:not([data-shown]) .aa-about-proof > span {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  html[data-reveal="on"] [data-enter]:not([data-shown]) :is(.aa-about-body, .aa-about-link) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

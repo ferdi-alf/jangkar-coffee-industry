@@ -141,6 +141,12 @@ export interface EcommerceProduct {
   sku: string;
   name: string;
   price: string;
+  /**
+   * Harga dasar dalam rupiah, untuk MEMILIH kartu besar di pratinjau beranda
+   * (F-01: produk berharga dasar tertinggi). Yang tampil tetap `price`.
+   * Opsional karena produk dengan catatan harga bisa tidak punya angka.
+   */
+  basePrice?: number | null;
   image: string;
   /**
    * Tautan toko per marketplace, DIISI DARI PANEL ADMIN.
@@ -160,6 +166,7 @@ export const ECOMMERCE_PRODUCTS: EcommerceProduct[] = [
     sku: "RST-080",
     name: "Kopi Bubuk 80gr",
     price: "Rp 9.000",
+    basePrice: 9000,
     image: "/roastery/kopi-bubuk-80gr.webp",
     links: {},
   },
@@ -167,6 +174,7 @@ export const ECOMMERCE_PRODUCTS: EcommerceProduct[] = [
     sku: "RST-200",
     name: "Kopi Bubuk 200gr",
     price: "Rp 18.000",
+    basePrice: 18000,
     image: "/roastery/kopi-bubuk-200gr.webp",
     links: {},
   },
@@ -174,6 +182,7 @@ export const ECOMMERCE_PRODUCTS: EcommerceProduct[] = [
     sku: "RST-G250",
     name: "Robusta Gold Series 250gr",
     price: "Rp 35.000",
+    basePrice: 35000,
     image: "/roastery/gold-series-250gr.webp",
     links: {},
   },

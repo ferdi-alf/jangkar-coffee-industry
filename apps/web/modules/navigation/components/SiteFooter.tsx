@@ -1,22 +1,13 @@
-import type { Locale } from "@/i18n/config";
-import type { Dictionary } from "@/i18n/dictionaries/id";
-import { getSiteSettings } from "@/modules/home/lib/site-settings";
-import { SocialIcon } from "@/components/ui/social-icons";
-import { BRAND, navCta, navItems } from "@/modules/navigation/constants/nav-items";
+/* eslint-disable @next/next/no-img-element -- dua logo 40 px berukuran tetap. */
+import Link from "next/link";
 
-/**
- * Footer, seksi 9 pada information-architecture.md.
- *
- * Komponen server. Membaca konstanta navigasi yang sama dengan dock, jadi
- * menambah seksi cukup di satu tempat.
- *
- * Kontaknya [FACT], terverifikasi di brand-analysis.md dari menu outlet dan
- * menu keliling yang asli. Yang tetap kosong hanya tautan Shopee dan Tokopedia,
- * karena URL tokonya belum pernah diberikan dan menebak URL toko di halaman
- * publik jauh lebih berbahaya daripada membiarkan barisnya kosong.
- */
-/** Nama platform untuk pembaca layar. Panel berbahasa Indonesia, situs dua
- *  bahasa, tapi nama merek tidak diterjemahkan di bahasa mana pun. */
+import { SocialIcon } from "@/components/ui/social-icons";
+import type { Locale } from "@/i18n/config";
+import type { OutletInfo } from "@/modules/home/lib/outlet";
+import type { PublicSettings } from "@/modules/home/lib/site-settings";
+import { pathFor, type SitePage } from "@/shared/constants/site-routes";
+
+/** Nama platform untuk pembaca layar. Nama merek tidak diterjemahkan di bahasa mana pun. */
 const SOCIAL_NAME: Record<string, string> = {
   instagram: "Instagram",
   facebook: "Facebook",
@@ -28,111 +19,106 @@ const SOCIAL_NAME: Record<string, string> = {
   whatsapp: "WhatsApp",
 };
 
+export interface FooterLabels {
+  tagline: string;
+  pages: string;
+  visit: string;
+  follow: string;
+  rights: string;
+  products: string;
+  menu: string;
+  about: string;
+  contact: string;
+  home: string;
+}
+
+const PAGES: { page: SitePage; key: keyof FooterLabels }[] = [
+  { page: "products", key: "products" },
+  { page: "menu", key: "menu" },
+  { page: "about", key: "about" },
+  { page: "contact", key: "contact" },
+];
+
 /**
- * Footer.
+ * Footer situs publik arah A (F-01, U19).
  *
- * KONTAK DAN SOSIAL MEDIA DATANG DARI BASIS DATA, bukan lagi dari konstanta HQ.
- * Sebelumnya nomor telepon, alamat, dan satu tautan Instagram dikodekan
- * langsung di modules/home/constants/menu-data.ts, jadi mengganti nomor berarti
- * deploy ulang dan menambah TikTok berarti menulis kode. Sekarang keduanya
- * dikelola di /kontak pada panel.
+ * Alamat dan jam dari outlet HQ, tautan sosial dari setelan kontak, keduanya dari basis data
+ * dengan cadangan konstanta (lib outlet dan site-settings). Sosial yang kosong tidak tampil, dan
+ * kolom Ikuti hilang seluruhnya bila tidak ada satu pun. Setiap ikon berpasangan dengan nama
+ * platform di `aria-label`, karena glifnya `aria-hidden`.
  *
- * IKON SOSIAL SELALU BERPASANGAN DENGAN NAMA PLATFORM yang terbaca pembaca
- * layar. Bentuk ikon tidak boleh jadi satu-satunya pembawa makna, dan glifnya
- * sendiri `aria-hidden`, jadi nama itu dibawa `aria-label` pada tautannya.
- * Lihat components/ui/social-icons.tsx, yang juga menjelaskan kenapa glifnya
- * bukan dari lucide.
+ * Footer lama memuat kebun Semendo dan kata berjalan; keduanya keluar (Q-025, aturan visual 12).
  */
-export async function SiteFooter({ dict, locale }: { dict: Dictionary; locale: Locale }) {
-  const links = [...navItems(locale, dict), navCta(locale, dict)];
-  const { contact, social } = await getSiteSettings(locale);
+export function SiteFooter({
+  locale,
+  labels,
+  outlet,
+  social,
+}: {
+  locale: Locale;
+  labels: FooterLabels;
+  outlet: Pick<OutletInfo, "address" | "hours">;
+  social: PublicSettings["social"];
+}) {
+  const links = social.filter((item) => item.url.trim() !== "");
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="site-footer" id="kontak-footer">
-      <div className="footer-inner">
-        <div className="footer-brand">
-          <span className="brand-mark brand-mark-lg" aria-hidden="true" />
-          <p className="footer-name">{BRAND.full}</p>
-          <p className="footer-tagline">{dict.footer.tagline}</p>
+    <footer className="aa-footer">
+      <div className="aa-footer-grid">
+        <div>
+          <div className="aa-footer-marks">
+            <Link className="aa-brand" href={pathFor("home", locale)} aria-label={labels.home}>
+              <img src="/brand/jangkar-mark.webp" alt="" width={40} height={40} />
+              <span className="aa-brand-name">
+                <strong>Jangkar</strong>
+                <span>Coffee Industry</span>
+              </span>
+            </Link>
+            <img src="/brand/keliling-mark.webp" alt="Jangkar Keliling" width={40} height={40} />
+          </div>
+          <p className="aa-footer-tagline">{labels.tagline}</p>
         </div>
 
-        <nav className="footer-col" aria-label={dict.footer.explore}>
-          <h2 className="footer-heading">{dict.footer.explore}</h2>
-          <ul className="footer-list">
-            {links.map((item) => (
-              <li key={item.href}>
-                <a href={item.href}>{item.label}</a>
+        <nav aria-label={labels.pages}>
+          <h2>{labels.pages}</h2>
+          <ul>
+            {PAGES.map(({ page, key }) => (
+              <li key={page}>
+                <Link href={pathFor(page, locale)}>{labels[key]}</Link>
               </li>
             ))}
           </ul>
         </nav>
 
-        <div className="footer-col">
-          <h2 className="footer-heading">{dict.footer.places}</h2>
-          <dl className="footer-defs">
-            <div>
-              <dt>{dict.footer.hq}</dt>
-              <dd>{contact.address ?? ""}</dd>
-            </div>
-            <div>
-              <dt>{dict.footer.farm}</dt>
-              <dd>{dict.footer.farmValue}</dd>
-            </div>
-          </dl>
+        <div>
+          <h2>{labels.visit}</h2>
+          <address>
+            {outlet.address.trim() ? <p>{outlet.address}</p> : null}
+            {outlet.hours ? <p>{outlet.hours}</p> : null}
+          </address>
         </div>
 
-        <div className="footer-col">
-          <h2 className="footer-heading">{dict.footer.contact}</h2>
-          {/* Tiap baris hanya muncul bila datanya ADA. Panel boleh
-              mengosongkan salah satunya, dan tautan dengan href kosong justru
-              menavigasi ke halaman itu sendiri. */}
-          <ul className="footer-list">
-            {contact.phone && contact.phoneHref ? (
-              <li>
-                <a href={contact.phoneHref}>{contact.phone}</a>
-              </li>
-            ) : null}
-            {contact.email ? (
-              <li>
-                <a href={`mailto:${contact.email}`}>{contact.email}</a>
-              </li>
-            ) : null}
-            {contact.siteUrl ? (
-              <li>
-                <a href={contact.siteUrl} target="_blank" rel="noopener noreferrer">
-                  {contact.siteLabel ?? contact.siteUrl}
+        {links.length > 0 ? (
+          <div>
+            <h2>{labels.follow}</h2>
+            <div className="aa-footer-social">
+              {links.map((item) => (
+                <a
+                  key={item.platform}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label ? `${SOCIAL_NAME[item.platform]} ${item.label}` : SOCIAL_NAME[item.platform]}
+                >
+                  <SocialIcon platform={item.platform} size={18} />
                 </a>
-              </li>
-            ) : null}
-          </ul>
-
-          {social.length > 0 ? (
-            <ul className="footer-social" aria-label={dict.footer.contact}>
-              {social.map((link) => (
-                <li key={link.platform}>
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    /* Nama platform dibawa aria-label, karena glifnya sendiri
-                       aria-hidden. Tanpa ini tautannya terbaca sebagai "tautan"
-                       tanpa satu petunjuk pun tentang tujuannya. */
-                    aria-label={`${SOCIAL_NAME[link.platform]}${link.label ? `, ${link.label}` : ""}`}
-                  >
-                    <SocialIcon platform={link.platform} size={18} />
-                  </a>
-                </li>
               ))}
-            </ul>
-          ) : null}
-          <p className="footer-body footer-shop">{dict.footer.shop}</p>
-          <p className="footer-note">{dict.footer.shopNote}</p>
-        </div>
+            </div>
+          </div>
+        ) : null}
       </div>
-
-      <p className="footer-base">
-        &copy; {new Date().getFullYear()} {BRAND.full}
-      </p>
+      <p className="aa-footer-rights">{labels.rights.replace("{year}", String(year))}</p>
     </footer>
   );
 }

@@ -135,7 +135,7 @@ Yang ditolak: beranda yang seluruhnya sinematik (berlaku juga untuk B), teks ata
 
 | Halaman | Komposisi | Pola layout | Catatan |
 | --- | --- | --- | --- |
-| Beranda | Pembuka split (teks kiri, mesin 3D kanan di ruang kosong bercahaya), lalu anatomi sinematik singkat dengan kamera saja, lalu seksi biasa | `sections`; sinematik hanya di anatomi | Urutan: pembuka, anatomi (uraian, corong, drum, bak pendingin, siklon), produk, menu dengan grinder, rantai Jangkar, kontak |
+| Beranda | Pembuka split (teks kiri, mesin 3D kanan di ruang kosong bercahaya), lalu anatomi sinematik singkat dengan kamera saja, lalu seksi biasa | `sections`; sinematik hanya di anatomi | Urutan (F-01, 2026-12-01): pembuka, proses (uraian, corong, drum, bak pendingin, siklon, utuh), produk, menu dengan grinder, Coffee Industry (graph hub empat jalan), Tentang (editorial), kontak. Rantai slice dipecah jadi Coffee Industry dan Tentang karena PRD F-01 meminta keduanya |
 | Produk | Bento produk dengan satu produk unggulan, daftar asal kopi | Grid bervariasi | Diturunkan dari seksi produk beranda |
 | Menu | Panggung grinder 2.5D dan daftar minuman berharga | Split | Tab Outlet dan Keliling (Q-027) |
 | Tentang | Rantai Jangkar bergaris penghubung | Linimasa | Tahun timeline masih karangan (CLAUDE.md) |
@@ -181,20 +181,25 @@ Matriks (1 sampai 5): kesesuaian dengan positioning roastery 80 persen (A 5, B 4
 
 ### Inventaris CTA
 
+Diperbarui untuk beranda produksi (F-01, 2026-12-01). Kartu akhir proses tidak lagi menaut ke Produk: seksi produk datang tepat sesudahnya.
+
 | Label | Lokasi | Jenis | Tujuan | Fungsi | Alasan bila mengulang |
 | --- | --- | --- | --- | --- | --- |
-| Logo Jangkar | Header | link | `/arah/a` (beranda) | Kembali ke atas atau beranda | Pengecualian logo |
+| Logo Jangkar | Header | link | `/id` (beranda; slice: `/arah/a`) | Kembali ke atas atau beranda | Pengecualian logo |
 | Produk | Header | link | `/id/produk` | Halaman produk kemasan | - |
 | Menu | Header | link | `/id/menu` | Menu outlet dan keliling | - |
 | Tentang | Header | link | `/id/tentang` | Profil roastery | - |
 | Kontak | Header | link | `/id/kontak` | Lokasi dan kanal | - |
-| ID / EN | Header | link | `/arah/a`, `/en` | Pengalih bahasa | - |
+| ID / EN | Header | link | pasangan halaman yang sama (`site-routes.ts`) | Pengalih bahasa | - |
 | Navigasi | Header ponsel | button | Membuka menu layar penuh | Navigasi ponsel | - |
 | Lihat produk | Pembuka | link (tombol utama) | `/id/produk` | Aksi utama beranda | Mengulang tautan header Produk: satu tindakan halaman ini adalah membeli kopi kemasan, dan pembuka harus menawarkannya tanpa membuka menu |
 | Lihat menu outlet | Pembuka | link | `/id/menu` | Aksi kedua untuk pelanggan outlet | Mengulang tautan header Menu: pengunjung outlet adalah jalur kedua yang nyata, labelnya menyebut tujuannya dengan tepat |
 | Lihat semua produk | Seksi produk | link (tombol) | `/id/produk` | Lanjut dari pratinjau tiga produk ke katalog | Pengulangan ketiga ke Produk, sengaja: muncul setelah pengunjung melihat produk, di akhir seksinya |
 | Lihat menu outlet | Seksi menu | link | `/id/menu` | Lanjut dari empat minuman unggulan ke menu lengkap | Akhir seksi menu |
-| Kenali Jangkar | Seksi rantai | link | `/id/tentang` | Lanjut ke profil | Akhir seksi |
+| Lihat menu keliling | Seksi Coffee Industry | link | `/id/menu/keliling` | Menu armada | - |
+| Tanya lewat WhatsApp | Seksi Coffee Industry | link | `wa.me` dengan pesan grosir; tanpa WhatsApp jatuh ke `tel:` | Grosir dan reseller | - |
+| Lihat cara membeli | Seksi Coffee Industry | link | `/id/produk#cara-membeli` | Marketplace | Label menjanjikan cara membeli, jadi menaut ke bagiannya, bukan puncak halaman Produk |
+| Kenali Jangkar | Seksi Tentang | link | `/id/tentang` | Lanjut ke profil | Akhir seksi |
 | 0899 999 3030 | Seksi kontak | link `tel:` | Telepon HQ | Kontak langsung | - |
 | @jangkarkeliling.id | Seksi kontak | link | Instagram | Kanal sosial | - |
 | Hubungi kami | Seksi kontak | link (tombol) | `/id/kontak` | Halaman kontak dan form | Mengulang header Kontak di akhir halaman, tempat pengunjung yang sudah membaca semuanya mencari langkah berikutnya |

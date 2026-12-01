@@ -1,0 +1,188 @@
+/* Seksi 3 beranda, "Produk". Hanya aturan khas seksi; token, .aa-sec, .aa-place, .aa-mline, .aa-btn,
+   dan reveal judul datang dari modules/navigation/site-shell.css. Dilipat dari slice /arah/a. */
+
+.aa-products {
+  /* Bermula sewarna tepi ruang panggung, jadi panggung yang tergulir keluar tidak meninggalkan garis. */
+  background: linear-gradient(180deg, var(--aa-void) 0, var(--aa-ground) 220px, var(--aa-ground) 100%);
+}
+
+/* Bento 12 kolom: unggulan 6 kolom dua baris, dua kecil 3 kolom, sel asal 3 kolom dua baris.
+   Area bernama supaya produk yang kurang dari tiga tidak menggeser sel lain. */
+.aa-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-areas:
+    "main main main main main main a a a o o o"
+    "main main main main main main b b b o o o";
+  gap: 20px;
+}
+
+.aa-bento > [data-slot="main"] {
+  grid-area: main;
+}
+
+.aa-bento > [data-slot="a"] {
+  grid-area: a;
+}
+
+.aa-bento > [data-slot="b"] {
+  grid-area: b;
+}
+
+.aa-bento > [data-slot="origin"] {
+  grid-area: o;
+}
+
+/* Keadaan kosong: hanya sel asal, pada lebar isi. */
+.aa-bento[data-empty="true"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "o";
+  max-width: 640px;
+}
+
+.aa-product {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.aa-product-img {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--aa-plaster);
+}
+
+.aa-product-img img {
+  object-fit: cover;
+  transition: transform 600ms var(--aa-e);
+}
+
+.aa-product:hover .aa-product-img img {
+  transform: scale(1.03);
+}
+
+.aa-product h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.aa-product[data-slot="main"] h3 {
+  font-family: var(--font-display-a), sans-serif;
+  font-variation-settings: "wdth" 108;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.aa-price {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: var(--aa-ink-2);
+}
+
+.aa-origin-list {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 22px 24px;
+  border: 1px solid var(--aa-line);
+  border-radius: 4px;
+}
+
+.aa-origin-list > p {
+  margin: 0;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--aa-gold-text);
+}
+
+.aa-origin-list dl {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.aa-origin-list dt {
+  font-weight: 700;
+}
+
+.aa-origin-list dd {
+  margin: 0 0 10px;
+  color: var(--aa-ink-2);
+}
+
+.aa-origin-list .aa-btn {
+  justify-self: start;
+  margin-top: 6px;
+}
+
+/* Ponsel dan tablet: unggulan penuh, dua kecil berdampingan, daftar asal penuh di bawah. */
+@media (max-width: 1023px) {
+  .aa-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "main main"
+      "a b"
+      "o o";
+    gap: 14px;
+  }
+
+  .aa-bento[data-empty="true"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "o";
+  }
+}
+
+/* Masuknya seksi: kartu terbuka dari bawah bergiliran, nama dan harga menyusul, lalu daftar asal.
+   Keadaan tersembunyi hanya ada tanpa permintaan kurangi gerak dan bila skrip jalan. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter="bento"] .aa-product-body,
+  [data-enter="bento"] .aa-origin-list {
+    transition: opacity 600ms var(--aa-e), transform 760ms var(--aa-e);
+  }
+
+  html[data-reveal="on"] [data-enter="bento"]:not([data-shown]) :is(.aa-product-body, .aa-origin-list) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  [data-enter="bento"] .aa-product-img {
+    transition: clip-path 1050ms var(--aa-e);
+  }
+
+  html[data-reveal="on"] [data-enter="bento"]:not([data-shown]) .aa-product-img {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  [data-enter="bento"] [data-slot="main"] .aa-product-img {
+    transition-delay: 140ms;
+  }
+
+  [data-enter="bento"] [data-slot="a"] .aa-product-img {
+    transition-delay: 260ms;
+  }
+
+  [data-enter="bento"] [data-slot="b"] .aa-product-img {
+    transition-delay: 380ms;
+  }
+
+  [data-enter="bento"] [data-slot="main"] .aa-product-body {
+    transition-delay: 520ms;
+  }
+
+  [data-enter="bento"] [data-slot="a"] .aa-product-body {
+    transition-delay: 620ms;
+  }
+
+  [data-enter="bento"] [data-slot="b"] .aa-product-body {
+    transition-delay: 720ms;
+  }
+
+  [data-enter="bento"] .aa-origin-list {
+    transition-delay: 640ms;
+  }
+}

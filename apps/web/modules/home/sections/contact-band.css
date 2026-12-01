@@ -1,0 +1,113 @@
+/* Seksi 7 beranda: pita fakta dengan satu aksi. Dasar (.aa-sec, .aa-place, .aa-mline, .aa-btn dan
+   reveal judul) ada di navigation/site-shell.css; berkas ini hanya menambah tata letak pita, latar,
+   dan koreografi fakta. Dilipat dari slice /arah/a, bukan didesain ulang. */
+
+/* Latar turun dari plester ke lantai kosong panggung, yang sewarna dengan footer gelap di bawahnya. */
+.aa-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "head actions"
+    "facts facts";
+  gap: 40px 48px;
+  align-items: end;
+  background: linear-gradient(180deg, var(--aa-plaster) 0, var(--aa-void) 100%);
+}
+
+.aa-contact-head {
+  grid-area: head;
+  margin-bottom: 0;
+}
+
+.aa-contact-actions {
+  grid-area: actions;
+}
+
+/* Satu garis rambut 1 px memisahkan judul dari barisan fakta. */
+.aa-contact-facts {
+  grid-area: facts;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 32px;
+  margin: 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--aa-line);
+}
+
+.aa-contact-facts dt {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aa-gold-text);
+}
+
+.aa-contact-facts dd {
+  margin: 6px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  /* Alamat panjang boleh patah di tengah kata daripada meluber dari kolom. */
+  overflow-wrap: anywhere;
+}
+
+.aa-contact-facts a {
+  text-decoration-color: var(--aa-gold);
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1023px) {
+  .aa-contact {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "facts"
+      "actions";
+    gap: 32px;
+    align-items: start;
+  }
+
+  .aa-contact-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Tombol selebar layar dan 52 px, target sentuh tombol utama ponsel. */
+  .aa-contact-actions .aa-btn {
+    display: flex;
+    width: 100%;
+    min-height: 52px;
+  }
+}
+
+/* Gerak regular: fakta tersusun bergiliran 70 ms di bawah garisnya, aksi menyusul. Keadaan tersembunyi
+   hanya ada bila gerak tidak dikurangi dan skrip jalan. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter="band"] .aa-contact-facts > div,
+  [data-enter="band"] .aa-contact-actions {
+    transition: opacity 600ms var(--aa-e), transform 760ms var(--aa-e);
+  }
+
+  [data-enter="band"] .aa-contact-facts > div:nth-child(1) {
+    transition-delay: 220ms;
+  }
+
+  [data-enter="band"] .aa-contact-facts > div:nth-child(2) {
+    transition-delay: 290ms;
+  }
+
+  [data-enter="band"] .aa-contact-facts > div:nth-child(3) {
+    transition-delay: 360ms;
+  }
+
+  [data-enter="band"] .aa-contact-facts > div:nth-child(4) {
+    transition-delay: 430ms;
+  }
+
+  [data-enter="band"] .aa-contact-actions {
+    transition-delay: 520ms;
+  }
+
+  html[data-reveal="on"] [data-enter="band"]:not([data-shown]) :is(.aa-contact-facts > div, .aa-contact-actions) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

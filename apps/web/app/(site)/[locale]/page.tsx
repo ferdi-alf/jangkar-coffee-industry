@@ -2,105 +2,79 @@ import { notFound } from "next/navigation";
 
 import { isLocale } from "@/i18n/config";
 import { getSiteDictionary } from "@/i18n/site-dictionary";
-import { ChainCards } from "@/modules/hero/components/ChainCards";
-import { HeroBranchPhoto } from "@/modules/hero/components/HeroBranchPhoto";
-import { HeroCopy } from "@/modules/hero/components/HeroCopy";
-import { HeroFilm } from "@/modules/hero/components/HeroFilm";
-import { AboutSection } from "@/modules/home/components/AboutSection";
+import { HomeJourney } from "@/modules/home/journey/HomeJourney";
+import { getEcommerceProducts } from "@/modules/home/lib/ecommerce-products";
+import { countMenuItems, pickDrinks, pickProducts } from "@/modules/home/lib/home-preview";
 import { getHeadquarters } from "@/modules/home/lib/outlet";
 import { getOutletMenu } from "@/modules/home/lib/outlet-menu";
-import { ContactSection } from "@/modules/home/components/ContactSection";
-import { KelilingSection } from "@/modules/home/components/KelilingSection";
-import { MenuSection } from "@/modules/home/components/MenuSection";
-import { OriginSection } from "@/modules/home/components/OriginSection";
-import { OutletSection } from "@/modules/home/components/OutletSection";
-import { RevealRoot } from "@/modules/home/components/RevealRoot";
-import { RoasterySection } from "@/modules/home/components/RoasterySection";
+import { getSiteSettings } from "@/modules/home/lib/site-settings";
+import { AboutPreview } from "@/modules/home/sections/AboutPreview";
+import { ContactBand } from "@/modules/home/sections/ContactBand";
+import { HomeReveal } from "@/modules/home/sections/HomeReveal";
+import { IndustryHub } from "@/modules/home/sections/IndustryHub";
+import { MenuPreview } from "@/modules/home/sections/MenuPreview";
+import { ProductsPreview } from "@/modules/home/sections/ProductsPreview";
+import { pathFor } from "@/shared/constants/site-routes";
 
 /**
- * Beranda, dua bahasa.
+ * Beranda arah A "Lantai sangrai" (F-01), dua bahasa.
  *
- * DUA ATURAN STRUKTURAL yang tidak boleh dibalik. Seksi Rantai berada sebelum
- * Menu: rantai produksi mengalahkan daftar produk, dan kalau minumannya lebih
- * dulu halaman ini kembali jadi halaman kafe berapa pun rapinya gaya visualnya.
- * Dan seksi Keliling memang boleh melanggar sistem, itu tertulis di IA §6.
+ * Urutan: pembuka dan proses sangrai (satu-satunya bagian sinematik, keputusan Ferdi 2026-11-27),
+ * lalu lima seksi tenang yang masing-masing menjawab satu pertanyaan pengunjung dan menaut ke
+ * halamannya: produk, menu outlet, Coffee Industry, Tentang, Kontak.
  *
- * TINGKAT ANIMASI, aturan dari pemilik proyek: sinematik HANYA di hero dan pada
- * perpindahannya ke seksi Rantai. Semua yang di bawah film memakai reveal biasa,
- * dikelola satu komponen client `RevealRoot`.
+ * SEMUA ISI DARI BASIS DATA, dengan cadangan. Teks dari seksi isi `home` yang menimpa kamus,
+ * produk dari katalog kemasan, menu dari kanal outlet, jam dan alamat dari outlet HQ, telepon dan
+ * sosial dari setelan kontak. Setiap pengambil punya cadangan konstanta, jadi API mati saat build
+ * tidak menggagalkan build (K3, K6). Kelimanya diambil bersamaan karena tidak saling bergantung,
+ * dan cache fetch Next (300 detik) membuat layout tidak mengulang permintaan yang sama.
  *
- * Seluruh seksi adalah komponen server dan menerima kamus lewat prop, jadi
- * kedua kamus tidak pernah ikut ke bundle klien.
+ * Tidak ada blok noscript: tanpa skrip tidak ada yang tersembunyi. Kartu proses disembunyikan
+ * hanya setelah HomeJourney memasang `data-js`, dan seksi tenang hanya setelah HomeReveal
+ * memasang `data-reveal`.
  */
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  /* Kamus dan data outlet diambil BERSAMAAN. Keduanya tidak saling bergantung,
-     jadi menjalankannya berurutan hanya menambah satu perjalanan bolak-balik ke
-     API pada setiap build halaman. */
-  const [dict, outlet, outletMenu] = await Promise.all([
+  const [dict, products, outletMenu, outlet, settings] = await Promise.all([
     getSiteDictionary(locale),
-    getHeadquarters(locale),
+    getEcommerceProducts(locale),
     getOutletMenu(locale),
+    getHeadquarters(locale),
+    getSiteSettings(locale),
   ]);
+  const home = dict.home;
 
   return (
-    <main>
-      {/* Empat hal yang tersembunyi sampai JavaScript menyalakannya, dan tanpa
-          JavaScript tidak ada yang menyalakan. Kartu rantai disembunyikan CSS
-          karena di desktop ia bertumpuk di atas hero. Garis rantai menunggu
-          timeline GSAP. Reveal seksi lain menunggu RevealRoot. Dan kartu garis
-          waktu About menunggu framer-motion, yang menulis `opacity: 0` sebagai
-          gaya sebaris saat dirender di server, jadi ia butuh `!important`
-          untuk dikembalikan. */}
-      <noscript>
-        <style>
-          {".chain-head,.chain-card{opacity:1}.chain-rule{transform:none}" +
-            "[data-reveal]{opacity:1;transform:none}" +
-            ".tl-card,.tl-dot{opacity:1!important;transform:none!important}" +
-            ".tl-fill{height:100%!important}"}
-        </style>
-      </noscript>
+    <main
+      id="konten"
+      data-page="landing"
+      data-page-model="sections"
+      data-motion-plan="mixed"
+      data-style="minimalism"
+      data-treatment="grain"
+    >
+      <HomeJourney
+        hero={home.hero}
+        process={home.process}
+        origins={{
+          title: home.products.originsTitle,
+          robustaLabel: home.products.robustaLabel,
+          arabikaLabel: home.products.arabikaLabel,
+          robusta: home.products.robusta,
+          arabika: home.products.arabika,
+        }}
+        primaryHref={pathFor("products", locale)}
+        secondaryHref={pathFor("menu", locale)}
+      />
 
-      <section className="film" id="beranda">
-        <HeroFilm>
-          <div className="aurora" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </div>
-
-          <div className="hero-layer">
-            <HeroCopy dict={dict} />
-            <HeroBranchPhoto />
-          </div>
-
-          <ChainCards dict={dict} />
-        </HeroFilm>
-      </section>
-
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee-track">
-          {[0, 1].map((copy) =>
-            dict.marquee.map((word) => <span key={`${copy}-${word}`}>{word}</span>),
-          )}
-        </div>
-      </div>
-
-      <RevealRoot>
-        <div id="industri" className="anchor-only" aria-hidden="true" />
-        {/* About duduk di sini atas pilihan pemilik proyek: setelah Rantai,
-            sebelum Menu. Rantainya diperlihatkan, ceritanya diperdalam selagi
-            masih dipikirkan, baru produknya datang sebagai bukti. */}
-        <AboutSection dict={dict} locale={locale} />
-        <MenuSection dict={dict} categories={outletMenu} />
-        <RoasterySection dict={dict} locale={locale} />
-        <OutletSection dict={dict} outlet={outlet} />
-        <KelilingSection dict={dict} locale={locale} />
-        <OriginSection dict={dict} />
-        <ContactSection dict={dict} locale={locale} />
-      </RevealRoot>
+      <HomeReveal />
+      <ProductsPreview copy={home.products} products={pickProducts(products)} locale={locale} />
+      <MenuPreview copy={home.menu} drinks={pickDrinks(outletMenu)} count={countMenuItems(outletMenu)} locale={locale} />
+      <IndustryHub copy={home.industry} outlet={outlet} contact={settings.contact} locale={locale} />
+      <AboutPreview copy={home.about} locale={locale} />
+      <ContactBand copy={home.contact} outlet={outlet} contact={settings.contact} social={settings.social} locale={locale} />
     </main>
   );
 }

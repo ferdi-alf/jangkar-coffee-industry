@@ -3,11 +3,13 @@ import { Archivo, Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 
 import "../../globals.css";
+import "@/modules/navigation/site-shell.css";
 import { cn } from "@/lib/utils";
 import { LOCALES, isLocale, type Locale } from "@/i18n/config";
 import { getSiteDictionary } from "@/i18n/site-dictionary";
 import { SiteFooter } from "@/modules/navigation/components/SiteFooter";
 import { SiteHeader } from "@/modules/navigation/components/SiteHeader";
+import { getHeadquarters } from "@/modules/home/lib/outlet";
 import { getSiteSettings } from "@/modules/home/lib/site-settings";
 
 /**
@@ -43,7 +45,9 @@ import { getSiteSettings } from "@/modules/home/lib/site-settings";
  */
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans", display: "optional" });
 
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+// Beranda arah A tidak memakai Geist Mono (`.aa-mono` memakai Geist); tidak diunduh di awal sampai halaman lain
+// memakainya, supaya halaman memuat paling banyak dua keluarga di awal (gate F-01).
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap", preload: false });
 
 /**
  * Display arah A "Lantai sangrai": Archivo dengan sumbu lebar, untuk judul dan nama merek saja.
@@ -168,14 +172,31 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const dict = await getSiteDictionary(locale);
+  /* Ketiganya di-cache fetch Next 300 detik dan dipakai ulang halaman, jadi memanggilnya di layout
+     tidak menambah permintaan ke API per halaman. */
+  const [dict, settings, outlet] = await Promise.all([
+    getSiteDictionary(locale),
+    getSiteSettings(locale),
+    getHeadquarters(locale),
+  ]);
+  const { nav, footer } = dict;
+  const pageLabels = { products: nav.products, menu: nav.menu, about: nav.about, contact: nav.contact, home: nav.home };
 
   return (
     <html lang={locale} data-style="minimalism" className={cn(mono.variable, "font-sans", geist.variable, display.variable)}>
-      <body>
-        <SiteHeader dict={dict} locale={locale as Locale} />
+      {/* `.aa` membawa token arah A (modules/navigation/site-shell.css). */}
+      <body className="aa">
+        <SiteHeader
+          locale={locale as Locale}
+          labels={{ ...pageLabels, open: nav.open, close: nav.close, aria: nav.aria, language: nav.language }}
+        />
         {children}
-        <SiteFooter dict={dict} locale={locale as Locale} />
+        <SiteFooter
+          locale={locale as Locale}
+          labels={{ ...pageLabels, tagline: footer.tagline, pages: footer.pages, visit: footer.visit, follow: footer.follow, rights: footer.rights }}
+          outlet={outlet}
+          social={settings.social}
+        />
       </body>
     </html>
   );

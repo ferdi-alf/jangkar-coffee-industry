@@ -70,6 +70,7 @@ export async function getEcommerceProducts(locale: string): Promise<EcommercePro
         sku: product.sku,
         name: product.title,
         price: formatPrice(product),
+        basePrice: product.basePrice,
         /* Gambar produk masih berkas lokal di public/. Kalau nanti dipindah ke
            Supabase Storage, image_path akan berisi URL penuh dan baris ini tidak
            perlu berubah. Cadangannya memakai gambar dari konstanta berdasarkan

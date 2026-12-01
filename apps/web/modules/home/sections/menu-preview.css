@@ -1,0 +1,177 @@
+/* Seksi Menu outlet beranda. Dasar (.aa-sec, .aa-place, .aa-mline, .aa-link) ada di site-shell.css;
+   di sini hanya yang khas seksi ini, dilipat dari irisan arah A. */
+
+.aa-menu {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(32px, 5vw, 96px);
+  align-items: center;
+  background:
+    radial-gradient(38% 60% at 24% 36%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 72%),
+    linear-gradient(180deg, var(--aa-ground) 0, #f4efe7 100%);
+}
+
+.aa-menu-stage {
+  position: relative;
+  aspect-ratio: 1;
+  background: radial-gradient(52% 46% at 50% 26%, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0) 72%);
+}
+
+/* Bayangan kontak lembut di bawah alas grinder tanpa alas kotak. Posisinya mengikuti alas di still
+   (alas sekitar 37 sampai 74 persen lebar, dasar di 83 persen tinggi). */
+.aa-menu-floor {
+  position: absolute;
+  left: 27%;
+  width: 56%;
+  top: 79%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(50 5 5 / 0.2), rgb(50 5 5 / 0.08) 60%, rgb(50 5 5 / 0));
+}
+
+.aa-menu-stage img {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+.aa-menu-tag {
+  position: absolute;
+  left: 0;
+  bottom: 6%;
+  padding: 6px 10px;
+  border: 1px solid var(--aa-line);
+  border-radius: 999px;
+  background: rgb(251 250 248 / 0.92);
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.aa-drinks {
+  list-style: none;
+  margin: 26px 0 22px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  max-width: 520px;
+}
+
+.aa-drinks li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 17px;
+}
+
+/* Titik pemandu mengisi sisa lebar, jadi harga selalu menempel di tepi kanan. */
+.aa-drinks i {
+  flex: 1;
+  min-width: 12px;
+  border-bottom: 1px dotted #b8aca3;
+  transform: translateY(-4px);
+}
+
+.aa-drinks b {
+  font-family: var(--font-display-a), sans-serif;
+  font-variation-settings: "wdth" 108;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Habis: nama dicoret (<s>), label teks menyertainya, harga diredupkan. Redup bukan satu-satunya tanda. */
+.aa-drinks s {
+  text-decoration-thickness: 1px;
+}
+
+.aa-drinks-flag {
+  font-style: normal;
+  font-size: 14px;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.aa-drinks li[data-soldout] > span,
+.aa-drinks li[data-soldout] b {
+  opacity: 0.62;
+}
+
+@media (max-width: 1023px) {
+  .aa-menu {
+    grid-template-columns: 1fr;
+  }
+
+  /* Grinder di atas pada 80 persen lebar, daftar di bawahnya. */
+  .aa-menu-stage {
+    width: min(80%, 420px);
+    justify-self: center;
+  }
+}
+
+/* Masuknya seksi: grinder naik ke lantainya, bayangan mengembang, baris minuman masuk dan garis harga tergambar.
+   Keadaan tersembunyi hanya bila gerak tidak dikurangi dan skrip aktif (html[data-reveal="on"]). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter="stage"] .aa-menu-stage img {
+    transition: transform 1100ms var(--aa-e), opacity 700ms var(--aa-e);
+  }
+
+  [data-enter="stage"] .aa-menu-floor {
+    transition: transform 1100ms var(--aa-e), opacity 900ms var(--aa-e);
+  }
+
+  html[data-reveal="on"] [data-enter="stage"]:not([data-shown]) .aa-menu-stage img {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+
+  html[data-reveal="on"] [data-enter="stage"]:not([data-shown]) .aa-menu-floor {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+
+  [data-enter="stage"] .aa-menu-tag,
+  [data-enter="stage"] .aa-drinks li,
+  [data-enter="stage"] .aa-menu-copy > .aa-link {
+    transition: opacity 600ms var(--aa-e), transform 760ms var(--aa-e);
+  }
+
+  html[data-reveal="on"] [data-enter="stage"]:not([data-shown]) :is(.aa-menu-tag, .aa-menu-copy > .aa-link) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  [data-enter="stage"] .aa-menu-tag {
+    transition-delay: 700ms;
+  }
+
+  html[data-reveal="on"] [data-enter="stage"]:not([data-shown]) .aa-drinks li {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+
+  [data-enter="stage"] .aa-drinks i {
+    transform-origin: left;
+    transition: transform 700ms var(--aa-e);
+  }
+
+  html[data-reveal="on"] [data-enter="stage"]:not([data-shown]) .aa-drinks i {
+    transform: translateY(-4px) scaleX(0);
+  }
+
+  [data-enter="stage"] .aa-drinks li:nth-child(1) { transition-delay: 320ms; }
+  [data-enter="stage"] .aa-drinks li:nth-child(2) { transition-delay: 390ms; }
+  [data-enter="stage"] .aa-drinks li:nth-child(3) { transition-delay: 460ms; }
+  [data-enter="stage"] .aa-drinks li:nth-child(4) { transition-delay: 530ms; }
+  [data-enter="stage"] .aa-drinks li:nth-child(n + 5) { transition-delay: 600ms; }
+
+  [data-enter="stage"] .aa-drinks li:nth-child(1) i { transition-delay: 460ms; }
+  [data-enter="stage"] .aa-drinks li:nth-child(2) i { transition-delay: 530ms; }
+  [data-enter="stage"] .aa-drinks li:nth-child(3) i { transition-delay: 600ms; }
+  [data-enter="stage"] .aa-drinks li:nth-child(4) i { transition-delay: 670ms; }
+  [data-enter="stage"] .aa-drinks li:nth-child(n + 5) i { transition-delay: 740ms; }
+
+  [data-enter="stage"] .aa-menu-copy > .aa-link {
+    transition-delay: 760ms;
+  }
+}
