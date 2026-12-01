@@ -34,8 +34,6 @@
   stroke: var(--aa-gold);
   stroke-width: 1px;
   vector-effect: non-scaling-stroke;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
 }
 
 .aa-hub-core {
@@ -197,12 +195,16 @@
 
 /* Masuk sekali: garis tergambar dari pusat 700 ms, lalu simpul muncul bergiliran 100 ms. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-enter="graph"] .aa-hub-lines line {
-    transition: stroke-dashoffset 700ms var(--aa-e) 200ms;
+  /* Garis tumbuh dari pusat lewat lingkaran potong yang melebar. Bukan stroke-dashoffset: dengan
+     pathLength dan vector-effect non-scaling-stroke Chrome menggambar garis utuh sebagai putus-putus
+     (terlihat di 1440 px, 2026-12-01). */
+  [data-enter="graph"] .aa-hub-lines {
+    clip-path: circle(75% at 50% 50%);
+    transition: clip-path 700ms var(--aa-e) 200ms;
   }
 
-  html[data-reveal="on"] [data-enter="graph"]:not([data-shown]) .aa-hub-lines line {
-    stroke-dashoffset: 1;
+  html[data-reveal="on"] [data-enter="graph"]:not([data-shown]) .aa-hub-lines {
+    clip-path: circle(0% at 50% 50%);
   }
 
   [data-enter="graph"] :is(.aa-hub-core, .aa-hub-node) {

@@ -13,7 +13,7 @@ Pola halaman (`data-motion-plan`): `mixed`, karena hanya proses sangrai yang men
 | Produk | `regular` | Kartu kemasan terbuka dari bawah, sekali |
 | Menu outlet | `regular` | Grinder naik, garis harga tergambar, sekali |
 | Coffee Industry | `regular` | Garis dari pusat ke empat simpul tergambar, simpul muncul, sekali |
-| Tentang | `regular` | Garis baris bukti tergambar, teks naik, sekali |
+| Tentang | `regular` | Garis rantai tergambar dari kebun ke armada, titik menyala bergiliran, sekali |
 | Kontak | `regular` | Fakta tersusun di bawah garisnya, sekali |
 
 ## Sistem partikel
@@ -64,9 +64,9 @@ Tombol yang juga memutar satu babak: roda, usapan, panah atas dan bawah, PageUp,
 | Produk | Kartu kemasan | `clip-path: inset(100% 0 0 0)`, naik 16 px | Puncak seksi mencapai 78 persen tinggi layar | 600 ms, `--ease-out-soft`, jeda 90 ms | Terbuka penuh | Ya | Ya | Langsung tampil | CSS, satu IntersectionObserver |
 | Menu | Grinder | Opasitas 0, naik 24 px | Ambang sama | 700 ms, `--ease-out-soft` | Di tempat | Ya | Ya | Langsung tampil | CSS |
 | Menu | Garis titik harga | `scaleX(0)` dari kiri | Sesudah grinder | 400 ms, jeda 60 ms | `scaleX(1)` | Ya | Ya | Langsung tampil | CSS |
-| Coffee Industry | Garis hub | `stroke-dashoffset` penuh | Ambang sama | 700 ms, `--ease-in-out` | Tergambar | Ya | Tulang tegak tergambar dari atas | Langsung tampil | SVG statis, satu properti |
+| Coffee Industry | Garis hub | `clip-path: circle(0%)` dari pusat (dash putus-putus di Chrome) | Ambang sama | 700 ms, `--ease-in-out` | Tergambar | Ya | Tulang tegak tergambar dari atas | Langsung tampil | SVG statis, satu properti |
 | Coffee Industry | Simpul | Opasitas 0, naik 12 px | Sesudah garis | 500 ms, jeda 100 ms | Di tempat | Ya | Ya | Langsung tampil | CSS |
-| Tentang | Garis baris bukti dan teksnya | `scaleX(0)`; teks opasitas 0 | Ambang sama | 400 ms garis lalu 500 ms teks, jeda 90 ms | Tampil | Ya | Ya | Langsung tampil | CSS |
+| Tentang | Garis rantai, empat titik, judul dan kalimatnya | Garis `scaleX(0)` (ponsel `scaleY`); titik `scale(0)`; teks opasitas 0 | Ambang sama | Garis 1.500 ms, titik bergiliran 360 ms | Tampil | Ya | Garis tegak tergambar dari atas | Langsung tampil | CSS, dari slice `/arah/a` |
 | Kontak | Fakta | Opasitas 0, naik 12 px | Ambang sama | 500 ms, jeda 70 ms | Di tempat | Ya | Ya | Langsung tampil | CSS |
 | Header | Bar ponsel | Tampil | Arah gulir sesudah 8 px | 240 ms, `--ease-out-soft` | Menyingkir ke atas atau kembali | - | Ya | Selalu tampil | CSS transform |
 | Header | Menu overlay | Tertutup | Tombol "Navigasi" | 320 ms masuk, 240 ms keluar; tautan jeda 40 ms | Terbuka, fokus di tautan pertama | Ya | Ya | Langsung tampil tanpa transisi | CSS |

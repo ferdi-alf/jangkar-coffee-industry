@@ -322,12 +322,12 @@ const id = {
       place: "Tentang Jangkar",
       strong: "Roastery dulu,",
       light: "lalu sampai ke gelas.",
-      body: "Jangkar Coffee Industry adalah roastery di Sako, Palembang. Kami menyangrai kopi sendiri, mengemasnya, lalu menyeduhnya di outlet kami dan di armada Jangkar Keliling.",
-      proofs: [
-        "Disangrai dalam batch kecil",
-        "Kemasan berkatup satu arah",
-        "Pelopor kopi keliling di Palembang",
-      ],
+      chain: {
+        kebun: { title: "Kebun", body: "Biji hijau dari sembilan daerah, robusta dan arabika." },
+        roastery: { title: "Roastery Sako", body: "Disangrai batch kecil di mesin kami sendiri." },
+        outlet: { title: "Outlet HQ", body: "Diseduh setiap hari di Jln Siaran, Sako." },
+        keliling: { title: "Jangkar Keliling", body: "Menu inti dibawa armada ke titik kota." },
+      },
       cta: "Kenali Jangkar",
     },
     contact: {

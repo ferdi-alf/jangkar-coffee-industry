@@ -1,93 +1,162 @@
-/* Seksi Tentang (6): editorial di atas plester terang. Dasar `.aa-sec`, `.aa-place`, `.aa-mline`,
-   `.aa-sec-lede`, dan `.aa-link` datang dari site-shell.css. Gradien berakhir di --aa-plaster
-   karena seksi Kontak sesudahnya mulai dari warna itu, jadi tidak ada sambungan yang terlihat. */
+/* Seksi Tentang (6): rantai Jangkar, satu garis emas menghubungkan empat titik. Dilipat dari slice
+   /arah/a (Ferdi, 2026-12-01), bukan didesain ulang. Dasar `.aa-sec`, `.aa-place`, `.aa-mline`, dan
+   `.aa-link` datang dari site-shell.css. Gradien berakhir di --aa-plaster karena seksi Kontak
+   sesudahnya mulai dari warna itu, jadi tidak ada sambungan yang terlihat. */
 
-.aa-about {
-  background: linear-gradient(180deg, #f4efe7 0%, var(--aa-plaster) 100%);
+.aa-chain {
+  background: linear-gradient(180deg, #f4efe7 0, var(--aa-plaster) 100%);
 }
 
-/* Kolom teks 8 dari 12 kolom dari kiri di desktop, selebar layar di ponsel. */
-.aa-about-col {
-  max-width: calc(100% * 8 / 12);
-}
-
-.aa-about-body {
-  margin-top: 28px;
-  max-width: 60ch;
-  font-size: 18px;
-  color: var(--aa-ink);
-}
-
-.aa-about-proofs {
-  list-style: none;
-  margin: 40px 0 36px;
-  padding: 0;
-  max-width: 60ch;
-}
-
-/* Garis rambut emas di atas tiap baris dibuat dari pseudo-elemen supaya bisa digambar dengan
-   scaleX tanpa menggeser teks. Satu klaim per baris, kalimat penuh, tanpa label atau ikon. */
-.aa-about-proof {
+.aa-chain-line {
   position: relative;
-  padding: 18px 0 20px;
-  font-size: 17px;
-  line-height: 1.5;
-  color: var(--aa-ink);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 28px 0 0;
 }
 
-.aa-about-proof::before {
+.aa-chain-line::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto 0;
-  height: 1px;
+  left: 8px;
+  right: 8px;
+  top: 7px;
+  height: 2px;
   background: var(--aa-gold);
-  transform-origin: left center;
 }
 
-.aa-about-proof > span {
-  display: block;
+.aa-chain-line li {
+  position: relative;
 }
 
-.aa-about-link {
-  margin-top: 4px;
+.aa-chain-line i {
+  position: absolute;
+  top: -28px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--aa-gold);
+  background: var(--aa-ground);
 }
 
-@media (max-width: 760px) {
-  .aa-about-col {
-    max-width: none;
+/* Roastery, titik tempat Jangkar berdiri, terisi penuh. Dipilih lewat kuncinya, bukan urutannya,
+   supaya tetap benar bila titik lain dikosongkan di panel. */
+.aa-chain-line li[data-step="roastery"] i {
+  background: var(--aa-gold);
+}
+
+.aa-chain-line h3 {
+  margin: 0;
+  font-family: var(--font-display-a), sans-serif;
+  font-variation-settings: "wdth" 108;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.aa-chain-line p {
+  margin: 8px 0 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--aa-ink-2);
+}
+
+.aa-chain-foot {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.aa-chain-foot img {
+  width: 64px;
+  height: 64px;
+}
+
+/* Ponsel dan tablet: garis jadi tegak di kiri, titik di sampingnya. */
+@media (max-width: 1023px) {
+  .aa-chain-line {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding: 0 0 0 30px;
+  }
+
+  .aa-chain-line::before {
+    left: 7px;
+    right: auto;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    height: auto;
+  }
+
+  .aa-chain-line i {
+    top: 4px;
+    left: -30px;
   }
 }
 
-/* Gerak regular: garis tergambar dulu, lalu teks naik 12 px; baris bergiliran 90 ms. Badan dan
-   tautan mengikuti waktu lede. Keadaan tersembunyi hanya ada saat skrip jalan dan gerak diizinkan. */
+/* Gerak regular: garis emas tergambar dari kebun ke armada, tiap titik menyala saat garis melewatinya,
+   judul dan kalimatnya menyusul. Keadaan tersembunyi hanya ada saat skrip jalan dan gerak diizinkan. */
 @media (prefers-reduced-motion: no-preference) {
-  .aa-about-proof::before {
-    transition: transform 700ms var(--aa-e);
-    transition-delay: calc(var(--proof-i, 0) * 90ms);
+  [data-enter="chain"] .aa-chain-line::before {
+    transform-origin: left;
+    transition: transform 1500ms var(--aa-e) 200ms;
   }
 
-  .aa-about-proof > span {
-    transition: opacity 600ms var(--aa-e), transform 700ms var(--aa-e);
-    transition-delay: calc(var(--proof-i, 0) * 90ms + 260ms);
-  }
-
-  .aa-about-link {
-    transition: opacity 600ms var(--aa-e), transform 760ms var(--aa-e),
-      text-decoration-color 200ms var(--aa-e), color 200ms var(--aa-e);
-    transition-delay: 220ms, 220ms, 0s, 0s;
-  }
-
-  html[data-reveal="on"] [data-enter]:not([data-shown]) .aa-about-proof::before {
+  html[data-reveal="on"] [data-enter="chain"]:not([data-shown]) .aa-chain-line::before {
     transform: scaleX(0);
   }
 
-  html[data-reveal="on"] [data-enter]:not([data-shown]) .aa-about-proof > span {
-    opacity: 0;
-    transform: translateY(12px);
+  [data-enter="chain"] .aa-chain-line i {
+    transition: transform 520ms cubic-bezier(0.3, 1.6, 0.5, 1);
   }
 
-  html[data-reveal="on"] [data-enter]:not([data-shown]) :is(.aa-about-body, .aa-about-link) {
+  html[data-reveal="on"] [data-enter="chain"]:not([data-shown]) .aa-chain-line i {
+    transform: scale(0);
+  }
+
+  [data-enter="chain"] .aa-chain-line :is(h3, p),
+  [data-enter="chain"] .aa-chain-foot {
+    transition: opacity 600ms var(--aa-e), transform 760ms var(--aa-e);
+  }
+
+  html[data-reveal="on"] [data-enter="chain"]:not([data-shown]) :is(.aa-chain-line h3, .aa-chain-line p, .aa-chain-foot) {
     opacity: 0;
     transform: translateY(16px);
+  }
+
+  [data-enter="chain"] .aa-chain-line li:nth-child(1) :is(i, h3, p) {
+    transition-delay: 260ms;
+  }
+
+  [data-enter="chain"] .aa-chain-line li:nth-child(2) :is(i, h3, p) {
+    transition-delay: 620ms;
+  }
+
+  [data-enter="chain"] .aa-chain-line li:nth-child(3) :is(i, h3, p) {
+    transition-delay: 980ms;
+  }
+
+  [data-enter="chain"] .aa-chain-line li:nth-child(4) :is(i, h3, p) {
+    transition-delay: 1340ms;
+  }
+
+  [data-enter="chain"] .aa-chain-foot {
+    transition-delay: 1500ms;
+  }
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  /* Di ponsel garis rantai tegak, jadi ia tergambar dari atas ke bawah. */
+  [data-enter="chain"] .aa-chain-line::before {
+    transform-origin: top;
+  }
+
+  html[data-reveal="on"] [data-enter="chain"]:not([data-shown]) .aa-chain-line::before {
+    transform: scaleY(0);
   }
 }

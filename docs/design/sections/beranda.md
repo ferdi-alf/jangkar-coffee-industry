@@ -191,7 +191,7 @@ Gerak `regular`: grinder naik 24 px dan memudar, lalu garis titik harga tergamba
 
 | Bentuk visual | `data-form` | Alasan dari konten | Sebelum dan sesudah |
 | --- | --- | --- | --- |
-| Graph hub: Roastery Sako di pusat, empat jalan di sekelilingnya | `graph` | Isinya relasi satu sumber ke empat kanal; kartu sejajar akan menyembunyikan bahwa semuanya dari satu mesin | Sebelum: menu `stage`. Sesudah: Tentang `editorial` |
+| Graph hub: Roastery Sako di pusat, empat jalan di sekelilingnya | `graph` | Isinya relasi satu sumber ke empat kanal; kartu sejajar akan menyembunyikan bahwa semuanya dari satu mesin | Sebelum: menu `stage`. Sesudah: Tentang `timeline` |
 
 | Lapisan | Isi | Ukuran (desktop) |
 | --- | --- | --- |
@@ -201,7 +201,7 @@ Gerak `regular`: grinder naik 24 px dan memudar, lalu garis titik harga tergamba
 | 4 | Garis rambut emas 1 px dari pusat ke empat simpul (SVG statis) | Diagonal ke empat penjuru |
 | 5 | Empat simpul: judul h3, satu kalimat, satu tautan bila ada; logo Jangkar Keliling 48 px di simpul keliling | Masing-masing sekitar 3 kolom |
 
-Simpul: Outlet HQ Sako (jam dari data, tanpa tautan; Kontak sudah di seksi 7), Jangkar Keliling (tautan ke `/id/menu/keliling`), Grosir dan reseller (WhatsApp dengan pesan terisi, jatuh ke telepon), Shopee dan Tokopedia (tautan ke `/id/produk#cara-membeli`). Gerak `regular`: garis tergambar dari pusat (stroke-dashoffset) 700 ms, lalu simpul muncul bergiliran 100 ms.
+Simpul: Outlet HQ Sako (jam dari data, tanpa tautan; Kontak sudah di seksi 7), Jangkar Keliling (tautan ke `/id/menu/keliling`), Grosir dan reseller (WhatsApp dengan pesan terisi, jatuh ke telepon), Shopee dan Tokopedia (tautan ke `/id/produk#cara-membeli`). Gerak `regular`: garis tumbuh dari pusat (clip-path melebar; stroke-dashoffset menggambar putus-putus di Chrome) 700 ms, lalu simpul muncul bergiliran 100 ms.
 
 | Elemen | Inti | Desktop | Ponsel | Penempatan | Alasan |
 | --- | --- | --- | --- | --- | --- |
@@ -213,27 +213,28 @@ Simpul: Outlet HQ Sako (jam dari data, tanpa tautan; Kontak sudah di seksi 7), J
 
 | Bentuk visual | `data-form` | Alasan dari konten | Sebelum dan sesudah |
 | --- | --- | --- | --- |
-| Editorial: judul dua bobot, dua kalimat, tiga baris bukti bergaris | `editorial` | Isinya sedikit dan berupa pernyataan; jeda tenang sebelum kontak | Sebelum: Coffee Industry `graph`. Sesudah: kontak `band` |
+| Rantai: satu garis emas menghubungkan empat titik, Kebun, Roastery Sako, Outlet HQ, Jangkar Keliling | `timeline` | Isinya urutan dari kebun ke armada; garis membawa urutan itu | Sebelum: Coffee Industry `graph`. Sesudah: kontak `band` |
 
-Plester terang, kolom teks 8 kolom dari kiri. Tiga klaim sebagai baris bergaris rambut atas, masing-masing satu kalimat penuh tanpa label. Tautan "Kenali Jangkar" di akhir. Gerak `regular`: garis tiap baris tergambar lalu teksnya naik, bergiliran 90 ms.
+Tata letak slice `/arah/a`. Spec ini sempat menggantinya dengan paragraf dan tiga baris bukti tanpa dibawa ke gate; Ferdi memilih rantai slice pada 2026-12-01. Plester terang, judul dua bobot, empat titik sejajar (titik Roastery terisi penuh), lalu logo Jangkar Keliling 64 px dan tautan "Kenali Jangkar". Titik tanpa judul tidak dirender. Gerak `regular`: garis tergambar dari kebun ke armada 1.500 ms, tiap titik menyala saat garis lewat, judul dan kalimat menyusul.
 
 | Elemen | Inti | Desktop | Ponsel | Penempatan | Alasan |
 | --- | --- | --- | --- | --- | --- |
-| Judul dan kalimat | Ya | 8 kolom | Selebar layar | Muat (`fit`) | Paragraf pendek |
-| Baris bukti | Ya | Tiga baris di bawah kalimat | Sama | Muat (`fit`) | Satu klaim per baris |
+| Judul | Ya | Kiri atas | Selebar layar | Muat (`fit`) | Dua baris |
+| Rantai | Ya | Empat kolom di satu garis datar | Garis tegak di kiri, titik di sampingnya | Susun (`stack`) | Urutan tetap terbaca di 360 px |
+| Logo dan tautan | Ya | Di bawah rantai | Sama | Muat (`fit`) | Pendek |
 
 ## Seksi 7: Kontak
 
 | Bentuk visual | `data-form` | Alasan dari konten | Sebelum dan sesudah |
 | --- | --- | --- | --- |
-| Pita fakta dengan satu aksi | `band` | Empat fakta pendek dibaca sekilas | Sebelum: Tentang `editorial`. Sesudah: footer |
+| Pita fakta dengan satu aksi | `band` | Empat fakta pendek dibaca sekilas | Sebelum: Tentang `timeline`. Sesudah: footer |
 
-Lantai `--aa-void` menurun ke footer. Judul kiri, empat fakta (`dl`: alamat, jam, telepon dan WhatsApp, Instagram) dalam satu baris empat kolom di bawah garis rambut, tombol "Hubungi kami" di kanan. Baris yang datanya kosong tidak tampil. Gerak `regular`: fakta tersusun bergiliran 70 ms di bawah garisnya.
+Lantai `--aa-void` menurun ke footer. Tata letak slice `/arah/a` (dipulihkan atas pilihan Ferdi, 2026-12-01): satu baris tiga kolom rata bawah, judul, empat fakta (`dl`: alamat, jam, telepon dan WhatsApp, Instagram) dalam kisi 2x2, lalu tombol "Hubungi kami". Baris yang datanya kosong tidak tampil. Gerak `regular`: fakta tersusun bergiliran 70 ms di bawah garisnya.
 
 | Elemen | Inti | Desktop | Ponsel | Penempatan | Alasan |
 | --- | --- | --- | --- | --- | --- |
-| Empat fakta | Ya | Satu baris empat kolom | Dua kolom dua baris | Susun (`stack`) | Alamat panjang butuh lebar setengah layar |
-| Tombol | Ya | Kanan judul | Di bawah fakta, selebar layar, 52 px | Susun (`stack`) | Target sentuh tombol utama ponsel |
+| Empat fakta | Ya | Kisi 2x2 di kolom tengah | Satu kolom (dua kolom mematahkan handle Instagram di 360 px) | Susun (`stack`) | Tiap fakta terbaca utuh |
+| Tombol | Ya | Kolom kanan, rata bawah | Di bawah fakta, selebar layar, 52 px | Susun (`stack`) | Target sentuh tombol utama ponsel |
 
 ## Header dan footer
 

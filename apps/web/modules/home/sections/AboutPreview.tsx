@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import type { Locale } from "@/i18n/config";
@@ -11,20 +12,31 @@ type AboutPreviewProps = {
   locale: Locale;
 };
 
-/* Seksi 6, Tentang: pernyataan pendek dan baris bukti bergaris rambut. Server component; gerak
-   masuknya dipicu HomeReveal lewat `data-enter`. */
+/** Urutan rantai tetap: dari kebun ke armada. Kuncinya juga jalur isi di panel (`home.about.chain.<kunci>`). */
+const CHAIN_ORDER = ["kebun", "roastery", "outlet", "keliling"] as const;
+
+/**
+ * Seksi 6, Tentang: rantai Jangkar dari kebun sampai armada, satu garis emas menghubungkan empat
+ * titik. Tata letak slice /arah/a yang disetujui Ferdi; spec F-01 sempat menggantinya dengan
+ * paragraf dan baris bukti tanpa dibawa ke gate, dipulihkan 2026-12-01.
+ *
+ * Titik kedua (roastery) terisi penuh: di situlah Jangkar berdiri. Titik tanpa judul tidak dirender,
+ * jadi medan yang dikosongkan di panel tidak meninggalkan titik bisu di garis.
+ */
 export function AboutPreview({ copy, locale }: AboutPreviewProps) {
+  const steps = CHAIN_ORDER.map((key) => ({ key, ...copy.chain[key] })).filter((step) => step.title.trim());
+
   return (
     <section
-      className="aa-sec aa-about"
+      className="aa-sec aa-chain"
       data-check="section"
-      data-form="editorial"
+      data-form="timeline"
       data-motion-mode="regular"
-      data-width="text"
-      data-enter="editorial"
+      data-width="wide"
+      data-enter="chain"
       aria-labelledby="home-about-h"
     >
-      <div className="aa-about-col">
+      <header className="aa-sec-head">
         <p className="aa-place">{copy.place}</p>
         <h2 id="home-about-h" className="aa-display">
           <span className="aa-mline">
@@ -34,22 +46,23 @@ export function AboutPreview({ copy, locale }: AboutPreviewProps) {
             <span>{copy.light}</span>
           </span>
         </h2>
-        <p className="aa-sec-lede aa-about-body">{copy.body}</p>
-        {/* Daftar kosong tidak dirender; kamus biasanya sudah mengisinya. */}
-        {copy.proofs.length > 0 ? (
-          <ul className="aa-about-proofs">
-            {copy.proofs.map((proof, index) => (
-              <li
-                key={proof}
-                className="aa-about-proof"
-                style={{ "--proof-i": index } as React.CSSProperties}
-              >
-                <span>{proof}</span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        <Link className="aa-link aa-about-link" href={pathFor("about", locale)}>
+      </header>
+
+      {steps.length > 0 ? (
+        <ol className="aa-chain-line">
+          {steps.map((step) => (
+            <li key={step.key} data-step={step.key}>
+              <i aria-hidden="true" />
+              <h3>{step.title}</h3>
+              {step.body.trim() ? <p>{step.body}</p> : null}
+            </li>
+          ))}
+        </ol>
+      ) : null}
+
+      <div className="aa-chain-foot">
+        <Image src="/brand/keliling-logo.webp" alt="Logo Jangkar Keliling" width={96} height={96} />
+        <Link className="aa-link" href={pathFor("about", locale)}>
           {copy.cta}
         </Link>
       </div>

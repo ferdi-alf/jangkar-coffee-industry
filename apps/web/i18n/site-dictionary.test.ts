@@ -45,11 +45,11 @@ describe("getSiteDictionary", () => {
 
   it("memecah medan daftar per baris, memangkas spasi, dan membuang baris kosong", async () => {
     const result = await home("id", {
-      "home.about.proofs": "A\nB\n\nC ",
+      "home.products.arabika": "A\nB\n\nC ",
       "home.products.robusta": "Pagar Alam\nKerinci",
     });
 
-    expect(result.about.proofs).toEqual(["A", "B", "C"]);
+    expect(result.products.arabika).toEqual(["A", "B", "C"]);
     expect(result.products.robusta).toEqual(["Pagar Alam", "Kerinci"]);
   });
 

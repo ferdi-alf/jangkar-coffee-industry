@@ -2,36 +2,26 @@
    reveal judul) ada di navigation/site-shell.css; berkas ini hanya menambah tata letak pita, latar,
    dan koreografi fakta. Dilipat dari slice /arah/a, bukan didesain ulang. */
 
-/* Latar turun dari plester ke lantai kosong panggung, yang sewarna dengan footer gelap di bawahnya. */
+/* Tata letak slice /arah/a (dipulihkan atas pilihan Ferdi, 2026-12-01): satu baris tiga kolom, judul,
+   fakta 2x2, lalu tombol, semuanya rata bawah. Latar turun dari plester ke lantai kosong panggung, yang
+   sewarna dengan footer gelap di bawahnya. */
 .aa-contact {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "head actions"
-    "facts facts";
-  gap: 40px 48px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
+  gap: 32px 48px;
   align-items: end;
   background: linear-gradient(180deg, var(--aa-plaster) 0, var(--aa-void) 100%);
 }
 
 .aa-contact-head {
-  grid-area: head;
   margin-bottom: 0;
 }
 
-.aa-contact-actions {
-  grid-area: actions;
-}
-
-/* Satu garis rambut 1 px memisahkan judul dari barisan fakta. */
 .aa-contact-facts {
-  grid-area: facts;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
   margin: 0;
-  padding-top: 28px;
-  border-top: 1px solid var(--aa-line);
 }
 
 .aa-contact-facts dt {
@@ -43,10 +33,11 @@
 }
 
 .aa-contact-facts dd {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   font-size: 16px;
+  font-weight: 400;
   line-height: 1.5;
-  /* Alamat panjang boleh patah di tengah kata daripada meluber dari kolom. */
+  /* Jaring pengaman terakhir: alamat atau handle yang lebih panjang dari kolomnya boleh patah. */
   overflow-wrap: anywhere;
 }
 
@@ -55,27 +46,15 @@
   text-underline-offset: 4px;
 }
 
+/* Ponsel dan tablet: semua tersusun satu kolom seperti slice, fakta juga satu kolom. */
 @media (max-width: 1023px) {
   .aa-contact {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "head"
-      "facts"
-      "actions";
-    gap: 32px;
     align-items: start;
   }
 
   .aa-contact-facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* Satu kolom di ponsel, seperti slice /arah/a. Dua kolom 150 px mematahkan handle Instagram di tengah
-     kata ("@jangkarcoffeeind ustry", 360 px, 2026-12-01). */
-  @media (max-width: 599px) {
-    .aa-contact-facts {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* Tombol selebar layar dan 52 px, target sentuh tombol utama ponsel. */

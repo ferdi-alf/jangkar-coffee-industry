@@ -120,13 +120,13 @@ export function IndustryHub({
       </div>
 
       <div className="aa-hub">
-        {/* Garis dari pusat ke tengah tiap simpul. `pathLength` 1 membuat stroke-dashoffset bekerja
-            dalam satuan pecahan, jadi garis tergambar dengan durasi sama apa pun panjangnya. */}
+        {/* Garis dari pusat ke tengah tiap simpul; ujungnya tertutup latar simpul. Masuknya lewat
+            clip-path di CSS, bukan dash (lihat industry-hub.css). */}
         <svg className="aa-hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <line x1="50" y1="50" x2="16" y2="14" pathLength={1} />
-          <line x1="50" y1="50" x2="84" y2="14" pathLength={1} />
-          <line x1="50" y1="50" x2="16" y2="86" pathLength={1} />
-          <line x1="50" y1="50" x2="84" y2="86" pathLength={1} />
+          <line x1="50" y1="50" x2="16" y2="14" />
+          <line x1="50" y1="50" x2="84" y2="14" />
+          <line x1="50" y1="50" x2="16" y2="86" />
+          <line x1="50" y1="50" x2="84" y2="86" />
         </svg>
 
         <div className="aa-hub-core">

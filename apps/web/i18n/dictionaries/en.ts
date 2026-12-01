@@ -313,12 +313,12 @@ const en: Dictionary = {
       place: "About Jangkar",
       strong: "Roastery first,",
       light: "then on to the glass.",
-      body: "Jangkar Coffee Industry is a roastery in Sako, Palembang. We roast our own coffee, pack it, and brew it at our outlet and on the Jangkar Keliling fleet.",
-      proofs: [
-        "Roasted in small batches",
-        "Packed in one-way valve bags",
-        "A pioneer of mobile coffee in Palembang",
-      ],
+      chain: {
+        kebun: { title: "Farms", body: "Green beans from nine regions, robusta and arabica." },
+        roastery: { title: "Sako roastery", body: "Roasted in small batches on our own machine." },
+        outlet: { title: "HQ outlet", body: "Brewed every day on Jln Siaran, Sako." },
+        keliling: { title: "Jangkar Keliling", body: "Our fleet takes the core menu around the city." },
+      },
       cta: "Get to know Jangkar",
     },
     contact: {

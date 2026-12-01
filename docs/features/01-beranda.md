@@ -34,7 +34,7 @@ Mengganti beranda Arus yang berjalan (`app/(site)/[locale]/page.tsx`) dengan ber
 | 3 | Produk | Apa yang bisa dibawa pulang, berapa harganya? | `bento` | `regular` | Produk |
 | 4 | Menu outlet | Apa yang bisa dipesan di outlet? | `stage` grinder | `regular` | Menu |
 | 5 | Coffee Industry | Di mana saja kopi Jangkar bisa didapat, bisa beli banyak? | `graph` hub | `regular` | Menu keliling, WhatsApp, Produk (cara membeli) |
-| 6 | Tentang | Siapa Jangkar, bisa dipercaya? | `editorial` | `regular` | Tentang |
+| 6 | Tentang | Siapa Jangkar, bisa dipercaya? | `timeline` (rantai slice, Ferdi 2026-12-01) | `regular` | Tentang |
 | 7 | Kontak | Di mana, kapan buka, bagaimana menghubungi? | `band` | `regular` | Kontak, telepon, Instagram |
 
 Enam seksi isi selain pembuka, header, dan footer; satu grid kartu (produk) dari enam. Tidak ada pita, marquee, atau label di tepi pembuka dan seksi berikutnya (marquee lama dicabut).
@@ -128,7 +128,7 @@ Semua rute sudah berjalan dan tidak diubah. Pengambilan terjadi di server saat b
 | U14 | U12 | komponen | baru: GrinderStill (props: alt, tag), `next/image` `/arah/grinder-kanan.webp` | D1 | - |
 | U15 | U1 | container | baru: IndustryHub (props: copy, outlet, contact, routes), `data-form="graph"` | D1, D4, D5 | loading: tidak berlaku; kosong: jam atau WhatsApp kosong (K10); error: cadangan `HQ` dan setelan cadangan |
 | U16 | U15 | komponen | baru: HubNode (props: title, body, action) untuk empat jalan dan simpul pusat | D1, D4, D5 | - |
-| U17 | U1 | container | baru: AboutPreview (props: copy, routes), `data-form="editorial"` | D1 | loading: tidak berlaku; kosong: `about.proofs` kosong jatuh ke kamus; error: kamus |
+| U17 | U1 | container | baru: AboutPreview (props: copy, routes), `data-form="timeline"`, rantai slice `/arah/a` (Ferdi 2026-12-01) | D1 | loading: tidak berlaku; kosong: titik tanpa judul tidak dirender, medan kosong jatuh ke kamus; error: kamus |
 | U18 | U1 | container | baru: ContactBand (props: copy, outlet, contact, routes), `data-form="band"` | D1, D4, D5 | loading: tidak berlaku; kosong: fakta yang kosong tidak tampil barisnya; error: cadangan `HQ` |
 | U19 | U1 | container | baru: SiteFooter (props: footer, nav, contact, social, locale) | D5, D6 | loading: tidak berlaku; kosong: sosial kosong tidak tampil; error: setelan cadangan |
 | U20 | U1 | komponen | baru: HomeReveal (props: tanpa), satu IntersectionObserver untuk perlakuan masuk seksi 3 sampai 7, mati saat reduced motion | tanpa data | - |

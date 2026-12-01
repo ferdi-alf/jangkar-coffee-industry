@@ -155,11 +155,13 @@ Pertanyaan pengunjung: siapa Jangkar, dan bisakah saya percaya pada mereka?
 | `about.place` | text | Tentang Jangkar | About Jangkar |
 | `about.strong` | text | Roastery dulu, | Roastery first, |
 | `about.light` | text | lalu sampai ke gelas. | then on to the glass. |
-| `about.body` | longtext | Jangkar Coffee Industry adalah roastery di Sako, Palembang. Kami menyangrai kopi sendiri, mengemasnya, lalu menyeduhnya di outlet kami dan di armada Jangkar Keliling. | Jangkar Coffee Industry is a roastery in Sako, Palembang. We roast our own coffee, pack it, and brew it at our outlet and on the Jangkar Keliling fleet. |
-| `about.proofs` | list | Disangrai dalam batch kecil / Kemasan berkatup satu arah / Pelopor kopi keliling di Palembang (satu per baris) | Roasted in small batches / Packed in one-way valve bags / A pioneer of mobile coffee in Palembang (one per line) |
+| `about.chain.kebun.title` / `.body` | text | Kebun / Biji hijau dari sembilan daerah, robusta dan arabika. | Farms / Green beans from nine regions, robusta and arabica. |
+| `about.chain.roastery.title` / `.body` | text | Roastery Sako / Disangrai batch kecil di mesin kami sendiri. | Sako roastery / Roasted in small batches on our own machine. |
+| `about.chain.outlet.title` / `.body` | text | Outlet HQ / Diseduh setiap hari di Jln Siaran, Sako. | HQ outlet / Brewed every day on Jln Siaran, Sako. |
+| `about.chain.keliling.title` / `.body` | text | Jangkar Keliling / Menu inti dibawa armada ke titik kota. | Jangkar Keliling / Our fleet takes the core menu around the city. |
 | `about.cta` | text | Kenali Jangkar | Get to know Jangkar |
 
-Ketiga klaim di `about.proofs` adalah klaim yang owner konfirmasi di Q-022, dipakai persis sejauh owner menulisnya.
+Seksi ini kembali ke rantai slice `/arah/a` atas pilihan Ferdi (2026-12-01); `about.body` dan `about.proofs` dicabut (migrasi `20261201_0200_home_about_chain.sql`). Teks rantai diambil dari slice. Klaim Q-022 ("Pelopor kopi keliling", "berkatup satu arah") pindah ke halaman Tentang (F-05).
 
 ### 7. Kontak (`home.contact`)
 
@@ -210,6 +212,6 @@ Footer lama memuat Semendo dan kata berjalan (marquee). Keduanya keluar dari ber
 | Tanpa animasi | Lolos: semua teks berdiri sendiri, termasuk kartu proses saat reduced motion |
 | Tanpa meta-copy | Lolos: tidak ada kalimat tentang halaman atau efeknya. `process.intro` menyebut mesinnya, bukan animasinya |
 | Benar hari ini | Lolos dengan catatan: "kaca intip dan sonde suhu", "kipas di puncak siklon", dan "grinder di bar outlet" dibaca dari foto. Ditanyakan ke owner di Q-073 |
-| Klaim (R-085) | Lolos: hanya tiga klaim Q-022 di `about.proofs` dan "batch kecil" di pembuka; tanpa halal, tahun, angka penjualan, atau "specialty" |
+| Klaim (R-085) | Lolos: "batch kecil" di pembuka dan rantai Tentang; tanpa halal, tahun, angka penjualan, atau "specialty" |
 | Bahasa alami | Lolos: kalimat Indonesia, huruf kapital kalimat. Versi Inggris draf dari developer, tidak memuat klaim baru |
 | Label EN di panel mesin (DRUM TEMP, AIR FLOW) | Ditiru dari foto panel asli, bukan copy situs |
