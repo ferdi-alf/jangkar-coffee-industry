@@ -90,28 +90,40 @@ function bindEnvironment(scene: THREE.Scene) {
   return true;
 }
 
-/** Menyetel material GLB untuk render waktu nyata: Cycles memaafkan lapisan bening, WebGL membuatnya plastik. */
+/**
+ * Menyetel material GLB untuk render waktu nyata.
+ *
+ * Putaran "plastik" (Ferdi, 2026-12-01): cat hitam yang kasar (0,58) tanpa lapisan bening hanya memantulkan kabut
+ * rata, jadi silinder terbaca hitam datar seperti plastik cetak. Cat mesin sungguhan adalah cat bakar di atas baja:
+ * dasar agak kasar, lapisan bening tipis yang memantulkan kotak cahaya sebagai garis tajam. Stainless yang
+ * kekasarannya dari peta dikalikan faktor di bawah 1, supaya terbaca baja sikat, bukan putih doff.
+ */
 function tune(mat: THREE.Material) {
   const m = mat as THREE.MeshPhysicalMaterial;
   const name = (mat.name || "").split(".")[0];
-  const set = (roughness: number | null, env: number, clearcoat = 0) => {
-    if (roughness !== null && !m.roughnessMap) m.roughness = roughness;
+  const set = (roughness: number | null, env: number, clearcoat = 0, coatRoughness = 0.1) => {
+    if (roughness !== null) m.roughness = roughness;
     m.envMapIntensity = env * MACHINE_ENV;
-    if ("clearcoat" in m) m.clearcoat = clearcoat;
+    if ("clearcoat" in m) {
+      m.clearcoat = clearcoat;
+      m.clearcoatRoughness = coatRoughness;
+    }
   };
   switch (name) {
     case "cat-hitam":
-      set(0.58, 0.9);
+      set(0.46, 1.0, 0.55, 0.14);
       if (m.normalScale) m.normalScale.setScalar(1.4);
       break;
     case "hitam-satin":
-      set(0.42, 0.95, 0.08);
+      set(0.4, 1.0, 0.35, 0.18);
       break;
     case "corong-hitam":
-      set(0.34, 1.0, 0.1);
+      set(0.36, 1.0, 0.6, 0.1);
       break;
     case "stainless":
-      set(null, 1.3);
+      // Faktor dikalikan peta kekasaran. 1 dengan lingkungan terang membuat sisi drum putih doff; 0,5 dengan
+      // lingkungan gelap membuatnya cermin gelap. 0,8 meratakan pantulan jadi perak sikat dengan gradasi lembut.
+      set(m.roughnessMap ? 0.8 : null, 1.6);
       break;
     case "stainless-terang":
       set(0.14, 1.35);
@@ -123,10 +135,10 @@ function tune(mat: THREE.Material) {
       set(null, 1.15);
       break;
     case "kuningan":
-      set(0.26, 1.3, 0.2);
+      set(0.24, 1.35, 0.3, 0.08);
       break;
     case "motor-biru":
-      set(0.38, 1.0, 0.2);
+      set(0.32, 1.0, 0.4, 0.1);
       break;
     case "aluminium":
     case "lantai-berlubang":
@@ -471,7 +483,8 @@ function Floor({ footprint }: { footprint: Rig["footprint"] }) {
 /**
  * Cahaya studio: lampu kunci dari depan atas sisi kamera pembuka, lampu tepi dari kiri belakang supaya siluet hitam
  * mesin lepas dari latar, dan pengisi hangat yang rendah. Tidak ada lampu yang memberi bayangan: bayangan hanya
- * bayangan kontak di lantai (Floor).
+ * bayangan kontak di lantai (Floor). Pengisi hemisfer diturunkan (0,5 ke 0,22) pada putaran "plastik": pengisi rata
+ * menghapus beda terang sisi yang menghadap lampu dan yang membelakanginya.
  */
 function Lights() {
   const spot = useRef<THREE.SpotLight>(null);
@@ -482,23 +495,35 @@ function Lights() {
   return (
     <>
       <object3D ref={aim} position={[0, 0.9, 0.1]} />
-      <spotLight ref={spot} position={[2.6, 6.4, 3.8]} angle={0.55} penumbra={0.9} intensity={165} decay={2} color="#fff6ea" />
-      <directionalLight position={[-3.5, 4, -4.5]} intensity={1.1} color="#fff1e2" />
-      <hemisphereLight args={["#fbf6ef", "#b9ab98", 0.5]} />
+      <spotLight ref={spot} position={[2.6, 6.4, 3.8]} angle={0.55} penumbra={0.9} intensity={185} decay={2} color="#fff6ea" />
+      <directionalLight position={[-3.5, 4, -4.5]} intensity={1.4} color="#fff1e2" />
+      <hemisphereLight args={["#fbf6ef", "#b9ab98", 0.22]} />
     </>
   );
 }
 
-/** Lingkungan pantulan: kotak cahaya studio, jadi kilap stainless dan cat hitam punya garis cahaya panjang. */
+/**
+ * Lingkungan pantulan: studio GELAP dengan kotak cahaya tajam. Latar terang lama (#cfc6bb) membuat logam memantulkan
+ * bidang abu rata dan cat hitam memantulkan kabut, dua sebab utama kesan plastik. Dengan latar gelap, tiap kotak
+ * cahaya jadi garis kilap yang jelas di silinder, dan stainless punya gelap terang seperti logam sungguhan.
+ * Garis tegak di depan kanan sengaja berada di arah kamera pembuka, supaya silinder bak dan tabung terlihat melengkung.
+ */
 function Reflections() {
   return (
-    <Environment resolution={512} frames={1} environmentIntensity={0.85}>
-      <color attach="background" args={["#cfc6bb"]} />
-      <Lightformer form="rect" intensity={2.2} color="#fffaf3" position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[8, 8, 1]} />
-      <Lightformer form="rect" intensity={5} color="#fff6ec" position={[4.5, 3.5, 4]} scale={[3, 4, 1]} target={[0, 1, 0]} />
-      <Lightformer form="rect" intensity={2.6} color="#ffffff" position={[-5, 2.5, 1]} scale={[0.8, 5, 1]} target={[0, 1, 0]} />
+    <Environment resolution={512} frames={1} environmentIntensity={1}>
+      <color attach="background" args={["#25201c"]} />
+      <Lightformer form="rect" intensity={1.6} color="#fffaf3" position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[6, 6, 1]} />
+      <Lightformer form="rect" intensity={6} color="#fff6ec" position={[4.5, 3.5, 4]} scale={[3, 4, 1]} target={[0, 1, 0]} />
+      <Lightformer form="rect" intensity={5} color="#ffffff" position={[3.4, 1.4, 4.4]} scale={[0.5, 4, 1]} target={[0, 1, 0]} />
+      {/* Dua panel lebar di arah PANTULAN kamera pembuka (azimut 40°, sekitar x 3,2 z 3,8): sisi drum stainless
+          (normal +X) memantulkan kanan belakang, emblem kuningan (normal +Z) memantulkan kiri depan. Tanpa keduanya
+          logam itu hanya memantulkan latar gelap dan drum yang khas mesin ini terbaca hitam. */}
+      {/* Strip, bukan bidang: bidang selebar pantulan membuat sisi drum rata sewarna latar halaman, terbaca lubang. */}
+      <Lightformer form="rect" intensity={1.6} color="#f4efe8" position={[5.4, 1.1, -3.4]} scale={[1.6, 5, 1]} target={[0, 1, 0]} />
+      <Lightformer form="rect" intensity={1.4} color="#fbf4ea" position={[-3.6, 0.8, 4.6]} scale={[6, 4, 1]} target={[0, 1, 0]} />
+      <Lightformer form="rect" intensity={3.4} color="#ffffff" position={[-5, 2.5, 1]} scale={[0.8, 5, 1]} target={[0, 1, 0]} />
       <Lightformer form="rect" intensity={3} color="#fff3e6" position={[-2, 3, -5]} scale={[5, 1.2, 1]} target={[0, 1, 0]} />
-      <Lightformer form="rect" intensity={0.5} color="#e2d8cb" position={[0, -0.5, 0]} rotation-x={-Math.PI / 2} scale={[14, 14, 1]} />
+      <Lightformer form="rect" intensity={0.35} color="#e2d8cb" position={[0, -0.5, 0]} rotation-x={-Math.PI / 2} scale={[14, 14, 1]} />
     </Environment>
   );
 }
