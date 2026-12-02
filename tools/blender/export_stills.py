@@ -6,7 +6,7 @@
   pembuka kanvas). Hanya diperkecil.
 
 Jalankan dengan Python lingkungan image tools workbench (Pillow), dari akar proyek:
-    ~/Tools/workbench-ai/py/python.exe -I tools/blender/export_stills.py
+    ~/Tools/workbench-ai/py/Scripts/python.exe -I tools/blender/export_stills.py [light|dark|grinder|final|hubdepth]
 """
 import json
 import os
@@ -124,6 +124,90 @@ def final():
     return (left, top, cw, ch), size
 
 
+BLENDER = r"C:\Users\User\Tools\blender\blender-5.2.3-windows-x64\blender.exe"  # docs/design/asset-tools.json
+# Potongan stasiun peta jalur di still 3600 px: dulu `extract 210,70,420x400` dari versi 800 px, dikali 4,5.
+HUB_BOX = (945, 315, 945 + 1890, 315 + 1800)
+
+
+def push_pull(value, known):
+    """Mengisi piksel tanpa nilai dengan rerata berbobot tetangga yang punya nilai, dari kasar ke halus.
+    Dipakai supaya kedalaman di luar mesin adalah tepi yang direntang, bukan hitam."""
+    import numpy as np
+
+    if known.all() or value.shape[0] < 2 or value.shape[1] < 2:
+        return np.where(known, value, value[known].mean() if known.any() else 0)
+    h, w = value.shape
+    ph, pw = h + h % 2, w + w % 2
+    v = np.pad(value * known, ((0, ph - h), (0, pw - w)))
+    k = np.pad(known.astype(np.float32), ((0, ph - h), (0, pw - w)))
+    vs = v.reshape(ph // 2, 2, pw // 2, 2).sum(axis=(1, 3))
+    ks = k.reshape(ph // 2, 2, pw // 2, 2).sum(axis=(1, 3))
+    coarse = push_pull(np.where(ks > 0, vs / np.maximum(ks, 1e-6), 0), ks > 0)
+    up = np.repeat(np.repeat(coarse, 2, axis=0), 2, axis=1)[:h, :w]
+    return np.where(known, value, up)
+
+
+def box_blur(img, r, passes=3):
+    """Tiga kali blur kotak berjari-jari r, mendekati gauss, untuk larik float tanpa scipy."""
+    import numpy as np
+
+    out = img
+    for _ in range(passes):
+        for axis in (0, 1):
+            pad = [(0, 0), (0, 0)]
+            pad[axis] = (r + 1, r)
+            c = np.cumsum(np.pad(out, pad, mode="edge"), axis=axis)
+            hi = np.take(c, range(2 * r + 1, c.shape[axis]), axis=axis)
+            lo = np.take(c, range(0, c.shape[axis] - 2 * r - 1), axis=axis)
+            out = (hi - lo) / (2 * r + 1)
+    return out
+
+
+def hubdepth():
+    """Mesin 2.5D stasiun peta jalur (E2c tahap 4): still warna dan peta kedalaman dengan potongan yang sama.
+    Kedalaman dirender Blender di GPU oleh hub_depth.py (kamera dan resolusi roaster-final.blend), lalu:
+    dinormalkan di dalam topeng badan mesin (putih = dekat), dihaluskan, dan di luar topeng diisi tepi yang
+    direntang. Keluaran: roaster-hub-1400.webp (kanvas), roaster-hub-depth.webp (700 px), roaster-hub.webp
+    (poster 840 px)."""
+    import subprocess
+
+    import numpy as np
+    from PIL import ImageFilter
+
+    raw = os.path.join(ROOT, "tools", "assets-raw", "hub")
+    os.makedirs(raw, exist_ok=True)
+    depth_png = os.path.join(raw, "roaster-depth.png")
+    subprocess.run(
+        [BLENDER, "-b", os.path.join(ROOT, "tools", "blender", "out", "roaster-final.blend"),
+         "--python", os.path.join(ROOT, "tools", "blender", "hub_depth.py"), "--", depth_png],
+        check=True, stdout=subprocess.DEVNULL,
+    )
+    color = Image.open(os.path.join(ASSETS, "roaster-final.png")).convert("RGBA").crop(HUB_BOX)
+    depth = np.asarray(Image.open(depth_png).crop(HUB_BOX)).astype(np.float32) / 65535.0
+    alpha = np.asarray(color.getchannel("A")).astype(np.float32) / 255.0
+    body = alpha > 0.85  # badan mesin yang padat; bayangan kontak dan tepi halus tidak masuk
+    lo, hi = np.percentile(depth[body], [0.5, 99.5])
+    norm = np.clip((depth - lo) / (hi - lo), 0, 1)
+    # Isian kasar push-pull berpetak; di luar badan diganti versi yang sangat halus, lalu tepi dicampur
+    # lembut supaya tidak ada tangga di batas topeng.
+    rough = push_pull(norm, body)
+    smooth = box_blur(rough, 24)
+    inside = box_blur(body.astype(np.float32), 3)
+    filled = rough * inside + smooth * (1 - inside)
+    filled = np.where(body, norm, filled)
+    kopi = os.path.join(ROOT, "apps", "web", "public", "kopi")
+    ratio = color.height / color.width
+    dimg = Image.fromarray((filled * 255).round().astype(np.uint8), "L")
+    dimg = dimg.resize((700, round(700 * ratio)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(2))
+    dimg.convert("RGB").save(os.path.join(kopi, "roaster-hub-depth.webp"), "WEBP", quality=90, method=6)
+    color.resize((1400, round(1400 * ratio)), Image.LANCZOS).save(
+        os.path.join(kopi, "roaster-hub-1400.webp"), "WEBP", quality=82, method=6)
+    color.resize((840, round(840 * ratio)), Image.LANCZOS).save(
+        os.path.join(kopi, "roaster-hub.webp"), "WEBP", quality=82, method=6)
+    out = {n: os.path.getsize(os.path.join(kopi, n)) // 1024 for n in ("roaster-hub-1400.webp", "roaster-hub-depth.webp", "roaster-hub.webp")}
+    return {"box": HUB_BOX, "range": (round(float(lo), 4), round(float(hi), 4)), "KB": out}
+
+
 def dark():
     img = Image.open(os.path.join(ASSETS, "roaster-dark-raw.png")).convert("RGBA")
     img = fade_edges(img, 0.24)  # bayangan lantai tidak berakhir sebagai tepi persegi
@@ -140,6 +224,8 @@ if __name__ == "__main__":
         print("grinder", grinder())
     if "final" in which:
         print("final", final())
+    if "hubdepth" in which:
+        print("hubdepth", hubdepth())
     for name in ("roaster-34.webp", "roaster-dark.webp", "roaster.glb", "grinder-kanan.webp"):
         path = os.path.join(PUBLIC, name)
         if os.path.exists(path):

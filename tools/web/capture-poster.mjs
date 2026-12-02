@@ -7,7 +7,16 @@
  * ruang, cahaya, bayangan, dan tekstur berbenih tetap sama persis, jadi peralihannya tidak terlihat.
  *
  * Butuh server dev berjalan (npm run dev). Dari akar proyek:
- *     node tools/web/capture-poster.mjs [--base http://localhost:3000]
+ *     node tools/web/capture-poster.mjs [--base http://localhost:3000] [--set cangkir|mesin]
+ *
+ * Set `cangkir` (bawaan sejak 2026-12-01, docs/design/pembuka-cangkir.md §6 langkah 6): lapisan biji dan tetes
+ * diam pembuka cangkir, dari mode poster dev `?poster=biji` dan `?poster=biji-ponsel` di HomeOpening. Wilayah
+ * [-1,2, 1,2] x [-0,7, 0,75] tinggi kotak di sekitar pusat cangkir memenuhi jendela (tinggi kotak = tinggi
+ * jendela / 1,45), jadi kanvas utuh adalah berkasnya. Keluaran apps/web/public/kopi/cangkir/cangkir-biji-still.webp
+ * dan cangkir-biji-still-ponsel.webp.
+ *
+ * Set `mesin` (sejarah): poster mesin di bawah ini butuh halaman yang merender HomeJourney (sekarang di
+ * modules/about/process/, belum dirender di mana pun sampai F-05).
  * Keluaran: apps/web/public/arah/a-pembuka.webp (3120 x 1200, zoom 1) dan a-pembuka-ponsel.webp (1050 x 1400,
  * zoom 0.7), TRANSPARAN seperti kanvasnya: latar ruang dan kolam cahaya milik CSS halaman, jadi poster hanya
  * membawa mesin dan bayangannya. Ukuran dan zoom harus sama dengan POSTERS di modules/home/journey/HomeJourney.tsx.
@@ -21,10 +30,19 @@ import { chromium } from "playwright";
 
 const root = resolve(".");
 const base = process.argv.includes("--base") ? process.argv[process.argv.indexOf("--base") + 1] : "http://localhost:3000";
-const variants = [
-  { name: "desktop", width: 3120, height: 1200, out: "a-pembuka.webp" },
-  { name: "phone", width: 1050, height: 1400, out: "a-pembuka-ponsel.webp" },
-];
+const set = process.argv.includes("--set") ? process.argv[process.argv.indexOf("--set") + 1] : "cangkir";
+const SETS = {
+  cangkir: [
+    { query: "poster=biji", width: 2880, height: 1740, out: "cangkir-biji-still.webp", ready: "cupPoster", canvas: ".aa-cup-layer canvas", dir: ["kopi", "cangkir"] },
+    { query: "poster=biji-ponsel", width: 1920, height: 1160, out: "cangkir-biji-still-ponsel.webp", ready: "cupPoster", canvas: ".aa-cup-layer canvas", dir: ["kopi", "cangkir"] },
+  ],
+  mesin: [
+    { query: "poster=desktop", width: 3120, height: 1200, out: "a-pembuka.webp", ready: "aaPoster", canvas: ".aa-stage3d canvas", dir: ["arah"] },
+    { query: "poster=phone", width: 1050, height: 1400, out: "a-pembuka-ponsel.webp", ready: "aaPoster", canvas: ".aa-stage3d canvas", dir: ["arah"] },
+  ],
+};
+const variants = SETS[set];
+if (!variants) throw new Error(`set tidak dikenal: ${set}`);
 
 const tools = JSON.parse(readFileSync(join(root, "docs", "design", "asset-tools.json"), "utf8")).tools;
 const python = tools.cutout?.path;
@@ -41,8 +59,10 @@ try {
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-    await page.goto(`${base}/id?poster=${v.name}`, { waitUntil: "load" });
-    await page.waitForFunction(() => document.documentElement.dataset.aaPoster === "ready", null, { timeout: 180_000 });
+    await page.goto(`${base}/id?${v.query}`, { waitUntil: "load" });
+    await page.waitForFunction((key) => document.documentElement.dataset[key] === "ready", v.ready, { timeout: 180_000 });
+    // Lencana dev Next (nextjs-portal) ikut terpotret di atas kanvas bila tidak disembunyikan.
+    await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" });
     // Kanvas memudar masuk 480 ms; tunggu sampai penuh.
     await page.waitForTimeout(900);
     const gpu = await page.evaluate(() => {
@@ -50,10 +70,10 @@ try {
       const ext = gl?.getExtension("WEBGL_debug_renderer_info");
       return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "tidak diketahui";
     });
-    const png = join(dir, `${v.name}.png`);
-    await page.locator(".aa-stage3d canvas").screenshot({ path: png, omitBackground: true });
+    const png = join(dir, v.out.replace(".webp", ".png"));
+    await page.locator(v.canvas).first().screenshot({ path: png, omitBackground: true });
     await page.close();
-    const target = join(root, "apps", "web", "public", "arah", v.out);
+    const target = join(root, "apps", "web", "public", ...v.dir, v.out);
     const run = spawnSync(python, ["-I", "-c", `from PIL import Image; import sys; Image.open(sys.argv[1]).convert("RGBA").save(sys.argv[2], "WEBP", quality=84, alpha_quality=90, method=6)`, png, target], { encoding: "utf8" });
     if (run.status !== 0) throw new Error(run.stderr);
     console.log(`${v.out}: ${v.width}x${v.height}, renderer ${gpu}${errors.length ? `, galat: ${errors.join(" | ")}` : ""}`);
