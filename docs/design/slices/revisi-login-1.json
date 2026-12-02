@@ -1,0 +1,233 @@
+{
+  "url": "http://localhost:3300/arah/revisi/login-1",
+  "page": "",
+  "checkedAt": "2026-12-01T07:46:38.437Z",
+  "failed": 2,
+  "warned": 1,
+  "rows": [
+    {
+      "id": "page-errors",
+      "width": 1440,
+      "item": "Tanpa error halaman dan request yang gagal",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "console-errors",
+      "width": 1440,
+      "item": "Tanpa console.error",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "no-horizontal-scroll",
+      "width": 1440,
+      "item": "Tanpa scroll horizontal",
+      "result": "ok",
+      "detail": "scrollWidth 1440"
+    },
+    {
+      "id": "one-h1",
+      "width": 1440,
+      "item": "Satu h1",
+      "result": "ok",
+      "detail": "1 h1"
+    },
+    {
+      "id": "no-leaks",
+      "width": 1440,
+      "item": "Tidak ada efek yang bocor dari container",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "no-empty-columns",
+      "width": 1440,
+      "item": "Tidak ada kolom kosong",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "no-soon-badge",
+      "width": 1440,
+      "item": "Tidak ada 'segera hadir' di tombol",
+      "result": "ok",
+      "detail": "0 tombol"
+    },
+    {
+      "id": "loops-marked",
+      "width": 1440,
+      "item": "Loop ditandai ambient atau scene",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "loops-pause",
+      "width": 1440,
+      "item": "Tidak ada loop yang terus berjalan di luar layar",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "loops-prestart",
+      "width": 1440,
+      "item": "Loop sudah berjalan sebelum terlihat",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "loops-reduced",
+      "width": 1440,
+      "item": "Loop diam saat reduced motion",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "media-resolution",
+      "width": 1440,
+      "item": "Resolusi media cukup untuk layar 2x",
+      "result": "gagal",
+      "detail": "bayang-daun.webp: 1920 px untuk 1652 px (1.16x); kertas.webp: 1536 px untuk 900 px (1.71x)"
+    },
+    {
+      "id": "selected-states",
+      "width": 1440,
+      "item": "Status terpilih terlihat jelas",
+      "result": "ok",
+      "detail": "0 dicek"
+    },
+    {
+      "id": "floating-actions",
+      "width": 1440,
+      "item": "Tombol melayang terpisah dan tidak menutupi teks",
+      "result": "peringatan",
+      "detail": "Slice arah, bukan produk: di atas teks, pemisahan 1:1"
+    },
+    {
+      "id": "row-styles",
+      "width": 1440,
+      "item": "Gaya kontrol dalam satu baris konsisten",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "text-overlap",
+      "width": 1440,
+      "item": "Teks tidak menimpa teks lain",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "real-visual",
+      "width": 1440,
+      "item": "Visual nyata, bukan pengganti (ADR-0063)",
+      "result": "gagal",
+      "detail": "--tools wajib untuk slice"
+    },
+    {
+      "id": "page-errors",
+      "width": 390,
+      "item": "Tanpa error halaman dan request yang gagal",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "console-errors",
+      "width": 390,
+      "item": "Tanpa console.error",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "no-horizontal-scroll",
+      "width": 390,
+      "item": "Tanpa scroll horizontal",
+      "result": "ok",
+      "detail": "scrollWidth 390"
+    },
+    {
+      "id": "one-h1",
+      "width": 390,
+      "item": "Satu h1",
+      "result": "ok",
+      "detail": "1 h1"
+    },
+    {
+      "id": "no-leaks",
+      "width": 390,
+      "item": "Tidak ada efek yang bocor dari container",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "no-empty-columns",
+      "width": 390,
+      "item": "Tidak ada kolom kosong",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "no-soon-badge",
+      "width": 390,
+      "item": "Tidak ada 'segera hadir' di tombol",
+      "result": "ok",
+      "detail": "0 tombol"
+    },
+    {
+      "id": "loops-marked",
+      "width": 390,
+      "item": "Loop ditandai ambient atau scene",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "loops-pause",
+      "width": 390,
+      "item": "Tidak ada loop yang terus berjalan di luar layar",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "loops-prestart",
+      "width": 390,
+      "item": "Loop sudah berjalan sebelum terlihat",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "media-resolution",
+      "width": 390,
+      "item": "Resolusi media cukup untuk layar 2x",
+      "result": "ok",
+      "detail": "3 media, semua minimal 2x (video 1.33x)"
+    },
+    {
+      "id": "selected-states",
+      "width": 390,
+      "item": "Status terpilih terlihat jelas",
+      "result": "ok",
+      "detail": "0 dicek"
+    },
+    {
+      "id": "floating-actions",
+      "width": 390,
+      "item": "Tombol melayang terpisah dan tidak menutupi teks",
+      "result": "ok",
+      "detail": "0 dicek"
+    },
+    {
+      "id": "row-styles",
+      "width": 390,
+      "item": "Gaya kontrol dalam satu baris konsisten",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "text-overlap",
+      "width": 390,
+      "item": "Teks tidak menimpa teks lain",
+      "result": "ok",
+      "detail": "-"
+    }
+  ]
+}

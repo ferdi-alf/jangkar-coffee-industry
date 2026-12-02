@@ -78,3 +78,18 @@ Ferdi: "setujui dengan catatan". Lima penyimpangan di tabel check-layout diterim
 Ditemukan saat gate, sebelum Ferdi menilai: di 360x740 lede dan judul menimpa mesin pembuka (390x844 tumpang tipis di baris pertama lede). Penyebabnya mesin ponsel berukuran tetap (0,38 tinggi layar, di tengah), sedangkan teks bawah setinggi 300 sampai 355 px. Perbaikan: `fitPhoneOpening` memasang mesin di pita antara judul dan teks bawah, diukur ulang saat font dimuat; mesin tidak pernah melintasi teks di layar setinggi apa pun.
 
 Catatan Ferdi yang dikerjakan di sesi yang sama: baris fakta di ponsel dihapus supaya mesin membesar (sampai 1,45x, dibatasi lebar), tombol Navigasi emas, DPR kanvas sampai 2 dan peta pantulan 512 untuk keluhan "tidak HD". Keluhan "kartun monoton" belum diubah di material atau cahaya, menunggu Ferdi melihat hasil HD di Chrome-nya.
+
+## Pemeriksaan revisi E2b (T26, 2026-12-01)
+
+check-layout `/id` 1440 dan 390, server dev port 3300 (`.screenshots/e2b/layout-check.md`): 6 gagal, 4 peringatan sesudah satu perbaikan (loop bayang daun Kontak kini `data-motion="ambient"` dan berhenti di luar layar).
+
+| Lebar | Cek | Hasil | Catatan |
+| --- | --- | --- | --- |
+| 1440 | Resolusi media 2x | gagal | `bayang-daun.webp` 1,3x; bayang buram pada opasitas 0,2, perbedaan tidak terlihat. Diterima kecuali Ferdi minta |
+| 1440, 390 | Teks hero di atas latar | gagal | 1:1 artefak tangkapan `fullPage`, sama dengan gate E2a |
+| 390 | Hero ponsel berlapis | gagal | Pita cangkir di antara h1 dan lede (keputusan pembuka cangkir), sama dengan E2a |
+| 390 | Tombol utama tertimpa | gagal | Indikator dev Next.js, tidak ada di build produksi |
+| 1920 | Lebar isi | gagal | Menu 27 persen, penyimpangan gate F-01 |
+| 1440 | Section konten | peringatan | 4 terhitung; roda asal baru menambah satu seksi |
+
+Ukur build produksi (profil V17, 1,6 Mbps, RTT 150 ms, CPU 4x): `/id` 360 LCP 2,10 s, 1440 LCP 2,06 s (elemen poster cangkir), CLS paling banyak 0,0003, tanpa GLB. Terbuka: `/id` 360 gerak dikurangi LCP 4,99 s; `/login` 1440 LCP 3,84 s (lapisan bayang daun). `scrollWidth` sama dengan lebar layar di 390 dan 1440.

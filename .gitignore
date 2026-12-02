@@ -59,3 +59,10 @@ __pycache__/
 
 # Berkas kerja Blender (.blend dengan tekstur dikemas), terlalu besar untuk git
 tools/blender/out/
+
+# Mentah generator gambar (PNG dan asal-usul), hanya WebP hasil yang dikomit
+tools/assets-raw/
+
+# Tangkapan layar kerja dan jejak Playwright MCP, bukan sumber
+.screenshots/
+.playwright-mcp/

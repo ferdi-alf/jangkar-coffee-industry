@@ -1,0 +1,541 @@
+{
+  "url": "http://localhost:3300/id",
+  "page": "landing",
+  "checkedAt": "2026-12-01T11:54:43.659Z",
+  "failed": 4,
+  "warned": 4,
+  "rows": [
+    {
+      "id": "page-errors",
+      "width": 1440,
+      "item": "Tanpa error halaman dan request yang gagal",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "console-errors",
+      "width": 1440,
+      "item": "Tanpa console.error",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "no-horizontal-scroll",
+      "width": 1440,
+      "item": "Tanpa scroll horizontal",
+      "result": "ok",
+      "detail": "scrollWidth 1440"
+    },
+    {
+      "id": "one-h1",
+      "width": 1440,
+      "item": "Satu h1",
+      "result": "ok",
+      "detail": "1 h1"
+    },
+    {
+      "id": "nav-destinations",
+      "width": 1440,
+      "item": "Tujuan navigasi unik di header",
+      "result": "ok",
+      "detail": "7 kontrol header, tiap tujuan satu"
+    },
+    {
+      "id": "sections-min",
+      "width": 1440,
+      "item": "Section konten (minimal 4)",
+      "result": "ok",
+      "detail": "4 dihitung, 1 terlalu tipis"
+    },
+    {
+      "id": "sections-target",
+      "width": 1440,
+      "item": "Section konten (target 5)",
+      "result": "peringatan",
+      "detail": "4"
+    },
+    {
+      "id": "cta-repeats",
+      "width": 1440,
+      "item": "CTA tidak diulang tanpa alasan",
+      "result": "peringatan",
+      "detail": "/id/produk lewat 3 label: \"Produk\", \"Lihat produk\", \"Lihat semua produk\""
+    },
+    {
+      "id": "ground-variety",
+      "width": 1440,
+      "item": "Latar diolah dan berganti antar section",
+      "result": "ok",
+      "detail": "1 warna dasar, 5 dengan gambar, 0 dengan data-ground"
+    },
+    {
+      "id": "subject-size",
+      "width": 1440,
+      "item": "Ukuran subjek di hero",
+      "result": "ok",
+      "detail": "78% dari tinggi hero (40 sampai 85%)"
+    },
+    {
+      "id": "subject-position",
+      "width": 1440,
+      "item": "Posisi vertikal subjek",
+      "result": "ok",
+      "detail": "pusat di 50% tinggi hero"
+    },
+    {
+      "id": "hero-fits-viewport",
+      "width": 1440,
+      "item": "Hero muat di layar laptop, tombol utama di atas lipatan",
+      "result": "ok",
+      "detail": "1440x900: hero berakhir 0 px di atas lipatan (batas 36 px); tombol utama di atas lipatan"
+    },
+    {
+      "id": "section-forms",
+      "width": 1440,
+      "item": "Setiap section punya bentuk visual; kisi kartu paling banyak satu dari tiga",
+      "result": "ok",
+      "detail": "produk: bento, home-menu-h: stage, home-industry-h: graph, home-about-h: timeline, home-contact-h: band"
+    },
+    {
+      "id": "neutral-text",
+      "width": 1440,
+      "item": "Teks dan latar netral dulu (kroma OKLCH)",
+      "result": "ok",
+      "detail": "teks isi 0.016; teks judul 0.009; latar tertinggi section kroma 0.012"
+    },
+    {
+      "id": "no-leaks",
+      "width": 1440,
+      "item": "Tidak ada efek yang bocor dari container",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "no-empty-columns",
+      "width": 1440,
+      "item": "Tidak ada kolom kosong",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "action-not-covered",
+      "width": 1440,
+      "item": "Tombol utama tidak tertimpa",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "action-contrast",
+      "width": 1440,
+      "item": "Kontras tombol utama dengan latarnya",
+      "result": "ok",
+      "detail": "3.1:1"
+    },
+    {
+      "id": "no-soon-badge",
+      "width": 1440,
+      "item": "Tidak ada 'segera hadir' di tombol",
+      "result": "ok",
+      "detail": "0 tombol"
+    },
+    {
+      "id": "loops-marked",
+      "width": 1440,
+      "item": "Loop ditandai ambient atau scene",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "loops-pause",
+      "width": 1440,
+      "item": "Tidak ada loop yang terus berjalan di luar layar",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "loops-prestart",
+      "width": 1440,
+      "item": "Loop sudah berjalan sebelum terlihat",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "loops-reduced",
+      "width": 1440,
+      "item": "Loop diam saat reduced motion",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "lang-flag",
+      "width": 1440,
+      "item": "Switch bahasa memakai bendera",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "media-resolution",
+      "width": 1440,
+      "item": "Resolusi media cukup untuk layar 2x",
+      "result": "ok",
+      "detail": "4 media, semua minimal 2x (video 1.33x)"
+    },
+    {
+      "id": "hero-text-group",
+      "width": 1440,
+      "item": "Teks hero tetap satu kelompok",
+      "result": "peringatan",
+      "detail": "h1 → p \"Kami menyangrai se…\": 185 px (batas 48); aksi → strong \"6 robusta, 4 arabi…\": 179 px (batas 48)"
+    },
+    {
+      "id": "hero-text-contrast",
+      "width": 1440,
+      "item": "Teks hero terbaca di atas latarnya (diukur dari piksel)",
+      "result": "gagal",
+      "detail": "strong \"Batch kecil…\": 1:1 (perlu 4.5:1)"
+    },
+    {
+      "id": "hero-entrance",
+      "width": 1440,
+      "item": "Hero punya gerak masuk dan lapisan lain yang hidup",
+      "result": "ok",
+      "detail": "headline masuk: ya; lapisan lain bergerak: text"
+    },
+    {
+      "id": "hero-entrance-reduced",
+      "width": 1440,
+      "item": "Gerak masuk hero dilewati saat reduced motion",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "hero-scale-contrast",
+      "width": 1440,
+      "item": "Kontras skala headline hero dan teks",
+      "result": "ok",
+      "detail": "66px lawan 16px (4.1x, target 4x)"
+    },
+    {
+      "id": "selected-states",
+      "width": 1440,
+      "item": "Status terpilih terlihat jelas",
+      "result": "ok",
+      "detail": "1 dicek"
+    },
+    {
+      "id": "floating-actions",
+      "width": 1440,
+      "item": "Tombol melayang terpisah dan tidak menutupi teks",
+      "result": "ok",
+      "detail": "0 dicek"
+    },
+    {
+      "id": "row-styles",
+      "width": 1440,
+      "item": "Gaya kontrol dalam satu baris konsisten",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "motion-modes",
+      "width": 1440,
+      "item": "Rencana gerak: tiap section menyatakan modenya",
+      "result": "ok",
+      "detail": "rencana none: 0 still, 5 regular, 1 interactive, 0 sequence"
+    },
+    {
+      "id": "cinematic-scene",
+      "width": 1440,
+      "item": "Lapisan sinematik: ada scene di hero",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "cinematic-scene-size",
+      "width": 1440,
+      "item": "Scene menutup minimal 30% hero",
+      "result": "ok",
+      "detail": "100% dari hero"
+    },
+    {
+      "id": "cinematic-scene-content",
+      "width": 1440,
+      "item": "Scene berisi canvas, video, gambar, SVG, atau latar bergambar",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "section-seam",
+      "width": 1440,
+      "item": "Sambungan antar section tanpa garis potong keras",
+      "result": "ok",
+      "detail": "5 batas, terkeras 2% lebar"
+    },
+    {
+      "id": "text-overlap",
+      "width": 1440,
+      "item": "Teks tidak menimpa teks lain",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "card-deco-repeat",
+      "width": 1440,
+      "item": "Dekorasi kartu tidak seragam di satu set",
+      "result": "ok",
+      "detail": "2 set kartu"
+    },
+    {
+      "id": "page-errors",
+      "width": 390,
+      "item": "Tanpa error halaman dan request yang gagal",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "console-errors",
+      "width": 390,
+      "item": "Tanpa console.error",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "no-horizontal-scroll",
+      "width": 390,
+      "item": "Tanpa scroll horizontal",
+      "result": "ok",
+      "detail": "scrollWidth 390"
+    },
+    {
+      "id": "one-h1",
+      "width": 390,
+      "item": "Satu h1",
+      "result": "ok",
+      "detail": "1 h1"
+    },
+    {
+      "id": "nav-destinations",
+      "width": 390,
+      "item": "Tujuan navigasi unik di header",
+      "result": "ok",
+      "detail": "2 kontrol header, tiap tujuan satu"
+    },
+    {
+      "id": "cta-repeats",
+      "width": 390,
+      "item": "CTA tidak diulang tanpa alasan",
+      "result": "peringatan",
+      "detail": "/id/produk lewat 3 label: \"Lihat produk\", \"Lihat semua produk\", \"Produk\""
+    },
+    {
+      "id": "ground-variety",
+      "width": 390,
+      "item": "Latar diolah dan berganti antar section",
+      "result": "ok",
+      "detail": "1 warna dasar, 5 dengan gambar, 0 dengan data-ground"
+    },
+    {
+      "id": "subject-size",
+      "width": 390,
+      "item": "Ukuran subjek di hero",
+      "result": "ok",
+      "detail": "44% dari tinggi hero (40 sampai 85%)"
+    },
+    {
+      "id": "subject-position",
+      "width": 390,
+      "item": "Posisi vertikal subjek",
+      "result": "ok",
+      "detail": "pusat di 53% tinggi hero"
+    },
+    {
+      "id": "phone-hero-layered",
+      "width": 390,
+      "item": "Hero HP berlapis, bukan tumpukan biasa",
+      "result": "gagal",
+      "detail": "subjek sepenuhnya di bawah teks"
+    },
+    {
+      "id": "subject-centered-phone",
+      "width": 390,
+      "item": "Subjek hero dan objek beranotasi di tengah HP",
+      "result": "ok",
+      "detail": "hero-subject 0%"
+    },
+    {
+      "id": "neutral-text",
+      "width": 390,
+      "item": "Teks dan latar netral dulu (kroma OKLCH)",
+      "result": "ok",
+      "detail": "teks isi 0.016; teks judul 0.009; latar tertinggi section kroma 0.012"
+    },
+    {
+      "id": "no-leaks",
+      "width": 390,
+      "item": "Tidak ada efek yang bocor dari container",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "no-empty-columns",
+      "width": 390,
+      "item": "Tidak ada kolom kosong",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "action-not-covered",
+      "width": 390,
+      "item": "Tombol utama tidak tertimpa",
+      "result": "gagal",
+      "detail": "ada elemen di atas tombol"
+    },
+    {
+      "id": "action-contrast",
+      "width": 390,
+      "item": "Kontras tombol utama dengan latarnya",
+      "result": "ok",
+      "detail": "3.1:1"
+    },
+    {
+      "id": "no-soon-badge",
+      "width": 390,
+      "item": "Tidak ada 'segera hadir' di tombol",
+      "result": "ok",
+      "detail": "0 tombol"
+    },
+    {
+      "id": "loops-marked",
+      "width": 390,
+      "item": "Loop ditandai ambient atau scene",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "loops-pause",
+      "width": 390,
+      "item": "Tidak ada loop yang terus berjalan di luar layar",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "loops-prestart",
+      "width": 390,
+      "item": "Loop sudah berjalan sebelum terlihat",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "lang-flag",
+      "width": 390,
+      "item": "Switch bahasa memakai bendera",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "media-resolution",
+      "width": 390,
+      "item": "Resolusi media cukup untuk layar 2x",
+      "result": "ok",
+      "detail": "2 media, semua minimal 2x (video 1.33x)"
+    },
+    {
+      "id": "hero-text-group",
+      "width": 390,
+      "item": "Teks hero tetap satu kelompok",
+      "result": "ok",
+      "detail": "2 jarak dalam batas"
+    },
+    {
+      "id": "hero-text-contrast",
+      "width": 390,
+      "item": "Teks hero terbaca di atas latarnya (diukur dari piksel)",
+      "result": "ok",
+      "detail": "4 blok teks, terendah 5.5:1"
+    },
+    {
+      "id": "selected-states",
+      "width": 390,
+      "item": "Status terpilih terlihat jelas",
+      "result": "ok",
+      "detail": "0 dicek"
+    },
+    {
+      "id": "floating-actions",
+      "width": 390,
+      "item": "Tombol melayang terpisah dan tidak menutupi teks",
+      "result": "ok",
+      "detail": "0 dicek"
+    },
+    {
+      "id": "row-styles",
+      "width": 390,
+      "item": "Gaya kontrol dalam satu baris konsisten",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "menu-opens",
+      "width": 390,
+      "item": "Menu HP terbuka",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "menu-pattern",
+      "width": 390,
+      "item": "Pola menu HP dinyatakan (data-nav-pattern)",
+      "result": "ok",
+      "detail": "overlay; bar tertutup autohide"
+    },
+    {
+      "id": "menu-lang-flag",
+      "width": 390,
+      "item": "Menu punya switch bahasa dengan bendera",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "motion-modes",
+      "width": 390,
+      "item": "Rencana gerak: tiap section menyatakan modenya",
+      "result": "ok",
+      "detail": "rencana none: 0 still, 5 regular, 1 interactive, 0 sequence"
+    },
+    {
+      "id": "cinematic-scene",
+      "width": 390,
+      "item": "Lapisan sinematik: ada scene di hero",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "cinematic-scene-size",
+      "width": 390,
+      "item": "Scene menutup minimal 30% hero",
+      "result": "ok",
+      "detail": "100% dari hero"
+    },
+    {
+      "id": "cinematic-scene-content",
+      "width": 390,
+      "item": "Scene berisi canvas, video, gambar, SVG, atau latar bergambar",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "text-overlap",
+      "width": 390,
+      "item": "Teks tidak menimpa teks lain",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "content-width",
+      "width": 1920,
+      "item": "Lebar isi di layar 1920 px (minimal dua pertiga)",
+      "result": "gagal",
+      "detail": "home-menu-h split 27%"
+    }
+  ]
+}

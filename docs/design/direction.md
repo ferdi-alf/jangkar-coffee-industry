@@ -19,7 +19,7 @@ Model dan tier: Opus 5.5, strong, effort xhigh.
 
 1. **Yang harus dipahami pengunjung:** Jangkar adalah roastery di Sako, Palembang, yang menyangrai robusta dan arabika dari sepuluh daerah asal di mesinnya sendiri, mengemasnya untuk dibawa pulang, dan menyajikannya di outlet dan armada keliling.
 2. **Satu tindakan:** membuka halaman Produk (`/id/produk`) untuk membeli kopi kemasan.
-3. **Satu gagasan visual:** mesin sangrai Jangkar itu sendiri. Badan hitam dengan jangkar emas dan tulisan JANGKAR di pelat depannya: lambang merek benar-benar menempel pada alat yang membuat kopinya.
+3. **Satu gagasan visual (revisi 2026-12-01, P1):** kopinya sendiri yang berubah di tangan Jangkar. Biji hijau dari sembilan daerah menyusun lambang Jangkar dan tersangrai di Sako; mesin adalah alat, bukan subjek. Gagasan lama, "mesin sangrai Jangkar itu sendiri", kini milik halaman Tentang (proses sangrai, F-05).
 
 Analisis singkat. Pengunjung: pembeli biji dan bubuk, pelanggan outlet dan armada, calon mitra. Mayoritas lewat ponsel Android kelas menengah. Kompleksitas rendah, kepadatan sedang. Kepribadian merek: kokoh, hangat, bangga pada alat kerjanya. Perjalanan utama: beranda ke Produk, beranda ke Menu, beranda ke Kontak.
 
@@ -135,12 +135,12 @@ Yang ditolak: beranda yang seluruhnya sinematik (berlaku juga untuk B), teks ata
 
 | Halaman | Komposisi | Pola layout | Catatan |
 | --- | --- | --- | --- |
-| Beranda | Pembuka split (teks kiri, mesin 3D kanan di ruang kosong bercahaya), lalu anatomi sinematik singkat dengan kamera saja, lalu seksi biasa | `sections`; sinematik hanya di anatomi | Urutan (F-01, 2026-12-01): pembuka, proses (uraian, corong, drum, bak pendingin, siklon, utuh), produk, menu dengan grinder, Coffee Industry (graph hub empat jalan), Tentang (editorial), kontak. Rantai slice dipecah jadi Coffee Industry dan Tentang karena PRD F-01 meminta keduanya |
+| Beranda | Pembuka split (teks kiri, lambang Jangkar dari biji kanan di ruang kosong bercahaya, P1), satu babak tuang ke Produk, lalu seksi biasa | `sections`; rencana gerak `opening` | Urutan revisi (2026-12-01): pembuka, produk, menu dengan grinder, Coffee Industry (peta jalur H2 dengan still mesin), Tentang (rantai), kontak. Proses sangrai enam babak pindah ke Tentang (F-05). Elemen pendukung S1 di produk, menu, Tentang, kontak |
 | Produk | Bento produk dengan satu produk unggulan, daftar asal kopi | Grid bervariasi | Diturunkan dari seksi produk beranda |
 | Menu | Panggung grinder 2.5D dan daftar minuman berharga | Split | Tab Outlet dan Keliling (Q-027) |
 | Tentang | Rantai Jangkar bergaris penghubung | Linimasa | Tahun timeline masih karangan (CLAUDE.md) |
 | Kontak | Pita fakta dan satu aksi | Band | Peta outlet memakai Leaflet yang sudah ada |
-| Login panel | Split: dinding roastery dengan mesin, form di kertas putih | Split | Panel lain mengikuti tahap 6 |
+| Login panel | Split: meja sampel (ranting ceri, tumpuk biji hijau dan sangrai, jejak biji, uap, kertas, bayang daun), form di kartu berkertas dengan kicker "Panel Jangkar" (L1, revisi 2026-12-01) | Split | Mesin keluar dari login. Panel lain mengikuti tahap 6 |
 
 ### Palet dan kontras
 
@@ -239,3 +239,39 @@ Ferdi melihat beranda `/arah/a` dan login di localhost, lalu memilih "Perbaiki d
 "saya sudah melihat dari web utamanya dan login, yang kurang itu di ukuran desktop scroll masih patah patah, kedua animasi pergerakan scroll terlalu kaku dan monoton (terasa hambar) - pergerakan kamera kurang cinematic dan effeck kinetik atau effect yang lain, termasuk filosofi mesin terlepas itu apa? agak kurang, ketika animasi scroll ketika berhakhir dan memasuki section tetap scroll 3d tiba tiba menghilang, buatlah animasi scroll memiliki pijakan scrub akhir sandar ketika animasi berakhir agar ketika animasi berakhir kelihatan tidak aneh, ke empat, kedalaman antara 3d, bayangan dan ruangan kurang terasa feelnya, hanya berlatar putih begitu dan bayangan lalu texture mesin seperti plastik/kartun, ke 5 di ukuran hp ruang untuk 3d (diarea bawah) terlalu sedikit dan tertutup mask, untuk hero agak dilebihkan sedikit di ukuran hp tak apa, pada bagian grinder - bayanga grinder aneh, lalu seperti ada kubus kotak di bawah grinder yang entah apa itu, lalu di grinder itu ada logo, coba lihat ada logo jangkar dan ada bentuk seperti lupis, aturlah pov agar keduanya terlihat, lalu dibagian animasi support pendukung di text, munculnya elemen/component harus di tingkatkan, terakhir pastikan semuanya siap diawal, karena saya tadi coba lihat bagian contoh 3d itu saat web pertama dibuka memuat bayangan dan sepersekian detik bayangan itu hilang dan 3d object beruba texturenya, nah maka dari itu pastikan semuanya siap dari awal untuk animasi resource dan data lainnyya, lalu dibagian login juga bisa ga di akalain biar ga mesin roaster doang, ditambahin atau diganti atau di polis gimana gitu biar ga terlalu keliat kalau \"jangkar ini terlalu memamerkan mesin roasternya\""
 
 Yang ditolak: gulir yang patah dan kaku, 3D yang lenyap di akhir babak, latar putih polos tanpa ruang, material yang tampak plastik, mask yang menutup mesin di ponsel, bayangan yang berkedip saat muat, dan login yang hanya memamerkan mesin. Rincian perbaikan: `docs/tahap-6-perbaikan.md`.
+
+### Catatan selera, masukan owner 2026-12-01 (gate visual F-01 dibuka ulang)
+
+Owner melihat beranda F-01 lewat Ferdi. Kata-katanya, apa adanya seperti disampaikan Ferdi:
+
+1. Sinematik pembuka "terlalu menjual mesin roaster, terlalu menunjukkan mesin, seolah menjual mesin roaster". Animasi tetap boleh, tapi beranda cukup versi singkat yang keren. Proses roasting yang panjang (babak corong, drum, bak, siklon) pindah ke halaman Tentang untuk menunjukkan proses sangrai.
+2. Seksi "Dari satu roastery" (hub, satu pusat dan empat kartu): terlalu kaku, kotak-kotak, monoton.
+3. Login kurang polish: hanya mesin roaster tanpa pemanis lain.
+4. Beranda kurang elemen pendukung; situs hanya bergantung pada aset logo, grinder, dan mesin roaster.
+
+Arahan Ferdi untuk revisinya: pembuka singkat "fokus ke kopi dan Jangkar sebagai industri (biji, sangrai, cangkir, asal), mesin boleh tampil tapi bukan bintang tunggal dan tidak seperti iklan mesin"; gambar pendukung dari generator lokal dalam batas Q-028 (boleh: biji kopi generik, tekstur karung goni, kayu, kertas, uap, ceri kopi dan daun, latar abstrak cahaya dan bayangan sesuai palet); "slice dan tata letak yang sudah saya setujui tetap acuan".
+
+Yang ditolak: pembuka yang menjadikan mesin bintang tunggal dan terasa seperti iklan mesin, sinematik beranda yang panjang, hub berupa pusat dan empat kotak sejajar, login yang hanya berisi mesin, dan beranda yang hanya bersandar pada logo, grinder, dan mesin.
+
+Akibat untuk arah A: tesis katalog teknik dan palet tetap, tetapi gagasan visual "mesin sangrai Jangkar itu sendiri" (Tujuan halaman, butir 3) diusulkan berganti menjadi "kopinya sendiri yang berubah di tangan Jangkar". Usulan, enam arah, dan rekomendasinya di `docs/design/revisi-beranda.md`; pilihan Ferdi dicatat di sini sesudah sesi eksekusi E1.
+
+**Pilihan Ferdi (sesi E1, 2026-12-01).** Enam slice di `/arah/revisi`, dinilai Ferdi di localhost.
+
+- Pembuka: **P1 "Biji jadi jangkar"**. Biji hijau dari sembilan arah menyusun lambang Jangkar dan tersangrai dalam sekitar 3 s, satu babak gulir 1,3 s menuang ke Produk, tanpa mesin. Catatan Ferdi: "tambahkan polish croping di background", diperjelas sebagai tepi bayang daun (bayang daun tidak boleh terbaca sebagai persegi). Ditolak: P2 "Tangga sangrai".
+- Hub "Dari satu roastery": **H2 "Peta jalur", dengan mesin**. Catatan Ferdi: "besarkan sedikit mesinnya, lalu juga entah dimana kamu nanti menaruh mesin jangan sampai mesin 3d ini sia sia tidak terpakai". Still mesin dibesarkan ke 200 px (ponsel 88 px). Model 3D mesin dipakai penuh di proses sangrai halaman Tentang (F-05). Ditolak: H1 "Riak dari Sako" (pita gelap) dan H2 tanpa mesin.
+- Login: **L1 "Meja sampel"** (ranting ceri, tumpuk biji hijau dan sangrai, jejak biji, uap, kertas). Ditolak: L2 panel gelap dengan lambang dari biji.
+- Elemen pendukung: **S1 "Satu keluarga: biji, daun, uap"** di seksi Produk, Menu, Tentang, dan Kontak, aditif tanpa menata ulang. Ditolak: S2.
+
+Gagasan visual arah A berganti dari "mesin sangrai Jangkar itu sendiri" menjadi "kopinya sendiri yang berubah di tangan Jangkar" (Tujuan halaman butir 3). Mesin tetap tampil sebagai penanda Roastery Sako di hub beranda dan sebagai subjek proses di halaman Tentang.
+
+### Catatan selera, pembuka diganti 2026-12-01 (pembuka cangkir)
+
+Sebelum P1 dibangun Ferdi mengganti subjek pembuka. Kata-katanya: "ubahlah main objectnya menjadi 2.5d cangkir kopi transparant HD berlogo jangkar dan seolah kopi itu tertuang keluar"; "animasi idle loop pada cairan kopinya"; susunannya "hampir sama seperti "pure zero" yang cangkir kopi ditengah, tidak ada mesin".
+
+- Subjek: cangkir kaca bening bergagang, kopi hitam tertuang keluar dalam satu gelombang, logo Jangkar emas. HD, detail, kamera dan 2.5D mengikuti mouse, cairan beridle terus.
+- Susunan: template Soda "Pure Zero" (referensi workbench L-05 dan S-26): produk besar miring di tengah, teks mengelilingi, bahan pendukung di kedalaman berbeda.
+- Tanpa mesin di pembuka; mesin tetap di hub peta jalur dan proses Tentang (F-05). Gulir tidak dikunci.
+- **Pengecualian Q-028 atas keputusan Ferdi:** cangkir kaca polos dari generator lokal, logo asli (`jangkar-coffee-reference/logo.png`) ditempel sesudahnya. Tidak ada logo atau merek yang digenerate. Disarankan Ferdi memberi tahu owner.
+- Mock suasana dari Ferdi (cangkir putih dengan mesin) hanya contoh, bukan acuan isi.
+
+Blueprint: `docs/design/pembuka-cangkir.md`.

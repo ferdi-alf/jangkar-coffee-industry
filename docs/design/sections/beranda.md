@@ -1,6 +1,6 @@
 # Spesifikasi section: Beranda (F-01)
 
-Arah A, Lantai sangrai. Dua seksi berat (pembuka dan proses) ditulis rinci dan sebagian besar sudah ada di slice `/arah/a` yang lulus gate tahap 6; tugasnya melipat, bukan merancang ulang. Lima seksi tenang ditulis lebih pendek. Copy per kunci di `docs/design/copy.md`, gerak di `docs/design/motion-spec.md`, tugas di `docs/features/01-beranda.md`.
+Arah A, Lantai sangrai. **Revisi 2026-12-01:** pembuka P1, hub H2 dengan still mesin, S1 di seksi 3, 4, 6, 7; proses keluar ke Tentang (F-05). Dua seksi berat (pembuka dan proses) ditulis rinci dan sebagian besar sudah ada di slice `/arah/a` yang lulus gate tahap 6; tugasnya melipat, bukan merancang ulang. Lima seksi tenang ditulis lebih pendek. Copy per kunci di `docs/design/copy.md`, gerak di `docs/design/motion-spec.md`, tugas di `docs/features/01-beranda.md`.
 
 ## 1. Konteks
 
@@ -18,132 +18,63 @@ Grid 12 kolom di 1440 (gutter `--aa-gutter`, 24 px di ponsel). Skala display: h1
 
 | Seksi | Mode lebar (`data-width`) | Alasan dari isi | Kepadatan | Yang dominan di layar ini |
 | --- | --- | --- | --- | --- |
-| Pembuka | `bleed` | Mesin butuh ruang kosong bercahaya selebar layar | Pernyataan | Mesin, lalu h1 |
-| Proses | `bleed` | Kamera bergerak di ruang yang sama | Penjelasan | Mesin; kartu babak sekunder |
+| Pembuka | `bleed` | Lambang biji butuh ruang kosong bercahaya selebar layar | Pernyataan | Lambang biji, lalu h1 |
 | Produk | `wide` | Satu kemasan besar dan dua kecil berdampingan | Katalog | Kemasan besar |
 | Menu | `split` | Grinder di satu sisi, daftar harga di sisi lain | Katalog | Grinder |
-| Coffee Industry | `wide` | Pusat dan empat simpul butuh lebar untuk garisnya | Penjelasan | Simpul pusat Roastery Sako |
+| Coffee Industry | `wide` | Peta jalur butuh lebar untuk panjang jalurnya | Penjelasan | Stasiun Roastery Sako dengan still mesin |
 | Tentang | `text` | Dua kalimat dan tiga klaim, dibaca seperti paragraf | Pernyataan | Judul dua bobot |
 | Kontak | `content` | Empat fakta pendek dan satu tombol | Katalog | Judul, lalu alamat |
 
-## Seksi 1: Pembuka
+## Seksi 1: Pembuka (revisi 2026-12-01, "Cangkir tertuang")
+
+Ferdi mengganti P1 sebelum dibangun: subjek pembuka adalah cangkir kopi kaca bening 2.5D berlogo Jangkar dengan kopi yang tertuang keluar, disusun seperti template Soda "Pure Zero" (L-05, S-26), tanpa mesin. Sumber lengkap dan semua angka: `docs/design/pembuka-cangkir.md` (§2 komposisi, §3 gerak, §5 kode). P1 "Biji jadi jangkar" tidak dibangun.
 
 ### 4. Komposisi
 
-| Bentuk visual | `data-form` | Alasan dari konten | Section sebelum dan sesudah (bentuknya) |
+| Bentuk visual | `data-form` | Alasan dari konten | Sebelum dan sesudah |
 | --- | --- | --- | --- |
-| Split: teks kiri, mesin 3D kanan di ruang kosong bercahaya | `split` | Gagasan visualnya mesin itu sendiri; teksnya pendek | Sebelum: header. Sesudah: proses `annotated` di panggung yang sama |
+| Panggung produk: cangkir besar miring di tengah, biji sangrai di tiga kedalaman, kelompok baca mengelilingi | `stage` | Tempat kopi Jangkar berakhir (diseduh di outlet dan Keliling); biji adalah asal isi cangkir, disangrai di Sako | Sebelum: header. Sesudah: produk `bento` (gulir biasa, tanpa kunci) |
 
-| Lapisan (belakang ke depan) | Isi | Ukuran (desktop) | Gerak komposisi |
-| --- | --- | --- | --- |
-| 1 | Ruang `--aa-void` dan kolam cahaya `.aa-glow` | Selebar layar, `100lvh` | Atmosphere field |
-| 2 | Mesin (poster lalu kanvas transparan), bayangan kontak lembut | Sekitar 78 persen tinggi layar, kanan | Subjek dominan, dilihat rendah dan serong dari sisi kanan |
-| 3 | Label tempat, h1 dua bobot, lede, dua aksi, tiga fakta | Kolom kiri sekitar 5 dari 12 kolom | Judul dua bobot |
+| Lapisan (belakang ke depan) | Isi | Teknik |
+| --- | --- | --- |
+| 1 | `--aa-void`, `.aa-glow` hangat di belakang cangkir, dua sapuan cahaya putih lembut | CSS/SVG |
+| 2 | Kaustik amber di bawah dasar cangkir | CSS |
+| 3 | Kanvas: biji jauh, tetes belakang, cangkir, biji tengah, tetes depan, biji dekat kabur | R3F |
+| 4 | Kelompok baca: label tempat dan `.aa-strong` kiri atas, lede dan aksi kiri tengah, fakta kiri bawah, `.aa-light` kanan bawah | DOM |
 
-| Kelompok baca | Anggota, tambatan, jarak |
-| --- | --- |
-| Pembuka | Label tempat, h1, lede, aksi, fakta; satu blok di kiri, h1 di sepertiga atas, kaki (lede, aksi, fakta) di bawah; jarak 12, 24, 16, 16 px; belahan antara h1 dan kaki karena mesin mengisi tengah di ponsel |
-
-| Pose subjek | Sudut, arah, dan ukuran terhadap headline |
-| --- | --- |
-| Mesin sangrai | Kamera rendah di depan sisi +X (azimuth 40, elevasi -5), muka mesin dan emblem JANGKAR menghadap ke h1; sekitar 78 persen tinggi layar |
-
-| Area kosong | Peran |
-| --- | --- |
-| Ruang di atas dan kiri mesin | Panggung dan atmosfer cahaya |
+Kotak subjek desktop: pusat (52 persen lebar, 50 persen tinggi), tinggi `min(0,82 x 100lvh, 0,60 x lebar)`. Zona tenang: cairan gelap tidak di bawah lede, aksi, dan `.aa-light`.
 
 ### 5. Komponen
 
-| Komponen | Posisi | Ukuran | Tanggung jawab |
-| --- | --- | --- | --- |
-| HeroCopy | Kiri | 5 kolom | h1 satu-satunya, aksi utama `data-check="primary-action"` |
-| MachineStage dan HomeStage | Kanan, panggung tersemat bersama proses | Selebar layar | Poster, kanvas, kamera, kolam cahaya |
+`HomeOpening` (pengganti `HomeJourney`), `HeroCopy` (dipindah, isi tetap), `CupStage` (R3F, bidang cangkir dengan shader aliran, biji `InstancedMesh`, tetes `Points`), poster `cangkir-2000.webp` dan `cangkir-1200.webp`, lapisan diam `cangkir-biji-still.webp` dan `-ponsel.webp`.
 
 ### 6. Motion dan interaksi
 
-| Mode gerak | `data-motion-mode` | Alasan | Sekuens |
-| --- | --- | --- | --- |
-| Interaktif | `interactive` | Mesin diam terlihat seperti gambar (ditolak Ferdi); goyang tipis mengikuti pointer membuatnya terasa benda | - |
-
-| Lapisan atau komponen | Masuk | Hidup | Respons | Diam (reduced motion) | Durasi dan easing |
-| --- | --- | --- | --- | --- | --- |
-| Ruang dan kolam cahaya | Sudah ada di paint pertama | Kolam cahaya bergeser mengikuti kamera | - | Diam | ditulis kanvas tiap frame, hanya transform |
-| Mesin | Poster di paint pertama; kanvas memudar masuk setelah GLB, Draco, dan tekstur siap | Diam | Goyang kamera mengikuti pointer, desktop saja | Poster | 600 ms memudar, `--ease-out-soft` |
-| h1 | Dua baris naik dari balik topeng baris, sekali | Diam | - | Langsung tampil | 900 ms, jeda 120 ms per baris |
-| Lede, aksi, fakta | Naik pelan setelah h1 | Diam | Tombol: hover ke `#E8C244`, fokus 2 px `--signal` | Langsung tampil | 600 ms, jeda 80 ms |
+Mode `interactive`, tanpa sekuens dan tanpa kunci gulir. Kamera mengikuti mouse dengan bidang fokus terkunci di cangkir, idle cairan terus (aliran, kilau, tetes), cangkir dan biji melayang, gulir menggeser kamera (paralaks kedalaman). Rincian di `motion-spec.md` dan `pembuka-cangkir.md` §3.
 
 ### 7. Implementasi teknis
 
-Kode dari slice: `JourneyA.tsx`, `stage/StageA.tsx`, `stage/timeline.ts`, `stage/textures.ts` dilipat ke `modules/home/journey/`; `MachineStage.tsx` dan `scene.ts` dari `modules/machine/`. StageA dimuat `dynamic(..., { ssr: false })` dan dimulai di `requestIdleCallback` (batas 1.200 ms); GLB dan Draco di-`preload` berprioritas rendah. Poster `a-pembuka.webp` (desktop dan ponsel lewat `<picture>`) adalah elemen LCP dengan `fetchPriority="high"` dan ukuran eksplisit. Save-Data, reduced motion, dan WebGL gagal: mode poster.
+`modules/home/opening/` (`HomeOpening.tsx`, `opening.css`, `cup/`). three.js dan tekstur kanvas dimuat sesudah paint pertama; tanpa GLB di beranda. Poster cangkir SSR adalah kandidat LCP bersama teks.
 
 ### 8. Responsif dan aksesibilitas
 
-| Elemen | Inti | Desktop | Ponsel | Penempatan | Alasan |
-| --- | --- | --- | --- | --- | --- |
-| Mesin | Ya | Kanan, 78 persen tinggi | Tengah layar, lebih besar dari slice tahap 5 | Jadi latar (`background`) | Mesin mengisi tengah; teks di atas dan bawahnya, tidak menimpanya |
-| h1 dan label tempat | Ya | Kiri atas | Atas, di atas mesin | Susun (`stack`) | Judul pendek muat di atas subjek |
-| Lede dan aksi | Ya | Kiri bawah | Bawah, di bawah mesin | Susun (`stack`) | Aksi tetap di jangkauan jempol |
-| Tiga fakta | Tidak | Baris tiga kolom di bawah aksi | Baris tiga kolom ringkas, 14 px | Ringkas atau gabung (`condense`) | Tiga fakta pendek tetap terbaca bila nilainya satu baris |
-| Label bagian mesin | Tidak | Dua label menempel di mesin | Tidak ada | Hapus (`hide`) | Ferdi: tidak ada teks di atas mesin di ponsel (2026-11-27) |
+| Bagian | Inti | Penempatan ponsel | Alasan |
+| --- | --- | --- | --- |
+| Label tempat, h1 dua baris | Ya | Susun (`stack`) di atas | Sama dengan pembuka yang disetujui |
+| Cangkir | Ya | Muat (`fit`) di pita antara bawah h1 dan atas lede, tinggi `min(0,94 x pita, 0,9 x lebar / aspek)` | Subjek utuh tanpa ditimpa teks |
+| Lede, dua aksi | Ya | Susun di bawah pita | Aksi di jangkauan jempol |
+| Fakta | Tidak | Hapus (`hide`) | Keputusan Ferdi 2026-12-01 |
+| Biji, tetes | Tidak | Hanya di dalam persegi pita | Tidak ada yang lewat di bawah teks |
 
-Reduced motion: poster dan teks langsung tampil. Keyboard: aksi berurutan sesudah tautan header. Kontras: tinta di `--aa-void` di atas 14:1, tombol emas 3,10:1 terhadap dinding.
+Mode statis (gerak dikurangi, Save-Data, tanpa WebGL2, `?static=1`, galat kanvas): poster cangkir plus lapisan biji diam di kotak yang sama, tanpa kanvas, tanpa three.js.
 
 ### 9. QA
 
-Poster dan render pertama berimpit tanpa lompatan bayangan atau tekstur (butir 9 tahap 6). LCP poster atau h1 di bawah 2,5 s di 4G. Tidak ada teks atau tombol melintas di atas mesin saat gulir mulai di 360 px.
+Lihat V18 dan `pembuka-cangkir.md` §8: poster tampil di paint pertama, kanvas mengambil alih tanpa lompatan (selisih rata-rata < 3/255), cangkir bergeser paling banyak 1 px saat pointer ke empat sudut, tanpa galat konsol, `scrollWidth` sama dengan lebar layar, tanpa GLB di jaringan `/id`.
 
-## Seksi 2: Proses sangrai
+## Seksi 2: Proses sangrai (pindah ke Tentang, F-05)
 
-### 4. Komposisi
-
-| Bentuk visual | `data-form` | Alasan dari konten | Section sebelum dan sesudah |
-| --- | --- | --- | --- |
-| Mesin beranotasi, kamera singgah di empat bagian | `annotated` | Isinya cara kerja satu alat, bagian demi bagian | Sebelum: pembuka `split`. Sesudah: produk `bento` |
-
-| Lapisan | Isi | Ukuran | Gerak komposisi |
-| --- | --- | --- | --- |
-| 1 | Ruang dan kolam cahaya yang sama | Selebar layar, panggung tersemat `100lvh` | Atmosphere field |
-| 2 | Mesin utuh, api di drum, pengaduk di bak | Kiri layar saat kartu tampil | Subjek menghadap kartunya (sisi -X) |
-| 3 | Kartu babak dan rel babak | Kartu sekitar 4 kolom di kanan; rel tegak di tepi | Anotasi sebagai tekstur |
-| 4 | Label bagian yang menempel di titik 3D | Garis rambut emas dan chip mono | Anotasi |
-
-Babak: uraian (seluruh mesin, semua label), corong, drum, bak pendingin, siklon, pijakan akhir ("Sesudah sangrai"). Mesin tidak pernah diurai (Ferdi, 2026-12-01).
-
-### 5. Komponen
-
-| Komponen | Posisi | Ukuran | Tanggung jawab |
-| --- | --- | --- | --- |
-| ProcessChapters | Kanan, satu kartu per babak | 4 kolom | h2 seksi di babak uraian, h3 per bagian, daftar asal di babak corong |
-| Rel babak | Tepi kiri, desktop | Tegak | Menunjukkan babak sekarang, selesai, dan berikutnya |
-| Label bagian | Menempel di mesin, desktop | Chip | Menamai bagian yang sedang diceritakan |
-
-### 6. Motion dan interaksi
-
-| Mode gerak | `data-motion-mode` | Alasan | Sekuens |
-| --- | --- | --- | --- |
-| Sekuens sinematik | `sequence` | Satu-satunya bagian sinematik beranda (Ferdi, 2026-11-27); cerita sangrai dibawa kamera | `anatomi`, enam segmen putar dan satu segmen lepas, lihat motion-spec |
-
-Rincian per segmen di `motion-spec.md`. Kartu: masuk sesudah kamera berhenti, anak-anaknya naik bergiliran 80 ms; keluar sebelum kamera bergerak.
-
-### 7. Implementasi teknis
-
-Pemutar babak berkecepatan tetap dari slice (`JourneyA.tsx`): satu gerakan gulir sama dengan satu babak, gulir selama babak berputar ditelan, ujung dilepas ke gulir biasa, gulir yang tak bisa dicegat disejajarkan ke babak terdekat. Lenis tidak dipakai. Render hanya saat kamera berubah; DPR dibatasi 1,25 di ponsel, tanpa antialias, bayangan kontak dihitung sekali.
-
-### 8. Responsif dan aksesibilitas
-
-| Elemen | Inti | Desktop | Ponsel | Penempatan | Alasan |
-| --- | --- | --- | --- | --- | --- |
-| Mesin dan kamera | Ya | Kiri, kamera berbusur | Tengah, jarak kamera lebih jauh dan sedikit lebih tinggi | Jadi latar (`background`) | Panggung adalah isinya |
-| Kartu babak | Ya | Kanan, tampil saat babak diam | Sepertiga bawah, tampil hanya saat babak diam, keluar sebelum kamera bergerak | Tumpang sebagian (`overlap`) | Teks tidak pernah menimpa mesin yang sedang bergerak |
-| Keterangan pendek nama bagian | Ya | Tidak ada, label menempel menggantikannya | Kanan bawah selama kamera bergerak | Muat (`fit`) | Ferdi: hanya teks pendek di sudut selama animasi |
-| Rel babak | Tidak | Tepi kiri | Tidak ada | Hapus (`hide`) | Keterangan kanan bawah sudah menyebut babaknya; rel memakan lebar 360 px |
-| Label menempel | Tidak | Ya | Tidak ada | Hapus (`hide`) | Teks di atas mesin bergerak dilarang di ponsel |
-
-Reduced motion, Save-Data, tanpa WebGL: poster diam di atas, lalu semua kartu sebagai artikel biasa berurutan; heading h2 dan h3 tetap. Rel dan label `aria-hidden`.
-
-### 9. QA
-
-Satu babak 1,7 s desktop dan 1,35 s ponsel apa pun kecepatan gulirnya; tidak ada babak terlewati; pijakan akhir bertahan; mesin tidak lenyap saat masuk seksi produk.
+Seksi ini keluar dari beranda atas masukan owner 2026-12-01. Enam babak (uraian, corong, drum, bak pendingin, siklon, utuh), panggung 3D mesin (`modules/machine/`, `HomeStage`, `SHOTS`, `ProcessChapters`, pemutar berkecepatan tetap), dan copy `home.process.*` menjadi isi proses halaman Tentang. Kodenya dipindah utuh ke `modules/about/process/` di T22, tidak dihapus. Ferdi, 2026-12-01: model 3D mesin "jangan sampai sia sia tidak terpakai"; di F-05 ia tetap subjek utama proses sangrai. Spesifikasi lamanya ada di riwayat git berkas ini (sebelum E1).
 
 ## Seksi 3: Produk
 
@@ -163,9 +94,11 @@ Komponen: ProductTile (gambar `next/image` rasio 4:5, nama, harga), OriginList (
 | --- | --- | --- | --- | --- | --- |
 | Kemasan besar | Ya | 6 kolom | Selebar layar | Susun (`stack`) | Produk unggulan tetap paling besar |
 | Dua kemasan kecil | Ya | 3 kolom masing-masing | Dua berdampingan | Muat (`fit`) | Dua kemasan muat di 360 px dengan nama dua baris |
-| Daftar asal dan tombol | Ya | Di bawah dua kemasan kecil | Di bawah kemasan, selebar layar | Susun (`stack`) | Tombol tetap di akhir seksi |
+| Kartu asal dan tombol | Ya | Di bawah dua kemasan kecil | Di bawah kemasan, selebar layar; angka, garis tegak, kaki bertumpuk | Susun (`stack`) | Tombol tetap di akhir seksi |
 
 Kosong: tanpa produk, grid hanya berisi sel asal selebar konten. QA: tidak ada "Rp 0"; alt "Kemasan {nama}".
+
+**Kartu asal (E2c tahap 4, 2026-12-02, menggantikan sel asal dan sebaran biji S1).** Kaca pekat satu hue tinta, radius 24 px (penyimpangan dari 3/4 px atas permintaan Ferdi), tanpa biji kopi. Isi: angka raksasa jumlah asal yang dihitung dari kedua daftar, garis tegak dua titik (Robusta lingkar putih, Arabika isi emas) dengan daerah berderet, judul sel dan tombol di kaki. Kontur ketinggian emas di kanan atas (dataran tinggi tempat kopinya tumbuh) di atas kisi titik yang memudar; tergambar sekali saat KARTU terlihat. Ponsel dan kartu di bawah 700 px: angka di atas, garis di bawahnya, kontur di sudut kanan atas tanpa menimpa teks. `s1-hijau.webp` tidak dipakai lagi. Tata letak bento tidak berubah.
 
 ## Seksi 4: Menu outlet
 
@@ -176,7 +109,7 @@ Kosong: tanpa produk, grid hanya berisi sel asal selebar konten. QA: tidak ada "
 | Lapisan | Isi | Ukuran (desktop) |
 | --- | --- | --- |
 | 1 | Kolam cahaya galeri di atas grinder, lantai lembut | Separuh kiri |
-| 2 | Still `grinder-kanan.webp` (1200 px, sisi berlogo MANGKOCAK dan emblem jangkar) dengan tag mono | 5 kolom |
+| 2 | Still `grinder-kanan.webp` (1200 px, sisi berlogo MANGKOCAK dan emblem jangkar), tanpa tag (dicabut Ferdi 2026-12-02) | 5 kolom |
 | 3 | Judul, lede dengan jumlah item, daftar maks 6 minuman bergaris titik ke harga, tautan | 6 kolom kanan |
 
 Gerak `regular`: grinder naik 24 px dan memudar, lalu garis titik harga tergambar kiri ke kanan bergiliran 60 ms. Item habis: nama dicoret, harga diredupkan, label "Habis" di sampingnya (R-078).
@@ -185,29 +118,34 @@ Gerak `regular`: grinder naik 24 px dan memudar, lalu garis titik harga tergamba
 | --- | --- | --- | --- | --- | --- |
 | Grinder | Ya | Kiri | Atas, selebar isi (sampai 480 px), tanpa label tempat (Ferdi 2026-12-01) | Susun (`stack`) | Subjek masuk lebih dulu, lalu harga |
 | Daftar harga | Ya | Kanan | Di bawah grinder | Susun (`stack`) | Harga sejajar kanan tetap terbaca di 360 px |
-| Tag grinder | Tidak | Di alas | Di alas, 14 px | Muat (`fit`) | Pendek |
 
-## Seksi 5: Coffee Industry
+**Elemen pendukung S1 (revisi 2026-12-01).** Tumpuk biji matang kecil (`tumpuk-matang.webp`, 180 px desktop, 120 px ponsel) di kaki grinder, kiri depan; masuk bersama grinder. Makna: biji yang digiling grinder.
+
+## Seksi 5: Coffee Industry (revisi 2026-12-01, H2 "Peta jalur" dengan still mesin)
+
+Dipilih Ferdi di sesi E1 dari slice `/arah/revisi/hub-2?mesin=1`. Sumber: `docs/design/revisi-beranda.md` §6.0 dan §6.2. Isi, kunci, dan tautan tidak berubah.
 
 | Bentuk visual | `data-form` | Alasan dari konten | Sebelum dan sesudah |
 | --- | --- | --- | --- |
-| Graph hub: Roastery Sako di pusat, empat jalan di sekelilingnya | `graph` | Isinya relasi satu sumber ke empat kanal; kartu sejajar akan menyembunyikan bahwa semuanya dari satu mesin | Sebelum: menu `stage`. Sesudah: Tentang `timeline` |
+| Peta jalur: Roastery Sako sebagai stasiun pusat, empat jalur keluar dengan belokan 45 derajat, panjang menyandi jangkauan | `graph` | Judul dibaca harfiah, "empat jalan ke cangkir"; relasi satu sumber ke empat kanal tanpa kotak | Sebelum: menu `stage`. Sesudah: Tentang `timeline` |
 
 | Lapisan | Isi | Ukuran (desktop) |
 | --- | --- | --- |
-| 1 | Dinding `--aa-ground` dengan butiran | Selebar seksi |
-| 2 | Judul dua bobot di kiri atas | h2 56 px |
-| 3 | Simpul pusat: titik emas 12 px dan "Roastery Sako" | Tengah |
-| 4 | Garis rambut emas 1 px dari pusat ke empat simpul (SVG statis) | Diagonal ke empat penjuru |
-| 5 | Empat simpul: judul h3, satu kalimat, satu tautan bila ada; logo Jangkar Keliling 48 px di simpul keliling | Masing-masing sekitar 3 kolom |
-
-Simpul: Outlet HQ Sako (jam dari data, tanpa tautan; Kontak sudah di seksi 7), Jangkar Keliling (tautan ke `/id/menu/keliling`), Grosir dan reseller (WhatsApp dengan pesan terisi, jatuh ke telepon), Shopee dan Tokopedia (tautan ke `/id/produk#cara-membeli`). Gerak `regular`: garis tumbuh dari pusat (clip-path melebar; stroke-dashoffset menggambar putus-putus di Chrome) 700 ms, lalu simpul muncul bergiliran 100 ms.
+| 1 | Plester terang dengan tekstur kertas 0,35 dan butiran; tepi atas dan bawah bergradien ke `#f4efe7` | Selebar seksi |
+| 2 | Judul dua bobot kiri atas | h2 56 px |
+| 3 | SVG `viewBox 0 0 1200 580`, `xMidYMid meet`; stasiun (260, 300), cincin 24 px bergaris 3 px | Lebar isi sampai 1200 px |
+| 4 | Jalur `--aa-gold-text` 3 px ujung bundar: Outlet (191 unit), Keliling (406), Grosir (581, koridor sejajar 14 unit), Marketplace (keluar peta, putus-putus memudar) | Lihat `HubTransit.tsx` slice |
+| 5 | **Still mesin realistis** berdiri di atas batang jalur, kiri atas stasiun (`roaster-hub.webp`, potongan rapat render Cycles, bukan AI). Lebar `clamp(230px, 20vw, 320px)`, ponsel `clamp(170px, 40vw, 260px)`. Ferdi 2026-12-02: "terlalu kecil, perbesar lagi"; dari 200 px (mesin tampil sekitar 60 px) | Kanan atas label stasiun |
+| 6 | Terminal putih 16 px bergaris 3 px; Keliling memakai logonya 40 px di ujung jalur | - |
+| 7 | Blok teks simpul tanpa kotak, paling sedikit 24 px dari garis; Marketplace dengan glif Shopee dan Tokopedia | Sekitar 240 sampai 270 unit |
 
 | Elemen | Inti | Desktop | Ponsel | Penempatan | Alasan |
 | --- | --- | --- | --- | --- | --- |
-| Simpul pusat | Ya | Tengah | Atas, di awal tulang tegak | Susun (`stack`) | Sumber tetap dibaca pertama |
-| Garis | Ya | Empat diagonal | Satu tulang tegak dengan cabang pendek ke tiap simpul | Susun (`stack`) | Relasinya membawa makna; dihitung ulang, tidak dibuang |
-| Empat simpul | Ya | Di empat penjuru | Satu kolom di sisi kanan tulang | Susun (`stack`) | Teks satu kalimat terbaca penuh |
+| Stasiun dan still mesin | Ya | Kiri tengah | Atas kiri, mesin 88 px | Susun (`stack`) | Sumber dibaca pertama |
+| Jalur | Ya | Empat jalur 45 derajat | Satu batang tegak di selokan kiri (x 28 px), empat cabang 45 derajat ke kanan; cabang marketplace keluar tepi kanan dan memudar | Muat (`fit`), dihitung ulang | Relasi dan panjang tetap |
+| Empat simpul | Ya | Di ujung jalurnya | Kanan batang, lebar sekitar 340 px | Susun (`stack`) | Teks satu kalimat terbaca penuh |
+
+Di bawah 1100 px dipakai tata letak ponsel yang dilebarkan. Gerak di `motion-spec.md`. Kosong yang aman (K10) tetap: jam kosong menghapus kalimat jam, WhatsApp kosong jatuh ke telepon, tanpa keduanya simpul grosir tanpa tautan.
 
 ## Seksi 6: Tentang
 
@@ -223,6 +161,8 @@ Tata letak slice `/arah/a`. Spec ini sempat menggantinya dengan paragraf dan tig
 | Rantai | Ya | Empat kolom di satu garis datar | Garis tegak di kiri, titik di sampingnya | Susun (`stack`) | Urutan tetap terbaca di 360 px |
 | Logo dan tautan | Ya | Di bawah rantai | Sama | Muat (`fit`) | Pendek |
 
+**Elemen pendukung S1 (revisi 2026-12-01).** Spesimen kecil di atas tiap titik rantai: Kebun ceri (potongan ranting ceri, 56 px), Roastery Sako satu biji gelap (atlas, 40 px), Outlet HQ uap (48 px), Jangkar Keliling tanda Keliling (32 px). Logo Keliling 64 px di bawah rantai dicabut supaya tidak ganda. Muncul saat garis lewat titiknya.
+
 ## Seksi 7: Kontak
 
 | Bentuk visual | `data-form` | Alasan dari konten | Sebelum dan sesudah |
@@ -236,8 +176,23 @@ Lantai `--aa-void` menurun ke footer. Tata letak slice `/arah/a` (dipulihkan ata
 | Empat fakta | Ya | Kisi 2x2 di kolom tengah | Satu kolom (dua kolom mematahkan handle Instagram di 360 px) | Susun (`stack`) | Tiap fakta terbaca utuh |
 | Tombol | Ya | Kolom kanan, rata bawah | Di bawah fakta, selebar layar, 52 px | Susun (`stack`) | Target sentuh tombol utama ponsel |
 
+**Elemen pendukung S1 (revisi 2026-12-01).** Bayang daun di tanah pita, `multiply` 0,2, tepi lebur, hanyut 16 s (ambient). Makna: cahaya siang di outlet yang bisa dikunjungi.
+
 ## Header dan footer
 
 Header: desktop bar terpisah, logo kiri, empat tautan di tengah (Produk diberi penekanan), pengalih bahasa berbendera dengan kode di kanan, tanpa tombol aksi (S-54). Ponsel: bar `autohide` (menyingkir saat gulir turun lebih dari 8 px, kembali saat naik) dengan logo dan tombol "Navigasi"; menu `overlay` layar penuh dengan empat tautan besar, pengalih bahasa, dan mesin diredupkan di belakangnya. Menu memerangkap fokus, tertutup dengan Escape dan saat tautan dipilih. `data-nav-bar="autohide"` di header, `data-nav-pattern="overlay"` di akar menu.
 
 Footer: logo Jangkar dan Jangkar Keliling, tagline, kolom Halaman (empat tautan), Kunjungi (alamat dan jam HQ), Ikuti (tautan sosial yang terisi, ikon dengan `aria-label` nama platform), baris hak cipta. Tanpa Semendo dan tanpa marquee.
+
+## Seksi 3b: Asal biji (roda, Ferdi 2026-12-01)
+
+Sesudah Produk, sebelum Menu outlet. `data-form="wheel"`, `data-motion-mode="regular"`. Pola Chain Carousel Lightswind tanpa pencarian, ditulis ulang dengan CSS seksi (komponen vendor tidak diimpor).
+
+| Bagian | Desktop | Ponsel (360) | Alasan |
+| --- | --- | --- | --- |
+| Judul | `origins.place`, dua bobot, lede | Sama | Kerangka seksi |
+| Roda | Dua roda cermin tujuh baris (biji hijau atlas, nama, jenis), memudar ke atas dan bawah | Satu roda, kolom kiri tetap | Cermin tidak membawa isi baru di layar sempit |
+| Pusat | Biji 72 px, nama asal besar, jenis; garis rambut emas ke kedua roda | Di atas roda | Asal yang sedang dibaca |
+| Tombol jeda | 44 px kanan bawah panggung, `aria-pressed` | Sama | WCAG 2.2.2: gerak lebih dari 5 s |
+
+Gerak: maju satu asal tiap 2,2 s, 450 ms per langkah; berhenti di luar layar, tab tersembunyi, atau pointer mouse di atas panggung. Tanpa tombol jeda (Ferdi 2026-12-02, penyimpangan WCAG 2.2.2 yang disetujui; gerak dikurangi tetap menampilkan daftar diam). Gerak dikurangi (CSS): panggung disembunyikan, daftar dua kolom Robusta dan Arabika tampil. Daftar utuh selalu ada untuk pembaca layar; roda dan pusat `aria-hidden`. Data: `products.robusta`, `products.arabika`, label jenisnya; judul `origins.*` (migrasi `20261201_0400_home_origins.sql`).

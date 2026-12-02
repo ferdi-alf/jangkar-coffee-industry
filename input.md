@@ -1406,3 +1406,17 @@ lanjut - di perbaikan sebelumnya saya meminta 10 point perbaikan, tetapi token t
 Ferdi juga menempelkan instruksi tambahan "Professional 3D modeling & rendering" untuk mesin sangrai di Blender. Intinya: lanjutkan model yang ada (jangan mulai ulang atau mendesain ulang mesin), hard-surface dengan bevel, weighted normals, dan detail mekanis yang wajar; material PBR terpisah (stainless sikat dan poles, logam hitam doff, logam cat, aluminium, karet, kaca, logam tahan panas); cahaya studio kunci, isi, dan tepi; kamera tiga perempat; Cycles di RTX 4050 lewat OptiX yang diverifikasi, denoise; satu pratinjau resolusi rendah lalu render final; simpan checkpoint .blend; laporkan render final, .blend, skrip, mesin dan perangkat render, resolusi dan sampel, serta keterbatasan.
 
 Dibaca sebagai: "sisi kanan" mengikuti penamaan foto Ferdi sendiri (`right-*.jpeg` memperlihatkan sisi -X model: pengukur gas, kisi udara, panel kendali). "Gambar mesin yang gelap" adalah acuan suasana ruang (ruang kosong yang hanya cahaya dan bayangan), diterjemahkan ke warna situs arah A, bukan latar gelap.
+
+## 2026-12-01: Pembuka beranda diganti cangkir kaca 2.5D (pesan Ferdi, verbatim)
+
+Pesan 1:
+
+ubahlah main objectnya menjadi 2.5d cangkir kopi transparant HD berlogo jangkar dan seolah kopi itu tertuang keluar ... tambahkan polish lainnya agar detail plus hd dan juga pastikan kamera dan 2.5D di hero interaktif dengan mouse
+
+Pesan 2:
+
+kurang lebih seperti ini, lalu animasi idle loop pada cairan kopinya
+
+Pesan 3:
+
+itu hanya contoh juga, susunannya hampir sama seperti "pure zero" yang cangkir kopi ditengah, tidak ada mesin

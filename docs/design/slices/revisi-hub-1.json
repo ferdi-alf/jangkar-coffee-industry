@@ -1,0 +1,381 @@
+{
+  "url": "http://localhost:3300/arah/revisi/hub-1",
+  "page": "landing",
+  "checkedAt": "2026-12-01T07:46:00.544Z",
+  "failed": 8,
+  "warned": 2,
+  "rows": [
+    {
+      "id": "page-errors",
+      "width": 1440,
+      "item": "Tanpa error halaman dan request yang gagal",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "console-errors",
+      "width": 1440,
+      "item": "Tanpa console.error",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "no-horizontal-scroll",
+      "width": 1440,
+      "item": "Tanpa scroll horizontal",
+      "result": "ok",
+      "detail": "scrollWidth 1440"
+    },
+    {
+      "id": "one-h1",
+      "width": 1440,
+      "item": "Satu h1",
+      "result": "gagal",
+      "detail": "0 h1"
+    },
+    {
+      "id": "sections-min",
+      "width": 1440,
+      "item": "Section konten (minimal 4)",
+      "result": "ok",
+      "detail": "n/a untuk slice",
+      "skipped": true
+    },
+    {
+      "id": "cta-repeats",
+      "width": 1440,
+      "item": "CTA tidak diulang tanpa alasan",
+      "result": "ok",
+      "detail": "n/a untuk slice",
+      "skipped": true
+    },
+    {
+      "id": "ground-variety",
+      "width": 1440,
+      "item": "Latar diolah dan berganti antar section",
+      "result": "ok",
+      "detail": "n/a untuk slice",
+      "skipped": true
+    },
+    {
+      "id": "hero-marked",
+      "width": 1440,
+      "item": "Hero ditandai (hero, hero-subject, hero-headline)",
+      "result": "gagal",
+      "detail": "atribut data-check tidak lengkap"
+    },
+    {
+      "id": "section-forms",
+      "width": 1440,
+      "item": "Setiap section punya bentuk visual; kisi kartu paling banyak satu dari tiga",
+      "result": "ok",
+      "detail": "n/a untuk slice",
+      "skipped": true
+    },
+    {
+      "id": "neutral-text",
+      "width": 1440,
+      "item": "Teks dan latar netral dulu (kroma OKLCH)",
+      "result": "ok",
+      "detail": "teks isi 0.020; teks judul 0.008; latar tertinggi section kroma/terang 0.040"
+    },
+    {
+      "id": "no-leaks",
+      "width": 1440,
+      "item": "Tidak ada efek yang bocor dari container",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "no-empty-columns",
+      "width": 1440,
+      "item": "Tidak ada kolom kosong",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "action-marked",
+      "width": 1440,
+      "item": "Tombol utama ditandai",
+      "result": "gagal",
+      "detail": "data-check=primary-action tidak ada"
+    },
+    {
+      "id": "no-soon-badge",
+      "width": 1440,
+      "item": "Tidak ada 'segera hadir' di tombol",
+      "result": "ok",
+      "detail": "0 tombol"
+    },
+    {
+      "id": "loops-marked",
+      "width": 1440,
+      "item": "Loop ditandai ambient atau scene",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "loops-pause",
+      "width": 1440,
+      "item": "Tidak ada loop yang terus berjalan di luar layar",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "loops-prestart",
+      "width": 1440,
+      "item": "Loop sudah berjalan sebelum terlihat",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "loops-reduced",
+      "width": 1440,
+      "item": "Loop diam saat reduced motion",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "media-resolution",
+      "width": 1440,
+      "item": "Resolusi media cukup untuk layar 2x",
+      "result": "ok",
+      "detail": "1 media, semua minimal 2x (video 1.33x)"
+    },
+    {
+      "id": "selected-states",
+      "width": 1440,
+      "item": "Status terpilih terlihat jelas",
+      "result": "ok",
+      "detail": "0 dicek"
+    },
+    {
+      "id": "floating-actions",
+      "width": 1440,
+      "item": "Tombol melayang terpisah dan tidak menutupi teks",
+      "result": "ok",
+      "detail": "1 dicek"
+    },
+    {
+      "id": "row-styles",
+      "width": 1440,
+      "item": "Gaya kontrol dalam satu baris konsisten",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "motion-modes",
+      "width": 1440,
+      "item": "Rencana gerak: tiap section menyatakan modenya",
+      "result": "peringatan",
+      "detail": "rencana opening tanpa section bermode sequence"
+    },
+    {
+      "id": "journey-stage",
+      "width": 1440,
+      "item": "Perjalanan scroll: panggung tetap lintas bab",
+      "result": "ok",
+      "detail": "n/a untuk slice",
+      "skipped": true
+    },
+    {
+      "id": "section-seam",
+      "width": 1440,
+      "item": "Sambungan antar section tanpa garis potong keras",
+      "result": "ok",
+      "detail": "2 batas, terkeras 85% lebar; potongan disengaja: #0 section (stage) ke #1 section (graph) (Pita gelap H1 sengaja memecah ritme halaman terang (revisi-beranda.md §6.1)), #1 section (graph) ke #2 section (timeline) (Pita gelap H1 sengaja memecah ritme halaman terang (revisi-beranda.md §6.1))"
+    },
+    {
+      "id": "text-overlap",
+      "width": 1440,
+      "item": "Teks tidak menimpa teks lain",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "real-visual",
+      "width": 1440,
+      "item": "Visual nyata, bukan pengganti (ADR-0063)",
+      "result": "gagal",
+      "detail": "--tools wajib untuk slice"
+    },
+    {
+      "id": "fast-scroll-settles",
+      "width": 1440,
+      "item": "Gulir cepat ke akhir dan kembali: konten dan segmen selesai",
+      "result": "ok",
+      "detail": "akhir dalam 0,1 dtk, 0 segmen selesai, kunci 0,0 dtk"
+    },
+    {
+      "id": "page-errors",
+      "width": 390,
+      "item": "Tanpa error halaman dan request yang gagal",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "console-errors",
+      "width": 390,
+      "item": "Tanpa console.error",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "no-horizontal-scroll",
+      "width": 390,
+      "item": "Tanpa scroll horizontal",
+      "result": "ok",
+      "detail": "scrollWidth 390"
+    },
+    {
+      "id": "one-h1",
+      "width": 390,
+      "item": "Satu h1",
+      "result": "gagal",
+      "detail": "0 h1"
+    },
+    {
+      "id": "cta-repeats",
+      "width": 390,
+      "item": "CTA tidak diulang tanpa alasan",
+      "result": "ok",
+      "detail": "n/a untuk slice",
+      "skipped": true
+    },
+    {
+      "id": "ground-variety",
+      "width": 390,
+      "item": "Latar diolah dan berganti antar section",
+      "result": "ok",
+      "detail": "n/a untuk slice",
+      "skipped": true
+    },
+    {
+      "id": "hero-marked",
+      "width": 390,
+      "item": "Hero ditandai (hero, hero-subject, hero-headline)",
+      "result": "gagal",
+      "detail": "atribut data-check tidak lengkap"
+    },
+    {
+      "id": "neutral-text",
+      "width": 390,
+      "item": "Teks dan latar netral dulu (kroma OKLCH)",
+      "result": "ok",
+      "detail": "teks isi 0.020; teks judul 0.008; latar tertinggi section kroma/terang 0.040"
+    },
+    {
+      "id": "no-leaks",
+      "width": 390,
+      "item": "Tidak ada efek yang bocor dari container",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "no-empty-columns",
+      "width": 390,
+      "item": "Tidak ada kolom kosong",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "action-marked",
+      "width": 390,
+      "item": "Tombol utama ditandai",
+      "result": "gagal",
+      "detail": "data-check=primary-action tidak ada"
+    },
+    {
+      "id": "no-soon-badge",
+      "width": 390,
+      "item": "Tidak ada 'segera hadir' di tombol",
+      "result": "ok",
+      "detail": "0 tombol"
+    },
+    {
+      "id": "loops-marked",
+      "width": 390,
+      "item": "Loop ditandai ambient atau scene",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "loops-pause",
+      "width": 390,
+      "item": "Tidak ada loop yang terus berjalan di luar layar",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "loops-prestart",
+      "width": 390,
+      "item": "Loop sudah berjalan sebelum terlihat",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "media-resolution",
+      "width": 390,
+      "item": "Resolusi media cukup untuk layar 2x",
+      "result": "ok",
+      "detail": "1 media, semua minimal 2x (video 1.33x)"
+    },
+    {
+      "id": "selected-states",
+      "width": 390,
+      "item": "Status terpilih terlihat jelas",
+      "result": "ok",
+      "detail": "0 dicek"
+    },
+    {
+      "id": "floating-actions",
+      "width": 390,
+      "item": "Tombol melayang terpisah dan tidak menutupi teks",
+      "result": "ok",
+      "detail": "0 dicek"
+    },
+    {
+      "id": "row-styles",
+      "width": 390,
+      "item": "Gaya kontrol dalam satu baris konsisten",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "motion-modes",
+      "width": 390,
+      "item": "Rencana gerak: tiap section menyatakan modenya",
+      "result": "peringatan",
+      "detail": "rencana opening tanpa section bermode sequence"
+    },
+    {
+      "id": "journey-stage",
+      "width": 390,
+      "item": "Perjalanan scroll: panggung tetap lintas bab",
+      "result": "ok",
+      "detail": "n/a untuk slice",
+      "skipped": true
+    },
+    {
+      "id": "text-overlap",
+      "width": 390,
+      "item": "Teks tidak menimpa teks lain",
+      "result": "ok",
+      "detail": "-"
+    },
+    {
+      "id": "fast-scroll-settles",
+      "width": 390,
+      "item": "Gulir cepat ke akhir dan kembali: konten dan segmen selesai",
+      "result": "ok",
+      "detail": "akhir dalam 0,1 dtk, 0 segmen selesai, kunci 0,0 dtk"
+    },
+    {
+      "id": "content-width",
+      "width": 1920,
+      "item": "Lebar isi di layar 1920 px (minimal dua pertiga)",
+      "result": "gagal",
+      "detail": "home-menu-h split 63%"
+    }
+  ]
+}

@@ -169,9 +169,25 @@ bawah ini adalah SEJARAH; komponennya dicabut dari beranda di F-01.
 
 ### Beranda arah A (F-01, branch `revamp-situs`)
 
-- `app/(site)/[locale]/page.tsx` menyusun tujuh seksi: pembuka dan proses sangrai
-  (`modules/home/journey/`, satu-satunya bagian sinematik), lalu produk, menu outlet, Coffee
-  Industry, Tentang, Kontak (`modules/home/sections/`, satu berkas CSS per seksi).
+- `app/(site)/[locale]/page.tsx` menyusun tujuh seksi (revisi owner 2026-12-01): pembuka cangkir kaca
+  2.5D (`modules/home/opening/`, `docs/design/pembuka-cangkir.md`), lalu produk, roda asal biji
+  (`OriginWheel`), menu outlet, Coffee Industry (peta jalur H2), Tentang, Kontak
+  (`modules/home/sections/`, satu berkas CSS per seksi). Proses sangrai panjang PINDAH ke halaman
+  Tentang (F-05), kodenya utuh di `modules/about/process/`; medan `home.process.*` sengaja tanpa
+  pembaca sampai F-05.
+- **Model 3D mesin (GLB) tidak tampil di beranda.** three.js di beranda dipakai dua tempat: biji dan
+  cairan pembuka cangkir, dan mesin 2.5D di stasiun peta jalur (`hub-machine/`, still Cycles plus
+  peta kedalaman, kamera mengikuti mouse; keputusan Ferdi 2026-12-02, gate-log). Poster
+  `/kopi/roaster-hub.webp` tampil lebih dulu dan menjadi mode statis. Model 3D-nya untuk proses
+  Tentang (F-05). Login memakai meja sampel L1 tanpa mesin dan tanpa WebGL.
+- **Judul hero `home.hero.strong` boleh berisi baris baru** ("Jangkar" lalu "Coffee Industry",
+  medan `longtext`); `HeroCopy` memecahnya, satu topeng per baris.
+- **Roda asal membaca `products.robusta` dan `products.arabika`**, daftar yang sama dengan sel asal
+  bento Produk. Jangan menambah daftar kedua. Gerak dikurangi menampilkan daftar dua kolom diam. Tanpa tombol jeda: penyimpangan WCAG 2.2.2 disetujui Ferdi 2026-12-02.
+- Loop latar (titik berjalan hub, bayang daun Kontak) memakai `shared/hooks/useAmbient.ts`:
+  berhenti di luar layar dan di tab tersembunyi. Loop baru wajib memakainya, `check-layout` memeriksanya.
+- Aset revisi (biji, daun, kertas, uap, tumpuk) ada di `public/kopi/`, tercatat di
+  `docs/design/asset-manifest.md`.
 - Header, menu ponsel, pengalih bahasa, dan footer arah A ada di `modules/navigation/`, dengan CSS
   dasar situs (token `--aa-*`, `--z-*`, `.aa-btn`, `.aa-link`, kerangka seksi) di
   `modules/navigation/site-shell.css`. `<body class="aa">` membawa tokennya. Awalan `aa-` berarti
@@ -181,13 +197,10 @@ bawah ini adalah SEJARAH; komponennya dicabut dari beranda di F-01.
 - Teks beranda dari seksi isi `home` (migrasi `20261201_0100_home_content.sql`, kunci bersarang
   `home.hero.lede`), cadangannya kamus `home`. Seksi lama `hero` dan `chain` diarsipkan lalu dihapus
   pada hari rilis (Q-072), bukan sebelumnya.
-- Panggung mesin bersama ada di `modules/machine/` (dipakai beranda dan `/arah/b`).
-- **Mode statis**: gerak dikurangi, Save-Data, atau WebGL gagal mematikan pemutar babak; kartu proses
-  jadi artikel biasa. `data-js="on"` di `.aa-journey` hanya dipasang saat pemutar jalan, dan CSS
-  keterangan ponsel bergantung padanya. Jangan memasangnya tanpa syarat.
-- **Mesin pembuka di ponsel tidak berukuran tetap.** `fitPhoneOpening` (`journey/stage/timeline.ts`) memasangnya
-  di pita antara bawah judul dan atas teks bawah, diukur ulang saat font dimuat. Menambah teks di pembuka ponsel
-  mengecilkan mesin, bukan menumpuk di atasnya. Baris fakta sengaja disembunyikan di ponsel (gate F-01).
+- Panggung mesin bersama ada di `modules/machine/` (dipakai proses Tentang di `modules/about/process/`
+  dan `/arah/b`).
+- **Mode statis pembuka**: gerak dikurangi, Save-Data, atau WebGL gagal menampilkan poster cangkir
+  dan lapisan biji diam, tanpa kanvas dan tanpa three.js diminta (K13).
 - **Jangan jalankan `next start` lama berdampingan dengan build baru di folder `.next` yang sama.**
   Server lama menulis ulang HTML ISR dengan kode lamanya (terjadi 2026-12-01: `/en` kembali ke
   beranda Arus).

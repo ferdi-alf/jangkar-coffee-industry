@@ -20,7 +20,7 @@ where pc.section_id = ps.id
   and pc.key in ('about.body', 'about.proofs');
 
 update public.page_content pc
-set sort_order = pc.sort_order + 7
+set sort_order = pc.sort_order + 6
 from public.page_section ps
 where pc.section_id = ps.id
   and ps.key = 'home'

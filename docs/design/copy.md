@@ -45,7 +45,7 @@ Pertanyaan pengunjung: ini tempat apa, dan apa yang bisa saya dapat?
 | Kunci | Jenis | Indonesia | English |
 | --- | --- | --- | --- |
 | `hero.place` | text | Roastery Jangkar · Sako, Palembang | Jangkar roastery · Sako, Palembang |
-| `hero.strong` | text | Disangrai di Sako, | Roasted in Sako, |
+| `hero.strong` | longtext | Jangkar (baris baru) Coffee Industry (Ferdi 2026-12-01, migrasi 0300) | Jangkar (new line) Coffee Industry |
 | `hero.light` | text | dari Gayo sampai Wamena. | from Gayo to Wamena. |
 | `hero.lede` | longtext | Kami menyangrai sepuluh kopi robusta dan arabika dari sembilan daerah di mesin kami sendiri, lalu mengemasnya untuk diseduh di rumah. | We roast ten robusta and arabica coffees from nine regions on our own machine, then pack them for brewing at home. |
 | `hero.primary` | text | Lihat produk | See products |
@@ -58,7 +58,16 @@ Pertanyaan pengunjung: ini tempat apa, dan apa yang bisa saya dapat?
 | `hero.facts.served.label` | text | diseduh di Sako dan di jalan | brewed in Sako and on the street |
 | `hero.machineAlt` | text | Mesin sangrai Jangkar dilihat dari bawah sisi kanan: badan hitam, corong kerucut di atas, emblem jangkar emas di pelat depan, bak pendingin stainless di depannya | The Jangkar roasting machine seen from low on its right side: black body, cone hopper on top, gold anchor emblem on the front plate, stainless cooling tray in front |
 
-### 2. Proses sangrai (`home.process`)
+### 1a. Keterangan sudut pembuka P1 (kunci baru, revisi 2026-12-01, migrasi T18)
+
+| Kunci | id | en | Catatan |
+| --- | --- | --- | --- |
+| `home.hero.caption.origin` (tidak dipakai sejak 2026-12-01: pembuka cangkir tanpa keterangan, T18 dibatalkan) | 9 daerah · 1 roastery · Sako | 9 regions · 1 roastery · Sako | Mono 12 px kanan bawah, sesudah sangrai |
+| `home.hero.caption.pour` (tidak dipakai sejak 2026-12-01) | Lalu dikemas untuk dibawa pulang. | Then packed to take home. | Ponsel saja, selama tuang |
+
+### 2. Proses sangrai (`home.process`), pindah ke Tentang (F-05)
+
+Revisi 2026-12-01: seksi ini keluar dari beranda. Medannya tetap di basis data tanpa pembaca sampai F-05 memindahkannya ke seksi isi Tentang.
 
 Pertanyaan pengunjung: bagaimana kopinya disangrai, dan benarkah mereka menyangrai sendiri?
 
@@ -114,7 +123,6 @@ Pertanyaan pengunjung: apa yang bisa saya pesan di outlet, dan berapa harganya?
 | `menu.light` | text | sebelum diseduh. | before brewing. |
 | `menu.lede` | longtext | Biji yang sama dari roastery kami, digiling di bar outlet HQ Sako. {count} item di menu outlet. | The same beans from our roastery, ground at the bar of our HQ Sako outlet. {count} items on the outlet menu. |
 | `menu.soldOut` | text | Habis | Sold out |
-| `menu.grinderTag` | text | Grinder di bar outlet Sako | Grinder at the Sako outlet bar |
 | `menu.grinderAlt` | text | Grinder di bar outlet Jangkar: badan hitam doff, corong kaca gelap, lencana segitiga MANGKOCAK di rumah motor, dan emblem jangkar krom bertali di kolomnya | The grinder at the Jangkar outlet bar: matte black body, dark glass hopper, a triangular MANGKOCAK badge on the motor housing, and a corded chrome anchor emblem on its column |
 | `menu.cta` | text | Lihat menu outlet | See the outlet menu |
 
@@ -215,3 +223,14 @@ Footer lama memuat Semendo dan kata berjalan (marquee). Keduanya keluar dari ber
 | Klaim (R-085) | Lolos: "batch kecil" di pembuka dan rantai Tentang; tanpa halal, tahun, angka penjualan, atau "specialty" |
 | Bahasa alami | Lolos: kalimat Indonesia, huruf kapital kalimat. Versi Inggris draf dari developer, tidak memuat klaim baru |
 | Label EN di panel mesin (DRUM TEMP, AIR FLOW) | Ditiru dari foto panel asli, bukan copy situs |
+
+## Asal biji (seksi roda, Ferdi 2026-12-01)
+
+Seksi sesudah Produk. Daftar asal dibaca dari `products.robusta` dan `products.arabika`; hanya judul yang baru. Migrasi `20261201_0400_home_origins.sql`.
+
+| Kunci | Jenis | Indonesia | Inggris |
+| --- | --- | --- | --- |
+| `origins.place` | text | Asal biji hijau | Where the green beans grow |
+| `origins.strong` | text | Biji hijau kami | Our green beans |
+| `origins.light` | text | datang dari sini. | come from here. |
+| `origins.lede` | longtext | Enam robusta dan empat arabika, dari kebun di sembilan daerah. Semuanya kami sangrai sendiri di Sako. | Six robusta and four arabica, from farms in nine regions. We roast every one of them ourselves in Sako. |

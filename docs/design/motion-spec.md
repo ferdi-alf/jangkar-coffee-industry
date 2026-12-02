@@ -1,74 +1,93 @@
 # Spesifikasi motion: Beranda (F-01)
 
-Arah A, Lantai sangrai. Nilai sekuens diambil dari slice `/arah/a` yang lulus gate tahap 6 sesudah koreksi Ferdi 2026-12-01 (`docs/tahap-6-perbaikan.md`); F-01 melipatnya tanpa mengubah rasa. Easing memakai nama token `references/frontend/motion.md`. Durasi babak (1.700 dan 1.350 ms) terukur di gate tahap 6; angka goyang pointer dan pudar kanvas di tabel elemen adalah sasaran, dan bila kode slice memakai angka lain, angka slice yang lulus gate yang dipakai dan T7 menuliskannya kembali di sini.
+Arah A, Lantai sangrai. **Revisi 2026-12-01 (sesi E1):** Ferdi memilih pembuka P1 "Biji jadi jangkar", hub H2 "Peta jalur" dengan still mesin, login L1, dan elemen pendukung S1 (`docs/design/revisi-beranda.md` §5.1, §6.2, §7.1, §8; slice `/arah/revisi`). Proses sangrai enam babak keluar dari beranda dan pindah ke halaman Tentang (F-05) bersama panggung 3D mesin. **Revisi kedua 2026-12-01:** pembuka P1 diganti pembuka "Cangkir tertuang" (`docs/design/pembuka-cangkir.md`): tanpa sekuens, hero `interactive`, loop cairan ambient. Bagian P1 di bawah adalah sejarah. Easing memakai nama token `references/frontend/motion.md` (`--ease-out-soft`, `--ease-in-out`).
 
 ## Rencana gerak
 
-Pola halaman (`data-motion-plan`): `mixed`, karena hanya proses sangrai yang menjelaskan cara kerja satu alat dan layak menjadi film; seksi lain adalah katalog dan fakta yang dibaca, cukup satu perlakuan masuk. Ferdi, 2026-11-27: "jangan halaman utamanya cinematic semua".
+Pola halaman (`data-motion-plan`): `none`. Tidak ada sekuens dan tidak ada gulir terkunci di beranda; pembuka `interactive`, seksi lain `regular`.
 
 | Section | Mode (`data-motion-mode`) | Yang bergerak, atau mengapa diam |
 | --- | --- | --- |
-| Pembuka | `interactive` | Mesin bergoyang tipis mengikuti pointer di desktop; judul masuk sekali |
-| Proses sangrai | `sequence` | Kamera mengitari mesin utuh lewat enam babak berkecepatan tetap |
-| Produk | `regular` | Kartu kemasan terbuka dari bawah, sekali |
-| Menu outlet | `regular` | Grinder naik, garis harga tergambar, sekali |
-| Coffee Industry | `regular` | Garis dari pusat ke empat simpul tergambar, simpul muncul, sekali |
-| Tentang | `regular` | Garis rantai tergambar dari kebun ke armada, titik menyala bergiliran, sekali |
-| Kontak | `regular` | Fakta tersusun di bawah garisnya, sekali |
+| Pembuka | `interactive` (`data-cinematic="scene"`) | Kamera ikut mouse dengan fokus terkunci di cangkir; idle cairan terus (aliran sepanjang cipratan, kilau berjalan, tetes dari ujung); cangkir dan biji melayang; gulir menggeser kamera tanpa kunci |
+| Produk | `regular` | Kartu kemasan terbuka dari bawah, sekali; sebaran biji hijau S1 masuk bersama sel asal |
+| Menu outlet | `regular` | Grinder naik, garis harga tergambar, sekali; tumpuk biji matang S1 masuk bersama grinder |
+| Coffee Industry | `regular` | Empat jalur tergambar dari stasiun, terminal muncul, sekali; titik emas berjalan di jalur (ambient) |
+| Tentang | `regular` | Garis rantai tergambar, titik dan spesimen S1 muncul bergiliran, sekali |
+| Kontak | `regular` | Fakta tersusun di bawah garisnya, sekali; bayang daun S1 hanyut (ambient) |
 
-## Sistem partikel
+## Pembuka cangkir (berlaku)
 
-Tidak memakai partikel. Api di drum dan biji di bak pendingin adalah efek kecil di dalam model, bukan sistem partikel halaman.
+Semua angka gerak di `docs/design/pembuka-cangkir.md` §3, logika shader di §5.3, fungsi murni dan ujinya di `modules/home/opening/cup/motion.ts` dan `motion.test.ts`. Ringkas:
 
-## Skor halaman
+| Bagian | Pemicu | Rincian |
+| --- | --- | --- |
+| Paint pertama | SSR | Poster cangkir di kotak subjek; h1 masuk seperti biasa |
+| Ambil alih kanvas | Idle (batas 1.200 ms) | Kanvas diam identik poster, opasitas 0 ke 1 dalam 400 ms |
+| Masuk | Sesudah ambil alih | Biji datang dari kedalaman 1.100 ms `easeOutCubic`, aliran cairan dan melayang naik bertahap |
+| Idle cairan | Terus, ambient | Aliran dua fase 1,8 s, goyang 1 px, kilau berjalan, tetes 1,6 sampai 3 s |
+| Kamera mouse | `pointermove` (pointer halus) | Geser kamera dengan bidang fokus di z = 0; biji dekat sekitar 40 px |
+| Gulir | `scroll`, tanpa kunci | Kamera naik dengan fokus terkunci, cangkir berputar paling banyak 4 derajat |
+| Statis | Gerak dikurangi, Save-Data, tanpa WebGL2 | Poster plus lapisan biji diam |
 
-Panggung (`data-journey="stage"`): mesin sangrai Jangkar, utuh dari awal sampai akhir, di ruang kosong bercahaya warna situs. Ia mulai di pembuka sebagai subjek split dan berakhir di pijakan akhir sebelum seksi produk, karena seluruh cerita "roastery dulu" adalah alat ini. Grinder tidak ikut panggung; tempatnya di seksi menu sebagai still (fungsinya di bar outlet).
+Tier: DPR 2 ke 1,5 ke 1, iterasi paralaks 4 ke 2, tetes separuh; log `[cangkir]`. Baris "Pembuka" di tabel elemen di bawah adalah sejarah P1.
 
-| Bab | Rentang scroll | Panggung | Teks | Serah terima ke bab berikutnya | Teknik | Compact (ponsel) | Still |
+## Sejarah: P1 "Biji jadi jangkar" (tidak dibangun)
+
+### Sistem partikel
+
+Satu sistem: lambang biji (`modules/home/opening/beans/`, dari slice `modules/arah/revisi/beans/`). Satu `Points`, satu draw call, sprite dari atlas foto biji 512 x 384 (tiga tingkat sangrai, empat pose), titik dari alfa logo Jangkar (6.000 titik berbenih 999, diambil N pertama). Tier: 4.800 titik desktop, 2.400 di bawah 1024 px atau `deviceMemory <= 4` atau `hardwareConcurrency <= 4`, turun ke 1.400 bila rata-rata 60 bingkai pertama di atas 22 ms. Terukur di slice: 17,3 ms per bingkai di 390 px, CPU 4x, DPR 3, 2.400 titik. Render hanya saat pembuka terlihat dan tab aktif; berhenti sesudah tuang selesai. Logika shader dan ujinya ada di `timeline.ts` dan `timeline.test.ts`.
+
+### Skor halaman
+
+Panggung: lapisan tetap di bawah seksi produk (`--aa-void`, kolam cahaya, bayang daun bertepi lebur, kanvas biji transparan, uap). Pusat lambang desktop di 68 persen lebar dan 54 persen tinggi, tinggi `min(0,62 x tinggi layar, 0,40 x lebar)`; ponsel di pita antara bawah h1 dan atas teks bawah, tinggi `min(0,92 x pita, 0,84 x lebar)`.
+
+| Bab | Rentang | Panggung | Teks | Serah terima | Teknik | Compact (ponsel) | Still |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| pembuka | Layar pertama | Kamera rendah di depan sisi +X, mesin kanan, muka ke judul | h1, lede, aksi, fakta | Teks keluar (judul ke atas, kaki ke bawah), kamera berbusur ke depan sisi panel | R3F, pemutar babak | Mesin tengah, teks di atas dan bawahnya | Poster pembuka |
-| uraian | 1 layar | Busur panjang melewati emblem ke sisi panel, naik; seluruh jalan biji terlihat | h2 "Satu batch, dari corong sampai siklon." dan intro; semua label (desktop) | Kamera naik ke mulut corong | R3F | Keterangan kanan bawah | Kartu uraian |
-| corong | 1 layar | Mulut corong dari atas | Kartu corong dan daftar asal | Turun rendah ke muka drum | R3F | Keterangan kanan bawah, kartu saat diam | Kartu corong |
-| drum | 1 layar | Muka drum rendah, kaca intip menyala dari api | Kartu drum | Naik tinggi menatap bak | R3F, efek api | Sama | Kartu drum |
-| bak | 1 layar | Bak pendingin dari atas, biji turun, lengan berputar | Kartu bak | Busur terpanjang mengitari sisi kanan ke belakang | R3F, efek biji dan lengan | Sama | Kartu bak |
-| siklon | 1 layar | Siklon dan motor biru dari belakang | Kartu siklon | Kembali ke depan sisi kanan yang rendah | R3F | Sama | Kartu siklon |
-| utuh | 1 layar, lalu lepas | Pijakan akhir: seluruh mesin, tenang, bertahan; saat dilepas kamera naik dan mundur pelan sementara panggung tergulir pergi | Kartu "Sesudah sangrai", tanpa tautan | Gulir biasa; ujung panggung sewarna `--aa-void` menyambung ke awal seksi produk | R3F, sticky berakhir | Sama | Kartu utuh |
+| asal | 0,15 sampai 2,4 s sesudah kanvas siap | Sembilan gugus biji hijau melengkung ke titik tujuannya; tidak ada gugus dari arah teks | h1 dan lede masuk seperti biasa | Langsung ke sangrai | R3F `Points`, shader | Gugus dari tepi kiri dan kanan di dalam pita | Poster lambang tersangrai |
+| sangrai | 1,25 sampai 2,9 s | Gelombang panas naik dari bawah lambang ke mahkota: hijau, cokelat muda, cokelat tua, tepi berpendar emas; kolam hangat 0,25 ke 0,6 ke 0,3 | Keterangan sudut "9 daerah · 1 roastery · Sako" memudar masuk sesudahnya | Diam | Shader | Sama | Sama |
+| diam | Sesudah 3,0 s, terus | Biji bernapas, uap naik dari mahkota mulai 2,6 s, pointer mendorong biji di radius 70 px (desktop), goyang paling banyak 3 derajat | Tetap | Gulir pertama | Shader, CSS uap ambient | Tanpa pointer | Sama |
+| tuang | Gulir pertama | Biji lepas dari bawah ke atas dan jatuh ke arah seksi produk; halaman tergulir ke puncak Produk | Teks keluar di 30 persen pertama; ponsel: keterangan berganti "Lalu dikemas untuk dibawa pulang." | Seksi produk menutup lapisan tetap, lapisan disembunyikan, render berhenti | Pemutar satu babak | 1.100 ms | Tanpa tuang, gulir biasa |
 
-Pemilik properti: posisi, arah, dan zoom kamera -> `timeline.ts` (`poseAt`) yang digerakkan pemutar babak; opasitas efek api dan biji -> `poseAt` (pudar di paruh pertama peralihan, masuk di paruh kedua); posisi kolam cahaya -> kanvas tiap frame (transform saja); opasitas label -> `labelAlpha`; kartu babak -> atribut `data-active` dari pemutar. Tidak ada properti yang ditulis dua timeline.
+Pemilik properti: posisi, warna, dan jatuh biji -> shader (`uT`, `uPour`, `uTime`); `uPour` -> posisi gulir antara puncak pembuka dan puncak Produk; posisi lambang -> tata letak DOM (`--rv-cx`, `--rv-cy`, `--rv-h`); keterangan dan teks -> CSS dari `--rv-out` dan `--rv-pour`. Catatan E1: rumus tuang di blueprint §10.3 (`(1 - yn) * 0,4`) melepas titik atas dulu; yang dibangun `yn * 0,4` sesuai §5.1 dan ujinya (bawah dulu).
 
-## Timeline bersegmen
+### Timeline bersegmen
 
 | Segmen | Rentang atau ambang | Penggerak | Durasi atau jarak scroll | Easing dan ancang-ancang | Kunci scroll dan pelepasannya | Scroll cepat | Arah balik | Reduced motion |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| pembuka ke uraian | Gerakan gulir pertama di dalam perjalanan | play | 1.700 ms desktop, 1.350 ms ponsel | `--ease-in-out`, kurva dipegang pemutar; teks pembuka keluar 30 persen pertama | Ya: lepas saat selesai, saat tab disembunyikan, atau di 2.700 ms | Gulir selama putar ditelan; sisa inersia trackpad diabaikan | Gerakan naik memutar babak mundur dengan durasi sama | Tanpa putar; poster dan kartu berurutan |
-| uraian ke corong | Gerakan gulir berikutnya | play | 1.700 / 1.350 ms | sama | Ya: sama, batas 2.700 ms | sama | sama | sama |
-| corong ke drum | sama | play | 1.700 / 1.350 ms | sama | Ya: sama | sama | sama | sama |
-| drum ke bak | sama | play | 1.700 / 1.350 ms | sama | Ya: sama | sama | sama | sama |
-| bak ke siklon | sama | play | 1.700 / 1.350 ms | sama | Ya: sama | sama | sama | sama |
-| siklon ke utuh | sama | play | 1.700 / 1.350 ms | sama | Ya: sama | sama | sama | sama |
-| diam di tiap babak | Sesudah tiap putar | hold | Sampai gerakan gulir berikutnya | Kartu masuk 80 ms sesudah kamera berhenti | Tidak | - | - | Semua kartu tampil |
-| lepas | Gerakan gulir sesudah babak utuh | scrub | Sisa tinggi panggung, sekitar 100lvh | `--ease-out-soft`; mesin utuh tetap di layar, kamera naik dan mundur | Tidak | Gulir biasa | Kembali masuk dari bawah: pemutar menyejajarkan ke babak utuh begitu diam | Tidak ada panggung tersemat |
+| asal | Kanvas siap (sesudah paint pertama, `requestIdleCallback` batas 1.200 ms) | waktu | 0,15 sampai 2,4 s | `easeOutCubic` per biji, tunda per gugus 70 ms dan acak 250 ms | Tidak | - | - | Poster diam |
+| sangrai | Sambungan langsung | waktu | 1,25 sampai 2,9 s | Linear per biji menurut tinggi, 0,7 s | Tidak | - | - | Poster diam |
+| diam | Sesudah 3,0 s | waktu | Terus selama terlihat | Sinus 7 s per biji | Tidak | - | - | Diam |
+| tuang | Gerakan gulir pertama di pembuka (roda, usapan, panah, PageDown, spasi) | play | 1.300 ms desktop, 1.100 ms ponsel | `easeInOutCubic` pada gulir; biji lepas bertahap dari bawah | Ya: lepas di puncak Produk sesudah tahan 650 ms; gulir selama putar ditelan | Satu babak saja, sisa ditelan | Gulir naik dari puncak Produk memutar balik dan menyusun lambang lagi | Tanpa kunci, gulir biasa |
 
-Tombol yang juga memutar satu babak: roda, usapan, panah atas dan bawah, PageUp, PageDown, spasi. Gulir yang tidak bisa dicegat (menyeret bilah gulir, kembali dengan momentum) disejajarkan ke babak terdekat begitu diam.
+Mode statis (gerak dikurangi, Save-Data, tanpa WebGL): `p1-poster.webp` dan `p1-poster-ponsel.webp` (tangkapan kanvas sendiri, transparan) di posisi lambang, satu gumpal uap diam, tanpa kanvas, tanpa kunci. Produksi menambah poster sebaran biji hijau yang berimpit dengan bingkai pertama kanvas.
 
 ## Elemen per section
 
 | Section | Elemen | Kondisi awal | Pemicu | Timeline (durasi, easing, stagger) | Kondisi akhir | Tier full | Tier compact | Tier still | Anggaran |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Pembuka | Kanvas mesin | Opasitas 0 di atas poster yang berimpit | GLB, Draco, tekstur, dan bayangan kontak siap | 600 ms, `--ease-out-soft` | Kanvas tampil, poster tetap di bawahnya | DPR sampai 2, antialias | DPR 1,25, tanpa antialias | Poster | GLB 1,7 MB dimuat saat senggang; three.js sekitar 200 KB gzip di luar bundel awal; 50 fps di ponsel menengah |
-| Pembuka | Goyang pointer | Kamera di pose pembuka | Pointer di atas pembuka, desktop | Mengikuti pointer dengan redaman 0,08 per frame, maksimal 2 derajat | Kembali ke pose saat pointer keluar | Ya | Tidak ada | Tidak ada | Satu transform kamera per frame |
+| Pembuka | Kanvas biji | Opasitas 0 | Atlas dan titik termuat, bingkai pertama tergambar | 400 ms linear | Tampil | 4.800 titik, DPR sampai 2 | 2.400 titik, DPR sampai 1,5 | Poster | Satu draw call, sekitar 180 KB aset |
+| Pembuka | Bayang daun | Tepi dipudarkan masker radial (catatan Ferdi: tidak boleh terbaca sebagai persegi) | Paint pertama | Hanyut 12 px dalam 14 s, ambient | Sama | Ya | Berkas ponsel sendiri | Diam | CSS, satu gambar 55 KB |
+| Pembuka | Uap | Opasitas 0 | 2,6 s sesudah intro | Naik 40 px dan memudar 7 s, tiga gumpal bergiliran, ambient | Sama | Ya | Ya | Satu gumpal diam | CSS |
 | Pembuka | h1 dua baris | `translateY(100%)` di balik topeng | Paint pertama | 900 ms, `--ease-out-soft`, jeda 120 ms | Di tempat | Ya | Ya | Langsung tampil | CSS transform saja |
-| Pembuka | Lede, aksi, fakta | Opasitas 0, naik 12 px | Sesudah h1 | 600 ms, jeda 80 ms | Di tempat | Ya | Ya | Langsung tampil | CSS |
-| Proses | Label menempel | Opasitas 0 | Babak uraian dan bagian aktif | Mengikuti `labelAlpha` | Hanya label bagian aktif | Desktop saja | Tidak ada | Tidak ada | Lima elemen, transform per frame |
-| Proses | Kartu babak | Opasitas 0, naik 16 px | `data-active` sesudah kamera berhenti | 500 ms, `--ease-out-soft`, anak 80 ms | Tampil sampai babak berikutnya mulai | Ya | Sepertiga bawah | Artikel biasa | CSS |
+| Pembuka | Lede, aksi, fakta | Naik 12 px | Sesudah h1 | 600 ms, jeda 80 ms | Di tempat | Ya | Ya, tanpa fakta | Langsung tampil | CSS |
+| Produk | `regular` | Kartu kemasan terbuka dari bawah, sekali |
 | Produk | Kartu kemasan | `clip-path: inset(100% 0 0 0)`, naik 16 px | Puncak seksi mencapai 78 persen tinggi layar | 600 ms, `--ease-out-soft`, jeda 90 ms | Terbuka penuh | Ya | Ya | Langsung tampil | CSS, satu IntersectionObserver |
+| Produk | Sebaran biji hijau S1 | Ikut sel asal | Sama dengan sel | Sama | Di sudut kanan atas sel asal | Ya | Ya, 96 px | Langsung tampil | Satu gambar 17 KB |
 | Menu | Grinder | Opasitas 0, naik 24 px | Ambang sama | 700 ms, `--ease-out-soft` | Di tempat | Ya | Ya | Langsung tampil | CSS |
 | Menu | Garis titik harga | `scaleX(0)` dari kiri | Sesudah grinder | 400 ms, jeda 60 ms | `scaleX(1)` | Ya | Ya | Langsung tampil | CSS |
-| Coffee Industry | Garis hub | `clip-path: circle(0%)` dari pusat (dash putus-putus di Chrome) | Ambang sama | 700 ms, `--ease-in-out` | Tergambar | Ya | Tulang tegak tergambar dari atas | Langsung tampil | SVG statis, satu properti |
-| Coffee Industry | Simpul | Opasitas 0, naik 12 px | Sesudah garis | 500 ms, jeda 100 ms | Di tempat | Ya | Ya | Langsung tampil | CSS |
+| Menu | Tumpuk biji matang S1 | Opasitas 0, naik 24 px | Bersama grinder | 700 ms | Di kaki grinder | Ya | Ya, 120 px | Langsung tampil | Satu gambar 61 KB |
+| Coffee Industry | Jalur | `stroke-dashoffset` sama dengan panjangnya (`getTotalLength`, SVG berskala seragam) | Puncak seksi 78 persen tinggi layar | 900 ms, jeda 120 ms | Tergambar | Ya | Batang tegak tergambar dari atas | Langsung tampil | SVG |
+| Coffee Industry | Terminal, still mesin, teks simpul | Skala 0; teks opasitas 0, naik 12 px | Saat jalurnya tiba | 300 ms; teks 600 ms | Di tempat | Ya | Ya | Langsung tampil | CSS |
+| Coffee Industry | Titik emas berjalan | Opasitas 0 | Sesudah masuk | Sekitar 7 s per jalur lewat `offset-path`, jeda antarjalur 1,7 s, ambient | Berulang | Ya | Tidak ada | Tidak ada | CSS, empat titik |
+| Tentang | `regular` | Garis rantai tergambar dari kebun ke armada, titik menyala bergiliran, sekali |
 | Tentang | Garis rantai, empat titik, judul dan kalimatnya | Garis `scaleX(0)` (ponsel `scaleY`); titik `scale(0)`; teks opasitas 0 | Ambang sama | Garis 1.500 ms, titik bergiliran 360 ms | Tampil | Ya | Garis tegak tergambar dari atas | Langsung tampil | CSS, dari slice `/arah/a` |
+| Tentang | Spesimen S1 di atas titik rantai | Opasitas 0 | Saat garis lewat titiknya | 360 ms | Tampil | Ya | Ya | Langsung tampil | Tiga gambar kecil dan satu tanda |
+| Kontak | `regular` | Fakta tersusun di bawah garisnya, sekali |
 | Kontak | Fakta | Opasitas 0, naik 12 px | Ambang sama | 500 ms, jeda 70 ms | Di tempat | Ya | Ya | Langsung tampil | CSS |
+| Kontak | Bayang daun S1 | Tampil, `multiply` 0,2 | Masuk layar | Hanyut 16 s, ambient | Sama | Ya | Ya | Diam | CSS |
 | Header | Bar ponsel | Tampil | Arah gulir sesudah 8 px | 240 ms, `--ease-out-soft` | Menyingkir ke atas atau kembali | - | Ya | Selalu tampil | CSS transform |
 | Header | Menu overlay | Tertutup | Tombol "Navigasi" | 320 ms masuk, 240 ms keluar; tautan jeda 40 ms | Terbuka, fokus di tautan pertama | Ya | Ya | Langsung tampil tanpa transisi | CSS |
+
+Loop ambient diberi `data-motion="ambient"` dan diamati per elemen, bukan per akar seksi: `data-playing` hanya saat elemen berada sepertiga layar dari viewport dan tab terlihat. Aturan jeda memakai `!important` supaya tidak kalah spesifisitas dari aturan animasinya (temuan slice E1).
 
 Tanpa JavaScript, semua elemen yang menunggu pemicu tampil lewat `<noscript>` di halaman. Tidak ada loop pada kontrol, dan tidak ada filter yang dianimasikan.
