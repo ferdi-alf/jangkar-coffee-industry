@@ -102,7 +102,7 @@ export function PhoneMenu({
       aria-label={labels.aria}
       hidden={!open}
     >
-      <img className="aa-overlay-machine" src="/arah/roaster-34.webp" alt="" width={520} height={520} />
+      <img className="aa-overlay-machine" src="/arah/roaster-34.webp" alt="" width={520} height={520} loading="lazy" decoding="async" />
       <div className="aa-overlay-top">
         <Link className="aa-brand" href={homeHref} aria-label={labels.home} onClick={close}>
           <img src="/brand/jangkar-mark.webp" alt="" width={34} height={34} />

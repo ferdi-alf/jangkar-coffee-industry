@@ -84,42 +84,18 @@
   color: var(--aa-ink-2);
 }
 
-.aa-origin-list {
-  display: grid;
-  gap: 12px;
-  align-content: start;
-  padding: 22px 24px;
-  border: 1px solid var(--aa-line);
-  border-radius: 4px;
-}
+/* Desktop: unggulan direntang setinggi kolom kanan (dua kecil plus sel asal), fotonya mengisi sisa tinggi,
+   jadi ujung bawah foto sejajar ujung bawah sel asal dan tidak ada ruang kosong di bawah nama. */
+@media (min-width: 1024px) {
+  .aa-bento > [data-slot="main"] {
+    align-self: stretch;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
 
-.aa-origin-list > p {
-  margin: 0;
-  font-size: 14px;
-  text-transform: uppercase;
-  color: var(--aa-gold-text);
-}
-
-.aa-origin-list dl {
-  display: grid;
-  gap: 4px;
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.aa-origin-list dt {
-  font-weight: 700;
-}
-
-.aa-origin-list dd {
-  margin: 0 0 10px;
-  color: var(--aa-ink-2);
-}
-
-.aa-origin-list .aa-btn {
-  justify-self: start;
-  margin-top: 6px;
+  .aa-bento > [data-slot="main"] .aa-product-img {
+    aspect-ratio: auto;
+    min-height: 420px;
+  }
 }
 
 /* Ponsel dan tablet: unggulan penuh, dua kecil berdampingan, daftar asal penuh di bawah. */
@@ -139,15 +115,15 @@
   }
 }
 
-/* Masuknya seksi: kartu terbuka dari bawah bergiliran, nama dan harga menyusul, lalu daftar asal.
+/* Masuknya seksi: kartu terbuka dari bawah bergiliran, nama dan harga menyusul. Kartu asal masuk sendiri
+   saat ia terlihat (products/origin-card.css).
    Keadaan tersembunyi hanya ada tanpa permintaan kurangi gerak dan bila skrip jalan. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-enter="bento"] .aa-product-body,
-  [data-enter="bento"] .aa-origin-list {
+  [data-enter="bento"] .aa-product-body {
     transition: opacity 600ms var(--aa-e), transform 760ms var(--aa-e);
   }
 
-  html[data-reveal="on"] [data-enter="bento"]:not([data-shown]) :is(.aa-product-body, .aa-origin-list) {
+  html[data-reveal="on"] [data-enter="bento"]:not([data-shown]) .aa-product-body {
     opacity: 0;
     transform: translateY(16px);
   }
@@ -183,8 +159,15 @@
   [data-enter="bento"] [data-slot="b"] .aa-product-body {
     transition-delay: 720ms;
   }
+}
 
-  [data-enter="bento"] .aa-origin-list {
-    transition-delay: 640ms;
-  }
+/* Di atas lapisan kanvas pembuka yang memanjang 30lvh di bawah hero (pembuka-cangkir.md §5.1): hanya
+   penumpukan, tata letak tidak berubah. Latarnya sudah opak. */
+.aa-products {
+  z-index: calc(var(--z-stage) + 1);
+}
+
+/* Bayangan kartu asal tidak boleh membuat gulir mendatar di 360 px. */
+.aa-products {
+  overflow-x: clip;
 }

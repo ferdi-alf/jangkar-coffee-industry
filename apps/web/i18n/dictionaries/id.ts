@@ -203,7 +203,7 @@ const id = {
   home: {
     hero: {
       place: "Roastery Jangkar · Sako, Palembang",
-      strong: "Disangrai di Sako,",
+      strong: "Jangkar\nCoffee Industry",
       light: "dari Gayo sampai Wamena.",
       lede: "Kami menyangrai sepuluh kopi robusta dan arabika dari sembilan daerah di mesin kami sendiri, lalu mengemasnya untuk diseduh di rumah.",
       primary: "Lihat produk",
@@ -281,13 +281,18 @@ const id = {
       ],
       cta: "Lihat semua produk",
     },
+    origins: {
+      place: "Asal biji hijau",
+      strong: "Biji hijau kami",
+      light: "datang dari sini.",
+      lede: "Enam robusta dan empat arabika, dari kebun di sembilan daerah. Semuanya kami sangrai sendiri di Sako.",
+    },
     menu: {
       place: "Menu outlet",
       strong: "Digiling sesaat",
       light: "sebelum diseduh.",
       lede: "Biji yang sama dari roastery kami, digiling di bar outlet HQ Sako. {count} item di menu outlet.",
       soldOut: "Habis",
-      grinderTag: "Grinder di bar outlet Sako",
       grinderAlt: "Grinder di bar outlet Jangkar: badan hitam doff, corong kaca gelap, lencana segitiga MANGKOCAK di rumah motor, dan emblem jangkar krom bertali di kolomnya",
       cta: "Lihat menu outlet",
     },

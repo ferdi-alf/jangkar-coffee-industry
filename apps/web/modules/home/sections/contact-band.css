@@ -20,8 +20,47 @@
 .aa-contact-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 28px;
+  gap: 22px 28px;
   margin: 0;
+}
+
+/* E2c tahap 3: garis rambut emas di atas tiap kelompok fakta, supaya bagian tengah pita terbaca sebagai
+   empat kelompok, bukan teks yang mengambang. */
+.aa-contact-facts > div,
+.aa-contact-actions {
+  padding-top: 12px;
+  border-top: 1px solid rgb(176 138 22 / 0.55);
+}
+
+/* Desktop: fakta memakai subgrid baris pita, dan tombol berdiri di baris fakta kedua dengan garis rambutnya
+   sendiri, jadi garisnya selalu sejajar garis Telepon dan Instagram walau label membungkus dua baris (EN di
+   1024 px). Kolom judul 4fr supaya handle Instagram muat utuh di kolomnya. */
+@media (min-width: 1024px) {
+  .aa-contact {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 3fr) auto;
+    grid-template-rows: auto auto;
+    row-gap: 22px;
+    column-gap: clamp(28px, 3vw, 48px);
+  }
+
+  .aa-contact-head {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: end;
+  }
+
+  .aa-contact-facts {
+    grid-column: 2 / 4;
+    grid-row: 1 / 3;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+  }
+
+  .aa-contact-actions {
+    grid-column: 4;
+    grid-row: 2;
+    align-self: start;
+  }
 }
 
 .aa-contact-facts dt {
@@ -96,5 +135,55 @@
   html[data-reveal="on"] [data-enter="band"]:not([data-shown]) :is(.aa-contact-facts > div, .aa-contact-actions) {
     opacity: 0;
     transform: translateY(16px);
+  }
+}
+
+/* Elemen pendukung S1 (U18): bayang daun di latar pita. Isolasi membuat multiply hanya bercampur dengan
+   latar pita sendiri. Isi pita diposisikan relatif supaya, menurut urutan DOM, ia melukis di atas bayang. */
+.aa-contact {
+  isolation: isolate;
+  overflow: clip;
+}
+
+.aa-contact > :not(.aa-contact-leaf) {
+  position: relative;
+}
+
+.aa-contact-leaf {
+  position: absolute;
+  inset: -16px;
+  background: url("/kopi/bayang-daun.webp") center / cover no-repeat;
+  mix-blend-mode: multiply;
+  /* E2c tahap 3: dinaikkan dari 0,2, masih di dalam batas 0,2 sampai 0,3. */
+  opacity: 0.28;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 40%, transparent 100%);
+}
+
+@media (max-width: 1023px) {
+  .aa-contact-leaf {
+    background-image: url("/kopi/bayang-daun-ponsel.webp");
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hanyut hanya saat useAmbient menandai lapisan ini dekat layar (AmbientLayer). */
+  .aa-contact-leaf {
+    animation: aa-leaf-drift 16s ease-in-out infinite alternate;
+    animation-play-state: paused;
+  }
+  .aa-contact-leaf[data-playing="true"] {
+    animation-play-state: running;
+  }
+}
+
+@keyframes aa-leaf-drift {
+  from {
+    transform: translate(-8px, 4px);
+  }
+
+  to {
+    transform: translate(8px, -4px);
   }
 }

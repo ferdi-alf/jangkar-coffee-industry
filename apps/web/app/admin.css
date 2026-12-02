@@ -805,11 +805,10 @@
 @keyframes adm-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
 
 /* ── halaman masuk ───────────────────────────────────────────────────────────
-   Arah A: dinding roastery terang dengan rantai Jangkar di lantainya di kiri
-   (ranting kopi, mesin sangrai, grinder bar outlet, lalu garis rantai sampai
-   Jangkar Keliling), form di kanan. Mesin bukan satu-satunya unsur (perbaikan
-   gate tahap 6, butir 10). Di ponsel adegan menjadi pita atas dan form naik
-   menumpanginya, jadi form tidak pernah menutupi mesin dan sebaliknya. */
+   L1 "Meja sampel" (revisi 2026-12-01, docs/design/revisi-beranda.md §7.1): kertas dengan bayang daun,
+   ranting ceri dari kebun, tumpuk biji hijau dan matang, jejak biji yang berubah warna di antaranya, dan
+   uap. Mesin dan grinder keluar dari login (masukan owner). Form di kanan di atas kertas yang sama. Di
+   ponsel adegan menjadi pita atas dan form naik menumpanginya. --px dan --py dari pointer (-1 sampai 1). */
 .adm-login {
   min-height: 100dvh;
   display: grid;
@@ -819,52 +818,130 @@
 .adm-login-art {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(60% 50% at 46% 8%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 70%),
-    linear-gradient(180deg, #F1ECE4 0%, #F1ECE4 62%, #E4DACB 82%, #DACFBD 100%);
+  background: #F4EFE7 url("/kopi/kertas.webp") center / cover;
 }
 .adm-login-scene {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  --px: 0;
+  --py: 0;
+  --par: 8px;
+}
+.adm-login-leaf {
+  position: absolute;
+  inset: -2%;
+  mix-blend-mode: multiply;
+  opacity: 0.22;
+  animation: adm-login-drift 14s ease-in-out infinite alternate;
+}
+.adm-login-scene .adm-login-leaf img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right top;
+  filter: none;
+}
+@keyframes adm-login-drift {
+  to { transform: translate3d(-12px, 6px, 0); }
 }
 .adm-login-scene img {
   position: absolute;
+  display: block;
   height: auto;
-  animation: adm-login-in 900ms cubic-bezier(0.2, 0, 0, 1) both;
+  filter: drop-shadow(0 14px 14px rgb(31 26 24 / 0.2));
 }
-/* Ranting dari kebun masuk dari sudut kanan atas; latar putih gambarnya lebur ke plester lewat multiply. */
+/* Ranting kanan atas, lebar 46 persen, diputar 18 derajat, keluar dari tepi atas dan kanan. */
 .adm-login-scene .adm-login-branch {
-  top: -9%;
-  right: -7%;
-  width: min(30%, 34dvh);
-  mix-blend-mode: multiply;
-  animation-name: adm-login-branch;
-}
-/* Mesin sangrai di belakang kiri, grinder bar outlet lebih dekat di kanan depan: skala relatifnya mengikuti
-   ukuran asli (grinder sekitar 0,7 m, mesin sekitar 2 m) ditambah kedekatannya ke pemirsa. */
-.adm-login-roaster {
-  left: 4%;
-  bottom: 11%;
-  width: min(60%, 62dvh);
-}
-.adm-login-scene .adm-login-roaster {
-  animation-delay: 80ms;
-}
-.adm-login-grinder {
-  right: 9%;
-  bottom: 6%;
-  width: min(27%, 28dvh);
-}
-.adm-login-scene .adm-login-grinder {
-  animation-delay: 220ms;
-}
-@keyframes adm-login-in {
-  from { transform: translateY(28px); opacity: 0; }
-  to { transform: none; opacity: 1; }
+  top: -12%;
+  right: -14%;
+  width: 46%;
+  transform: rotate(18deg) translate3d(calc(var(--px) * var(--par) * 0.4), calc(var(--py) * var(--par) * 0.4), 0);
+  animation: adm-login-branch 900ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 @keyframes adm-login-branch {
-  from { transform: rotate(30deg) translateY(-18px); opacity: 0; }
-  to { transform: rotate(24deg); opacity: 0.9; }
+  from { opacity: 0; translate: 24px -24px; }
+}
+.adm-login-scene .adm-login-heap {
+  animation: adm-login-rise 600ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.adm-login-scene .adm-login-green {
+  left: 22%;
+  top: 72%;
+  width: 26%;
+  transform: translate(-50%, -50%) translate3d(calc(var(--px) * var(--par) * 0.7), calc(var(--py) * var(--par) * 0.7), 0);
+}
+.adm-login-scene .adm-login-dark {
+  left: 66%;
+  top: 66%;
+  width: 30%;
+  transform: translate(-50%, -50%) translate3d(calc(var(--px) * var(--par)), calc(var(--py) * var(--par)), 0);
+  animation-delay: 120ms;
+}
+@keyframes adm-login-rise {
+  from { opacity: 0; translate: 0 22px; }
+}
+/* Jejak: busur dari tumpuk hijau ke tumpuk matang, hijau ke gelap, muncul berurutan 60 ms. */
+.adm-login-trail {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(calc(var(--px) * var(--par) * 0.85), calc(var(--py) * var(--par) * 0.85), 0);
+}
+.adm-login-trail i {
+  position: absolute;
+  left: calc(32% + var(--t) * 26%);
+  top: calc(64% - var(--t) * 4% - (1 - (2 * var(--t) - 1) * (2 * var(--t) - 1)) * 9%);
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  background-image: url("/kopi/biji-atlas.webp");
+  background-repeat: no-repeat;
+  background-size: calc(var(--s) * 4) calc(var(--s) * 3);
+  background-position: calc(var(--pose) * var(--s) * -1) calc(var(--row) * var(--s) * -1);
+  transform: rotate(var(--rot));
+  filter: drop-shadow(0 3px 3px rgb(31 26 24 / 0.25));
+  animation: adm-login-pop 360ms cubic-bezier(0.2, 0, 0, 1) both;
+  animation-delay: calc(500ms + var(--i) * 60ms);
+}
+@keyframes adm-login-pop {
+  from { opacity: 0; scale: 0.6; }
+}
+.adm-login-steam {
+  position: absolute;
+  left: 66%;
+  top: 66%;
+  width: 14%;
+  aspect-ratio: 2 / 3;
+  transform: translate(-50%, -128%);
+}
+.adm-login-scene .adm-login-steam img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none;
+  opacity: 0;
+  animation: adm-login-steam 7s ease-out 1.2s infinite;
+}
+.adm-login-scene .adm-login-steam img + img {
+  left: 26%;
+  animation-delay: 4.6s;
+}
+@keyframes adm-login-steam {
+  0% { opacity: 0; transform: translate3d(0, 16px, 0); }
+  25% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate3d(0, -40px, 0); }
+}
+.adm-login-leaf[data-playing="false"],
+.adm-login-steam[data-playing="false"] img {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .adm-login-scene *,
+  .adm-login-scene .adm-login-steam img {
+    animation: none !important;
+  }
+  .adm-login-scene .adm-login-steam img:first-child { opacity: 0.6; }
 }
 .adm-login-brand {
   position: absolute;
@@ -938,14 +1015,46 @@
 }
 .adm-login-chain img { width: 24px; height: 24px; }
 .adm-login-side {
+  position: relative;
+  isolation: isolate;
   display: grid;
   align-content: center;
   padding: 48px clamp(24px, 6vw, 96px);
   background: var(--a-bg);
 }
+/* Kartu di atas kertas (0,35 di atas --a-bg). ::before datang pertama di urutan pohon dan kartu
+   berposisi, jadi kartu tergambar di atasnya tanpa angka z-index. */
+.adm-login-side::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/kopi/kertas.webp") center / 768px auto repeat;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
 .adm-login-card {
+  position: relative;
+  display: grid;
+  gap: 16px;
   width: 100%;
   max-width: 400px;
+}
+.adm-login-card > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+/* Kicker mono 12 px huruf kapital dengan aturan emas 48 x 1 px di atasnya. #7F630E di atas --a-bg
+   lolos 4,5:1. */
+.adm-login-kicker {
+  padding-top: 14px;
+  background: linear-gradient(#B08A16, #B08A16) left top / 48px 1px no-repeat;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7F630E;
 }
 .adm-login-card h1 {
   margin: 0;
@@ -957,22 +1066,22 @@
   letter-spacing: -0.01em;
 }
 .adm-login-lede {
-  margin: 12px 0 24px;
+  margin: -4px 0 8px;
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
   color: var(--a-text-2);
 }
-.adm-login-card .adm-btn { width: 100%; min-height: 52px; margin-top: 8px; }
+.adm-login-card .adm-btn { width: 100%; min-height: 52px; }
 .adm-login-note {
-  margin: 18px 0 0;
+  margin: 2px 0 0;
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.5;
   color: var(--a-text-2);
 }
 .adm-login-back {
-  margin: 20px 0 0;
+  margin: 0;
   font-size: 0.94rem;
   font-weight: 500;
 }
@@ -992,20 +1101,17 @@
     height: 38dvh;
     min-height: 260px;
   }
-  .adm-login-roaster {
-    left: 6%;
-    bottom: -22%;
-    width: min(66%, 46dvh);
-  }
-  .adm-login-grinder {
-    right: 10%;
-    bottom: 2%;
-    width: min(28%, 20dvh);
-  }
-  .adm-login-scene .adm-login-branch {
-    top: -16%;
-    right: -10%;
-    width: min(34%, 22dvh);
+  /* Pita 38dvh: ranting 52 persen, tumpuk matang dan uap tengah kanan, tumpuk hijau kiri lebih kecil,
+     jejak empat biji. */
+  .adm-login-scene .adm-login-branch { top: -26%; right: -16%; width: 52%; }
+  .adm-login-scene .adm-login-green { left: 18%; top: 62%; width: 24%; }
+  .adm-login-scene .adm-login-dark { left: 62%; top: 58%; width: 30%; }
+  .adm-login-steam { left: 62%; top: 58%; width: 13%; }
+  .adm-login-trail i[data-phone="drop"] { display: none; }
+  .adm-login-trail i {
+    --s: 26px !important;
+    left: calc(28% + var(--t) * 24%);
+    top: calc(58% - var(--t) * 3% - (1 - (2 * var(--t) - 1) * (2 * var(--t) - 1)) * 10%);
   }
   .adm-login-chain { display: none; }
   .adm-login-side {

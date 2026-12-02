@@ -1,0 +1,478 @@
+/* Pembuka beranda "Cangkir tertuang" (docs/design/pembuka-cangkir.md §2, §3). Aturan hero dipindah dari
+   journey.css (sekarang modules/about/process/, tidak dirender di beranda) lalu disusun ulang seperti
+   template Soda "Pure Zero": cangkir besar di tengah, judul tebal kiri atas, lede dan aksi kiri tengah,
+   fakta kiri bawah, judul tipis kanan bawah. Token dasar ada di modules/navigation/site-shell.css. */
+
+.aa-cup {
+  position: relative;
+  /* Aspek gambar cangkir ditulis komponen dari CUP_POSTER; nilai di sini cadangan. */
+  --cup-aspect: 1;
+  --cup-x: 56%;
+  --cup-f: 0.78;
+  --cup-h: min(calc(var(--cup-f) * 100lvh), calc(0.6 * 100vw));
+  overflow-x: clip;
+}
+
+/* ---------------------------------------------------------------- lapisan belakang: cahaya, sapuan, poster */
+
+.aa-cup-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Tepi bawah memudar ke --aa-void, warna awal seksi Produk: cahaya hangat di belakang cangkir lebih terang
+   dari tanah, dan tanpa tepi ini sambungannya terbaca sebagai garis potong (check-layout 1440). Di atas
+   cahaya dan sapuan, di bawah kanvas; dasar cangkir berakhir jauh di atas 100 px terakhir. */
+.aa-cup-frame::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  background: linear-gradient(180deg, rgb(228 219 206 / 0), var(--aa-void));
+}
+
+.aa-cup-sweeps {
+  position: absolute;
+  inset: -10% -5%;
+  width: 110%;
+  height: 120%;
+  fill: none;
+  stroke: var(--aa-void-light);
+  stroke-width: 140px;
+  stroke-linecap: round;
+  opacity: 0.5;
+  filter: blur(36px);
+  animation: aa-cup-drift 24s ease-in-out infinite alternate;
+}
+
+.aa-cup-sweeps path {
+  vector-effect: non-scaling-stroke;
+}
+
+@keyframes aa-cup-drift {
+  from {
+    transform: translate3d(-6px, 0, 0);
+  }
+  to {
+    transform: translate3d(6px, -4px, 0);
+  }
+}
+
+/* Kotak subjek: tinggi --cup-h, lebar menurut aspek gambar, pusat (--cup-x, 50 persen tinggi hero). */
+.aa-cup-subject {
+  position: absolute;
+  height: var(--cup-h);
+  width: calc(var(--cup-h) * var(--cup-aspect));
+  left: calc(var(--cup-x) - var(--cup-h) * var(--cup-aspect) / 2);
+  top: calc(50% - var(--cup-h) / 2);
+  transform-origin: 50% 50%;
+}
+
+.aa-cup-glow {
+  left: 50%;
+  top: 50%;
+  will-change: auto;
+}
+
+.aa-glow::before {
+  content: "";
+  position: absolute;
+  left: -60vmax;
+  top: -48vmax;
+  width: 120vmax;
+  height: 96vmax;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    var(--aa-void-light) 0%,
+    rgb(250 247 241 / 0.94) 20%,
+    rgb(244 238 229 / 0.66) 44%,
+    rgb(236 229 219 / 0.3) 70%,
+    rgb(228 219 206 / 0) 100%
+  );
+}
+
+.aa-glow {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Kaustik amber satu hue di bawah dasar cangkir. Posisi dari gambar (--cup-caustic-x, -y). */
+.aa-cup-caustic {
+  position: absolute;
+  left: var(--cup-caustic-x, 50%);
+  top: var(--cup-caustic-y, 88%);
+  width: 46%;
+  height: 10%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(176 110 30 / 0.18), rgb(176 110 30 / 0));
+}
+
+.aa-cup-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.aa-cup[data-taken="true"] .aa-cup-poster {
+  visibility: hidden;
+}
+
+/* Lapisan biji diam (mode statis): wilayah [-1,2, 1,2] x [-0,7, 0,75] tinggi kotak di sekitar pusat cangkir. */
+.aa-cup-still img {
+  position: absolute;
+  left: calc(50% - 1.2 * var(--cup-h));
+  top: calc(50% - 0.75 * var(--cup-h));
+  width: calc(2.4 * var(--cup-h));
+  height: calc(1.45 * var(--cup-h));
+  max-width: none;
+}
+
+/* ---------------------------------------------------------------- kanvas: memanjang 30lvh di bawah hero */
+
+.aa-cup-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(100% + 30lvh);
+  z-index: var(--z-stage);
+  pointer-events: none;
+}
+
+.aa-cup-canvas {
+  opacity: 0;
+  transition: opacity 400ms linear;
+}
+
+.aa-cup[data-ready="true"] .aa-cup-canvas {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------- kelompok baca */
+
+.aa-hero {
+  position: relative;
+  height: var(--aa-vh, 100svh);
+  min-height: 620px;
+  padding: 96px var(--aa-gutter) 0;
+  max-width: 1520px;
+  margin: 0 auto;
+}
+
+.aa-cup-hero {
+  z-index: var(--z-copy);
+}
+
+/* Label tempat memakai jarak bawah slice; emas lebih gelap supaya 12 px tetap 4,5:1 di atas cahaya. */
+.aa-hero .aa-place {
+  margin: 0 0 22px;
+  color: #6b5309;
+}
+
+.aa-copy {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.aa-h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 4.6vw, 4.8rem);
+  line-height: 0.98;
+  font-variation-settings: "wdth" 104;
+  letter-spacing: -0.012em;
+  color: var(--aa-ink);
+}
+
+.aa-h1 .aa-strong {
+  font-weight: 800;
+}
+
+.aa-h1 .aa-light {
+  font-weight: 300;
+}
+
+/* Baris judul naik dari balik topeng, sekali saat dimuat (transform saja). */
+.aa-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.aa-line > span {
+  display: block;
+  animation: aa-line-in 1000ms var(--aa-e) 120ms both;
+}
+
+.aa-line + .aa-line > span {
+  animation-delay: 250ms;
+}
+
+.aa-hero .aa-place {
+  animation: aa-slide 700ms var(--aa-e) both;
+}
+
+.aa-hero .aa-place::before {
+  transform-origin: left;
+  animation: aa-draw 700ms var(--aa-e) both;
+}
+
+.aa-lede {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--aa-ink-2);
+  animation: aa-rise 820ms var(--aa-e) 420ms both;
+}
+
+.aa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: 32px;
+  animation: aa-rise 820ms var(--aa-e) 520ms both;
+}
+
+.aa-facts {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aa-facts::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--aa-line);
+  transform-origin: left;
+  animation: aa-draw 900ms var(--aa-e) 600ms both;
+}
+
+.aa-facts li {
+  padding: 16px 16px 0 0;
+  animation: aa-rise 700ms var(--aa-e) 660ms both;
+}
+
+.aa-facts li:nth-child(2) {
+  animation-delay: 740ms;
+}
+
+.aa-facts li:nth-child(3) {
+  animation-delay: 820ms;
+}
+
+.aa-facts li + li {
+  padding-left: 16px;
+  border-left: 1px solid var(--aa-line);
+}
+
+.aa-facts strong {
+  display: block;
+  font-family: var(--font-display-a), sans-serif;
+  font-variation-settings: "wdth" 112;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.aa-facts span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--aa-ink-2);
+}
+
+@keyframes aa-slide {
+  from {
+    transform: translateX(-12px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes aa-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes aa-rise {
+  from {
+    transform: translateY(22px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes aa-line-in {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------- desktop: susunan Pure Zero */
+
+@media (min-width: 1024px) {
+  .aa-cup-hero .aa-copy {
+    padding-bottom: clamp(28px, 5vh, 56px);
+  }
+  /* Judul tebal kiri atas, dua baris; judul tipis keluar dari aliran ke kanan bawah seksi. */
+  .aa-cup-hero .aa-h1 {
+    max-width: min(44vw, 9.5em);
+  }
+  /* "Jangkar" lalu "Coffee Industry": tiap baris tebal utuh satu baris (Ferdi 2026-12-01). */
+  .aa-cup-hero .aa-h1 .aa-strong > span {
+    white-space: nowrap;
+  }
+  .aa-cup-hero .aa-h1 .aa-light {
+    position: absolute;
+    right: 0;
+    bottom: clamp(28px, 5vh, 56px);
+    /* Dua baris di desktop (Ferdi 2026-12-01: tiga baris terlalu banyak); balance membagi kalimat rata. */
+    width: min(42vw, 9.8em);
+    text-align: right;
+    text-wrap: balance;
+  }
+  /* Lede dan aksi di tengah kiri, fakta di kiri bawah: dua margin otomatis membagi ruang sisa. */
+  .aa-cup-hero .aa-foot {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    max-width: 30rem;
+  }
+  .aa-cup-hero .aa-lede {
+    margin-top: auto;
+  }
+  .aa-cup-hero .aa-facts {
+    margin-top: auto;
+  }
+}
+
+/* ---------------------------------------------------------------- ponsel: judul, pita cangkir, lede */
+
+@media (max-width: 1023px) {
+  .aa-hero {
+    min-height: 0;
+    padding: 0;
+  }
+  .aa-copy {
+    padding: 64px var(--aa-gutter) 0;
+  }
+  .aa-place {
+    margin-bottom: 12px;
+  }
+  .aa-h1 {
+    font-size: clamp(2rem, 9.4vw, 3rem);
+  }
+  .aa-foot {
+    margin-top: auto;
+    padding-bottom: 18px;
+  }
+  .aa-lede {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--aa-ink);
+  }
+  .aa-actions {
+    margin-top: 16px;
+    gap: 8px 18px;
+  }
+  .aa-actions .aa-btn {
+    padding: 0 20px;
+  }
+  /* Ponsel tanpa baris fakta (Ferdi, gate F-01): ruangnya untuk cangkir. */
+  .aa-facts {
+    display: none;
+  }
+  /* Perkiraan CSS pita antara h1 dan lede (paint pertama tanpa skrip). HomeOpening mengukur pita yang
+     sebenarnya dan mengoreksi lewat transform, yang tidak dihitung sebagai pergeseran tata letak. */
+  .aa-cup {
+    --cup-band: calc(var(--aa-vh, 100svh) - 400px);
+    --cup-h: min(calc(var(--cup-band) * 0.94), calc(90vw / var(--cup-aspect)));
+    --cup-x: 50%;
+  }
+  .aa-cup-subject {
+    top: calc(210px + (var(--cup-band) - var(--cup-h)) / 2);
+  }
+  .aa-glow::before {
+    left: -70vmax;
+    top: -56vmax;
+    width: 140vmax;
+    height: 112vmax;
+  }
+}
+
+/* 360 px: tombol dan tautan tetap satu baris. */
+@media (max-width: 380px) {
+  .aa-actions {
+    column-gap: 12px;
+  }
+  .aa-actions .aa-btn {
+    padding: 0 16px;
+  }
+}
+
+/* ---------------------------------------------------------------- gerak dikurangi */
+
+@media (prefers-reduced-motion: reduce) {
+  .aa-line > span,
+  .aa-place,
+  .aa-place::before,
+  .aa-lede,
+  .aa-actions,
+  .aa-facts::before,
+  .aa-facts li,
+  .aa-cup-sweeps {
+    animation: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------- mode poster dev (capture-poster.mjs) */
+
+html[data-cup-poster],
+html[data-cup-poster] body,
+html[data-cup-poster] .aa,
+html[data-cup-poster] main {
+  background: transparent !important;
+}
+
+html[data-cup-poster] :is(.aa-header, footer, main > :not(.aa-cup)) {
+  display: none !important;
+}
+
+.aa-cup-postermode .aa-cup-layer {
+  position: fixed;
+  inset: 0;
+  height: 100%;
+}
+
+.aa-cup-postermode .aa-cup-canvas {
+  opacity: 1;
+  transition: none;
+}

@@ -53,6 +53,11 @@ export function AboutPreview({ copy, locale }: AboutPreviewProps) {
           {steps.map((step) => (
             <li key={step.key} data-step={step.key}>
               <i aria-hidden="true" />
+              <span className="aa-chain-spec" data-spec={step.key} aria-hidden="true">
+                {step.key === "keliling" ? (
+                  <Image src="/brand/keliling-logo.webp" alt="" width={38} height={38} loading="lazy" />
+                ) : null}
+              </span>
               <h3>{step.title}</h3>
               {step.body.trim() ? <p>{step.body}</p> : null}
             </li>
@@ -61,7 +66,6 @@ export function AboutPreview({ copy, locale }: AboutPreviewProps) {
       ) : null}
 
       <div className="aa-chain-foot">
-        <Image src="/brand/keliling-logo.webp" alt="Logo Jangkar Keliling" width={96} height={96} />
         <Link className="aa-link" href={pathFor("about", locale)}>
           {copy.cta}
         </Link>

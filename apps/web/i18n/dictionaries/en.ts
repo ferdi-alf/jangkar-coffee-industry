@@ -194,7 +194,7 @@ const en: Dictionary = {
   home: {
     hero: {
       place: "Jangkar roastery · Sako, Palembang",
-      strong: "Roasted in Sako,",
+      strong: "Jangkar\nCoffee Industry",
       light: "from Gayo to Wamena.",
       lede: "We roast ten robusta and arabica coffees from nine regions on our own machine, then pack them for brewing at home.",
       primary: "See products",
@@ -272,13 +272,18 @@ const en: Dictionary = {
       ],
       cta: "See all products",
     },
+    origins: {
+      place: "Where the green beans grow",
+      strong: "Our green beans",
+      light: "come from here.",
+      lede: "Six robusta and four arabica, from farms in nine regions. We roast every one of them ourselves in Sako.",
+    },
     menu: {
       place: "Outlet menu",
       strong: "Ground moments",
       light: "before brewing.",
       lede: "The same beans from our roastery, ground at the bar of our HQ Sako outlet. {count} items on the outlet menu.",
       soldOut: "Sold out",
-      grinderTag: "Grinder at the Sako outlet bar",
       grinderAlt: "The grinder at the Jangkar outlet bar: matte black body, dark glass hopper, a triangular MANGKOCAK badge on the motor housing, and a corded chrome anchor emblem on its column",
       cta: "See the outlet menu",
     },

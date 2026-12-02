@@ -6,6 +6,9 @@
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: clamp(32px, 5vw, 96px);
   align-items: center;
+  /* E2c tahap 3: bantalan tegak dipangkas, grinder dan daftar sudah mengisi tinggi seksi. */
+  padding-top: clamp(48px, 7vh, 88px);
+  padding-bottom: clamp(48px, 7vh, 88px);
   background:
     radial-gradient(38% 60% at 24% 36%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 72%),
     linear-gradient(180deg, var(--aa-ground) 0, #f4efe7 100%);
@@ -33,18 +36,6 @@
   position: relative;
   width: 100%;
   height: auto;
-}
-
-.aa-menu-tag {
-  position: absolute;
-  left: 0;
-  bottom: 6%;
-  padding: 6px 10px;
-  border: 1px solid var(--aa-line);
-  border-radius: 999px;
-  background: rgb(251 250 248 / 0.92);
-  font-size: 14px;
-  text-transform: uppercase;
 }
 
 .aa-drinks {
@@ -102,15 +93,10 @@
     grid-template-columns: 1fr;
   }
 
-  /* Grinder di atas selebar isi, daftar di bawahnya. Lebih besar dan tanpa label di ponsel (Ferdi, 2026-12-01):
-     label hanya hiasan, dan nama tempatnya sudah dibawa lede seksi. */
+  /* Grinder di atas selebar isi, daftar di bawahnya (Ferdi, 2026-12-01). */
   .aa-menu-stage {
     width: min(100%, 480px);
     justify-self: center;
-  }
-
-  .aa-menu-tag {
-    display: none;
   }
 }
 
@@ -135,19 +121,14 @@
     transform: scale(0.55);
   }
 
-  [data-enter="stage"] .aa-menu-tag,
   [data-enter="stage"] .aa-drinks li,
   [data-enter="stage"] .aa-menu-copy > .aa-link {
     transition: opacity 600ms var(--aa-e), transform 760ms var(--aa-e);
   }
 
-  html[data-reveal="on"] [data-enter="stage"]:not([data-shown]) :is(.aa-menu-tag, .aa-menu-copy > .aa-link) {
+  html[data-reveal="on"] [data-enter="stage"]:not([data-shown]) .aa-menu-copy > .aa-link {
     opacity: 0;
     transform: translateY(16px);
-  }
-
-  [data-enter="stage"] .aa-menu-tag {
-    transition-delay: 700ms;
   }
 
   html[data-reveal="on"] [data-enter="stage"]:not([data-shown]) .aa-drinks li {
@@ -178,5 +159,34 @@
 
   [data-enter="stage"] .aa-menu-copy > .aa-link {
     transition-delay: 760ms;
+  }
+}
+
+/* Elemen pendukung S1 (U12): tumpukan biji matang di kaki grinder, kiri depan, sebagian di belakang label.
+   Latar CSS berukuran tetap (640 x 422) jadi CLS nol; urutan DOM menaruhnya di atas grinder dan di bawah label. */
+.aa-menu-heap {
+  position: absolute;
+  left: 3%;
+  bottom: 9%;
+  width: 120px;
+  aspect-ratio: 640 / 422;
+  background: url("/kopi/tumpuk-matang.webp") center / contain no-repeat;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .aa-menu-heap {
+    width: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter="stage"] .aa-menu-heap {
+    transition: opacity 700ms var(--aa-e), transform 700ms var(--aa-e);
+  }
+
+  html[data-reveal="on"] [data-enter="stage"]:not([data-shown]) .aa-menu-heap {
+    opacity: 0;
+    transform: translateY(24px);
   }
 }

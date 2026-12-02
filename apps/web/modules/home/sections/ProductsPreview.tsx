@@ -1,15 +1,14 @@
 import Image from "next/image";
-import Link from "next/link";
 
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/id";
 import type { PreviewProduct } from "@/modules/home/lib/home-preview";
-import { pathFor } from "@/shared/constants/site-routes";
 
+import { OriginCard } from "./products/OriginCard";
 import "./products-preview.css";
 
 /**
- * Seksi 3 beranda, "Produk": bento kemasan (satu unggulan besar, dua kecil) dan daftar asal kopi.
+ * Seksi 3 beranda, "Produk": bento kemasan (satu unggulan besar, dua kecil) dan kartu asal kopi (OriginCard).
  * Komponen server murni. Pemilihan produk (pickProducts) dan salinan kamus datang dari pemanggil,
  * jadi tidak ada fetch di sini dan seksi bisa dirender dari data apa pun.
  */
@@ -55,47 +54,6 @@ function ProductTile({
   );
 }
 
-function OriginList({
-  copy,
-  locale,
-}: {
-  copy: ProductsCopy;
-  locale: Locale;
-}) {
-  return (
-    <aside
-      className="aa-origin-list"
-      data-slot="origin"
-      aria-label={copy.originsTitle}
-    >
-      <p className="aa-mono">{copy.originsTitle}</p>
-      <dl>
-        <dt>{copy.robustaLabel}</dt>
-        <dd>{copy.robusta.join(", ")}</dd>
-        <dt>{copy.arabikaLabel}</dt>
-        <dd>{copy.arabika.join(", ")}</dd>
-      </dl>
-      {/* Aksi utama halaman dipegang hero, jadi tautan ini tanpa data-check="primary-action". */}
-      <Link className="aa-btn" href={pathFor("products", locale)}>
-        {copy.cta}
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M3 8h10M9 4l4 4-4 4" />
-        </svg>
-      </Link>
-    </aside>
-  );
-}
-
 export function ProductsPreview({ copy, products, locale }: ProductsPreviewProps) {
   const { featured, others } = products;
   const [second, third] = others;
@@ -134,7 +92,7 @@ export function ProductsPreview({ copy, products, locale }: ProductsPreviewProps
         {third ? (
           <ProductTile product={third} slot="b" locale={locale} sizes={SIZES_SMALL} />
         ) : null}
-        <OriginList copy={copy} locale={locale} />
+        <OriginCard copy={copy} locale={locale} />
       </div>
     </section>
   );

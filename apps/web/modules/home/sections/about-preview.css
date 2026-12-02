@@ -5,6 +5,8 @@
 
 .aa-chain {
   background: linear-gradient(180deg, #f4efe7 0, var(--aa-plaster) 100%);
+  /* E2c tahap 3: ruang kosong di bawah "Kenali Jangkar" dipangkas, sama seperti seksi lain. */
+  padding-bottom: clamp(48px, 7vh, 88px);
 }
 
 .aa-chain-line {
@@ -52,7 +54,8 @@
   margin: 0;
   font-family: var(--font-display-a), sans-serif;
   font-variation-settings: "wdth" 108;
-  font-size: 22px;
+  font-size: clamp(22px, 1.9vw, 28px);
+  line-height: 1.15;
   font-weight: 700;
 }
 
@@ -68,12 +71,7 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  margin-top: 40px;
-}
-
-.aa-chain-foot img {
-  width: 64px;
-  height: 64px;
+  margin-top: 36px;
 }
 
 /* Ponsel dan tablet: garis jadi tegak di kiri, titik di sampingnya. */
@@ -159,4 +157,102 @@
   html[data-reveal="on"] [data-enter="chain"]:not([data-shown]) .aa-chain-line::before {
     transform: scaleY(0);
   }
+}
+
+/* Elemen pendukung S1 (U17), E2c tahap 3: tiap spesimen di cakram kertas 56 px yang seragam, supaya
+   keempat titik terbaca sebagai satu set (dulu ukuran dan bobotnya berbeda: uap pudar, logo kecil).
+   Cakram melayang tepat di atas garis, di kanan titiknya. Posisinya mutlak, jadi tidak menggeser teks.
+   Isi cakram dilukis ::after; Kebun dan Roastery dipotong dari gambar yang sudah ada (atlas biji 4 x 3,
+   baris "gelap" ada di baris ketiga). */
+.aa-chain-spec {
+  --disc: 56px;
+  position: absolute;
+  left: 26px;
+  bottom: calc(100% + 30px);
+  display: grid;
+  place-items: center;
+  width: var(--disc);
+  height: var(--disc);
+  border: 1px solid var(--aa-line);
+  border-radius: 50%;
+  background: var(--aa-ground) url("/kopi/kertas.webp") center / 220px auto;
+  box-shadow: 0 6px 14px rgb(31 26 24 / 0.08);
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.aa-chain-spec::after {
+  content: "";
+  display: block;
+}
+
+.aa-chain-spec[data-spec="kebun"]::after {
+  width: 46px;
+  height: 46px;
+  background: url("/kopi/ceri-daun.webp") center / cover no-repeat;
+}
+
+.aa-chain-spec[data-spec="roastery"]::after {
+  width: 36px;
+  height: 36px;
+  background: url("/kopi/biji-atlas.webp") 0 -72px / 144px 108px no-repeat;
+}
+
+/* Uap putih di atas hitam: dibalik jadi gelap lalu dikalikan dengan kertas cakram, sekarang penuh supaya
+   bobotnya setara spesimen lain. */
+.aa-chain-spec[data-spec="outlet"]::after {
+  width: 30px;
+  height: 44px;
+  background: url("/kopi/uap-tegak.webp") center / contain no-repeat;
+  filter: invert(1) contrast(2.4);
+  mix-blend-mode: multiply;
+}
+
+.aa-chain-spec[data-spec="keliling"]::after {
+  content: none;
+}
+
+.aa-chain-spec img {
+  display: block;
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+@media (min-width: 1024px) {
+  /* Ruang di atas garis untuk cakram. */
+  .aa-chain-line {
+    margin-top: 92px;
+  }
+}
+
+@media (max-width: 1023px) {
+  /* Garis tegak: cakram di sisi kanan baris, sejajar judulnya. Baris memberi ruang kanan supaya cakram
+     tidak pernah menimpa kalimatnya. */
+  .aa-chain-line li {
+    padding-right: 64px;
+  }
+  .aa-chain-spec {
+    --disc: 52px;
+    left: auto;
+    right: 0;
+    bottom: auto;
+    top: -6px;
+  }
+}
+
+/* Spesimen memudar (360 ms) saat garis sampai di titiknya, mengikuti jeda titik yang sama. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter="chain"] .aa-chain-spec {
+    transition: opacity 360ms var(--aa-e);
+  }
+
+  html[data-reveal="on"] [data-enter="chain"]:not([data-shown]) .aa-chain-spec {
+    opacity: 0;
+  }
+
+  [data-enter="chain"] .aa-chain-line li:nth-child(1) .aa-chain-spec { transition-delay: 260ms; }
+  [data-enter="chain"] .aa-chain-line li:nth-child(2) .aa-chain-spec { transition-delay: 620ms; }
+  [data-enter="chain"] .aa-chain-line li:nth-child(3) .aa-chain-spec { transition-delay: 980ms; }
+  [data-enter="chain"] .aa-chain-line li:nth-child(4) .aa-chain-spec { transition-delay: 1340ms; }
 }

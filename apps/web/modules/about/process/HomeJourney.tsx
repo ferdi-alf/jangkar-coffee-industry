@@ -6,7 +6,7 @@ import { preload } from "react-dom";
 
 import type { Dictionary } from "@/i18n/dictionaries/id";
 
-import { HeroCopy } from "./HeroCopy";
+import { HeroCopy } from "@/modules/home/opening/HeroCopy";
 import { PROCESS_PARTS, ProcessChapters, type OriginsCopy } from "./ProcessChapters";
 import type { StageJourney } from "./stage/HomeStage";
 import { FOV_TAN, LAST, SHOTS, fitPhoneOpening } from "./stage/timeline";

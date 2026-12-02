@@ -1,67 +1,179 @@
-/* Seksi Coffee Industry beranda (F-01, T10): graph hub. Dasar seksi di site-shell.css. */
+/* Seksi Coffee Industry beranda (F-01, U15 dan U16), revisi 2026-12-01 H2 "Peta jalur"
+   (docs/design/revisi-beranda.md §6.2). Dilipat dari slice revisi hub-2 (dihapus T27) dengan still mesin
+   200 px (ponsel 88 px). Plester terang dengan tekstur kertas, garis --aa-gold-text 3 px ujung bundar
+   (4,84:1 di plester), satu hue. Posisi teks dalam satuan viewBox (--x, --y, --w) dibagi ukuran
+   viewBox, jadi teks ikut berskala dengan peta. */
 
+/* Tepi atas bergradien dari ujung bawah seksi menu (#f4efe7) supaya sambungan tidak berupa potongan keras. */
 .aa-industry {
-  /* Dari ujung bawah seksi menu (#f4efe7) ke dinding terang, dengan butiran halus treatment `grain`. */
-  background:
-    radial-gradient(42% 50% at 50% 55%, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0) 70%),
-    linear-gradient(180deg, #f4efe7 0, var(--aa-ground) 260px, var(--aa-ground) calc(100% - 200px), #f4efe7 100%);
-}
-
-.aa-hub {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr);
-  grid-template-areas:
-    "nw . ne"
-    ". core ."
-    "sw . se";
-  row-gap: 40px;
-  column-gap: 32px;
-  max-width: 1200px;
-  margin: 24px auto 0;
+  background: linear-gradient(180deg, #f4efe7 0, var(--aa-plaster) 140px, var(--aa-plaster) calc(100% - 140px), #f4efe7 100%);
+  overflow: hidden;
 }
 
-.aa-hub-lines {
+.aa-industry::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/kopi/kertas.webp") center / 768px auto repeat;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 calc(100% - 160px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 calc(100% - 160px), transparent 100%);
+}
+
+.aa-industry > * {
+  position: relative;
+}
+
+/* E2c tahap 2: peta naik mendekati judul (bagian atas viewBox kosong sampai y 92) dan bantalan bawah
+   dipangkas, jadi tidak ada pita kosong di atas dan di bawah peta. Hanya untuk tata letak peta lebar. */
+.aa-industry {
+  padding-bottom: clamp(48px, 7vh, 88px);
+}
+
+@media (min-width: 1100px) {
+  .aa-industry .aa-sec-head {
+    margin-bottom: 0;
+  }
+
+  /* E2c tahap 4: mesin 2.5D berdiri di atas stasiun dan puncaknya sekitar 101 satuan viewBox di atas tepi
+     peta, jadi peta turun sejauh itu di bawah judul (dulu naik 56 px ke ruang kosong). */
+  .aa-industry .aa-hub-map {
+    margin-top: calc(16px + min(8.4%, 101px));
+  }
+}
+
+.aa-hub-map {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  aspect-ratio: 1200 / 580;
+  margin: 8px auto 0;
+}
+
+.aa-hub-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
-  pointer-events: none;
 }
 
-.aa-hub-lines line {
+.aa-hub-svg path[data-line] {
+  fill: none;
+  stroke: var(--aa-gold-text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.aa-hub-exit {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 10 10;
+}
+
+.aa-hub-term {
+  fill: #fff;
+  stroke: var(--aa-gold-text);
+  stroke-width: 3;
+}
+
+/* Stasiun pusat bercincin ganda yang lebih tebal, supaya terbaca sebagai asal semua jalur. */
+.aa-hub-station {
+  fill: var(--aa-plaster);
+  stroke: var(--aa-gold-text);
+  stroke-width: 5;
+  r: 14px;
+}
+
+.aa-hub-station-halo {
+  fill: none;
   stroke: var(--aa-gold);
-  stroke-width: 1px;
-  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5;
+  opacity: 0.7;
 }
 
-.aa-hub-core {
-  grid-area: core;
-  position: relative;
-  justify-self: center;
-  align-self: center;
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  padding: 28px 24px;
-  text-align: center;
-  /* Latar sewarna dinding menutup ujung garis, jadi garis tampak keluar dari tepi simpul pusat. */
-  background: var(--aa-ground);
-  border: 1px solid var(--aa-line);
-  border-radius: 4px;
+.aa-hub-dot {
+  fill: var(--aa-gold);
+  offset-rotate: 0deg;
+  opacity: 0;
 }
 
-.aa-hub-core i {
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-  background: var(--aa-gold);
-  box-shadow: 0 0 0 6px rgb(176 138 22 / 0.16);
+.aa-hub-kterm {
+  position: absolute;
+  left: calc(var(--x) / 1200 * 100%);
+  top: calc(var(--y) / 580 * 100%);
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  background: #fff;
+  border: 3px solid var(--aa-gold-text);
+  border-radius: 50%;
+  padding: 4px;
+  box-sizing: border-box;
 }
 
-.aa-hub-core-title {
-  margin: 8px 0 0;
+.aa-hub-station-label {
+  position: absolute;
+  right: calc((1200 - var(--x) + 28) / 1200 * 100%);
+  top: calc(var(--y) / 580 * 100%);
+  width: calc(230 / 1200 * 100%);
+  transform: translateY(30px);
+  text-align: right;
+}
+
+/* Mesin berdiri di atas batang jalur, di ruang kosong kiri atas stasiun (Ferdi 2026-12-02: "terlalu
+   kecil", lalu 2.5D dan lebih besar lagi di tahap 4). Still dipotong rapat ke mesinnya, jadi lebar tampil
+   hampir seluruhnya mesin. Bayangan kontak Cycles ada di alfa; multiply melebur ke plester dan masker
+   radial menghapus tepi potongannya. Poster dan kanvas 2.5D (HubMachine) bertumpuk di kotak yang sama;
+   blend dan masker di pembungkus, jadi keduanya berlaku sama. */
+.aa-hub-machine {
+  position: absolute;
+  left: calc(var(--x) / 1200 * 100%);
+  top: calc(var(--y) / 580 * 100%);
+  /* Badan padat mesin berpusat di 51 persen lebar still dan rodanya di 88,5 persen tingginya. */
+  transform: translate(-51%, -88.5%);
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(closest-side, #000 66%, transparent);
+  mask-image: radial-gradient(closest-side, #000 66%, transparent);
+  display: block;
+  width: clamp(360px, 43%, 520px);
+  aspect-ratio: 840 / 800;
+}
+
+.aa-hub-machine-poster,
+.aa-hub-machine-host,
+.aa-hub-machine-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Kanvas memudar masuk di atas poster yang identik (kamera di tengah), lalu poster disembunyikan:
+   saat kamera bergeser, poster di bawah tepi transparan akan tampil sebagai bayangan ganda. */
+.aa-hub-machine-canvas {
+  opacity: 0;
+  transition: opacity 400ms var(--aa-e, ease);
+}
+
+.aa-hub-machine[data-ready="true"] .aa-hub-machine-canvas {
+  opacity: 1;
+}
+
+.aa-hub-machine[data-ready="true"] .aa-hub-machine-poster {
+  visibility: hidden;
+  transition: visibility 0s 400ms;
+}
+
+.aa-hub-station-title {
+  margin: 0;
   font-family: var(--font-display-a), var(--font-sans), sans-serif;
   font-variation-settings: "wdth" 112;
   font-weight: 800;
@@ -69,39 +181,19 @@
   line-height: 1.15;
 }
 
-.aa-hub-core-body {
-  margin: 0;
-  max-width: 24ch;
+.aa-hub-station-body {
+  margin: 6px 0 0;
   font-size: 15px;
   line-height: 1.5;
   color: var(--aa-ink-2);
 }
 
 .aa-hub-node {
-  position: relative;
-  max-width: 34ch;
-  padding: 20px 22px 16px;
-  background: var(--aa-ground);
-  border: 1px solid var(--aa-line);
-  border-radius: 4px;
-}
-
-.aa-hub-node[data-pos="nw"] {
-  grid-area: nw;
-}
-
-.aa-hub-node[data-pos="ne"] {
-  grid-area: ne;
-  justify-self: end;
-}
-
-.aa-hub-node[data-pos="sw"] {
-  grid-area: sw;
-}
-
-.aa-hub-node[data-pos="se"] {
-  grid-area: se;
-  justify-self: end;
+  position: absolute;
+  left: calc(var(--x) / 1200 * 100%);
+  top: calc(var(--y) / 580 * 100%);
+  width: calc(var(--w) / 1200 * 100%);
+  margin: 0;
 }
 
 .aa-hub-node h3 {
@@ -109,140 +201,276 @@
   font-family: var(--font-display-a), var(--font-sans), sans-serif;
   font-variation-settings: "wdth" 112;
   font-weight: 700;
-  font-size: 20px;
+  font-size: 19px;
   line-height: 1.2;
 }
 
 .aa-hub-node p {
-  margin: 8px 0 0;
-  font-size: 16px;
-  line-height: 1.55;
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
   color: var(--aa-ink-2);
 }
 
 .aa-hub-node .aa-link {
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
+.aa-hub-branch,
 .aa-hub-mark {
-  display: block;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 12px;
+  display: none;
+}
+
+.aa-hub-glyphs {
+  display: inline-flex;
+  gap: 6px;
+  margin-bottom: 6px;
+  color: var(--aa-ink);
+}
+
+.aa-hub-glyphs img {
   object-fit: contain;
 }
 
-/* Ponsel: satu tulang tegak dari simpul pusat, cabang pendek ke tiap simpul di sisi kanannya. */
-@media (max-width: 1023px) {
-  .aa-hub {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: none;
-    row-gap: 20px;
-    padding-left: 28px;
-    margin-top: 8px;
+/* Masuk: jalur tergambar dari stasiun keluar 900 ms, jeda 120 ms; terminal muncul saat jalurnya tiba. */
+@media (prefers-reduced-motion: no-preference) {
+  .aa-industry path[data-line] {
+    stroke-dasharray: var(--len, 2000) var(--len, 2000);
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 900ms var(--aa-e);
+    transition-delay: calc(var(--i) * 120ms);
   }
 
-  .aa-hub::before {
+  html[data-reveal="on"] .aa-industry:not([data-shown]) path[data-line] {
+    stroke-dashoffset: var(--len, 2000);
+  }
+
+  .aa-hub-term,
+  .aa-hub-kterm {
+    transition: transform 300ms var(--aa-e), opacity 300ms var(--aa-e);
+    transition-delay: calc(700ms + var(--i, 1) * 120ms);
+  }
+
+  .aa-hub-term {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  html[data-reveal="on"] .aa-industry:not([data-shown]) .aa-hub-term {
+    transform: scale(0);
+  }
+
+  html[data-reveal="on"] .aa-industry:not([data-shown]) .aa-hub-kterm {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+
+  .aa-hub-exit {
+    transition: opacity 500ms var(--aa-e) 1100ms;
+  }
+
+  html[data-reveal="on"] .aa-industry:not([data-shown]) .aa-hub-exit {
+    opacity: 0;
+  }
+
+  .aa-hub-node,
+  .aa-hub-station-label {
+    transition: opacity 600ms var(--aa-e), transform 700ms var(--aa-e);
+    transition-delay: calc(800ms + var(--i, 0) * 120ms);
+  }
+
+  .aa-hub-station-label {
+    transition-delay: 100ms;
+  }
+
+  html[data-reveal="on"] .aa-industry:not([data-shown]) .aa-hub-node {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  html[data-reveal="on"] .aa-industry:not([data-shown]) .aa-hub-station-label {
+    opacity: 0;
+  }
+
+  /* Mesin muncul bersama judul stasiun; hanya opasitas, karena transform memegang posisinya. */
+  .aa-hub-machine {
+    transition: opacity 700ms var(--aa-e) 100ms;
+  }
+
+  html[data-reveal="on"] .aa-industry:not([data-shown]) .aa-hub-machine {
+    opacity: 0;
+  }
+
+  /* Biji berjalan: tiap jalur sekitar 7 s, jeda antarjalur 1,7 s; di marketplace keluar peta lalu memudar. */
+  .aa-industry[data-shown] .aa-hub-dot {
+    animation: aa-hub-walk 7s linear infinite;
+    animation-delay: calc(1600ms + var(--i) * 1.7s);
+  }
+
+  .aa-hub-dot[data-playing="false"] {
+    animation-play-state: paused !important;
+  }
+}
+
+@keyframes aa-hub-walk {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  50% {
+    offset-distance: 100%;
+    opacity: 1;
+  }
+  56%,
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+/* Di bawah 1100 px: tata letak ponsel yang dilebarkan. Batang tegak di selokan kiri dari stasiun ke bawah,
+   empat cabang ke kanan dengan belokan 45 derajat; cabang marketplace keluar dari tepi kanan dan memudar. */
+@media (max-width: 1099px) {
+  .aa-hub-map {
+    /* Lebar mesin stasiun: selebar kolom simpul (100cqi = kotak isi peta, selokan 64 px sudah di luar), paling banyak 520 px.
+       Cincin dan pangkal batang turun sejajar judul di bawah mesin. */
+    container-type: inline-size;
+    /* Still mesin punya tepi transparan lebar (badan padat 25 sampai 77 persen lebar, 12 sampai 88,5 persen
+       tinggi), jadi kotaknya 1,45 kali lebar peta penuh (termasuk selokan 64 px) dan berpusat di peta: badan
+       mesin hampir selebar kontainer. Tepi kosong atas dan bawah dipangkas dengan margin negatif.
+       Mesin butir kisi pertama (celah 26 px), judul stasiun dan cincinnya di butir kedua. */
+    --fw: calc(100cqi + 64px);
+    --mw: min(var(--fw) * 1.45, 720px);
+    --ring-top: calc(var(--mw) * (800 / 840 - 0.095 - 0.07) + 26px);
+    aspect-ratio: auto;
+    display: grid;
+    /* Kolom tetap selebar isi: kotak mesin yang lebih lebar dari kolom tidak boleh melebarkannya. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding-left: 64px;
+  }
+
+  .aa-hub-map::before {
     content: "";
     position: absolute;
-    left: 6px;
-    top: 24px;
-    bottom: 40px;
-    width: 1px;
-    background: var(--aa-gold);
-    transform-origin: top;
+    left: 28px;
+    top: calc(var(--ring-top) + 10px);
+    bottom: 44px;
+    width: 3px;
+    margin-left: -1.5px;
+    border-radius: 2px;
+    background: var(--aa-gold-text);
   }
 
-  .aa-hub-lines {
+  .aa-hub-svg,
+  .aa-hub-kterm {
     display: none;
   }
 
-  .aa-hub-core,
-  .aa-hub-node[data-pos] {
-    grid-area: auto;
-    justify-self: stretch;
-    max-width: none;
-  }
-
-  .aa-hub-core {
-    justify-items: start;
+  .aa-hub-station-label {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: auto;
+    transform: none;
     text-align: left;
-    padding: 0 0 4px;
-    border: 0;
-    background: none;
   }
 
-  .aa-hub-core i {
-    position: absolute;
-    left: -28px;
-    top: 4px;
-  }
-
-  .aa-hub-core-title {
-    margin-top: 0;
-  }
-
-  .aa-hub-node::before {
+  .aa-hub-station-label::before {
     content: "";
     position: absolute;
-    left: -22px;
-    top: 30px;
-    width: 22px;
-    height: 1px;
-    background: var(--aa-gold);
+    left: -48px;
+    top: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--aa-plaster);
+    border: 3px solid var(--aa-gold-text);
+    box-sizing: border-box;
+  }
+
+  .aa-hub-machine {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: var(--mw);
+    max-width: none;
+    margin: calc(var(--mw) * -0.095) 0 calc(var(--mw) * -0.07) calc(-64px + (var(--fw) - var(--mw)) / 2);
+  }
+
+  .aa-hub-node {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    max-width: 340px;
+  }
+
+  .aa-hub-branch {
+    display: block;
+    position: absolute;
+    left: -36px;
+    top: -16px;
+    width: 40px;
+    height: 44px;
+    overflow: visible;
+  }
+
+  .aa-hub-branch path {
+    fill: none;
+    stroke: var(--aa-gold-text);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .aa-hub-branch circle {
+    fill: #fff;
+    stroke: var(--aa-gold-text);
+    stroke-width: 3;
+  }
+
+  .aa-hub-node[data-node="keliling"] .aa-hub-mark {
+    display: block;
+    width: 32px;
+    height: 32px;
+    margin-bottom: 6px;
+    object-fit: contain;
+  }
+
+  /* Marketplace: cabangnya juga keluar ke kanan sampai tepi layar, putus-putus memudar (daring). */
+  .aa-hub-node[data-node="marketplace"]::before {
+    content: "";
+    position: absolute;
+    left: 56px; /* mulai sesudah dua glif, jadi garis tidak menembus glif dan tidak perlu latar */
+    right: calc(-1 * var(--aa-gutter) - 40px);
+    top: 18px;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, var(--aa-gold-text) 0 10px, transparent 10px 20px);
+    -webkit-mask: linear-gradient(90deg, #000 40%, transparent);
+    mask: linear-gradient(90deg, #000 40%, transparent);
+    opacity: 0.8;
+  }
+
+  /* ::before datang lebih dulu di urutan pohon, jadi judul dan glif yang berposisi tergambar di atasnya
+     tanpa angka z-index. */
+  .aa-hub-node[data-node="marketplace"] h3,
+  .aa-hub-node[data-node="marketplace"] .aa-hub-glyphs {
+    position: relative;
   }
 }
 
-/* Masuk sekali: garis tergambar dari pusat 700 ms, lalu simpul muncul bergiliran 100 ms. */
-@media (prefers-reduced-motion: no-preference) {
-  /* Garis tumbuh dari pusat lewat lingkaran potong yang melebar. Bukan stroke-dashoffset: dengan
-     pathLength dan vector-effect non-scaling-stroke Chrome menggambar garis utuh sebagai putus-putus
-     (terlihat di 1440 px, 2026-12-01). */
-  [data-enter="graph"] .aa-hub-lines {
-    clip-path: circle(75% at 50% 50%);
-    transition: clip-path 700ms var(--aa-e) 200ms;
+@media (max-width: 1099px) and (prefers-reduced-motion: no-preference) {
+  .aa-hub-map::before {
+    transform-origin: top;
+    transition: transform 900ms var(--aa-e);
   }
 
-  html[data-reveal="on"] [data-enter="graph"]:not([data-shown]) .aa-hub-lines {
-    clip-path: circle(0% at 50% 50%);
-  }
-
-  [data-enter="graph"] :is(.aa-hub-core, .aa-hub-node) {
-    transition: opacity 600ms var(--aa-e), transform 700ms var(--aa-e);
-  }
-
-  [data-enter="graph"] .aa-hub-core {
-    transition-delay: 120ms;
-  }
-
-  [data-enter="graph"] .aa-hub-node[data-pos="nw"] {
-    transition-delay: 700ms;
-  }
-
-  [data-enter="graph"] .aa-hub-node[data-pos="ne"] {
-    transition-delay: 800ms;
-  }
-
-  [data-enter="graph"] .aa-hub-node[data-pos="sw"] {
-    transition-delay: 900ms;
-  }
-
-  [data-enter="graph"] .aa-hub-node[data-pos="se"] {
-    transition-delay: 1000ms;
-  }
-
-  html[data-reveal="on"] [data-enter="graph"]:not([data-shown]) :is(.aa-hub-core, .aa-hub-node) {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
-@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
-  [data-enter="graph"].aa-industry .aa-hub::before {
-    transition: transform 700ms var(--aa-e) 150ms;
-  }
-
-  html[data-reveal="on"] [data-enter="graph"]:not([data-shown]) .aa-hub::before {
+  html[data-reveal="on"] .aa-industry:not([data-shown]) .aa-hub-map::before {
     transform: scaleY(0);
   }
 }

@@ -33,7 +33,7 @@ export function MenuPreview({ copy, drinks, count, locale }: MenuPreviewProps) {
       data-enter="stage"
       aria-labelledby="home-menu-h"
     >
-      {/* GrinderStill: still 1200 x 1200, lantai dan label hanya hiasan penjelas. */}
+      {/* GrinderStill: still 1200 x 1200; lantai hanya hiasan. Label grinder dicabut (Ferdi 2026-12-02). */}
       <div className="aa-menu-stage">
         <div className="aa-menu-floor" aria-hidden="true" />
         <Image
@@ -43,7 +43,7 @@ export function MenuPreview({ copy, drinks, count, locale }: MenuPreviewProps) {
           height={1200}
           sizes="(max-width: 1023px) 100vw, 36vw"
         />
-        <span className="aa-menu-tag aa-mono">{copy.grinderTag}</span>
+        <span className="aa-menu-heap" aria-hidden="true" />
       </div>
 
       <div className="aa-menu-copy">

@@ -6,6 +6,7 @@ import type { OutletInfo } from "@/modules/home/lib/outlet";
 import type { PublicSettings } from "@/modules/home/lib/site-settings";
 import { pathFor } from "@/shared/constants/site-routes";
 
+import { AmbientLayer } from "./AmbientLayer";
 import "./contact-band.css";
 
 interface ContactBandProps {
@@ -50,6 +51,8 @@ export function ContactBand({ copy, outlet, contact, social, locale }: ContactBa
       data-enter="band"
       aria-labelledby="home-contact-h"
     >
+      {/* Bayang daun di latar pita, di belakang teks. Hiasan. */}
+      <AmbientLayer className="aa-contact-leaf" />
       <div className="aa-contact-head aa-sec-head">
         {filled(outlet.name) ? <p className="aa-place aa-mono">{`HQ ${outlet.name}`}</p> : null}
         <h2 id="home-contact-h" className="aa-display">

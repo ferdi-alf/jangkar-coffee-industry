@@ -1,0 +1,293 @@
+/* Seksi asal biji beranda (Ferdi 2026-12-01, sesudah Produk). Dua roda cermin di kiri dan kanan dengan
+   asal yang sedang di tengah tampil besar di antaranya; ponsel hanya satu roda di bawah panggung tengah.
+   Token, .aa-sec, .aa-place, .aa-mline, dan reveal judul dari modules/navigation/site-shell.css. */
+
+/* Dasar kertas tipis (E2c tahap 2), supaya seksi tidak putih rata di samping plester peta jalur. Ujung
+   bawah roda sudah memudar oleh masker, jadi bantalan bawah dipangkas agar tidak menumpuk kosong. */
+.aa-origins {
+  position: relative;
+  background: var(--aa-ground);
+  overflow: hidden;
+  padding-bottom: clamp(48px, 7vh, 88px);
+}
+
+.aa-origins::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/kopi/kertas.webp") center / 768px auto repeat;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.aa-origins > * {
+  position: relative;
+}
+
+/* Kepala dua kolom di desktop: judul kiri, lede kanan rata bawah (pola seperti seksi Menu). */
+@media (min-width: 1024px) {
+  .aa-ow-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    align-items: end;
+    gap: 48px;
+    max-width: none;
+    margin-bottom: 8px;
+  }
+
+  .aa-ow-head .aa-sec-lede {
+    margin: 0;
+  }
+}
+
+/* Satu biji hijau dari atlas 4 x 3 (baris 0 hijau). */
+.aa-ow-bean {
+  display: block;
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+  background: url("/kopi/biji-atlas.webp") no-repeat;
+  background-size: calc(var(--s) * 4) calc(var(--s) * 3);
+  background-position: calc(var(--pose) * var(--s) * -1) 0;
+  filter: drop-shadow(0 4px 4px rgb(31 26 24 / 0.2));
+}
+
+/* Daftar utuh: tersembunyi secara visual (tetap dibaca pembaca layar), tampil saat gerak dikurangi. */
+.aa-ow-list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Gerak dikurangi: panggung tidak dirender tampil dan daftar dua kolom menggantikannya. Dipilih di CSS,
+   bukan state, jadi HTML server sudah benar dan tidak ada tukar tata letak sesudah hidrasi. */
+@media (prefers-reduced-motion: reduce) {
+  .aa-ow-stage {
+    display: none !important;
+  }
+
+  .aa-ow-list {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 48px;
+    width: auto;
+    max-width: 40rem;
+    height: auto;
+    margin-top: 40px;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}
+
+.aa-ow-list h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display-a), var(--font-sans), sans-serif;
+  font-variation-settings: "wdth" 112;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--aa-ink);
+}
+
+.aa-ow-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aa-ow-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--aa-line);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--aa-ink);
+}
+
+/* Panggung: roda kiri, pusat, roda kanan. Tinggi tetap supaya putaran tidak menggeser tata letak. */
+.aa-ow-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px) minmax(0, 1fr);
+  align-items: center;
+  max-width: 1100px;
+  height: 460px;
+  margin: 16px auto 0;
+}
+
+.aa-ow-wheel {
+  position: relative;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent);
+}
+
+.aa-ow-row {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: -24px;
+  white-space: nowrap;
+}
+
+.aa-ow-wheel[data-side="left"] .aa-ow-row {
+  right: 8%;
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.aa-ow-wheel[data-side="right"] .aa-ow-row {
+  left: 8%;
+}
+
+.aa-ow-text {
+  display: grid;
+  gap: 2px;
+}
+
+.aa-ow-name {
+  font-family: var(--font-display-a), var(--font-sans), sans-serif;
+  font-variation-settings: "wdth" 108;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--aa-ink);
+}
+
+.aa-ow-kind {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--aa-gold-text);
+}
+
+/* Pusat: biji besar dan nama asal; garis rambut emas di kiri dan kanan menyambung ke kedua roda. */
+.aa-ow-center {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.aa-ow-center::before,
+.aa-ow-center::after {
+  content: "";
+  position: absolute;
+  top: 88px;
+  width: 22%;
+  height: 1px;
+  background: var(--aa-gold);
+}
+
+.aa-ow-center::before {
+  right: calc(50% + 96px);
+}
+
+.aa-ow-center::after {
+  left: calc(50% + 96px);
+}
+
+/* Biji pusat di atas cahaya bundar satu hue (emas), tanpa gradien campur hue. */
+.aa-ow-glow {
+  display: grid;
+  place-items: center;
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(176 138 22 / 0.2), rgb(176 138 22 / 0.08) 60%, rgb(176 138 22 / 0));
+}
+
+.aa-ow-bean-lg {
+  --s: 128px;
+}
+
+.aa-ow-count {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--aa-ink-2);
+}
+
+.aa-ow-current {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.aa-ow-current-name {
+  font-family: var(--font-display-a), var(--font-sans), sans-serif;
+  font-variation-settings: "wdth" 112;
+  font-size: clamp(36px, 3.4vw, 52px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--aa-ink);
+}
+
+.aa-ow-current-kind {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aa-gold-text);
+}
+
+/* Ponsel dan tablet: pusat di atas, satu roda di bawahnya; roda kiri dilepas karena cerminnya
+   tidak membawa isi baru dan lebar layar tidak cukup untuk dua. */
+@media (max-width: 1023px) {
+  .aa-ow-stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 320px;
+    height: auto;
+    gap: 0;
+    margin-top: 8px;
+  }
+
+  .aa-ow-glow {
+    width: 136px;
+    height: 136px;
+  }
+
+  .aa-ow-bean-lg {
+    --s: 96px;
+  }
+
+  .aa-ow-wheel[data-side="left"] {
+    display: none;
+  }
+
+  /* Jarak dari penghitung, supaya baris teratas yang memudar tidak menempel di bawahnya. */
+  .aa-ow-wheel[data-side="right"] {
+    margin-top: 24px;
+  }
+
+  /* Kolom tetap: semua baris berbatas kiri sama, jadi nama tidak berzigzag menurut panjangnya. */
+  .aa-ow-wheel[data-side="right"] .aa-ow-row {
+    left: max(24px, 50% - 110px);
+  }
+
+  .aa-ow-center::before,
+  .aa-ow-center::after {
+    display: none;
+  }
+}
+
+/* Masuk: panggung memudar naik sekali saat seksi masuk layar (HomeReveal). */
+@media (prefers-reduced-motion: no-preference) {
+  .aa-ow-stage {
+    transition: opacity 700ms var(--aa-e), transform 700ms var(--aa-e);
+  }
+
+  html[data-reveal="on"] .aa-origins:not([data-shown]) .aa-ow-stage {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
