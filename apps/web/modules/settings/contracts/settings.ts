@@ -8,6 +8,9 @@ export const SOCIAL_PLATFORMS = [
   "threads",
   "linkedin",
   "whatsapp",
+  /* Halaman toko, bukan sosial (F-02 K16): situs memisahkannya ke `stores`. */
+  "shopee",
+  "tokopedia",
 ] as const;
 export type SocialPlatform = (typeof SOCIAL_PLATFORMS)[number];
 
@@ -21,6 +24,8 @@ export const SOCIAL_LABEL: Record<SocialPlatform, string> = {
   threads: "Threads",
   linkedin: "LinkedIn",
   whatsapp: "WhatsApp",
+  shopee: "Toko Shopee",
+  tokopedia: "Toko Tokopedia",
 };
 
 export interface SeoTranslation {

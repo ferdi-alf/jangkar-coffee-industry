@@ -336,6 +336,58 @@ const en: Dictionary = {
       cta: "Contact us",
     },
   },
+  /** Products page (F-02). Fallback for content section `products`. */
+  products: {
+    meta: {
+      title: "Products",
+      description:
+        "Beans by origin and packaged coffee roasted at the Jangkar roastery in Sako, Palembang. Buy on Shopee, Tokopedia, at the Roastery Corner in our Sako outlet, or wholesale via WhatsApp.",
+    },
+    head: {
+      place: "Sako roastery",
+      /** Nama navigasi tautan lompat untuk pembaca layar; hanya di kamus. */
+      jumpsLabel: "On this page",
+      strong: "Coffee to take home,",
+      light: "from our own roaster.",
+      lede: "Packaged coffee and beans by origin, roasted by us in Sako. Buy online, at the Roastery Corner in our Sako outlet, or in bulk via WhatsApp.",
+    },
+    packs: {
+      title: "Packaged coffee",
+      lede: "Ground and whole roasted coffee in one-way valve packs.",
+      buyAt: "Buy on {store}",
+      unavailable: "Not on {store} yet",
+      outlet: "Also at the Roastery Corner, Sako outlet.",
+      noPrice: "Price shown in the online store.",
+    },
+    beans: {
+      title: "Beans by origin",
+      lede: "Sold per 100 grams at the Roastery Corner, Sako outlet.",
+      robustaLabel: "Robusta",
+      arabikaLabel: "Arabica",
+      otherLabel: "Other beans",
+      soldOut: "Sold out",
+    },
+    buy: {
+      title: "How to buy",
+      online: {
+        title: "Online stores",
+        body: "Our packaged coffee is on Shopee and Tokopedia. Each product above has its own buttons.",
+        cta: "Go to packaged coffee",
+        store: "Visit our {store} store",
+      },
+      outlet: {
+        title: "Roastery Corner, Sako outlet",
+        body: "Beans by origin and packaged coffee are sold at the outlet, {address}. Open {hours}.",
+        cta: "See location and contact",
+      },
+      wholesale: {
+        title: "Wholesale and resellers",
+        body: "Beans and ground coffee in bulk. Ask about prices and quantities on WhatsApp.",
+        cta: "Ask on WhatsApp",
+        message: "Hello Jangkar, I would like to ask about wholesale or reseller purchases.",
+      },
+    },
+  },
   meta: {
     title: "Jangkar Coffee Industry, Semendo Robusta Coffee, Palembang",
     description:

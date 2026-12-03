@@ -93,6 +93,18 @@ describe("getSiteDictionary", () => {
     expect(idDictionary.home.hero.lede).not.toBe("Timpaan satu permintaan");
   });
 
+  it("menimpa kunci halaman Produk dan menjatuhkan medan kosong ke kamus", async () => {
+    stubApi({
+      "products.head.lede": "Lede produk dari panel",
+      "products.buy.wholesale.cta": "",
+    });
+    const dict = await getSiteDictionary("en");
+
+    expect(dict.products.head.lede).toBe("Lede produk dari panel");
+    expect(dict.products.buy.wholesale.cta).toBe(enDictionary.products.buy.wholesale.cta);
+    expect(dict.products.beans.arabikaLabel).toBe("Arabica");
+  });
+
   it("memakai kamus statis dan mencatat peringatan ketika fetch ditolak", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("jaringan mati"); }));
 

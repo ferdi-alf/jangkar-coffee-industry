@@ -28,6 +28,9 @@ export const SOCIAL_PLATFORMS = [
   "threads",
   "linkedin",
   "whatsapp",
+  /* Halaman toko, bukan sosial (F-02 K16): situs memisahkannya ke `stores`. */
+  "shopee",
+  "tokopedia",
 ] as const;
 export type SocialPlatform = (typeof SOCIAL_PLATFORMS)[number];
 
@@ -58,6 +61,36 @@ export interface PublicSettings {
     siteUrl: string | null;
   };
   social: { platform: SocialPlatform; url: string; label: string | null }[];
+  /**
+   * Halaman toko Jangkar di Shopee dan Tokopedia (F-02 K16). Disimpan di tabel tautan sosial
+   * yang sama, tetapi DIPISAH di sini supaya footer dan Kontak, yang membaca `social`, tidak
+   * berubah. Hanya URL https.
+   */
+  stores: { platform: StorePlatform; url: string }[];
+}
+
+export const STORE_PLATFORMS = ["shopee", "tokopedia"] as const;
+export type StorePlatform = (typeof STORE_PLATFORMS)[number];
+
+function isStore(platform: string): platform is StorePlatform {
+  return (STORE_PLATFORMS as readonly string[]).includes(platform);
+}
+
+/** Memisah baris toko dari baris sosial. Murni, diuji di site-settings.test.ts. */
+export function splitStores(
+  links: { platform: SocialPlatform; url: string; label: string | null }[],
+): Pick<PublicSettings, "social" | "stores"> {
+  const stores: PublicSettings["stores"] = [];
+  const social: PublicSettings["social"] = [];
+  for (const link of links) {
+    if (!isStore(link.platform)) {
+      social.push(link);
+      continue;
+    }
+    if (link.url.startsWith("https://")) stores.push({ platform: link.platform, url: link.url });
+  }
+  stores.sort((a, b) => STORE_PLATFORMS.indexOf(a.platform) - STORE_PLATFORMS.indexOf(b.platform));
+  return { social, stores };
 }
 
 const API = process.env.API_ORIGIN ?? "http://localhost:4000";
@@ -91,6 +124,7 @@ function fallback(): PublicSettings {
       siteUrl: HQ.site.href,
     },
     social: [{ platform: "instagram", url: HQ.instagram.href, label: HQ.instagram.label }],
+    stores: [],
   };
 }
 
@@ -101,13 +135,16 @@ export async function getSiteSettings(locale: string): Promise<PublicSettings> {
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-    const body = (await res.json()) as { success: boolean; data: PublicSettings };
+    const body = (await res.json()) as {
+      success: boolean;
+      data: Omit<PublicSettings, "stores">;
+    };
     if (!body.success) throw new Error("gagal");
 
     /* Judul yang kosong DIJATUHKAN KE CADANGAN. Halaman tanpa `<title>` jauh
        lebih merusak daripada halaman yang memakai judul lama, dan baris kosong
        di basis data adalah keadaan yang mungkin terjadi. */
-    const data = body.data;
+    const data: PublicSettings = { ...body.data, ...splitStores(body.data.social) };
     if (!data.seo.title.trim()) return { ...data, seo: { ...data.seo, ...fallback().seo } };
     return data;
   } catch (error) {

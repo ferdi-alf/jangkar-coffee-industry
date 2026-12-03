@@ -345,6 +345,58 @@ const id = {
       cta: "Hubungi kami",
     },
   },
+  /** Halaman Produk (F-02). Cadangan seksi isi `products`; sumber copy: docs/design/copy.md. */
+  products: {
+    meta: {
+      title: "Produk",
+      description:
+        "Biji per asal dan kopi kemasan yang disangrai di roastery Jangkar di Sako, Palembang. Beli di Shopee, Tokopedia, Roastery Corner outlet Sako, atau grosir lewat WhatsApp.",
+    },
+    head: {
+      place: "Roastery Sako",
+      /** Nama navigasi tautan lompat untuk pembaca layar; hanya di kamus. */
+      jumpsLabel: "Isi halaman",
+      strong: "Kopi untuk dibawa pulang,",
+      light: "dari mesin sangrai kami.",
+      lede: "Kopi kemasan dan biji per asal yang kami sangrai sendiri di Sako. Beli di toko daring, di Roastery Corner outlet Sako, atau dalam jumlah besar lewat WhatsApp.",
+    },
+    packs: {
+      title: "Kopi kemasan",
+      lede: "Bubuk dan biji sangrai dalam kemasan berkatup satu arah.",
+      buyAt: "Beli di {store}",
+      unavailable: "Belum ada di {store}",
+      outlet: "Juga ada di Roastery Corner outlet Sako.",
+      noPrice: "Harga tertera di toko daring.",
+    },
+    beans: {
+      title: "Biji per asal",
+      lede: "Dijual per 100 gram di Roastery Corner outlet Sako.",
+      robustaLabel: "Robusta",
+      arabikaLabel: "Arabika",
+      otherLabel: "Biji lain",
+      soldOut: "Habis",
+    },
+    buy: {
+      title: "Cara membeli",
+      online: {
+        title: "Toko daring",
+        body: "Kopi kemasan kami ada di Shopee dan Tokopedia. Tombolnya ada di setiap produk di atas.",
+        cta: "Ke kopi kemasan",
+        store: "Kunjungi toko {store}",
+      },
+      outlet: {
+        title: "Roastery Corner, outlet Sako",
+        body: "Biji per asal dan kopi kemasan dijual langsung di outlet, {address}. Buka {hours}.",
+        cta: "Lihat lokasi dan kontak",
+      },
+      wholesale: {
+        title: "Grosir dan reseller",
+        body: "Biji dan bubuk dalam jumlah besar. Tanya harga dan jumlahnya lewat WhatsApp.",
+        cta: "Tanya lewat WhatsApp",
+        message: "Halo Jangkar, saya ingin bertanya soal pembelian grosir atau reseller.",
+      },
+    },
+  },
   meta: {
     title: "Jangkar Coffee Industry, Kopi Robusta Semendo, Palembang",
     description:

@@ -1,0 +1,290 @@
+/* Seksi kopi kemasan (F-02 U4 sampai U6), bentuk bento. Cetak biru: docs/design/sections/produk.md.
+   Foto kemasan selalu 1:1 dan tidak dipotong. */
+
+.pp-packs {
+  scroll-margin-top: 0;
+}
+
+.pp-shelf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 3vw, 48px);
+}
+
+/* Unggulan tunggal: foto dan teks berdampingan supaya tidak ada separuh layar kosong. */
+.pp-shelf[data-single="true"] {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1040px;
+}
+
+.pp-shelf[data-single="true"] .pp-pack[data-slot="main"] {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+}
+
+/* Tautan langsung #slug mendarat di bawah header (autohide; 72 px, diberi ruang). */
+.pp-pack {
+  scroll-margin-top: 96px;
+}
+
+.pp-pack[data-slot="main"] {
+  display: grid;
+  gap: 24px;
+}
+
+/* Tombol toko langsung di bawah teks: unggulan satu kolom, anggota di kolom teks. */
+.pp-pack[data-slot="main"] > .pp-stores {
+  margin-top: -16px;
+}
+
+/* Desktop: foto merentang dua baris, jadi tombol duduk langsung di bawah teks di kolom kanan. */
+.pp-pack[data-slot="row"] {
+  grid-template-rows: auto 1fr;
+  row-gap: 4px;
+}
+
+.pp-pack[data-slot="row"] > .pp-pack-img {
+  grid-row: 1 / span 2;
+}
+
+.pp-pack[data-slot="row"] > .pp-stores {
+  grid-column: 2;
+  align-self: start;
+}
+
+.pp-shelf[data-single="true"] .pp-pack[data-slot="main"] > .pp-stores {
+  grid-column: 2;
+}
+
+.pp-pack-img {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--aa-plaster);
+}
+
+.pp-pack-img img {
+  object-fit: cover;
+}
+
+.pp-pack h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.pp-pack[data-slot="main"] h3 {
+  font-family: var(--font-display-a), var(--font-sans), sans-serif;
+  font-variation-settings: "wdth" 108;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.pp-pack-body > * + * {
+  margin-top: 8px;
+}
+
+.pp-price {
+  margin-bottom: 0;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-price[data-note="true"] {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--aa-ink-2);
+}
+
+.pp-desc,
+.pp-outlet {
+  margin-bottom: 0;
+  max-width: 52ch;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--aa-ink-2);
+}
+
+/* Anggota: baris berfoto persegi kecil, dipisah garis rambut. */
+.pp-shelf-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pp-shelf-rows > li {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--aa-line);
+}
+
+.pp-shelf-rows > li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.pp-pack[data-slot="row"] {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+/* Habis (R-078): lencana teks, foto diredupkan, nama dicoret. */
+.pp-soldout {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  background: var(--aa-ink);
+  color: var(--aa-ground);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pp-pack[data-sold-out="true"] .pp-pack-img img {
+  opacity: 0.55;
+  filter: grayscale(0.6);
+}
+
+.pp-pack[data-sold-out="true"] h3 {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+/* Tombol toko. Aktif: garis tinta di latar terang, glif merek, 44 px. Tidak aktif: garis putus,
+   teks redup tetapi masih 4,5:1 (--aa-ink-2), tanpa isi. */
+.pp-stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.pp-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--aa-ink);
+  border-radius: 3px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 200ms var(--aa-e), color 200ms var(--aa-e);
+}
+
+.pp-store[data-linked="true"]:hover {
+  background: var(--aa-ink);
+  color: var(--aa-ground);
+}
+
+/* Unggulan: tombolnya aksi utama halaman, diisi tinta (16:1 terhadap latar) supaya terbaca sebagai
+   tombol, bukan bingkai. Anggota tetap bergaris. */
+.pp-pack[data-slot="main"] .pp-store[data-linked="true"] {
+  background: var(--aa-ink);
+  color: var(--aa-ground);
+}
+
+.pp-pack[data-slot="main"] .pp-store[data-linked="true"]:hover {
+  background: var(--aa-maroon);
+  border-color: var(--aa-maroon);
+}
+
+.pp-store[data-linked="false"] {
+  border-style: dashed;
+  border-color: var(--aa-line);
+  color: var(--aa-ink-2);
+  font-weight: 400;
+  cursor: default;
+}
+
+.pp-store-glyph {
+  display: inline-flex;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.pp-store[data-linked="false"] .pp-store-glyph {
+  opacity: 0.6;
+}
+
+/* Masuk: ubin naik dan muncul bertahap, hanya bila skrip jalan dan gerak tidak dikurangi. */
+@media (prefers-reduced-motion: no-preference) {
+  .pp-packs .pp-pack {
+    transition: opacity 600ms var(--aa-e), transform 760ms var(--aa-e);
+  }
+
+  .pp-packs .pp-shelf-rows > li:nth-child(1) .pp-pack { transition-delay: 60ms; }
+  .pp-packs .pp-shelf-rows > li:nth-child(2) .pp-pack { transition-delay: 120ms; }
+  .pp-packs .pp-shelf-rows > li:nth-child(3) .pp-pack { transition-delay: 180ms; }
+  .pp-packs .pp-shelf-rows > li:nth-child(n + 4) .pp-pack { transition-delay: 240ms; }
+
+  html[data-reveal="on"] .pp-packs[data-enter]:not([data-shown]) .pp-pack {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (max-width: 1023px) {
+  .pp-pack[data-slot="row"] {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .pp-shelf,
+  .pp-shelf[data-single="true"] .pp-pack[data-slot="main"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pp-shelf-rows > li:first-child {
+    padding-top: 24px;
+    border-top: 1px solid var(--aa-line);
+  }
+
+  .pp-pack[data-slot="row"] {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  /* Tombol toko di bawah teks, dibagi dua sama lebar; teks boleh membungkus. */
+  .pp-stores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pp-pack[data-slot="row"] > .pp-pack-img {
+    grid-row: auto;
+  }
+
+  .pp-pack[data-slot="row"] > .pp-stores,
+  .pp-shelf[data-single="true"] .pp-pack[data-slot="main"] > .pp-stores {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .pp-store {
+    justify-content: center;
+    padding: 6px 8px;
+    font-size: 13px;
+    gap: 8px;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-store {
+    transition: none;
+  }
+}

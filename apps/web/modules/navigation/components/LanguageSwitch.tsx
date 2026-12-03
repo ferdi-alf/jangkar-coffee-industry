@@ -12,6 +12,10 @@ import { pairOf } from "@/shared/constants/site-routes";
  * Bendera tidak pernah sendirian: kode bahasa tertulis di sampingnya dan nama bahasanya dibawa
  * `aria-label`, jadi warna bendera bukan satu-satunya pembawa makna. Label memuat kode yang terlihat
  * ("EN, English") supaya perintah suara "klik EN" tetap cocok (WCAG 2.5.3).
+ *
+ * Bahasa yang sedang dipakai BUKAN tautan, hanya penanda `aria-current`: di halaman selain beranda
+ * tautannya menuju halaman yang sama dengan menu aktif, dua kontrol header ke satu tujuan (ADR-0057,
+ * temuan check-layout F-02). Tampilannya tidak berubah.
  */
 export function LanguageSwitch({
   locale,
@@ -31,13 +35,22 @@ export function LanguageSwitch({
       {LOCALES.map((code) => {
         const meta = LOCALE_META[code];
         const current = code === locale;
+        if (current) {
+          return (
+            <span key={code} lang={code} aria-current="true">
+              <img src={meta.flag} alt="" width={16} height={12} />
+              {meta.label}
+              {/* span generik tidak boleh ber-aria-label (ARIA 1.2), jadi nama bahasa sebagai teks tersembunyi. */}
+              <span className="aa-sr">{`, ${meta.name}`}</span>
+            </span>
+          );
+        }
         return (
           <Link
             key={code}
             href={paths[code]}
             hrefLang={code}
             lang={code}
-            aria-current={current ? "true" : undefined}
             aria-label={`${meta.label}, ${meta.name}`}
             onClick={onNavigate}
           >

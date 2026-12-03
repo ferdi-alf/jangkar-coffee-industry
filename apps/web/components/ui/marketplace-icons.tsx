@@ -15,7 +15,8 @@ import type { SVGProps } from "react";
  * WORDMARK TOKOPEDIA SUDAH DICABUT dari berkas ini. Tokopedia kini memakai
  * ikon owl berwarna asli sebagai berkas gambar di public/marketplace, bukan
  * wordmark monokrom, karena kedua tombol harus berisi ikon plus teks supaya
- * isinya rata satu sama lain. Lihat components/ui/marketplace-buttons.tsx.
+ * isinya rata satu sama lain. Dipakai stasiun Keliling di IndustryHub; tombol toko halaman Produk memakai
+ * path yang sama lewat components/ui/social-icons.tsx.
  *
  * Merek dagang tetap milik pemiliknya. Dipakai di sini semata untuk menunjuk
  * toko Jangkar di marketplace itu.

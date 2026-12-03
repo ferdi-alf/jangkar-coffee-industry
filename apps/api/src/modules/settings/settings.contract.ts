@@ -18,6 +18,9 @@ export const SOCIAL_PLATFORMS = [
   "threads",
   "linkedin",
   "whatsapp",
+  /* Halaman toko, bukan sosial (F-02 K16): situs memisahkannya ke `stores`. */
+  "shopee",
+  "tokopedia",
 ] as const;
 export type SocialPlatform = (typeof SOCIAL_PLATFORMS)[number];
 

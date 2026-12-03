@@ -1,0 +1,91 @@
+/* Kepala halaman Produk (F-02 U2, U3), bentuk split. Token dan .aa-sec dari modules/navigation/site-shell.css.
+   Ruang atas setinggi header (72 px, ponsel 64 px) karena halaman ini tidak punya panggung pembuka. */
+
+.pp-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: clamp(32px, 5vw, 96px);
+  padding-top: calc(72px + clamp(56px, 10vh, 120px));
+  padding-bottom: clamp(48px, 8vh, 96px);
+}
+
+.pp-head .aa-place {
+  margin-bottom: 20px;
+}
+
+/* Satu-satunya h1: lebih besar dari h2 seksi, lebih kecil dari pembuka beranda. */
+.pp-head h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 5.6vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.pp-head h1 > span {
+  display: block;
+  font-weight: 800;
+}
+
+.pp-head h1 > span + span {
+  font-weight: 300;
+}
+
+.pp-head-lede {
+  margin: 0 0 28px;
+  max-width: 48ch;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--aa-ink-2);
+}
+
+.pp-jumps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--aa-line);
+}
+
+.pp-jumps a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  border-top: 1px solid var(--aa-line);
+  font-size: 16px;
+  font-weight: 600;
+  transition: color 200ms var(--aa-e);
+}
+
+.pp-jumps a svg {
+  flex: none;
+  color: var(--aa-gold-text);
+  transition: transform 200ms var(--aa-e);
+}
+
+.pp-jumps a:hover {
+  color: var(--aa-gold-text);
+}
+
+.pp-jumps a:hover svg {
+  transform: translateY(3px);
+}
+
+@media (max-width: 767px) {
+  .pp-head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+    padding-top: calc(64px + 48px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-jumps a,
+  .pp-jumps a svg {
+    transition: none;
+  }
+}

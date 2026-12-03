@@ -20,10 +20,10 @@ import type { NextConfig } from "next";
  *
  * Gambar produk ecommerce diunggah pemilik lewat panel dan disimpan di bucket
  * `public-media`, jadi `product.image_path` berisi URL penuh ke host Supabase,
- * bukan lagi jalur statis di public/. RoasterySection merender nilai itu lewat
+ * bukan lagi jalur statis di public/. Beranda dan halaman Produk merender nilai itu lewat
  * next/image, dan next/image MENOLAK host yang tidak terdaftar dengan melempar
- * galat, bukan sekadar menampilkan gambar rusak. Tanpa blok di bawah, seksi
- * Roastery mati total begitu satu gambar diunggah.
+ * galat, bukan sekadar menampilkan gambar rusak. Tanpa blok di bawah, halaman
+ * Produk mati total begitu satu gambar diunggah.
  *
  * Polanya sengaja sempit: hanya jalur objek PUBLIK. Jalur storage lain, termasuk
  * endpoint bertanda tangan dan endpoint unggah, tetap di luar daftar.

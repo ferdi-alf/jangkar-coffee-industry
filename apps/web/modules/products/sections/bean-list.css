@@ -1,0 +1,92 @@
+/* Seksi biji per asal (F-02 U7 sampai U9), papan harga dua kolom. Cetak biru: docs/design/sections/produk.md. */
+
+.pp-beans {
+  background: var(--aa-ground);
+}
+
+.pp-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 96px);
+  row-gap: 56px;
+}
+
+.pp-group h3 {
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--aa-gold);
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.005em;
+}
+
+.pp-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pp-bean {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--aa-line);
+  scroll-margin-top: 96px;
+}
+
+.pp-bean-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.pp-bean-price {
+  flex: none;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--aa-ink-2);
+}
+
+/* Habis (R-078): dicoret dan berlabel. */
+.pp-bean[data-sold-out="true"] :is(.pp-bean-name, .pp-bean-price) {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  color: var(--aa-ink-2);
+}
+
+.pp-bean-tag {
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid var(--aa-ink);
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Masuk: baris muncul bertahap. */
+@media (prefers-reduced-motion: no-preference) {
+  .pp-beans .pp-bean {
+    transition: opacity 500ms var(--aa-e), transform 600ms var(--aa-e);
+  }
+
+  .pp-beans .pp-bean:nth-child(2) { transition-delay: 40ms; }
+  .pp-beans .pp-bean:nth-child(3) { transition-delay: 80ms; }
+  .pp-beans .pp-bean:nth-child(4) { transition-delay: 120ms; }
+  .pp-beans .pp-bean:nth-child(n + 5) { transition-delay: 160ms; }
+
+  html[data-reveal="on"] .pp-beans[data-enter]:not([data-shown]) .pp-bean {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (max-width: 767px) {
+  .pp-board {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+  }
+}

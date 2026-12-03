@@ -30,7 +30,7 @@ import { getTimeline } from "@/modules/home/lib/timeline";
  *
  * SEKSI INI KINI ASINKRON, karena tonggak garis waktunya dibaca dari API saat
  * build. Cadangan konstanta tetap ada di lib-nya, jadi API yang mati tidak
- * pernah menggagalkan build. Pola yang sama dengan RoasterySection dan
+ * pernah menggagalkan build. Pola yang sama dengan halaman Produk dan
  * KelilingSection.
  */
 export async function AboutSection({ dict, locale }: { dict: Dictionary; locale: string }) {

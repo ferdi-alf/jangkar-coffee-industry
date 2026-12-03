@@ -208,6 +208,29 @@ bawah ini adalah SEJARAH; komponennya dicabut dari beranda di F-01.
   `check-layout.mjs` menunggu `networkidle` selamanya. Sampai F-06 selesai, jalankan dengan prefetch
   itu diblokir (`docs/design/slices/beranda-layout.md`).
 
+### Halaman Produk (F-02, `/id/produk` dan `/en/products`)
+
+- **Dua folder tipis, satu komponen.** `app/(site)/[locale]/produk/page.tsx` hanya melayani `id`,
+  `products/page.tsx` hanya `en`, yang lain `notFound()`; keduanya merender
+  `modules/products/ProductsPage.tsx`. Slug berbeda per bahasa adalah aturan `site-routes.ts`, jangan
+  diganti rewrite di `proxy.ts`.
+- **Katalog lewat `modules/products/lib/`**: `catalog.ts` murni dan teruji (`splitCatalog`, `groupBeans`,
+  `priceLabel`, `storeButtons`, `pickFeatured`), `get-catalog.ts` mengambil dan jatuh ke cadangan
+  (`ECOMMERCE_PRODUCTS` dan daftar asal kamus `home.products`) dengan peringatan `[produk]`.
+  Kemasan = `isEcommerce`; biji = kategori `roastery-corner` yang bukan `isEcommerce`.
+- **Kelompok biji dari AWALAN SLUG, bukan judul**: `robusta-`, `arabika-`, sisanya "Biji lain" plus
+  `console.warn` ber-SKU saat build. Pola yang sama dengan `non-coffee` di menu keliling: slug dikunci,
+  jadi mengganti judul tidak memindahkan kelompok. Bengkulu tersimpan sebagai `robusta-roasted-beans`.
+- **Tiap produk ber-`id` slug** (tautan langsung, Q-062) dengan `scroll-margin-top` 96 px. Tombol toko
+  aktif hanya untuk `https:` (R-082); harga kosong tidak pernah "Rp 0".
+- **Halaman toko Shopee dan Tokopedia** tersimpan di `site_social_link` (platform `shopee`, `tokopedia`,
+  migrasi `20261203_0200`) dan DIPISAH oleh `getSiteSettings` ke `stores`, supaya footer dan Kontak
+  yang membaca `social` tidak menampilkannya sebagai sosial media.
+- **Bahasa aktif di pengalih adalah `<span aria-current>`, bukan tautan**: di halaman selain beranda
+  tautannya menuju tujuan yang sama dengan menu aktif (check-layout, ADR-0057).
+- Komposisi: `docs/design/sections/produk.md`. Tangkapan: `node tools/web/capture-produk.mjs`.
+  Sampai F-03 sampai F-06 ada, `check-layout` dijalankan lewat `tools/web/check-layout-noprefetch.mjs`.
+
 ### Konsep 06 Arus (sejarah)
 
 Prototipe sumber: `prototypes/06-arus.html`, **di luar git repo ini** (repositori sendiri, lihat
@@ -560,7 +583,7 @@ produksi. Perbaikannya store bersama, dan itu menunggu keputusan pemilik proyek.
 
 ### Keluaran build bergantung API, dan itu punya dua jebakan
 
-`RoasterySection` dan `KelilingSection` mengambil datanya lewat `fetch` saat build. Akibatnya:
+Halaman Produk (`modules/products/lib/get-catalog.ts`) dan `KelilingSection` mengambil datanya lewat `fetch` saat build. Akibatnya:
 
 1. **Cache fetch Next** menyimpan respons selama `revalidate` (300 detik), jadi build ulang dalam
    rentang itu memakai data lama. Untuk memverifikasi perubahan data secara lokal:
