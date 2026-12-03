@@ -273,3 +273,44 @@ Pertanyaan pengunjung: apa yang bisa saya beli untuk dibawa pulang, berapa harga
 | `products.buy.wholesale.message` | text | Halo Jangkar, saya ingin bertanya soal pembelian grosir atau reseller. | Hello Jangkar, I would like to ask about wholesale or reseller purchases. |
 
 `{store}` diisi "Shopee" atau "Tokopedia" (nama merek, tidak diterjemahkan). `products.buy.online.store` tampil per toko yang URL-nya terisi di `/kontak` (usulan disetujui 2026-12-03). `{address}` dan `{hours}` dari outlet HQ; bila jam kosong, kalimat kedua tidak tampil (fungsi `hoursSentence` beranda). Tautan "Lihat lokasi dan kontak" menuju `/id/kontak` (F-06).
+
+## Halaman Menu (`menus`, F-03 dan F-04, disetujui di gate spec 2026-12-03)
+
+Pertanyaan pengunjung: apa yang bisa saya pesan di outlet HQ Sako dan di armada Jangkar Keliling, dan berapa harganya? Satu halaman dengan dua tab yang masing-masing punya alamat sendiri: tab Outlet di `/id/menu`, tab Keliling di `/id/menu/keliling` (`site-routes.ts`). Seksi isi baru `menus` (kunci bersarang seperti `products`; kunci `menu` dan `keliling` dipakai seksi lama, Q-077), cadangannya kamus `menus`. Nama, harga, kategori, tanda favorit, dan status habis datang dari katalog, bukan dari copy ini. "Harga sama dengan outlet" benar menurut konstruksinya: satu produk punya satu harga untuk kedua kanal. Tanpa klaim "pertama" atau "pelopor" (R-085, jawaban owner di `brand-analysis.md` §6), tanpa jumlah armada, titik henti, atau jadwal (F-04, `CLAUDE.md` bagian Keliling).
+
+| Kunci | Jenis | Indonesia | English |
+| --- | --- | --- | --- |
+| `menus.meta.title` | text | Menu | Menu |
+| `menus.meta.description` | text | Menu outlet HQ Sako dan menu armada Jangkar Keliling di Palembang, lengkap dengan harganya. Diseduh dari kopi yang kami sangrai sendiri. | The menu of our HQ Sako outlet and the Jangkar Keliling fleet in Palembang, with prices. Brewed from coffee we roast ourselves. |
+| `menus.kelilingMeta.title` | text | Menu Jangkar Keliling | Jangkar Keliling menu |
+| `menus.kelilingMeta.description` | text | Menu armada Jangkar Keliling di Palembang: kopi dan non-kopi dengan harga yang sama dengan outlet. | The Jangkar Keliling fleet menu in Palembang: coffee and non-coffee at the same prices as the outlet. |
+| `menus.tabs.label` | text | Pilih menu | Choose a menu |
+| `menus.tabs.outlet` | text | Outlet HQ Sako | HQ Sako outlet |
+| `menus.tabs.keliling` | text | Jangkar Keliling | Jangkar Keliling |
+| `menus.soldOut` | text | Habis | Sold out |
+| `menus.favourite` | text | Favorit | Favourite |
+| `menus.outlet.place` | text | Outlet HQ Sako | HQ Sako outlet |
+| `menus.outlet.strong` | text | Dipesan di bar, | Ordered at the bar, |
+| `menus.outlet.light` | text | diseduh dari biji kami. | brewed from our beans. |
+| `menus.outlet.lede` | longtext | Menu lengkap outlet HQ Sako, {count} item. Kopinya dari biji yang kami sangrai di Sako, digiling di bar sesaat sebelum diseduh. | The full menu of our HQ Sako outlet, {count} items. The coffee comes from beans we roast in Sako, ground at the bar just before brewing. |
+| `menus.outlet.grinderAlt` | text | Grinder di bar outlet Jangkar: badan hitam doff, corong kaca gelap, lencana segitiga MANGKOCAK di rumah motor, dan emblem jangkar krom bertali di kolomnya | The grinder at the Jangkar outlet bar: matte black body, dark glass hopper, a triangular MANGKOCAK badge on the motor housing, and a corded chrome anchor emblem on its column |
+| `menus.outlet.notesTitle` | text | Tambahan | Extras |
+| `menus.outlet.notes` | list | (disalin dari medan owner `menu.notes`; hari ini "Gratis extra shot") | (copied from the owner field `menu.notes`) |
+| `menus.outlet.roastery.title` | text | Biji dan kopi kemasan | Beans and packaged coffee |
+| `menus.outlet.roastery.body` | text | Roastery Corner di outlet ini juga menjual biji per asal dan kopi kemasan untuk dibawa pulang. Daftar dan harganya ada di halaman Produk. | The Roastery Corner at this outlet also sells beans by origin and packaged coffee to take home. The list and prices are on the Products page. |
+| `menus.outlet.roastery.cta` | text | Lihat biji dan harganya | See beans and prices |
+| `menus.outlet.visit.title` | text | Datang ke outlet | Visit the outlet |
+| `menus.outlet.visit.body` | text | {address}. Buka {hours}. | {address}. Open {hours}. |
+| `menus.outlet.visit.cta` | text | Lihat lokasi dan kontak | See location and contact |
+| `menus.keliling.place` | text | Jangkar Keliling | Jangkar Keliling |
+| `menus.keliling.strong` | text | Menu inti kami, | Our core menu, |
+| `menus.keliling.light` | text | dibawa armada ke kota. | carried across the city. |
+| `menus.keliling.lede` | longtext | {count} minuman dari menu outlet dibawa armada Jangkar Keliling ke titik-titik di Palembang, dengan harga yang sama. | {count} drinks from the outlet menu, taken across Palembang by the Jangkar Keliling fleet, at the same prices. |
+| `menus.keliling.logo` | image | (disalin dari medan owner `keliling.logo`; hari ini `/brand/keliling-logo.webp`) | (copied from `keliling.logo`) |
+| `menus.keliling.logoAlt` | text | Logo Jangkar Keliling | Jangkar Keliling logo |
+| `menus.keliling.coffeeLabel` | text | Coffee | Coffee |
+| `menus.keliling.nonCoffeeLabel` | text | Non-Coffee | Non-Coffee |
+| `menus.keliling.schedule.title` | text | Di mana armada hari ini? | Where is the fleet today? |
+| `menus.keliling.schedule.body` | text | Jadwal titik henti menyusul. | Stop schedules are coming. |
+
+`{count}` dihitung dari item yang tampil (tab Outlet tanpa Roastery Corner, karena kartu itu menaut ke Produk). Bila 0, kalimat jumlah tidak tampil. `{address}` dan `{hours}` dari outlet HQ; jam kosong membuang kalimat kedua (`hoursSentence` beranda). "Lihat biji dan harganya" menuju `/id/produk#biji`; "Lihat lokasi dan kontak" menuju `/id/kontak` (F-06). Label kelompok Coffee dan Non-Coffee ditulis dalam bahasa Inggris di kedua bahasa, mengikuti poster armada; owner bisa mengubahnya di `/content` tanpa memindahkan item (R-080, R-081).

@@ -86,6 +86,7 @@ Hal yang sudah diketahui dari sistem yang berjalan tidak ditanyakan lagi (misaln
 | Q-074 | 7 | Isi dan merek | Empat asal biji yang belum ada di katalog | tidak untuk build F-02; ya, sebelum rilis situs | dijawab: usulan, owner mengisi |
 | Q-075 | 7 | Data | Harga kopi kemasan yang kosong di katalog | tidak untuk build F-02; ya, sebelum rilis situs | dijawab: usulan, owner mengisi |
 | Q-076 | 7 | Data | Seksi isi lama `roastery` dan `origin` | ya, sebelum rilis situs | dijawab: usulan |
+| Q-077 | 7 | Data | Seksi isi lama `menu` dan `keliling` | ya, sebelum rilis situs | dijawab: usulan |
 
 Jumlah blocking per batch: batch 1 berisi 15 (14 dijawab; Q-018 terbuka karena owner belum bisa mengirim contoh laporan), batch 2 berisi 21 (semua dijawab), batch 3 berisi 11 (semua dijawab). Q-041 sampai Q-056 ditambahkan di tahap 2 (2026-11-26) dan aturan yang menautnya ada di `docs/domain/rules.md`. Jawaban tahap 2 diberikan Ferdi di dialog pada hari yang sama. Q-057 sampai Q-064 ditambahkan di tahap 3 (2026-11-26).
 
@@ -1213,3 +1214,17 @@ Ditambahkan di tahap 4 (2026-11-26). Q-065 sampai Q-067 ditanyakan dan dijawab d
   - [x] Setuju dengan usulan (Ferdi, 2026-12-03, gate spec F-02)
   - [ ] Diubah: _(tulis jawaban)_
 - **Status:** dijawab: diarsipkan lalu dihapus saat rilis, bersama Q-072
+
+### Q-077: Seksi isi lama `menu` dan `keliling`
+
+- **Tahap:** Feature loop (F-03, F-04)
+- **Kelas:** data
+- **Blocking:** ya, sebelum rilis situs
+- **Pertanyaan:** Setelah halaman Menu tayang, apa yang dilakukan pada seksi isi lama `menu` (6 medan) dan `keliling` (10 medan) di panel `/content`?
+- **Kenapa ditanyakan:** Komponen yang membacanya (`MenuSection`, `KelilingSection`) tidak dipakai halaman mana pun sejak beranda F-01, dan F-03 menghapusnya. Halaman Menu memakai seksi baru `menus`; dua medan suntingan owner (`menu.notes`, `keliling.logo`) disalin ke sana oleh migrasinya. `keliling.today` kini berisi "Pelopor Kopi Keliling Kekinian di Kota Palembang", klaim sejenis "pertama di Palembang" yang dulu dicabut atas jawaban owner (`brand-analysis.md` §6, R-085), jadi tidak dibawa ke halaman baru.
+- **Pilihan lain:** Pakai ulang seksi `menu` dan `keliling` untuk halaman Menu (medan lama dan baru bercampur di satu editor).
+- **Usulan jawaban:** Sama dengan Q-072 dan Q-076: simpan nilainya ke `docs/discovery/isi-lama.md`, lalu hapus kedua seksi dengan migrasi hari rilis. Bila owner ingin klaim "pelopor" tampil, ia menjadi pertanyaan klaim tersendiri dengan buktinya.
+- **Jawaban klien:**
+  - [x] Setuju dengan usulan (Ferdi, 2026-12-03, gate spec F-03)
+  - [ ] Diubah: _(tulis jawaban)_
+- **Status:** dijawab: diarsipkan lalu dihapus saat rilis, bersama Q-072 dan Q-076

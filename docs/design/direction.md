@@ -220,6 +220,14 @@ Halaman Produk (F-02, 2026-12-03). Header sama dengan beranda, kecuali bahasa ak
 | Lihat lokasi dan kontak | Cara membeli, Roastery Corner | link | `/id/kontak` | Alamat dan peta | Mengulang header Kontak: menyebut alasan membukanya |
 | Tanya lewat WhatsApp | Cara membeli, Grosir | link | `wa.me` berpesan grosir; tanpa WhatsApp jatuh ke `tel:` | Grosir dan reseller | Sama dengan beranda; halaman ini tujuan langsung pembeli besar |
 
+Halaman Menu (F-03 dan F-04, 2026-12-03). Header sama dengan Produk; Menu di header aktif di kedua tab. Halaman baca tanpa tombol berisi warna: check-layout mencatat "Tombol utama ditandai" gagal, dibawa ke gate visual.
+
+| Label | Lokasi | Jenis | Tujuan | Fungsi | Alasan bila mengulang |
+| --- | --- | --- | --- | --- | --- |
+| Outlet HQ Sako / Jangkar Keliling | Kepala, tab | link, `aria-current` pada tab aktif | `/id/menu`, `/id/menu/keliling` | Pindah menu | Tab aktif menaut ke halaman sendiri sebagai penanda tempat, bukan aksi |
+| Lihat biji dan harganya | Pita outlet, Roastery Corner | link | `/id/produk#biji` | Biji dan kemasan dijual di outlet | Mengulang header Produk: mendarat langsung di papan biji |
+| Lihat lokasi dan kontak | Pita outlet, kunjungan | link | `/id/kontak` | Alamat dan peta | Sama dengan Produk |
+
 
 ### Treatment dan sumber UI
 

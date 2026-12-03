@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Gate visual lulus 2026-12-03 (Ferdi: "Approve"; tombol toko arah A). Belum commit |
+| Status | Gate visual lulus 2026-12-03 (Ferdi: "Approve"; tombol toko arah A). Commit 2c4e40f (kode), b52176f (dokumen dan migrasi) |
 | Fitur PRD | F-02 |
 | Tanggal | 2026-12-03 |
 
