@@ -14,6 +14,7 @@ Parameter tambahan (environment):
   BAKE     ukuran peta tekstur cat kerut, 0 untuk mematikan (bawaan 1024)
   POINTS   berkas JSON tempat posisi layar bagian mesin ditulis untuk still terakhir, untuk label anotasi
   SAVE_BLEND  jalur berkas .blend yang disimpan sesudah semua keluaran (tekstur dikemas di dalamnya)
+  AO_DIST  jarak AO verteks dalam mm, 0 untuk mematikan (bawaan 90); AO_STRENGTH kekuatannya 0..1 (bawaan 0.6)
 
 Sisi mesin mengikuti penamaan foto Ferdi: foto right-*.jpeg memperlihatkan sisi -X (pengukur gas, kisi udara,
 panel kendali), foto left.jpeg sisi +X.
@@ -33,6 +34,11 @@ import wb_studio as wb  # noqa: E402
 
 MM = wb.MM
 BAKE = wb.param_int("BAKE", 1024)
+# AO verteks (F-05 T12): jarak sinar dalam mm (0 mematikan) dan kekuatan penggelapan 0..1.
+AO_DIST = wb.param_int("AO_DIST", 90)
+AO_STRENGTH = float(wb.param("AO_STRENGTH", "0.6"))
+# Bagian terkecil yang diberi AO, dalam mm (sisi terpanjangnya).
+AO_MIN = wb.param_int("AO_MIN", 150)
 
 # Warna diambil dari palet blueprint Ferdi dan foto: cat hitam kerut, stainless, kuningan emblem, motor biru.
 BLACK = "#1b1b1c"
@@ -594,8 +600,12 @@ def export_compressed(path, objects):
         export_draco_position_quantization=14,
         export_draco_normal_quantization=10,
         export_draco_texcoord_quantization=12,
+        # AO abu-abu cukup 6 bit (64 tingkat); bawaan 10 bit menambah sekitar 500 KB.
+        export_draco_color_quantization=int(wb.param("AO_BITS", "6")),
         export_image_format="WEBP",
         export_image_quality=86,
+        # AO verteks (F-05 T12) ikut ke GLB sebagai COLOR_0; three.js mengalikannya ke warna dasar.
+        **({"export_vertex_color": "ACTIVE"} if AO_DIST > 0 else {}),
     )
 
 
@@ -637,7 +647,10 @@ def main():
     for part in parts:
         if part.parent and part.parent.name == "grup-rumah" and part.name.split(".")[0] in ("pelat-depan", "bingkai-pelat", "baut"):
             part.parent = pelat
+    bevel_hopper(parts)
     weighted_normals(parts)
+    if AO_DIST > 0:
+        bake_vertex_ao(parts)
     for p in parts:
         if any(slot.material and slot.material.get("wb_tile_mm") for slot in p.material_slots):
             wb.detail_uv(p)
@@ -684,6 +697,60 @@ def weighted_normals(parts):
         wb.apply_modifiers(obj)
         done += 1
     wb.note(weighted_normals=done)
+
+
+def bevel_hopper(parts):
+    """Tepi corong dan lehernya dibevel kecil (aturan tepi L-15), supaya bibir corong memantulkan cahaya tanpa patah
+    (F-05 T12, penilaian "seperti plastik" 51e0e35). Bagian lain sudah dibevel di primitifnya."""
+    for obj in parts:
+        if obj.type == "MESH" and obj.name.split(".")[0] in ("corong", "leher-corong", "gerbang-biji"):
+            wb.bevel_edges(obj, width_mm=1.0, segments=2, angle=30)
+
+
+def bake_vertex_ao(parts):
+    """Ambient occlusion dipanggang ke warna verteks (atribut `ao`, ekspor COLOR_0), tanpa tekstur baru dan tanpa AO
+    pascaproses di peramban (beban GPU terus-menerus di Android kelas menengah). Celah dan sambungan jadi lebih gelap
+    dari bidang terbuka. Jarak AO pendek (AO_DIST mm) supaya hanya celah yang menggelap, lalu kekuatannya diredam
+    (AO_STRENGTH) karena verteks bidang lebar sedikit: gradien penuh akan terbaca sebagai noda."""
+    # Hanya bagian selebar AO_MIN mm ke atas: label, baut, dan tombol kecil tidak membentuk celah yang terbaca di
+    # layar, tetapi verteksnya yang rapat (teks) menambah ratusan KB warna verteks.
+    # Logam tidak diberi AO: three.js memakai warna dasar logam sebagai warna pantulannya, jadi AO di sana meredupkan
+    # seluruh pantulan stainless, bukan hanya celahnya (A/B poster putaran pertama, 2026-12-03).
+    def metallic(o):
+        for slot in o.material_slots:
+            node = slot.material and slot.material.node_tree and slot.material.node_tree.nodes.get("Principled BSDF")
+            if node and node.inputs["Metallic"].default_value > 0.5:
+                return True
+        return False
+
+    meshes = [o for o in parts if o.type == "MESH" and o.data.polygons and max(o.dimensions) >= AO_MIN * MM
+              and not metallic(o)]
+    for obj in meshes:
+        attr = obj.data.color_attributes.get("ao") or obj.data.color_attributes.new("ao", "FLOAT_COLOR", "POINT")
+        obj.data.color_attributes.active_color = attr
+        obj.data.attributes.active_color = attr
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    scene.cycles.samples = wb.param_int("AO_SAMPLES", 128)
+    if scene.world is None:
+        scene.world = bpy.data.worlds.new("ao")
+    scene.world.light_settings.distance = AO_DIST * MM
+    scene.render.bake.target = "VERTEX_COLORS"
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in meshes:
+        obj.select_set(True)
+    bpy.context.view_layer.objects.active = meshes[0]
+    bpy.ops.object.bake(type="AO", target="VERTEX_COLORS")
+    strength = AO_STRENGTH
+    lo = 1.0
+    for obj in meshes:
+        attr = obj.data.color_attributes["ao"]
+        for d in attr.data:
+            ao = d.color[0]
+            v = 1.0 - strength * (1.0 - ao)
+            lo = min(lo, v)
+            d.color = (v, v, v, 1.0)
+    wb.note(vertex_ao={"meshes": len(meshes), "distance_mm": AO_DIST, "strength": strength, "darkest": round(lo, 3)})
 
 
 

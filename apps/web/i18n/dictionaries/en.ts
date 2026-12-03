@@ -215,40 +215,6 @@ const en: Dictionary = {
       },
       machineAlt: "The Jangkar roasting machine seen from low on its right side: black body, cone hopper on top, gold anchor emblem on the front plate, stainless cooling tray in front",
     },
-    process: {
-      // Label menempel di mesin, hanya hiasan (aria-hidden); tidak ada di basis data.
-      panelLabel: "Control panel",
-      strong: "One batch,",
-      light: "from hopper to cyclone.",
-      intro: "Our roasting machine at the Sako roastery, part by part, along the path of the beans.",
-      steps: {
-        corong: {
-          label: "Bean hopper",
-          title: "Green beans go in through the hopper",
-          body: "Green robusta and arabica beans from nine regions are poured into the hopper, then drop into the drum through the bean gate.",
-        },
-        drum: {
-          label: "Drum and sight glass",
-          title: "The drum turns over the flame",
-          body: "The beans keep tumbling inside the hot drum. Through the sight glass and the temperature probe, we decide when the roast is done.",
-        },
-        bak: {
-          label: "Cooling tray",
-          title: "Down to the cooling tray",
-          body: "The drum door opens, the beans fall into the tray, and a turning arm stirs them so they cool fast and stop roasting.",
-        },
-        siklon: {
-          label: "Cyclone and fan",
-          title: "The cyclone draws off chaff and smoke",
-          body: "A fan with a blue motor on top of the cyclone draws off the smoke and the chaff that comes loose while roasting. The chaff falls into a bin under the cyclone, so only the beans go into the pack.",
-        },
-      },
-      end: {
-        label: "After roasting",
-        title: "Then packed to take home",
-        body: "Once cool and free of chaff, the beans are packed whole or ground, for sale at our outlet and in our online stores.",
-      },
-    },
     products: {
       place: "To take home",
       strong: "Our roasted coffee,",
@@ -432,6 +398,86 @@ const en: Dictionary = {
       coffeeLabel: "Coffee",
       nonCoffeeLabel: "Non-Coffee",
       schedule: { title: "Where is the fleet today?", body: "Stop schedules are coming." },
+    },
+  },
+  company: {
+    meta: {
+      title: "About",
+      description:
+        "Jangkar Coffee Industry in Palembang: our roastery in Sako, the roast from hopper to cyclone, our journey, and the chain from farm to the Keliling fleet.",
+    },
+    head: {
+      place: "About Jangkar",
+      strong: "A coffee industry,",
+      light: "from farm to cup.",
+      lede: "We roast our own coffee at Roastery Sako in Palembang, brew it at our outlet and on the Keliling fleet, and pack it for you to take home.",
+    },
+    craft: {
+      strong: "True beauty isn't born from uniformity,",
+      light: "but from the courage to understand and honor distinct individual traits.",
+      body: "Jangkar Coffee Industry was built on the commitment to control our craft. While our roots run deep in one place, we have expanded our horizon to bring you the rich diversity of Indonesia's finest coffee origins.\n\nRoasting beans from multiple origins is never a matter of standardizing the heat and waiting. Each origin possesses different bean density, moisture levels, and post-harvest processing methods (such as Natural, Wash, or Honey).\n\nApplying a single roast profile to every origin only dulls their unique potential. At our Sako Roastery, we treat each variety individually—fine-tuning airflow, Rate of Rise (RoR), and development time. This ensures that natural fruit acidity, delicate aromatics, or deep chocolaty bodies are fully unlocked without defects like underdevelopment or scorching.",
+      crestAlt: "The Cap Jangkar 999 crest: a shield reading Kopi Bubuk Semendo and Cap Jangkar, a chained gold anchor, and a ribbon reading 999",
+    },
+    process: {
+      // Label menempel di mesin, hanya hiasan (aria-hidden); tidak ada di basis data.
+      panelLabel: "Control panel",
+      strong: "One batch,",
+      light: "from hopper to cyclone.",
+      intro: "Our roasting machine at the Sako roastery, part by part, along the path of the beans.",
+      steps: {
+        corong: {
+          label: "Bean hopper",
+          title: "Green beans go in through the hopper",
+          body: "Green robusta and arabica beans from nine regions are poured into the hopper, then drop into the drum through the bean gate.",
+        },
+        drum: {
+          label: "Drum and sight glass",
+          title: "The drum turns over the flame",
+          body: "The beans keep tumbling inside the hot drum. Through the sight glass and the temperature probe, we decide when the roast is done.",
+        },
+        bak: {
+          label: "Cooling tray",
+          title: "Down to the cooling tray",
+          body: "The drum door opens, the beans fall into the tray, and a turning arm stirs them so they cool fast and stop roasting.",
+        },
+        siklon: {
+          label: "Cyclone and fan",
+          title: "The cyclone draws off chaff and smoke",
+          body: "A fan with a blue motor on top of the cyclone draws off the smoke and the chaff that comes loose while roasting. The chaff falls into a bin under the cyclone, so only the beans go into the pack.",
+        },
+      },
+      end: {
+        label: "After roasting",
+        title: "Then packed to take home",
+        body: "Once cool and free of chaff, the beans are packed whole or ground, for sale at our outlet and in our online stores.",
+      },
+      machineAlt:
+        "The Jangkar roaster at Roastery Sako: black body, conical hopper on top, gold anchor emblem on the front plate, stainless cooling tray in front",
+      skip: "Skip the roasting process",
+    },
+    journey: {
+      place: "Our journey",
+      strong: "From one small roaster,",
+      light: "out onto the city streets.",
+      aria: "The Jangkar Coffee Industry journey",
+      rangeWord: "to",
+    },
+    chain: {
+      place: "The chain",
+      strong: "One chain,",
+      light: "held in our own hands.",
+      kebun: { title: "Farms", body: "Green robusta and arabica beans from nine regions.", cta: "See the origins" },
+      roastery: { title: "Roastery Sako", body: "Roasted in small batches on our own machine.", cta: "See the process" },
+      kemasan: { title: "Packaged coffee", body: "Ground and whole roasted coffee in one-way valve bags.", cta: "See the products" },
+      outlet: { title: "HQ Sako outlet", body: "Brewed every day on Jln Siaran, Sako.", cta: "See the outlet menu" },
+      keliling: { title: "Jangkar Keliling", body: "Our core menu, taken by the fleet to spots around the city.", cta: "See the Keliling menu" },
+      grosir: { title: "Wholesale and resellers", body: "Beans and ground coffee in bulk, ordered on WhatsApp.", cta: "Ask on WhatsApp" },
+    },
+    close: {
+      strong: "Visit our outlet,",
+      light: "in Sako, Palembang.",
+      body: "Address, opening hours, and WhatsApp are on the Contact page.",
+      cta: "Contact us",
     },
   },
   meta: {

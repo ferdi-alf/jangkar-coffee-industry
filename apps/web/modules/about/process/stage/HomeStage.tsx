@@ -1,6 +1,6 @@
 "use client";
 
-import { ContactShadows, Environment, Lightformer, useGLTF } from "@react-three/drei";
+import { Environment, Lightformer, useGLTF, useTexture } from "@react-three/drei";
 import { Canvas, createPortal, useFrame, useThree, type RootState } from "@react-three/fiber";
 import {
   Suspense,
@@ -14,25 +14,26 @@ import {
 import * as THREE from "three";
 
 import { LABEL_POINTS } from "@/modules/machine/scene";
-import { lightPool } from "./textures";
-import { labelAlpha, poseAt, type Frame } from "./timeline";
+import { BAKE, floorGeometry, floorMaterial, SHADOW_SRC } from "./studio-floor";
+import { labelAlpha, poseAt } from "./timeline";
 
 /**
  * Panggung 3D arah A "Lantai sangrai", milik arah A sendiri (arah B tetap memakai MachineStage bersama).
  *
  * Ruang (Ferdi, 2026-12-01): bukan ruangan sungguhan. Tidak ada dinding, lantai bertekstur, atau jendela; ruang
- * kosong yang hanya bermain cahaya dan bayangan, dalam warna situs. Kanvasnya transparan: latar hangat dan kolam
- * cahaya di belakang mesin adalah CSS (.aa-stage3d dan .aa-glow), jadi tepi panggung selalu sewarna halaman dan
- * tidak pernah ada garis batas. Di dalam kanvas hanya mesin, kolam cahaya di lantai, dan bayangannya.
+ * kosong yang hanya bermain cahaya dan bayangan, dalam warna situs. Revisi gate F-05 (2026-12-03, "kedalaman ruangan
+ * ... bayangan rill"): lantai studio yang melengkung naik jadi latar, sewarna ruang, dengan bayangan mesin dipanggang
+ * Cycles (studio-floor.ts). Tepinya memudar ke transparan, jadi latar CSS (.aa-stage3d dan .aa-glow) tetap tampil di
+ * tepi panggung tanpa garis batas.
  *
  * Gerak: mesin tidak diurai. Kamera dari timeline.ts, ditambah api di drum dan pengaduk berputar di bak. Kanvas
  * hanya menggambar saat ada yang berubah (frameloop demand).
  *
- * Bayangan: hanya bayangan kontak lembut di bawah mesin, dihitung SEKALI (mesin tidak bergerak). Bayangan lampu
- * sorot dicabut (Ferdi, 2026-12-01: "bayangan yang di mesin roaster itu aneh"): dari kamera rendah ia memanjang jadi
- * garis gelap tipis di belakang teks pembuka dan bertepi keras di ponsel. Tanpa peta bayangan, ponsel juga lebih ringan.
+ * Bayangan: dipanggang Cycles ke tekstur lantai (tools/blender/roaster_floor.py), cahaya matahari lunak searah lampu
+ * kunci. Bayangan lampu sorot waktu nyata tetap dicabut (Ferdi, 2026-12-01: "bayangan yang di mesin roaster itu
+ * aneh"): dari kamera rendah ia memanjang jadi garis gelap tipis dan bertepi keras di ponsel. Tanpa peta bayangan.
  *
- * Siap sebelum tampil: shader dikompilasi lebih dulu, bayangan kontak tergambar, beberapa frame digambar, baru kanvas
+ * Siap sebelum tampil: shader dikompilasi lebih dulu, tekstur lantai termuat, beberapa frame digambar, baru kanvas
  * ditampilkan. Poster diambil dari render ini sendiri (mode poster), jadi peralihannya tak terlihat.
  */
 
@@ -47,8 +48,6 @@ export type StageJourney = {
   glOk: boolean;
   /** mode poster: kamera pembuka tanpa geser dan dengan zoom tetap, untuk diambil sebagai gambar */
   poster: null | { zoom: number };
-  /** bingkai pembuka terukur (ponsel), atau null untuk bingkai tetap dari SHOTS */
-  opening: Frame | null;
 };
 
 export const FOV = THREE.MathUtils.radToDeg(2 * Math.atan(18 / 70));
@@ -62,7 +61,6 @@ type Rig = {
   center: THREE.Vector3;
   pivot: THREE.Group;
   glass: THREE.MeshStandardMaterial | null;
-  footprint: { x: number; z: number; w: number; d: number };
 };
 
 /** Skala pantulan lingkungan untuk material mesin, dikalikan ke nilai per material di bawah. */
@@ -164,7 +162,16 @@ function buildRig(source: THREE.Object3D): Rig {
     mesh.material = Array.isArray(mesh.material)
       ? mesh.material.map((m) => m.clone())
       : mesh.material.clone();
-    (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).forEach(tune);
+    // AO verteks (F-05 T12): bagian besar membawa COLOR_0, warna dasar dikalikan dengannya. GLTFLoader biasanya
+    // sudah menyalakannya; dinyatakan di sini supaya salinan material tidak pernah kehilangan AO-nya.
+    const hasAo = !!mesh.geometry.getAttribute("color");
+    (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).forEach((m) => {
+      tune(m);
+      if (hasAo && !(m as THREE.MeshStandardMaterial).vertexColors) {
+        (m as THREE.MeshStandardMaterial).vertexColors = true;
+        m.needsUpdate = true;
+      }
+    });
   });
   root.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(root);
@@ -204,12 +211,6 @@ function buildRig(source: THREE.Object3D): Rig {
     center,
     pivot,
     glass,
-    footprint: {
-      x: (box.min.x + box.max.x) / 2,
-      z: (box.min.z + box.max.z) / 2,
-      w: box.max.x - box.min.x,
-      d: box.max.z - box.min.z,
-    },
   };
 }
 
@@ -273,7 +274,7 @@ function tick(state: RootState, delta: number, c: TickContext) {
     st.px = THREE.MathUtils.damp(st.px, j.px, 2.4, dt);
     st.py = THREE.MathUtils.damp(st.py, j.py, 2.4, dt);
   }
-  const pose = poseAt(st.k, j.phone, { center: rig.center.toArray() }, j.poster ? null : j.opening);
+  const pose = poseAt(st.k, j.phone, { center: rig.center.toArray() });
 
   // Kamera: posisi sferis di sekitar titik bidik, goyang tipis mengikuti pointer hanya di pembuka (desktop).
   const cam = state.camera as THREE.PerspectiveCamera;
@@ -436,7 +437,7 @@ function Machine({
   return (
     <>
       <primitive object={rig.root} />
-      <Floor footprint={rig.footprint} />
+      <Floor />
       <pointLight ref={ember} position={[0, 0.95, 0.36]} color="#ff7a2a" distance={1.4} decay={2} intensity={0} />
       {/* Biji di bak menumpang poros pengaduk, jadi ikut berputar bersama lengannya. */}
       {createPortal(
@@ -450,40 +451,32 @@ function Machine({
 }
 
 /**
- * Lantai tak terlihat: hanya kolam cahaya di bawah lampu dan bayangan kontak lembut tepat di bawah mesin. Bayangan
- * kontak dirender sekali dari bawah (frames 1) lalu diam, karena mesin tidak bergerak. Tepinya memudar habis, jadi
- * tidak ada garis cakrawala, tidak ada tepi lantai, dan tidak ada bayangan panjang.
+ * Lantai studio dengan bayangan panggang (F-05 T16): lengkungan cyclorama sewarna ruang
+ * situs, bayangan dan AO mesin dari Cycles. Lihat studio-floor.ts. Menggantikan kolam cahaya dan bayangan kontak
+ * (ContactShadows): bayangan panggang sudah memuat gelap kontak di kaki mesin, tanpa render ke tekstur saat siap.
  */
-function Floor({ footprint }: { footprint: Rig["footprint"] }) {
-  const pool = useMemo(() => lightPool(), []);
-  useEffect(() => () => pool.dispose(), [pool]);
-  const { x, z, w, d } = footprint;
-  return (
-    <group>
-      {/* Kolam cahaya DI BAWAH kamera bayangan kontak (y 0,0005 < 0,003): kalau tidak, ia ikut terpotret jadi kotak gelap. */}
-      <mesh rotation-x={-Math.PI / 2} position={[x, 0.0005, z]} renderOrder={0}>
-        <planeGeometry args={[7.5, 6.5]} />
-        <meshBasicMaterial map={pool} transparent depthWrite={false} toneMapped={false} />
-      </mesh>
-      <ContactShadows
-        position={[x, 0.003, z]}
-        scale={[w + 1.6, d + 1.4]}
-        resolution={1024}
-        frames={1}
-        far={1.4}
-        blur={2.4}
-        opacity={0.62}
-        color="#2a1a12"
-        renderOrder={1}
-      />
-    </group>
+function Floor() {
+  // Pengali abu, data bukan warna: tanpa konversi sRGB.
+  const shadow = useTexture(SHADOW_SRC, (t) => {
+    t.colorSpace = THREE.NoColorSpace;
+    t.anisotropy = 4;
+  });
+  const geometry = useMemo(() => floorGeometry(), []);
+  const material = useMemo(() => floorMaterial(shadow), [shadow]);
+  useEffect(
+    () => () => {
+      geometry.dispose();
+      material.dispose();
+    },
+    [geometry, material],
   );
+  return <mesh geometry={geometry} material={material} position={[BAKE.cx, 0, BAKE.cz]} renderOrder={-1} />;
 }
 
 /**
  * Cahaya studio: lampu kunci dari depan atas sisi kamera pembuka, lampu tepi dari kiri belakang supaya siluet hitam
  * mesin lepas dari latar, dan pengisi hangat yang rendah. Tidak ada lampu yang memberi bayangan: bayangan hanya
- * bayangan kontak di lantai (Floor). Pengisi hemisfer diturunkan (0,5 ke 0,22) pada putaran "plastik": pengisi rata
+ * bayangan panggang di lantai (Floor). Pengisi hemisfer diturunkan (0,5 ke 0,22) pada putaran "plastik": pengisi rata
  * menghapus beda terang sisi yang menghadap lampu dan yang membelakanginya.
  */
 function Lights() {
@@ -495,7 +488,9 @@ function Lights() {
   return (
     <>
       <object3D ref={aim} position={[0, 0.9, 0.1]} />
-      <spotLight ref={spot} position={[2.6, 6.4, 3.8]} angle={0.55} penumbra={0.9} intensity={185} decay={2} color="#fff6ea" />
+      {/* Elevasi 58 derajat, searah matahari panggang lantai (tools/blender/roaster_floor.py), jadi terang mesin dan
+          bayangan di lantai datang dari lampu yang sama (F-05 T16; sebelumnya 51 derajat dari [2.6, 6.4, 3.8]). */}
+      <spotLight ref={spot} position={[2.16, 6.92, 3.18]} angle={0.55} penumbra={0.9} intensity={185} decay={2} color="#fff6ea" />
       <directionalLight position={[-3.5, 4, -4.5]} intensity={1.4} color="#fff1e2" />
       <hemisphereLight args={["#fbf6ef", "#b9ab98", 0.22]} />
     </>
@@ -543,7 +538,7 @@ function Bridge({ journey }: { journey: MutableRefObject<StageJourney> }) {
   return null;
 }
 
-/** Menandai panggung siap: shader dikompilasi, bayangan kontak tergambar, beberapa frame tergambar. */
+/** Menandai panggung siap: shader dikompilasi, lantai termuat, beberapa frame tergambar. */
 function Ready({ onReady, first }: { onReady: () => void; first: MutableRefObject<boolean> }) {
   const { gl, scene, camera, invalidate } = useThree();
   useEffect(() => {
@@ -608,7 +603,7 @@ export default function HomeStage({
       {mounted ? (
         <Canvas
           frameloop="demand"
-          dpr={poster ? 1 : [1, 2]}
+          dpr={poster ? window.devicePixelRatio : [1, 2]}
           camera={{ fov: FOV, near: 0.1, far: 40 }}
           gl={{
             antialias: poster || !phone,

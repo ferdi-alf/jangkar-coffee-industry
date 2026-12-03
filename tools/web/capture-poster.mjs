@@ -3,11 +3,11 @@
  * Mengambil poster beranda arah A dari render 3D-nya sendiri (perbaikan gate tahap 6, butir 9).
  *
  * Poster lama adalah still Cycles, jadi saat kanvas WebGL menggantikannya bayangan dan tekstur melompat. Sekarang
- * poster adalah tangkapan kanvas itu sendiri pada bidikan pembuka (mode poster beranda di modules/home/journey/HomeJourney.tsx, hanya di dev): kamera,
+ * poster adalah tangkapan kanvas itu sendiri pada bidikan pembuka (mode poster beranda di modules/about/process/AboutProcess.tsx (dulu HomeJourney beranda, dihapus F-05), hanya di dev): kamera,
  * ruang, cahaya, bayangan, dan tekstur berbenih tetap sama persis, jadi peralihannya tidak terlihat.
  *
  * Butuh server dev berjalan (npm run dev). Dari akar proyek:
- *     node tools/web/capture-poster.mjs [--base http://localhost:3000] [--set cangkir|mesin]
+ *     node tools/web/capture-poster.mjs [--base http://localhost:3000] [--set cangkir|mesin|tentang]
  *
  * Set `cangkir` (bawaan sejak 2026-12-01, docs/design/pembuka-cangkir.md §6 langkah 6): lapisan biji dan tetes
  * diam pembuka cangkir, dari mode poster dev `?poster=biji` dan `?poster=biji-ponsel` di HomeOpening. Wilayah
@@ -15,11 +15,11 @@
  * jendela / 1,45), jadi kanvas utuh adalah berkasnya. Keluaran apps/web/public/kopi/cangkir/cangkir-biji-still.webp
  * dan cangkir-biji-still-ponsel.webp.
  *
- * Set `mesin` (sejarah): poster mesin di bawah ini butuh halaman yang merender HomeJourney (sekarang di
+ * Set `mesin` (sejarah): poster mesin di bawah ini butuh halaman yang merender panggung mesin (sekarang di
  * modules/about/process/, belum dirender di mana pun sampai F-05).
  * Keluaran: apps/web/public/arah/a-pembuka.webp (3120 x 1200, zoom 1) dan a-pembuka-ponsel.webp (1050 x 1400,
  * zoom 0.7), TRANSPARAN seperti kanvasnya: latar ruang dan kolam cahaya milik CSS halaman, jadi poster hanya
- * membawa mesin dan bayangannya. Ukuran dan zoom harus sama dengan POSTERS di modules/home/journey/HomeJourney.tsx.
+ * membawa mesin dan bayangannya. Ukuran dan zoom harus sama dengan POSTERS di modules/about/process/AboutProcess.tsx (dulu HomeJourney beranda, dihapus F-05).
  */
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -40,6 +40,13 @@ const SETS = {
     { query: "poster=desktop", width: 3120, height: 1200, out: "a-pembuka.webp", ready: "aaPoster", canvas: ".aa-stage3d canvas", dir: ["arah"] },
     { query: "poster=phone", width: 1050, height: 1400, out: "a-pembuka-ponsel.webp", ready: "aaPoster", canvas: ".aa-stage3d canvas", dir: ["arah"] },
   ],
+  // F-05 T12: poster seksi proses halaman Tentang, bidikan `uraian` dengan GLB ber-AO verteks.
+  tentang: [
+    // Rapat 2x (Ferdi, 2026-12-03): poster tampil 2340 x 900 CSS di desktop 1440x900 dan 904 x 1206 di ponsel 390x844,
+    // jadi kanvas poster dirender pada skala 1,5 (4680 x 1800) dan 1,75 (1838 x 2450). Mode poster memakai DPR halaman.
+    { path: "/id/tentang", query: "poster=desktop", width: 3120, height: 1200, scale: 1.5, out: "tentang-proses.webp", ready: "aaPoster", canvas: ".aa-stage3d canvas", dir: ["arah"] },
+    { path: "/id/tentang", query: "poster=phone", width: 1050, height: 1400, scale: 1.75, out: "tentang-proses-ponsel.webp", ready: "aaPoster", canvas: ".aa-stage3d canvas", dir: ["arah"] },
+  ],
 };
 const variants = SETS[set];
 if (!variants) throw new Error(`set tidak dikenal: ${set}`);
@@ -55,11 +62,11 @@ const browser = await chromium.launch({
 const dir = mkdtempSync(join(tmpdir(), "aa-poster-"));
 try {
   for (const v of variants) {
-    const page = await browser.newPage({ viewport: { width: v.width, height: v.height }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: { width: v.width, height: v.height }, deviceScaleFactor: v.scale ?? 1 });
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-    await page.goto(`${base}/id?${v.query}`, { waitUntil: "load" });
+    await page.goto(`${base}${v.path ?? "/id"}?${v.query}`, { waitUntil: "load" });
     await page.waitForFunction((key) => document.documentElement.dataset[key] === "ready", v.ready, { timeout: 180_000 });
     // Lencana dev Next (nextjs-portal) ikut terpotret di atas kanvas bila tidak disembunyikan.
     await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" });
@@ -76,7 +83,7 @@ try {
     const target = join(root, "apps", "web", "public", ...v.dir, v.out);
     const run = spawnSync(python, ["-I", "-c", `from PIL import Image; import sys; Image.open(sys.argv[1]).convert("RGBA").save(sys.argv[2], "WEBP", quality=84, alpha_quality=90, method=6)`, png, target], { encoding: "utf8" });
     if (run.status !== 0) throw new Error(run.stderr);
-    console.log(`${v.out}: ${v.width}x${v.height}, renderer ${gpu}${errors.length ? `, galat: ${errors.join(" | ")}` : ""}`);
+    console.log(`${v.out}: ${Math.round(v.width * (v.scale ?? 1))}x${Math.round(v.height * (v.scale ?? 1))}, renderer ${gpu}${errors.length ? `, galat: ${errors.join(" | ")}` : ""}`);
   }
 } finally {
   await browser.close();

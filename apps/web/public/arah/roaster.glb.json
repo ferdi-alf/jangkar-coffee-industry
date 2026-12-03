@@ -11,11 +11,11 @@
     {
       "kind": "glb",
       "file": "C:\\Users\\User\\Desktop\\jangkar-coffee-industry\\apps\\web\\public\\arah\\roaster.glb",
-      "kb": 1784
+      "kb": 1857
     }
   ],
-  "made": "2026-11-30T21:05:45.797Z",
-  "seconds": 6,
+  "made": "2026-12-03T11:15:07.437Z",
+  "seconds": 7,
   "baked": {
     "cat-hitam": {
       "detail": "wrinkle",
@@ -38,6 +38,12 @@
     }
   },
   "weighted_normals": 219,
+  "vertex_ao": {
+    "meshes": 23,
+    "distance_mm": 90,
+    "strength": 0.6,
+    "darkest": 0.4
+  },
   "sumber": "jangkar-roaster-grinder/roaster, 8 foto dan blueprint Ferdi",
   "parts": 219,
   "lighting": "hdri",
@@ -71,10 +77,10 @@
     "images": "WEBP"
   },
   "inspection": {
-    "preview": null,
-    "verdict": null,
-    "by": null,
-    "notes": null,
+    "preview": ".screenshots/f05/t12-ao-sebelum-sesudah.png",
+    "verdict": "lolos",
+    "by": "Opus 5.5, sesi build F-05 (2026-12-03)",
+    "notes": "T12: AO verteks (COLOR_0) hanya di 23 bagian non-logam selebar 150 mm ke atas, jarak 90 mm, kekuatan 0,6; logam tanpa AO karena warna dasarnya adalah warna pantulan. Bevel 1 mm di corong, leher, dan gerbang biji. Putaran pertama (AO di semua bagian termasuk logam) meredupkan pantulan stainless dan ditolak. Ukuran 1784 KB ke 1857 KB (+4 persen). Poster tentang-proses dirender dari bidikan uraian. Gate visual Ferdi (V15) masih terbuka.",
     "checklist": [
       "Silhouette: the details that make the object read as itself (rim, neck, seams, buttons), not a primitive",
       "Material: metal reflects its surroundings, glass refracts, paint and plastic have a coat or a soft sheen",

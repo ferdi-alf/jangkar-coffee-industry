@@ -1,0 +1,469 @@
+/* Seksi halaman Tentang (F-05 T7): kepala, prinsip owner, perjalanan, rantai, penutup. Cetak biru:
+   docs/design/sections/tentang.md. Dasar `.aa-sec`, `.aa-place`, `.aa-btn`, `.aa-link` dari site-shell.css;
+   rantai memakai `.aa-chain-line` beranda (about-preview.css) dan hanya memperluasnya ke enam mata. */
+
+/* ---------------------------------------------------------------- kepala */
+
+.ab-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: clamp(32px, 5vw, 96px);
+  min-height: min(78vh, 720px);
+  padding-top: calc(72px + clamp(48px, 8vh, 104px));
+  padding-bottom: clamp(40px, 7vh, 88px);
+}
+
+.ab-head .aa-place {
+  margin-bottom: 20px;
+}
+
+.ab-head h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 5.6vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.ab-head h1 > span {
+  display: block;
+  font-weight: 800;
+}
+
+.ab-head h1 > span + span {
+  font-weight: 300;
+}
+
+.ab-head-lede {
+  margin: 24px 0 0;
+  max-width: 50ch;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--aa-ink-2);
+}
+
+/* Dua tumpuk biji di atas lantai cahaya: hijau di belakang kiri, sangrai di depan kanan menumpang. */
+.ab-stage {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1.25;
+  justify-self: center;
+  background: radial-gradient(58% 52% at 52% 58%, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0) 72%);
+}
+
+.ab-floor {
+  position: absolute;
+  left: 8%;
+  right: 6%;
+  bottom: 9%;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(50 5 5 / 0.16), rgb(50 5 5 / 0.06) 60%, rgb(50 5 5 / 0));
+}
+
+.ab-heap {
+  position: absolute;
+  height: auto;
+}
+
+.ab-heap-green {
+  left: 4%;
+  bottom: 22%;
+  width: 52%;
+}
+
+.ab-heap-roast {
+  right: 2%;
+  bottom: 8%;
+  width: 66%;
+}
+
+/* ---------------------------------------------------------------- prinsip owner */
+
+.ab-craft {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 112px);
+  align-items: start;
+  border-top: 1px solid var(--aa-line);
+  /* Tepi bawah melebur ke ruang panggung proses sesudahnya (--aa-void), tanpa garis potong. */
+  padding-bottom: calc(clamp(72px, 11vh, 132px) + 60px);
+  background: linear-gradient(180deg, var(--aa-ground) 0, var(--aa-ground) calc(100% - 140px), var(--aa-void) 100%);
+}
+
+.ab-craft-side {
+  position: sticky;
+  top: 96px;
+}
+
+.ab-crest {
+  display: block;
+  width: 120px;
+  height: auto;
+  margin-bottom: 28px;
+}
+
+/* Kalimat owner panjang: display lebih kecil dari judul seksi lain supaya tetap dua sampai empat baris. */
+.ab-craft h2 {
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.08;
+}
+
+.ab-craft-body {
+  max-width: 62ch;
+  padding-left: clamp(0px, 3vw, 40px);
+  border-left: 1px solid var(--aa-line);
+}
+
+.ab-craft-body p {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.72;
+  color: var(--aa-ink-2);
+  white-space: pre-line;
+}
+
+.ab-craft-body p:first-child {
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--aa-ink);
+}
+
+.ab-craft-body p + p {
+  margin-top: 1.25em;
+}
+
+/* ---------------------------------------------------------------- perjalanan */
+
+.ab-journey {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 112px);
+  align-items: start;
+  /* Mulai dari warna ruang panggung proses di atasnya, lalu kembali ke dasar dalam 140 px. */
+  background: linear-gradient(180deg, var(--aa-void) 0, var(--aa-ground) 140px, #f6f2eb 100%);
+}
+
+/* Tujuan tautan lewati: fokus tanpa cincin saat diklik, cincin saat dari papan ketik. */
+.ab-journey:focus,
+.ab-chain:focus {
+  outline: none;
+}
+
+.ab-journey:focus-visible,
+.ab-chain:focus-visible {
+  outline: 2px solid var(--aa-signal);
+  outline-offset: -2px;
+}
+
+.ab-side-head {
+  position: sticky;
+  top: 96px;
+  margin-bottom: 0;
+}
+
+.ab-milestones {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ab-milestone {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.5rem 32px minmax(0, 1fr);
+  padding-bottom: 48px;
+}
+
+.ab-milestone:last-child {
+  padding-bottom: 0;
+}
+
+/* Garis penghubung lewat tengah kolom titik, berhenti di titik terakhir. */
+.ab-milestone::before {
+  content: "";
+  position: absolute;
+  left: calc(5.5rem + 15px);
+  top: 18px;
+  bottom: -6px;
+  width: 2px;
+  background: var(--aa-line);
+}
+
+.ab-milestone:last-child::before {
+  content: none;
+}
+
+.ab-year {
+  padding-top: 2px;
+  font-family: var(--font-display-a), sans-serif;
+  font-variation-settings: "wdth" 112;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: right;
+  padding-right: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ab-milestone i {
+  position: relative;
+  justify-self: center;
+  width: 12px;
+  height: 12px;
+  margin-top: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--aa-gold);
+  background: var(--aa-ground);
+}
+
+/* Tonggak paling baru terisi: di sinilah Jangkar berdiri hari ini. */
+.ab-milestone:last-child i {
+  background: var(--aa-gold);
+}
+
+.ab-milestone-text h3 {
+  margin: 0;
+  font-family: var(--font-display-a), sans-serif;
+  font-variation-settings: "wdth" 108;
+  font-size: clamp(22px, 1.9vw, 28px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.ab-milestone-sub {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--aa-gold-text);
+}
+
+.ab-milestone-body {
+  margin: 12px 0 0;
+  max-width: 60ch;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--aa-ink-2);
+  white-space: pre-line;
+}
+
+/* ---------------------------------------------------------------- rantai, enam mata */
+
+.ab-chain {
+  background: linear-gradient(180deg, #f6f2eb 0, var(--aa-plaster) 100%);
+}
+
+.ab-chain .aa-chain-line {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.ab-chain .aa-chain-line h3 {
+  font-size: clamp(19px, 1.5vw, 23px);
+}
+
+.ab-chain .aa-chain-line p {
+  font-size: 15px;
+}
+
+.ab-chain .aa-link {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.ab-chain-logo {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  vertical-align: -5px;
+  object-fit: contain;
+}
+
+/* Enam mata baru muat mendatar dari 1100 px; di bawahnya garis tegak, pola ponsel beranda. */
+@media (max-width: 1099px) {
+  .ab-chain .aa-chain-line {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    margin-top: 0;
+    padding: 0 0 0 30px;
+  }
+  .ab-chain .aa-chain-line::before {
+    left: 7px;
+    right: auto;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    height: auto;
+  }
+  .ab-chain .aa-chain-line i {
+    top: 4px;
+    left: -30px;
+  }
+  .ab-chain .aa-chain-line li {
+    max-width: 52ch;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ab-chain[data-enter="chain"] .aa-chain-line li:nth-child(5) :is(i, h3, p, .aa-link) {
+    transition-delay: 1700ms;
+  }
+  .ab-chain[data-enter="chain"] .aa-chain-line li:nth-child(6) :is(i, h3, p, .aa-link) {
+    transition-delay: 2060ms;
+  }
+  .ab-chain[data-enter="chain"] .aa-chain-line .aa-link {
+    transition: opacity 600ms var(--aa-e), transform 760ms var(--aa-e);
+  }
+  html[data-reveal="on"] .ab-chain[data-enter="chain"]:not([data-shown]) .aa-chain-line .aa-link {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .ab-chain[data-enter="chain"] .aa-chain-line li:nth-child(1) .aa-link { transition-delay: 260ms; }
+  .ab-chain[data-enter="chain"] .aa-chain-line li:nth-child(2) .aa-link { transition-delay: 620ms; }
+  .ab-chain[data-enter="chain"] .aa-chain-line li:nth-child(3) .aa-link { transition-delay: 980ms; }
+  .ab-chain[data-enter="chain"] .aa-chain-line li:nth-child(4) .aa-link { transition-delay: 1340ms; }
+  /* Garis enam mata lebih panjang, jadi tergambar lebih lama. */
+  .ab-chain[data-enter="chain"] .aa-chain-line::before {
+    transition-duration: 2100ms;
+  }
+}
+
+@media (max-width: 1099px) and (prefers-reduced-motion: no-preference) {
+  .ab-chain[data-enter="chain"] .aa-chain-line::before {
+    transform-origin: top;
+  }
+  html[data-reveal="on"] .ab-chain[data-enter="chain"]:not([data-shown]) .aa-chain-line::before {
+    transform: scaleY(0);
+  }
+}
+
+/* ---------------------------------------------------------------- penutup */
+
+.ab-close {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: end;
+  gap: clamp(28px, 5vw, 96px);
+  background: var(--aa-plaster);
+  border-top: 1px solid var(--aa-line);
+  padding-top: clamp(56px, 9vh, 104px);
+  padding-bottom: clamp(56px, 9vh, 104px);
+}
+
+/* Tombol utama diisi tinta (16:1 terhadap plester): emas di atas plester hanya 2,75:1, pola tombol unggulan Produk. */
+.ab-close .aa-btn {
+  border-color: var(--aa-ink);
+  background: var(--aa-ink);
+  color: var(--aa-ground);
+  box-shadow: 0 10px 24px -14px rgb(31 26 24 / 0.6);
+}
+
+.ab-close .aa-btn:hover {
+  border-color: var(--aa-maroon);
+  background: var(--aa-maroon);
+}
+
+.ab-close-act p {
+  margin: 0 0 24px;
+  max-width: 44ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--aa-ink-2);
+}
+
+/* ---------------------------------------------------------------- masuk seksi (HomeReveal) */
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter="ab-rise"] > * {
+    transition: opacity 600ms var(--aa-e), transform 760ms var(--aa-e);
+  }
+  [data-enter="ab-rise"] > * + * {
+    transition-delay: 120ms;
+  }
+  html[data-reveal="on"] [data-enter="ab-rise"]:not([data-shown]) > * {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* ---------------------------------------------------------------- ponsel */
+
+@media (max-width: 1023px) {
+  .ab-craft,
+  .ab-journey {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ab-craft-side,
+  .ab-side-head {
+    position: static;
+  }
+  .ab-craft-body {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .ab-head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    min-height: 0;
+    gap: 28px;
+    padding-top: calc(64px + 40px);
+  }
+  .ab-stage {
+    max-width: 320px;
+  }
+  .ab-crest {
+    width: 88px;
+    margin-bottom: 20px;
+  }
+  .ab-craft-body p {
+    font-size: 16px;
+  }
+  .ab-craft-body p:first-child {
+    font-size: 18px;
+  }
+  /* Tahun di atas judul, garis di tepi kiri. */
+  .ab-milestone {
+    grid-template-columns: 24px minmax(0, 1fr);
+    padding-bottom: 40px;
+  }
+  .ab-milestone::before {
+    left: 11px;
+  }
+  .ab-year {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0 0 6px;
+    font-size: 1.25rem;
+    text-align: left;
+  }
+  .ab-milestone i {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 4px;
+  }
+  .ab-milestone-text {
+    grid-column: 2;
+  }
+  .ab-milestone::before {
+    top: 16px;
+  }
+  .ab-close {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ab-close .aa-btn {
+    width: 100%;
+  }
+}

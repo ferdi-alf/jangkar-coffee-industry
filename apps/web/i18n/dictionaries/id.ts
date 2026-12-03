@@ -224,40 +224,6 @@ const id = {
       },
       machineAlt: "Mesin sangrai Jangkar dilihat dari bawah sisi kanan: badan hitam, corong kerucut di atas, emblem jangkar emas di pelat depan, bak pendingin stainless di depannya",
     },
-    process: {
-      // Label menempel di mesin, hanya hiasan (aria-hidden); tidak ada di basis data.
-      panelLabel: "Panel kendali",
-      strong: "Satu batch,",
-      light: "dari corong sampai siklon.",
-      intro: "Mesin sangrai kami di roastery Sako, kami telusuri per bagian mengikuti jalan biji.",
-      steps: {
-        corong: {
-          label: "Corong biji",
-          title: "Biji hijau masuk lewat corong",
-          body: "Biji hijau robusta dan arabika dari sembilan daerah dituang ke corong, lalu turun ke drum lewat gerbang biji.",
-        },
-        drum: {
-          label: "Drum dan kaca intip",
-          title: "Drum berputar di atas api",
-          body: "Biji diaduk terus di dalam drum panas. Lewat kaca intip dan sonde suhu, kami menentukan kapan sangrai selesai.",
-        },
-        bak: {
-          label: "Bak pendingin",
-          title: "Turun ke bak pendingin",
-          body: "Pintu drum dibuka, biji jatuh ke bak dan diaduk lengan berputar supaya cepat dingin dan matangnya berhenti.",
-        },
-        siklon: {
-          label: "Siklon dan kipas",
-          title: "Siklon menarik sekam dan asap",
-          body: "Kipas bermotor biru di puncak siklon menarik asap dan kulit ari yang lepas saat sangrai. Sekamnya jatuh ke wadah di bawah siklon, jadi yang masuk kemasan hanya bijinya.",
-        },
-      },
-      end: {
-        label: "Sesudah sangrai",
-        title: "Lalu dikemas untuk dibawa pulang",
-        body: "Biji yang sudah dingin dan bersih dari sekam kami kemas utuh atau giling bubuk, untuk dibeli di outlet dan toko daring kami.",
-      },
-    },
     products: {
       place: "Untuk dibawa pulang",
       strong: "Kopi sangrai kami,",
@@ -443,6 +409,93 @@ const id = {
       coffeeLabel: "Coffee",
       nonCoffeeLabel: "Non-Coffee",
       schedule: { title: "Di mana armada hari ini?", body: "Jadwal titik henti menyusul." },
+    },
+  },
+  /**
+   * Halaman Tentang (F-05). Ditimpa seksi isi `company` dengan jalur
+   * `company.<kunci>`; `process` dipindah dari `home` (migrasi 20261203_0400).
+   * `craft.*` adalah teks owner yang disalin dari seksi lama `about`.
+   */
+  company: {
+    meta: {
+      title: "Tentang",
+      description:
+        "Jangkar Coffee Industry di Palembang: roastery di Sako, proses sangrai dari corong sampai siklon, perjalanan kami, dan rantai dari kebun sampai armada keliling.",
+    },
+    head: {
+      place: "Tentang Jangkar",
+      strong: "Industri kopi,",
+      light: "dari kebun sampai gelas.",
+      lede: "Kami menyangrai sendiri di Roastery Sako, Palembang, lalu menyeduhnya di outlet dan armada keliling, dan mengemasnya untuk dibawa pulang.",
+    },
+    craft: {
+      strong: "Keindahan tidak lahir dari penyeragaman,",
+      light: "melainkan dari keberanian memahami dan mengelola karakter yang berbeda-beda.",
+      /* Medan `longtext`: paragraf dipisah baris kosong, dipecah komponen. */
+      body: "Jangkar Coffee Industry tumbuh dari keberanian untuk mengontrol proses. Jika dahulu kami berakar kuat di satu titik, kini kami memperluas jangkauan untuk menghadirkan kekayaan biji kopi dari berbagai origin terbaik Indonesia.\n\nMemanggang biji kopi dari banyak origin bukanlah soal memasukkan biji ke mesin sangrai dan menunggu matang. Setiap origin punya ketebalan biji (density), kadar air, dan metode pascapanen (seperti Natural, Wash, atau Honey) yang berbeda.\n\nMenyamakan profil sangrai (roast profile) untuk semua biji hanya akan merusak keunikan rasanya. Oleh karena itu, di Roastery Sako, kami memperlakukan setiap varietas secara personal: menyesuaikan aliran udara (airflow), laju kenaikan suhu (Rate of Rise/RoR), dan waktu pengembangan (development time) agar rasa asam buah yang segar (acidity), keharuman (aroma), maupun ketegasan (body) asli biji tersebut keluar secara optimal tanpa cela underdeveloped atau hangus (scorching).",
+      crestAlt: "Lambang Cap Jangkar 999: perisai bertulisan Kopi Bubuk Semendo dan Cap Jangkar, jangkar emas berantai, dan pita bertulisan 999",
+    },
+    process: {
+      // Label menempel di mesin, hanya hiasan (aria-hidden); tidak ada di basis data.
+      panelLabel: "Panel kendali",
+      strong: "Satu batch,",
+      light: "dari corong sampai siklon.",
+      intro: "Mesin sangrai kami di roastery Sako, kami telusuri per bagian mengikuti jalan biji.",
+      steps: {
+        corong: {
+          label: "Corong biji",
+          title: "Biji hijau masuk lewat corong",
+          body: "Biji hijau robusta dan arabika dari sembilan daerah dituang ke corong, lalu turun ke drum lewat gerbang biji.",
+        },
+        drum: {
+          label: "Drum dan kaca intip",
+          title: "Drum berputar di atas api",
+          body: "Biji diaduk terus di dalam drum panas. Lewat kaca intip dan sonde suhu, kami menentukan kapan sangrai selesai.",
+        },
+        bak: {
+          label: "Bak pendingin",
+          title: "Turun ke bak pendingin",
+          body: "Pintu drum dibuka, biji jatuh ke bak dan diaduk lengan berputar supaya cepat dingin dan matangnya berhenti.",
+        },
+        siklon: {
+          label: "Siklon dan kipas",
+          title: "Siklon menarik sekam dan asap",
+          body: "Kipas bermotor biru di puncak siklon menarik asap dan kulit ari yang lepas saat sangrai. Sekamnya jatuh ke wadah di bawah siklon, jadi yang masuk kemasan hanya bijinya.",
+        },
+      },
+      end: {
+        label: "Sesudah sangrai",
+        title: "Lalu dikemas untuk dibawa pulang",
+        body: "Biji yang sudah dingin dan bersih dari sekam kami kemas utuh atau giling bubuk, untuk dibeli di outlet dan toko daring kami.",
+      },
+      machineAlt:
+        "Mesin sangrai Jangkar di Roastery Sako: badan hitam, corong kerucut di atas, emblem jangkar emas di pelat depan, bak pendingin stainless di depannya",
+      skip: "Lewati proses sangrai",
+    },
+    journey: {
+      place: "Perjalanan",
+      strong: "Dari satu mesin kecil,",
+      light: "sampai ke jalan kota.",
+      aria: "Perjalanan Jangkar Coffee Industry",
+      // Kode, bukan basis data: penghubung rentang tahun ("2023 sampai 2025").
+      rangeWord: "sampai",
+    },
+    chain: {
+      place: "Rantai industri",
+      strong: "Satu rantai,",
+      light: "dipegang sendiri.",
+      kebun: { title: "Kebun", body: "Biji hijau robusta dan arabika dari sembilan daerah.", cta: "Lihat asal biji" },
+      roastery: { title: "Roastery Sako", body: "Disangrai batch kecil di mesin kami sendiri.", cta: "Lihat prosesnya" },
+      kemasan: { title: "Kopi kemasan", body: "Bubuk dan biji sangrai dalam kemasan berkatup satu arah.", cta: "Lihat produk" },
+      outlet: { title: "Outlet HQ Sako", body: "Diseduh setiap hari di Jln Siaran, Sako.", cta: "Lihat menu outlet" },
+      keliling: { title: "Jangkar Keliling", body: "Menu inti dibawa armada ke titik-titik kota.", cta: "Lihat menu keliling" },
+      grosir: { title: "Grosir dan reseller", body: "Biji dan bubuk dalam jumlah besar, dipesan lewat WhatsApp.", cta: "Tanya lewat WhatsApp" },
+    },
+    close: {
+      strong: "Mampir ke outlet kami,",
+      light: "di Sako, Palembang.",
+      body: "Alamat, jam buka, dan WhatsApp ada di halaman Kontak.",
+      cta: "Hubungi kami",
     },
   },
   meta: {

@@ -9,7 +9,7 @@ export interface TimelineTranslation {
 export interface TimelineEntry {
   id: string;
   year: number;
-  /** null berarti rentangnya masih berjalan, kata penutupnya dari kamus situs. */
+  /** null berarti satu tahun (situs hanya menampilkan `year`); rentang tampil hanya bila yearEnd > year. */
   yearEnd: number | null;
   sortOrder: number;
   status: TimelineStatus;

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 /**
  * Pembungkus check-layout.mjs yang memblokir prefetch RSC ke halaman situs yang belum dibangun
- * (Menu, Tentang, Kontak, Keliling, sampai F-03 sampai F-06 selesai). Respons 404 prefetch itu
+ * (Kontak, sampai F-06 selesai; Tentang dibuka F-05 T10). Respons 404 prefetch itu
  * membuat `networkidle` tidak pernah tercapai, jadi check-layout berhenti dengan timeout, bukan
  * dengan temuan (CLAUDE.md, docs/design/slices/beranda-layout.md). Hapus berkas ini begitu semua
  * halaman di SITE_ROUTES ada.
@@ -14,7 +14,7 @@ import { resolve } from "node:path";
 
 import { chromium } from "playwright";
 
-const UNBUILT = /\/(id|en)\/(tentang|about|kontak|contact)(\/|\?|$)/;
+const UNBUILT = /\/(id|en)\/(kontak|contact)(\/|\?|$)/;
 
 const launch = chromium.launch.bind(chromium);
 chromium.launch = async (...args) => {

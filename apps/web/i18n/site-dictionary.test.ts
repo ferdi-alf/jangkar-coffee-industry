@@ -35,12 +35,9 @@ describe("getSiteDictionary", () => {
   it("menimpa teks dangkal dan teks bersarang dengan nilai dari basis data", async () => {
     const result = await home("id", {
       "home.hero.lede": "Lede baru dari panel",
-      "home.process.steps.drum.body": "Isi drum baru",
     });
 
     expect(result.hero.lede).toBe("Lede baru dari panel");
-    expect(result.process.steps.drum.body).toBe("Isi drum baru");
-    expect(result.process.steps.drum.title).toBe(idDictionary.home.process.steps.drum.title);
   });
 
   it("memecah medan daftar per baris, memangkas spasi, dan membuang baris kosong", async () => {
@@ -116,6 +113,25 @@ describe("getSiteDictionary", () => {
     expect(dict.menus.outlet.lede).toBe("Lede menu dari panel");
     expect(dict.menus.outlet.notes).toEqual(["Gratis extra shot", "Upgrade ke Oatside +4k"]);
     expect(dict.menus.keliling.schedule.body).toBe(idDictionary.menus.keliling.schedule.body);
+  });
+
+  it("menimpa kunci halaman Tentang, termasuk proses yang dipindah dari beranda", async () => {
+    stubApi({
+      "company.head.lede": "Lede tentang dari panel",
+      "company.process.steps.drum.body": "Isi drum baru",
+      "company.craft.body": "Paragraf satu.\n\nParagraf dua.",
+      "company.chain.grosir.cta": "",
+      "home.process.strong": "jalur lama",
+    });
+    const dict = await getSiteDictionary("id");
+
+    expect(dict.company.head.lede).toBe("Lede tentang dari panel");
+    expect(dict.company.process.steps.drum.body).toBe("Isi drum baru");
+    expect(dict.company.process.steps.drum.title).toBe(idDictionary.company.process.steps.drum.title);
+    // Medan longtext tetap string berparagraf, tidak dipecah jadi daftar.
+    expect(dict.company.craft.body).toBe("Paragraf satu.\n\nParagraf dua.");
+    expect(dict.company.chain.grosir.cta).toBe(idDictionary.company.chain.grosir.cta);
+    expect(dict.home).not.toHaveProperty("process");
   });
 
   it("memakai kamus statis dan mencatat peringatan ketika fetch ditolak", async () => {
