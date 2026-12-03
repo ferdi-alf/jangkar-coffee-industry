@@ -234,3 +234,42 @@ Seksi sesudah Produk. Daftar asal dibaca dari `products.robusta` dan `products.a
 | `origins.strong` | text | Biji hijau kami | Our green beans |
 | `origins.light` | text | datang dari sini. | come from here. |
 | `origins.lede` | longtext | Enam robusta dan empat arabika, dari kebun di sembilan daerah. Semuanya kami sangrai sendiri di Sako. | Six robusta and four arabica, from farms in nine regions. We roast every one of them ourselves in Sako. |
+
+## Halaman Produk (`products`, F-02, disetujui di gate spec 2026-12-03)
+
+Pertanyaan pengunjung: apa yang bisa saya beli untuk dibawa pulang, berapa harganya, dan di mana membelinya? Satu tindakan: membeli kopi kemasan (tombol toko daring per produk). Seksi isi baru `products` (kunci bersarang, seperti `home`), cadangannya kamus `products`. Nama, harga, gambar, tautan toko, dan status habis datang dari katalog, bukan dari copy ini. Klaim hanya dari Q-022 (kemasan berkatup satu arah); tanpa "terbaik", tahun, atau angka karangan (R-085).
+
+| Kunci | Jenis | Indonesia | English |
+| --- | --- | --- | --- |
+| `products.meta.title` | text | Produk | Products |
+| `products.meta.description` | text | Biji per asal dan kopi kemasan yang disangrai di roastery Jangkar di Sako, Palembang. Beli di Shopee, Tokopedia, Roastery Corner outlet Sako, atau grosir lewat WhatsApp. | Beans by origin and packaged coffee roasted at the Jangkar roastery in Sako, Palembang. Buy on Shopee, Tokopedia, at the Roastery Corner in our Sako outlet, or wholesale via WhatsApp. |
+| `products.head.place` | text | Roastery Sako | Sako roastery |
+| `products.head.strong` | text | Kopi untuk dibawa pulang, | Coffee to take home, |
+| `products.head.light` | text | dari mesin sangrai kami. | from our own roaster. |
+| `products.head.lede` | longtext | Kopi kemasan dan biji per asal yang kami sangrai sendiri di Sako. Beli di toko daring, di Roastery Corner outlet Sako, atau dalam jumlah besar lewat WhatsApp. | Packaged coffee and beans by origin, roasted by us in Sako. Buy online, at the Roastery Corner in our Sako outlet, or in bulk via WhatsApp. |
+| `products.packs.title` | text | Kopi kemasan | Packaged coffee |
+| `products.packs.lede` | text | Bubuk dan biji sangrai dalam kemasan berkatup satu arah. | Ground and whole roasted coffee in one-way valve packs. |
+| `products.packs.buyAt` | text | Beli di {store} | Buy on {store} |
+| `products.packs.unavailable` | text | Belum ada di {store} | Not on {store} yet |
+| `products.packs.outlet` | text | Juga ada di Roastery Corner outlet Sako. | Also at the Roastery Corner, Sako outlet. |
+| `products.packs.noPrice` | text | Harga tertera di toko daring. | Price shown in the online store. |
+| `products.beans.title` | text | Biji per asal | Beans by origin |
+| `products.beans.lede` | text | Dijual per 100 gram di Roastery Corner outlet Sako. | Sold per 100 grams at the Roastery Corner, Sako outlet. |
+| `products.beans.robustaLabel` | text | Robusta | Robusta |
+| `products.beans.arabikaLabel` | text | Arabika | Arabica |
+| `products.beans.otherLabel` | text | Biji lain | Other beans |
+| `products.beans.soldOut` | text | Habis | Sold out |
+| `products.buy.title` | text | Cara membeli | How to buy |
+| `products.buy.online.title` | text | Toko daring | Online stores |
+| `products.buy.online.body` | text | Kopi kemasan kami ada di Shopee dan Tokopedia. Tombolnya ada di setiap produk di atas. | Our packaged coffee is on Shopee and Tokopedia. Each product above has its own buttons. |
+| `products.buy.online.cta` | text | Ke kopi kemasan | Go to packaged coffee |
+| `products.buy.online.store` | text | Kunjungi toko {store} | Visit our {store} store |
+| `products.buy.outlet.title` | text | Roastery Corner, outlet Sako | Roastery Corner, Sako outlet |
+| `products.buy.outlet.body` | text | Biji per asal dan kopi kemasan dijual langsung di outlet, {address}. Buka {hours}. | Beans by origin and packaged coffee are sold at the outlet, {address}. Open {hours}. |
+| `products.buy.outlet.cta` | text | Lihat lokasi dan kontak | See location and contact |
+| `products.buy.wholesale.title` | text | Grosir dan reseller | Wholesale and resellers |
+| `products.buy.wholesale.body` | text | Biji dan bubuk dalam jumlah besar. Tanya harga dan jumlahnya lewat WhatsApp. | Beans and ground coffee in bulk. Ask about prices and quantities on WhatsApp. |
+| `products.buy.wholesale.cta` | text | Tanya lewat WhatsApp | Ask on WhatsApp |
+| `products.buy.wholesale.message` | text | Halo Jangkar, saya ingin bertanya soal pembelian grosir atau reseller. | Hello Jangkar, I would like to ask about wholesale or reseller purchases. |
+
+`{store}` diisi "Shopee" atau "Tokopedia" (nama merek, tidak diterjemahkan). `products.buy.online.store` tampil per toko yang URL-nya terisi di `/kontak` (usulan disetujui 2026-12-03). `{address}` dan `{hours}` dari outlet HQ; bila jam kosong, kalimat kedua tidak tampil (fungsi `hoursSentence` beranda). Tautan "Lihat lokasi dan kontak" menuju `/id/kontak` (F-06).

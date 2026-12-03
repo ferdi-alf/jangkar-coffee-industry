@@ -83,6 +83,9 @@ Hal yang sudah diketahui dari sistem yang berjalan tidak ditanyakan lagi (misaln
 | Q-071 | 7 | Data | Migrasi isi beranda ke basis data produksi | ya, sebelum T1 F-01 | dijawab: usulan |
 | Q-072 | 7 | Data | Seksi isi lama `hero` dan `chain` | ya, sebelum rilis situs | dijawab: usulan |
 | Q-073 | 7 | Isi dan merek | Fakta mesin dan grinder yang dibaca dari foto | tidak | terbuka |
+| Q-074 | 7 | Isi dan merek | Empat asal biji yang belum ada di katalog | tidak untuk build F-02; ya, sebelum rilis situs | dijawab: usulan, owner mengisi |
+| Q-075 | 7 | Data | Harga kopi kemasan yang kosong di katalog | tidak untuk build F-02; ya, sebelum rilis situs | dijawab: usulan, owner mengisi |
+| Q-076 | 7 | Data | Seksi isi lama `roastery` dan `origin` | ya, sebelum rilis situs | dijawab: usulan |
 
 Jumlah blocking per batch: batch 1 berisi 15 (14 dijawab; Q-018 terbuka karena owner belum bisa mengirim contoh laporan), batch 2 berisi 21 (semua dijawab), batch 3 berisi 11 (semua dijawab). Q-041 sampai Q-056 ditambahkan di tahap 2 (2026-11-26) dan aturan yang menautnya ada di `docs/domain/rules.md`. Jawaban tahap 2 diberikan Ferdi di dialog pada hari yang sama. Q-057 sampai Q-064 ditambahkan di tahap 3 (2026-11-26).
 
@@ -1168,3 +1171,45 @@ Ditambahkan di tahap 4 (2026-11-26). Q-065 sampai Q-067 ditanyakan dan dijawab d
   - [ ] Setuju dengan usulan
   - [ ] Diubah: _(tulis jawaban)_
 - **Status:** terbuka
+
+### Q-074: Empat asal biji yang belum ada di katalog
+
+- **Tahap:** Feature loop (F-02)
+- **Kelas:** isi
+- **Blocking:** tidak untuk build F-02; ya, sebelum rilis situs
+- **Pertanyaan:** Robusta Pagar Alam, Robusta Gayo, Robusta Temanggung, dan Arabika Semendo dijual per 100 gram di Roastery Corner seperti enam asal lainnya? Berapa harganya?
+- **Kenapa ditanyakan:** Beranda menulis "Sepuluh kopi, sembilan daerah" (daftar owner, Q-024), tetapi katalog panel hanya punya enam biji per asal berharga (Arabika Toraja Sapan, Papua Wamena, Gayo; Robusta Kerinci, Sidikalang, Bengkulu). Halaman Produk membaca katalog, jadi tanpa keempatnya halaman itu menampilkan enam, berbeda dari beranda.
+- **Pilihan lain:** Halaman Produk menampilkan sepuluh nama dari daftar beranda, dan harga hanya untuk yang ada di katalog. Ditolak sebagai bawaan karena butuh pencocokan nama yang rapuh (Bengkulu tersimpan dengan slug `robusta-roasted-beans`).
+- **Usulan jawaban:** Owner menambah keempatnya di panel `/menu`: kategori Roastery Corner, kanal outlet, judul diawali "Robusta" atau "Arabika" (slug terbentuk dari judul dan menentukan kelompok di halaman Produk, R-081), harga di catatan harga seperti "19k / 100gr". Tanpa perubahan kode.
+- **Jawaban klien:**
+  - [x] Setuju dengan usulan (Ferdi, 2026-12-03, gate spec F-02)
+  - [ ] Diubah: _(tulis jawaban)_
+- **Status:** dijawab: owner menambah empat asal di panel `/menu` sebelum rilis (data, bukan kode)
+
+### Q-075: Harga kopi kemasan yang kosong di katalog
+
+- **Tahap:** Feature loop (F-02)
+- **Kelas:** data
+- **Blocking:** tidak untuk build F-02; ya, sebelum rilis situs
+- **Pertanyaan:** Harga Kopi Bubuk 80gr, Kopi Bubuk 200gr, dan Robusta Gold Series 250gr masih 9k, 18k, dan 35k seperti di poster menu outlet? Berapa harga Single Origin Arabika - Robusta?
+- **Kenapa ditanyakan:** Keempat produk kemasan di katalog tidak punya harga dasar maupun catatan harga, jadi beranda dan halaman Produk tidak menampilkan harga (lebih baik daripada "Rp 0"). Konstanta cadangan dan poster menu outlet memuat 9k, 18k, dan 35k, tetapi harga itu bisa sudah berubah.
+- **Pilihan lain:** Migrasi data mengisi ketiga harga dari poster menu (dijalankan lewat MCP sesudah Ferdi membaca SQL-nya).
+- **Usulan jawaban:** Owner mengisi harga dasar di panel `/menu` (Rp 9.000, Rp 18.000, Rp 35.000 bila masih berlaku). Selama kosong, produk menampilkan "Harga tertera di toko daring." karena tautan Shopee dan Tokopedia keempatnya sudah terisi.
+- **Jawaban klien:**
+  - [x] Setuju dengan usulan (Ferdi, 2026-12-03, gate spec F-02)
+  - [ ] Diubah: _(tulis jawaban)_
+- **Status:** dijawab: owner mengisi harga dasar di panel `/menu` sebelum rilis
+
+### Q-076: Seksi isi lama `roastery` dan `origin`
+
+- **Tahap:** Feature loop (F-02)
+- **Kelas:** data
+- **Blocking:** ya, sebelum rilis situs
+- **Pertanyaan:** Setelah halaman Produk tayang, apa yang dilakukan pada seksi isi lama `roastery` (8 medan) dan `origin` (5 medan) di panel `/content`?
+- **Kenapa ditanyakan:** Komponen yang membacanya (`RoasterySection`, `OriginSection`) sudah tidak dipakai halaman mana pun sejak beranda F-01, dan F-02 menghapusnya. Panel akan menyunting teks yang tidak terlihat. `origin.body` juga memuat klaim yang belum dikonfirmasi ("daerah penghasil kopi terbaik", R-085).
+- **Pilihan lain:** Biarkan dan beri label "tidak dipakai" di panel (butuh perubahan F-20).
+- **Usulan jawaban:** Sama dengan Q-072: simpan nilainya ke `docs/discovery/isi-lama.md`, lalu hapus kedua seksi dengan migrasi yang dijalankan pada hari rilis bersama `hero` dan `chain`.
+- **Jawaban klien:**
+  - [x] Setuju dengan usulan (Ferdi, 2026-12-03, gate spec F-02)
+  - [ ] Diubah: _(tulis jawaban)_
+- **Status:** dijawab: diarsipkan lalu dihapus saat rilis, bersama Q-072

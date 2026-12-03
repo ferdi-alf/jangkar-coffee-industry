@@ -206,6 +206,21 @@ Diperbarui untuk beranda produksi (F-01, 2026-12-01). Kartu akhir proses tidak l
 | Masuk | Login | button | Kirim form | Masuk panel | - |
 | Kembali ke situs | Login | link | Beranda | Keluar dari login | - |
 
+Halaman Produk (F-02, 2026-12-03). Header sama dengan beranda, kecuali bahasa aktif kini penanda `<span aria-current>`, bukan tautan (dua kontrol ke satu tujuan di halaman selain beranda, ADR-0057).
+
+| Label | Lokasi | Jenis | Tujuan | Fungsi | Alasan bila mengulang |
+| --- | --- | --- | --- | --- | --- |
+| Kopi kemasan, Biji per asal, Cara membeli | Kepala | link (indeks) | `#kemasan`, `#biji`, `#cara-membeli` | Lompat ke seksi; tautan seksi kosong tidak dirender | - |
+| Beli di Shopee | Kemasan unggulan | link (tombol utama, terisi tinta) | tautan toko produk, tab baru | Aksi utama halaman: membeli kopi kemasan | - |
+| Beli di Tokopedia | Kemasan unggulan | link (tombol, terisi tinta) | tautan toko produk, tab baru | Toko kedua | Pasangan Shopee, bukan pengulangan |
+| Beli di Shopee / Tokopedia | Baris kemasan lain | link (tombol bergaris) | tautan toko tiap produk | Membeli produk itu | Satu pasang per produk: tujuannya berbeda |
+| Belum ada di {toko} | Kemasan | teks tidak aktif (`span aria-disabled`) | - | Toko yang belum ditautkan (R-082) | - |
+| Ke kopi kemasan | Cara membeli, Toko daring | link | `#kemasan` | Kembali ke tombol toko | Mengulang indeks kepala: muncul di akhir halaman, tempat pengunjung memutuskan |
+| Kunjungi toko {toko} | Cara membeli, Toko daring | link | halaman toko di `/kontak` (`stores`), tab baru | Toko Jangkar di marketplace; hanya bila diisi | - |
+| Lihat lokasi dan kontak | Cara membeli, Roastery Corner | link | `/id/kontak` | Alamat dan peta | Mengulang header Kontak: menyebut alasan membukanya |
+| Tanya lewat WhatsApp | Cara membeli, Grosir | link | `wa.me` berpesan grosir; tanpa WhatsApp jatuh ke `tel:` | Grosir dan reseller | Sama dengan beranda; halaman ini tujuan langsung pembeli besar |
+
+
 ### Treatment dan sumber UI
 
 Resep: **minimalism** (permukaan datar, garis rambut, satu aksen), disinkronkan dengan `sync-to-project.mjs --style minimalism`. Claude Design: tidak. Penyisiran tercatat di `docs/design/source-sweep.json` (lima pustaka per slot).
