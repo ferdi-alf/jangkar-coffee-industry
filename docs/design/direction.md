@@ -228,6 +228,19 @@ Halaman Menu (F-03 dan F-04, 2026-12-03). Header sama dengan Produk; Menu di hea
 | Lihat biji dan harganya | Pita outlet, Roastery Corner | link | `/id/produk#biji` | Biji dan kemasan dijual di outlet | Mengulang header Produk: mendarat langsung di papan biji |
 | Lihat lokasi dan kontak | Pita outlet, kunjungan | link | `/id/kontak` | Alamat dan peta | Sama dengan Produk |
 
+Halaman Tentang (F-05, 2026-12-03). Header sama dengan Produk; Tentang aktif. Satu tombol utama berisi tinta di penutup.
+
+| Label | Lokasi | Jenis | Tujuan | Fungsi | Alasan bila mengulang |
+| --- | --- | --- | --- | --- | --- |
+| Lewati proses sangrai | Sebelum seksi proses | link, tampil saat fokus | `#perjalanan` (tanpa tonggak: `#rantai`) | Melompati pemutar babak dengan papan ketik | - |
+| Lihat asal biji | Rantai, kebun | link | `/id/produk#biji` | Daftar biji per asal | - |
+| Lihat prosesnya | Rantai, roastery | link | `#proses` | Kembali ke proses di halaman ini | - |
+| Lihat produk | Rantai, kemasan | link | `/id/produk` | Kopi kemasan | Mengulang header Produk di mata rantai kemasan, satu-satunya tempat halaman ini menyebut produk kemasan |
+| Lihat menu outlet | Rantai, outlet | link | `/id/menu` | Menu outlet | Mengulang header Menu, di mata rantai yang ia jelaskan |
+| Lihat menu keliling | Rantai, keliling | link | `/id/menu/keliling` | Menu armada | - |
+| Tanya lewat WhatsApp | Rantai, grosir | link | `wa.me` pesan grosir yang sama dengan Produk; tanpa WhatsApp `tel:` | Grosir dan reseller | - |
+| Hubungi kami | Penutup | link (tombol utama, tinta) | `/id/kontak` | Mampir ke outlet | Mengulang header Kontak di akhir halaman |
+
 
 ### Treatment dan sumber UI
 

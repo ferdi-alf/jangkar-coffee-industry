@@ -11,7 +11,7 @@ konteks, baca ini sebelum menulis kode.
 >
 > **Isi basis data:** 34 produk (68 terjemahan, 68 penanda kanal, 33 aktif di kanal outlet dan 10
 > di kanal keliling), 6 kategori, 1 outlet, 9 seksi konten dengan 88 medan (86 teks + 2 gambar),
-> 5 tonggak timeline, 1 baris setelan SEO, 1 baris kontak, 1 tautan sosial, 1 akun owner.
+> 3 tonggak timeline (ditulis ulang owner 2026-09-26), 1 baris setelan SEO, 1 baris kontak, 1 tautan sosial, 1 akun owner.
 >
 > **Situs membaca hampir seluruh isinya dari basis data sejak 2026-09-04.** Yang tersisa di kode
 > hanyalah label navigasi, teks footer, kata marquee, foto hero, dan brand mark. Konstanta dan
@@ -33,9 +33,9 @@ konteks, baca ini sebelum menulis kode.
 > 3. **Koordinat HQ yang tepat** di `/outlet`. Selama `coords_approximate` masih menyala, tombol
 >    navigasi memakai alamat teks, bukan koordinatnya. Situs sekarang BENAR-BENAR membaca tabel
 >    outlet, jadi perubahan di halaman itu akhirnya terlihat.
-> 4. **Tahun timeline di `/timeline` masih karangan.** Kelimanya ditandai placeholder oleh sesi
->    sebelumnya karena tanggal berdirinya Jangkar tidak tercatat di dokumen mana pun yang dimiliki
->    proyek ini. Sekarang ada halamannya, jadi tinggal dikoreksi.
+> 4. **Tonggak di `/timeline` sudah ditulis ulang owner** (2026-09-26): tiga tonggak bertahun 2023, 2025,
+>    2024 menurut urutan owner, bukan lagi lima tonggak karangan. Halaman Tentang mengurutkannya menurut
+>    tahun (Q-078) dan menampilkan teksnya apa adanya, termasuk klaim "pelopor" (Q-079).
 > 5. **Tautan sosial media selain Instagram** di `/kontak`. Delapan platform didukung; hanya
 >    Instagram yang punya data nyata, sisanya sengaja dibiarkan kosong daripada dikarang.
 > 6. **Alamat surel resmi** di `/kontak`, dibiarkan kosong karena memang belum pernah diberikan.
@@ -173,13 +173,12 @@ bawah ini adalah SEJARAH; komponennya dicabut dari beranda di F-01.
   2.5D (`modules/home/opening/`, `docs/design/pembuka-cangkir.md`), lalu produk, roda asal biji
   (`OriginWheel`), menu outlet, Coffee Industry (peta jalur H2), Tentang, Kontak
   (`modules/home/sections/`, satu berkas CSS per seksi). Proses sangrai panjang PINDAH ke halaman
-  Tentang (F-05), kodenya utuh di `modules/about/process/`; medan `home.process.*` sengaja tanpa
-  pembaca sampai F-05.
+  Tentang (F-05) beserta medannya (`company.process.*`, migrasi `20261203_0400`).
 - **Model 3D mesin (GLB) tidak tampil di beranda.** three.js di beranda dipakai dua tempat: biji dan
   cairan pembuka cangkir, dan mesin 2.5D di stasiun peta jalur (`hub-machine/`, still Cycles plus
   peta kedalaman, kamera mengikuti mouse; keputusan Ferdi 2026-12-02, gate-log). Poster
-  `/kopi/roaster-hub.webp` tampil lebih dulu dan menjadi mode statis. Model 3D-nya untuk proses
-  Tentang (F-05). Login memakai meja sampel L1 tanpa mesin dan tanpa WebGL.
+  `/kopi/roaster-hub.webp` tampil lebih dulu dan menjadi mode statis. Model 3D-nya tampil di proses
+  halaman Tentang (F-05). Login memakai meja sampel L1 tanpa mesin dan tanpa WebGL.
 - **Judul hero `home.hero.strong` boleh berisi baris baru** ("Jangkar" lalu "Coffee Industry",
   medan `longtext`); `HeroCopy` memecahnya, satu topeng per baris.
 - **Roda asal membaca `products.robusta` dan `products.arabika`**, daftar yang sama dengan sel asal
@@ -229,8 +228,8 @@ bawah ini adalah SEJARAH; komponennya dicabut dari beranda di F-01.
 - **Bahasa aktif di pengalih adalah `<span aria-current>`, bukan tautan**: di halaman selain beranda
   tautannya menuju tujuan yang sama dengan menu aktif (check-layout, ADR-0057).
 - Komposisi: `docs/design/sections/produk.md`. Tangkapan: `node tools/web/capture-produk.mjs`.
-  Sampai F-05 dan F-06 ada, `check-layout` dijalankan lewat `tools/web/check-layout-noprefetch.mjs`
-  (Menu sudah tidak diblokir).
+  Sampai F-06 ada, `check-layout` dijalankan lewat `tools/web/check-layout-noprefetch.mjs`
+  (Menu dan Tentang sudah tidak diblokir, hanya Kontak).
 
 ### Halaman Menu (F-03 tab Outlet, F-04 tab Keliling)
 
@@ -252,6 +251,46 @@ bawah ini adalah SEJARAH; komponennya dicabut dari beranda di F-01.
   diarsipkan lalu dihapus pada hari rilis (Q-077); `keliling.today` memuat klaim "Pelopor" yang
   tidak dibawa.
 - Komposisi: `docs/design/sections/menu.md`. Tangkapan: `node tools/web/capture-menu.mjs`.
+
+### Halaman Tentang (F-05, `/id/tentang` dan `/en/about`)
+
+- **Dua folder tipis, satu komponen**, pola Produk: `tentang/page.tsx` hanya `id`, `about/page.tsx` hanya `en`;
+  keduanya merender `modules/about/AboutPage.tsx`. Seksi: kepala, prinsip owner (`#prinsip`), proses sangrai
+  (`#proses`), perjalanan (`#perjalanan`), rantai enam mata (`#rantai`), penutup. Cetak biru
+  `docs/design/sections/tentang.md`; tangkapan `node tools/web/capture-tentang.mjs`.
+- **Teks dari seksi isi `company`** (migrasi `20261203_0400`, 59 medan): 18 medan `process.*` DIPINDAH dari
+  `home` (bukan disalin), `craft.*` disalin dari teks owner di seksi lama `about`. Kunci `about` sendiri milik
+  seksi lama yang diarsipkan lalu dihapus pada hari rilis (Q-080). Kamus `company` cadangannya.
+- **Tonggak dari `/timeline` lewat `modules/about/lib/get-journey.ts`**, diurut `orderJourney` mode `year`;
+  `yearEnd` null berarti SATU tahun, bukan "sampai kini". Cadangan saat API mati adalah salinan tiga tonggak owner
+  (`modules/about/constants/journey-fallback.ts`), dengan peringatan `[tentang]`. Lima tonggak karangan lama dan
+  `AboutSection`/`AboutTimeline` sudah dihapus.
+- **Proses sangrai di tengah halaman** (`modules/about/process/AboutProcess.tsx`): empat babak berkecepatan tetap
+  (uraian dengan corong, drum, bak dengan siklon, utuh). Pemutar hanya aktif saat seksi menempel; gerakan menuju seksi
+  ditangkap sebelum menyeberang, ke babak pertama atau terakhir, lepas di kedua ujung, lompatan yang mendarat di luar
+  seksi tidak ditangkap. Tautan "Lewati proses sangrai" sebelum seksi.
+- **Pemutar tidak pernah berbalik arah** (revisi gate 1, T14): gerakan menuju seksi ditangkap di zona dekat 0,6 layar
+  SEBELUM menyeberang; sejajar dihitung dari posisi (toleransi 0,05 layar), bukan dari indeks yang diingat; gerakan baru
+  = arah berbalik, delta membesar 1,5 kali, jeda di atas 300 ms, atau jeda di atas 120 ms dengan delta tidak mengecil,
+  diukur dengan `e.timeStamp` (ekor inersia ditelan, juga bila event-nya tertahan bingkai berat); perubahan tinggi halaman hanya
+  menghitung ulang tanda, lompat ke babak hanya saat lebar berubah; roda pelan dijumlahkan per gerakan (babak mulai di
+  6 px); momentum sentuh dihentikan dengan `overflow: hidden` di akar selama babak berputar sesudah sentuhan, hanya bila
+  bilah gulir melayang, dan pemutar hanya melepas kunci yang ia pasang sendiri (kunci menu ponsel tidak tersentuh). Cap waktu rAF bisa lebih awal dari `t0`: `t` dijepit ke 0, kalau tidak
+  bingkai pertama mundur; gulir sentuh asli yang tiba terlambat dan sudah lebih maju dari kurva memindah kurvanya,
+  jadi halaman tidak ditarik ke belakang jari. Buktinya `node tools/web/capture-tentang.mjs --trace` (nol pembalikan, satu babak per gerakan,
+  lepas di gerakan pertama); jalankan ulang setiap kali pemutar disentuh. Tempo 1,25 s desktop, 1,05 s ponsel.
+- **Lantai studio** (T16, varian A pilihan Ferdi): mangkuk cyclorama di `stage/studio-floor.ts`, warna dihitung shader
+  dalam sRGB apa adanya (jangan lewat `THREE.Color`, ia mengubah hex ke linear dan lantai jadi cokelat gelap), memudar
+  ke alfa 0 di keempat tepi layar. Bayangan dan AO dipanggang `tools/blender/roaster_floor.py` ke
+  `/arah/lantai-bayangan.webp`; konstanta `BAKE` harus sama dengan keluaran `FLOOR {...}` skrip itu. Lampu kunci web
+  58 derajat searah matahari panggang; menggeser salah satunya berarti memanggang ulang. Tanpa ContactShadows dan tanpa
+  peta bayangan waktu nyata. Bidikan diukur dengan `capture-tentang.mjs --shots` (kotak mesin dari piksel gelap).
+- **GLB dimuat malas**: pengamat dipasang sesudah gulir pertama (di 1440 seksi ini kurang dari satu layar di bawah
+  kepala), lalu `IntersectionObserver` satu layar. Poster `/arah/tentang-proses*.webp` rapat 2x dari
+  `capture-poster.mjs --set tentang` (DPR 1,5 dan 1,75; ukurannya di `POSTERS` harus ikut). Mode statis seperti beranda: gerak dikurangi, Save-Data, tanpa WebGL.
+- **GLB mesin membawa AO verteks** (`COLOR_0`, T12): hanya bagian non-logam selebar 150 mm ke atas. Logam sengaja
+  tanpa AO: warna dasar logam adalah warna pantulannya, jadi AO di sana meredupkan seluruh stainless.
+- **Lambang Cap Jangkar 999** di seksi prinsip: `/brand/cap-jangkar-999.webp`, dipotong dari `logo-3.PNG`.
 
 ### Konsep 06 Arus (sejarah)
 

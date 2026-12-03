@@ -314,3 +314,56 @@ Pertanyaan pengunjung: apa yang bisa saya pesan di outlet HQ Sako dan di armada 
 | `menus.keliling.schedule.body` | text | Jadwal titik henti menyusul. | Stop schedules are coming. |
 
 `{count}` dihitung dari item yang tampil (tab Outlet tanpa Roastery Corner, karena kartu itu menaut ke Produk). Bila 0, kalimat jumlah tidak tampil. `{address}` dan `{hours}` dari outlet HQ; jam kosong membuang kalimat kedua (`hoursSentence` beranda). "Lihat biji dan harganya" menuju `/id/produk#biji`; "Lihat lokasi dan kontak" menuju `/id/kontak` (F-06). Label kelompok Coffee dan Non-Coffee ditulis dalam bahasa Inggris di kedua bahasa, mengikuti poster armada; owner bisa mengubahnya di `/content` tanpa memindahkan item (R-080, R-081).
+
+## Halaman Tentang (`company`, F-05, disetujui di gate spec 2026-12-03)
+
+Pertanyaan pengunjung: siapa Jangkar Coffee Industry, bagaimana kopinya disangrai, dari mana ia mulai, dan apa saja yang dikerjakannya? Seksi isi baru `company` (kunci `about` dipakai seksi lama berisi teks owner, Q-080), cadangannya kamus `company`. Tiga sumber teks:
+
+- **Dipindah** dari `home.process.*` (18 medan, §2 "Proses sangrai" di atas): kuncinya tetap `process.*`, hanya pindah seksi. Tidak diulang di tabel ini.
+- **Disalin** dari teks owner di seksi lama `about`: `about.heading.line1` ke `company.craft.strong`, `about.heading.line2` ke `company.craft.light`, `about.body` ke `company.craft.body` (tiga paragraf tentang profil sangrai per asal). Ditulis owner, dipakai apa adanya (Q-022).
+- **Baru** (38 medan, tabel di bawah).
+
+Tonggak perjalanan datang dari `/timeline`, bukan dari copy ini. Tanpa "pertama", "pelopor", "terbaik", tahun berdiri, atau jumlah karangan di copy baru (R-085). "Sembilan daerah" dan "batch kecil" sudah dipakai beranda atas daftar dan klaim owner (Q-022, Q-024).
+
+| Kunci | Jenis | Indonesia | English |
+| --- | --- | --- | --- |
+| `company.meta.title` | text | Tentang | About |
+| `company.meta.description` | text | Jangkar Coffee Industry di Palembang: roastery di Sako, proses sangrai dari corong sampai siklon, perjalanan kami, dan rantai dari kebun sampai armada keliling. | Jangkar Coffee Industry in Palembang: our roastery in Sako, the roast from hopper to cyclone, our journey, and the chain from farm to the Keliling fleet. |
+| `company.head.place` | text | Tentang Jangkar | About Jangkar |
+| `company.head.strong` | text | Industri kopi, | A coffee industry, |
+| `company.head.light` | text | dari kebun sampai gelas. | from farm to cup. |
+| `company.head.lede` | longtext | Kami menyangrai sendiri di Roastery Sako, Palembang, lalu menyeduhnya di outlet dan armada keliling, dan mengemasnya untuk dibawa pulang. | We roast our own coffee at Roastery Sako in Palembang, brew it at our outlet and on the Keliling fleet, and pack it for you to take home. |
+| `company.craft.crestAlt` | text | Lambang Cap Jangkar 999: perisai bertulisan Kopi Bubuk Semendo dan Cap Jangkar, jangkar emas berantai, dan pita bertulisan 999 | The Cap Jangkar 999 crest: a shield reading Kopi Bubuk Semendo and Cap Jangkar, a chained gold anchor, and a ribbon reading 999 |
+| `company.process.machineAlt` | text | Mesin sangrai Jangkar di Roastery Sako: badan hitam, corong kerucut di atas, emblem jangkar emas di pelat depan, bak pendingin stainless di depannya | The Jangkar roaster at Roastery Sako: black body, conical hopper on top, gold anchor emblem on the front plate, stainless cooling tray in front |
+| `company.process.skip` | text | Lewati proses sangrai | Skip the roasting process |
+| `company.journey.place` | text | Perjalanan | Our journey |
+| `company.journey.strong` | text | Dari satu mesin kecil, | From one small roaster, |
+| `company.journey.light` | text | sampai ke jalan kota. | out onto the city streets. |
+| `company.journey.aria` | text | Perjalanan Jangkar Coffee Industry | The Jangkar Coffee Industry journey |
+| `company.chain.place` | text | Rantai industri | The chain |
+| `company.chain.strong` | text | Satu rantai, | One chain, |
+| `company.chain.light` | text | dipegang sendiri. | held in our own hands. |
+| `company.chain.kebun.title` | text | Kebun | Farms |
+| `company.chain.kebun.body` | text | Biji hijau robusta dan arabika dari sembilan daerah. | Green robusta and arabica beans from nine regions. |
+| `company.chain.kebun.cta` | text | Lihat asal biji | See the origins |
+| `company.chain.roastery.title` | text | Roastery Sako | Roastery Sako |
+| `company.chain.roastery.body` | text | Disangrai batch kecil di mesin kami sendiri. | Roasted in small batches on our own machine. |
+| `company.chain.roastery.cta` | text | Lihat prosesnya | See the process |
+| `company.chain.kemasan.title` | text | Kopi kemasan | Packaged coffee |
+| `company.chain.kemasan.body` | text | Bubuk dan biji sangrai dalam kemasan berkatup satu arah. | Ground and whole roasted coffee in one-way valve bags. |
+| `company.chain.kemasan.cta` | text | Lihat produk | See the products |
+| `company.chain.outlet.title` | text | Outlet HQ Sako | HQ Sako outlet |
+| `company.chain.outlet.body` | text | Diseduh setiap hari di Jln Siaran, Sako. | Brewed every day on Jln Siaran, Sako. |
+| `company.chain.outlet.cta` | text | Lihat menu outlet | See the outlet menu |
+| `company.chain.keliling.title` | text | Jangkar Keliling | Jangkar Keliling |
+| `company.chain.keliling.body` | text | Menu inti dibawa armada ke titik-titik kota. | Our core menu, taken by the fleet to spots around the city. |
+| `company.chain.keliling.cta` | text | Lihat menu keliling | See the Keliling menu |
+| `company.chain.grosir.title` | text | Grosir dan reseller | Wholesale and resellers |
+| `company.chain.grosir.body` | text | Biji dan bubuk dalam jumlah besar, dipesan lewat WhatsApp. | Beans and ground coffee in bulk, ordered on WhatsApp. |
+| `company.chain.grosir.cta` | text | Tanya lewat WhatsApp | Ask on WhatsApp |
+| `company.close.strong` | text | Mampir ke outlet kami, | Visit our outlet, |
+| `company.close.light` | text | di Sako, Palembang. | in Sako, Palembang. |
+| `company.close.body` | text | Alamat, jam buka, dan WhatsApp ada di halaman Kontak. | Address, opening hours, and WhatsApp are on the Contact page. |
+| `company.close.cta` | text | Hubungi kami | Contact us |
+
+Uji kalimat: "dari kebun sampai gelas" memakai rantai yang sudah tampil di beranda, bukan klaim pembelian langsung; "dipegang sendiri" benar untuk roastery, outlet, armada, dan kemasan, dan kebun ditulis sebagai asal biji tanpa klaim kepemilikan. Bila owner ingin "dibeli langsung dari petani" tampil, ia ditulis persis untuk asal yang owner sebut (Q-022).

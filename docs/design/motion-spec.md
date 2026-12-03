@@ -91,3 +91,25 @@ Mode statis (gerak dikurangi, Save-Data, tanpa WebGL): `p1-poster.webp` dan `p1-
 Loop ambient diberi `data-motion="ambient"` dan diamati per elemen, bukan per akar seksi: `data-playing` hanya saat elemen berada sepertiga layar dari viewport dan tab terlihat. Aturan jeda memakai `!important` supaya tidak kalah spesifisitas dari aturan animasinya (temuan slice E1).
 
 Tanpa JavaScript, semua elemen yang menunggu pemicu tampil lewat `<noscript>` di halaman. Tidak ada loop pada kontrol, dan tidak ada filter yang dianimasikan.
+
+## Halaman Tentang (F-05)
+
+Rencana gerak halaman `sequence` (satu seksi). Cetak biru: `docs/design/sections/tentang.md` §4.3.
+
+| Section | Mode | Ringkas |
+| --- | --- | --- |
+| Kepala | `regular` | Tanpa animasi masuk, h1 adalah LCP |
+| Prinsip | `regular` | `HomeReveal`, naik 12 px sekali |
+| Proses | `sequence` | Empat babak berkecepatan tetap (uraian dengan corong, drum, bak dengan siklon, utuh), pemutar di tengah halaman, lepas di kedua ujung |
+| Perjalanan | `regular` | `HomeReveal` |
+| Rantai | `regular` | Garis tergambar, titik bergiliran, sekali (pola beranda) |
+| Penutup | `regular` | `HomeReveal` |
+
+| Section | Elemen | Kondisi awal | Pemicu | Timeline | Kondisi akhir | Tier full | Tier compact | Tier still | Anggaran |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Proses | Panggung mesin | Poster bidikan `uraian` | Seksi berjarak satu layar (`IntersectionObserver`, `100% 0px`) | Kanvas menggantikan poster tanpa lompatan | Kanvas | DPR sampai 2 | DPR sampai 1,5, tanpa label | Still `roaster-34.webp`, tanpa three.js | GLB 1,83 MB (maks +15 persen sesudah T12), dimuat malas |
+| Proses | Babak | Babak sejajar (toleransi 0,05 layar) | Satu gerakan gulir (roda, usapan 26 px, panah, PageDown, spasi); gerakan baru = arah berbalik, delta membesar 1,5 kali, jeda di atas 300 ms, atau jeda di atas 120 ms dengan delta tidak mengecil (`e.timeStamp`); roda pelan dijumlahkan, babak mulai di 6 px | 1.250 ms desktop, 1.050 ms ponsel (revisi gate 1, dari 1.700 dan 1.350), tempo separuh `easeInOutSine` separuh `easeOutCubic` (bergerak sejak bingkai pertama); tahan 240 ms, 350 ms di babak terakhir | Babak berikutnya | Ya | Ya | Artikel berurutan, gulir biasa | Gerakan yang dimulai selama babak berputar atau menahan ditelan seluruhnya, termasuk ekor inersianya |
+| Proses | Masuk dan keluar | Gulir biasa | Gerakan MENUJU seksi di zona dekat (0,6 layar di luar seksi), ditangkap sebelum menyeberang; momentum sentuh yang tak bisa dicegat ditangkap `onScroll`, searah gerak, dengan akar dokumen dikunci selama babak supaya momentum berhenti | Masuk ke babak 0 (dari atas) atau terakhir (dari bawah), tempo babak sebanding jarak; tidak pernah berbalik arah (V17: nol pembalikan di 17 skenario) | Pemutar aktif; lepas di ujung pada gerakan baru pertama | Ya | Ya | Tidak ada | - |
+| Proses | Label bagian | Opasitas 0 | Babak bagiannya | Menyala di babak uraian (semua) dan babak sendiri | Menempel di titik 3D | Ya | Tidak ada di ponsel | Tidak ada | Lima label HTML |
+| Proses | Api drum, pengaduk bak | Mati | Babak drum, babak bak | Memudar keluar di paruh pertama peralihan, masuk di paruh kedua | Menyala | Ya | Ya | Tidak ada | Dalam kanvas |
+| Rantai | Garis, enam titik | Garis `scaleX(0)` (tegak: `scaleY`), titik `scale(0)` | Puncak seksi 78 persen tinggi layar | Garis 1.500 ms, titik bergiliran 360 ms | Tampil | Ya | Garis tegak | Langsung tampil | CSS |

@@ -87,6 +87,9 @@ Hal yang sudah diketahui dari sistem yang berjalan tidak ditanyakan lagi (misaln
 | Q-075 | 7 | Data | Harga kopi kemasan yang kosong di katalog | tidak untuk build F-02; ya, sebelum rilis situs | dijawab: usulan, owner mengisi |
 | Q-076 | 7 | Data | Seksi isi lama `roastery` dan `origin` | ya, sebelum rilis situs | dijawab: usulan |
 | Q-077 | 7 | Data | Seksi isi lama `menu` dan `keliling` | ya, sebelum rilis situs | dijawab: usulan |
+| Q-078 | 7 | Isi dan merek | Tahun tonggak yang sudah diisi owner di panel | ya, sebelum build T7 F-05 | dijawab: usulan, urut tahun |
+| Q-079 | 7 | Isi dan merek | Klaim "pelopor" di teks tonggak armada | ya, sebelum rilis situs | dijawab: usulan, tampil apa adanya |
+| Q-080 | 7 | Data | Seksi isi lama `about` | ya, sebelum rilis situs | dijawab: usulan |
 
 Jumlah blocking per batch: batch 1 berisi 15 (14 dijawab; Q-018 terbuka karena owner belum bisa mengirim contoh laporan), batch 2 berisi 21 (semua dijawab), batch 3 berisi 11 (semua dijawab). Q-041 sampai Q-056 ditambahkan di tahap 2 (2026-11-26) dan aturan yang menautnya ada di `docs/domain/rules.md`. Jawaban tahap 2 diberikan Ferdi di dialog pada hari yang sama. Q-057 sampai Q-064 ditambahkan di tahap 3 (2026-11-26).
 
@@ -1228,3 +1231,45 @@ Ditambahkan di tahap 4 (2026-11-26). Q-065 sampai Q-067 ditanyakan dan dijawab d
   - [x] Setuju dengan usulan (Ferdi, 2026-12-03, gate spec F-03)
   - [ ] Diubah: _(tulis jawaban)_
 - **Status:** dijawab: diarsipkan lalu dihapus saat rilis, bersama Q-072 dan Q-076
+
+### Q-078: Tahun tonggak yang sudah diisi owner di panel
+
+- **Tahap:** Feature loop (F-05)
+- **Kelas:** isi
+- **Blocking:** ya, sebelum build T7 F-05 (seksi perjalanan)
+- **Pertanyaan:** Owner menulis ulang tonggak di panel `/timeline` pada 2026-09-26: Langkah Pertama 2023, Gerai Fisik Pertama Buka 2025, Armada Keliling Bergerak 2024. Boleh tahunnya tampil di halaman Tentang, dan dalam urutan apa?
+- **Kenapa ditanyakan:** Q-036 menahan tahun "sampai owner memberikannya". Tahun-tahun ini tampaknya diisi owner bersama teks barunya, tetapi tidak ada catatan yang memastikannya. Urutan owner di panel menaruh gerai (2025) sebelum armada (2024), jadi garis waktunya mundur bila tahun tampil apa adanya.
+- **Pilihan lain:** tahun tampil dengan urutan owner apa adanya; atau tahun tetap disembunyikan dan tonggak tampil menurut urutan owner.
+- **Usulan jawaban:** Tahun tampil, tonggak diurutkan menurut tahun (2023, 2024, 2025). Bila salah satu tahunnya keliru, owner membetulkannya di `/timeline` tanpa kode.
+- **Jawaban klien:**
+  - [x] Setuju dengan usulan (Ferdi, 2026-12-03, gate spec F-05)
+  - [ ] Diubah: _(tulis jawaban)_
+- **Status:** dijawab
+
+### Q-079: Klaim "pelopor" di teks tonggak armada
+
+- **Tahap:** Feature loop (F-05)
+- **Kelas:** isi
+- **Blocking:** ya, sebelum rilis situs
+- **Pertanyaan:** Deskripsi Indonesia tonggak "Armada Keliling Bergerak" yang ditulis owner di `/timeline` dibuka "Sebagai pelopor Kopi Keliling PERTAMA di kota Palembang". Kalimat itu tampil di halaman Tentang?
+- **Kenapa ditanyakan:** Catatan lama bertentangan. `brand-analysis.md` §6 (2026-08-31): owner menolak klaim "pertama di Palembang" di situs. Q-022 (2026-11-26): "pelopor kopi keliling di Palembang" termasuk klaim yang dipakai. Q-077 (F-03): klaim yang sama di `keliling.today` tidak dibawa ke halaman Menu.
+- **Pilihan lain:** owner menyunting kalimat itu di `/timeline` sebelum rilis, dan halaman tetap menampilkan apa pun isi panel.
+- **Usulan jawaban:** Tampilkan apa adanya. Q-022 lebih baru, owner menulisnya sendiri di panel, dan situs tidak menyaring isi medan owner. Versi Inggrisnya tidak memuat klaim itu.
+- **Jawaban klien:**
+  - [x] Setuju dengan usulan (Ferdi, 2026-12-03, gate spec F-05)
+  - [ ] Diubah: _(tulis jawaban)_
+- **Status:** dijawab
+
+### Q-080: Seksi isi lama `about`
+
+- **Tahap:** Feature loop (F-05)
+- **Kelas:** data
+- **Blocking:** ya, sebelum rilis situs
+- **Pertanyaan:** Setelah halaman Tentang tayang, apa yang dilakukan pada seksi isi lama `about` (7 medan) di panel `/content`?
+- **Kenapa ditanyakan:** Komponen yang membacanya (`AboutSection`) tidak dipakai halaman mana pun sejak beranda F-01, dan F-05 menghapusnya. Judul dan tiga paragraf owner disalin ke seksi baru `company` (`craft.*`) oleh migrasi F-05.
+- **Pilihan lain:** pakai ulang seksi `about` untuk halaman Tentang (medan lama dan baru bercampur di satu editor).
+- **Usulan jawaban:** Sama dengan Q-072, Q-076, Q-077: simpan nilainya ke `docs/discovery/isi-lama.md`, lalu hapus dengan migrasi hari rilis.
+- **Jawaban klien:**
+  - [x] Setuju dengan usulan (Ferdi, 2026-12-03, gate spec F-05)
+  - [ ] Diubah: _(tulis jawaban)_
+- **Status:** dijawab

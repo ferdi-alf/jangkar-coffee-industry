@@ -29,7 +29,7 @@ Sesi sebelumnya dihentikan Ferdi karena melenceng: ruang 3D dibuat seperti ruang
 
 | Koreksi | Keputusan | Status |
 | --- | --- | --- |
-| Ruang | Ruang kosong tanpa dinding, hanya cahaya dan bayangan, warna situs. Latar dan kolam cahaya di CSS (`--aa-void`, `.aa-glow`), kanvas transparan hanya membawa mesin, kolam cahaya lantai, dan bayangannya | Selesai |
+| Ruang | Ruang kosong tanpa dinding, hanya cahaya dan bayangan, warna situs. Latar dan kolam cahaya di CSS (`--aa-void`, `.aa-glow`), kanvas transparan hanya membawa mesin, kolam cahaya lantai, dan bayangannya (sejak revisi gate F-05: lantai studio lengkung dengan bayangan panggang menggantikan kolam cahaya dan bayangan kontak, lihat baris revisi di bawah) | Selesai |
 | Kamera | Pembuka dari bawah, serong, lebih dekat di desktop (sisi kamera diubah di putaran 2, lihat bawah). Mesin tidak diurai; cerita lewat kamera dan gerak (biji ke corong, api di drum, pengaduk di bak) | Selesai |
 | Batas warna di bawah layar ponsel | Panggung dikunci ke tinggi layar kecil, jadi saat bilah alamat menyusut terbuka pita latar lain yang bergetar. Panggung kini `100lvh`, latar perjalanan dan awal seksi berikutnya sewarna `--aa-void` | Selesai |
 | Kecepatan terkunci | Pemutar babak di `JourneyA.tsx`: satu gerakan gulir (roda, usapan, tombol) = satu babak dengan durasi tetap (1,7 s desktop, 1,35 s ponsel), gulir selama babak berputar ditelan, ujung dilepas ke gulir biasa. Lenis dicabut | Selesai |
@@ -38,6 +38,7 @@ Sesi sebelumnya dihentikan Ferdi karena melenceng: ruang 3D dibuat seperti ruang
 | Putaran 2: POV pembuka "kurang cocok" | Mesin di kanan layar menghadap keluar layar. Kamera pindah ke depan sisi +X (azimuth 40, elevasi -5), muka mesin menghadap judul; ponsel sedikit lebih tinggi supaya kolam cahaya lantai tidak memipih jadi garis | Selesai |
 | Putaran 2: biji hijau ke corong | Dicabut | Selesai |
 | Putaran 2: navbar keluar-masuk saat animasi | Header membaca dua frame bernilai sama di ujung babak sebagai berhenti turun. Arah kini dihitung sesudah 8 px | Selesai |
+| Revisi gate F-05 (Ferdi, 2026-12-03): "ciptakan kedalaman ruangan sehingga mesin tak terlihat mengambang dan juga memiliki bayangan rill" | Tetap tanpa dinding, jendela, atau beton, dan tanpa bayangan waktu nyata. Kedalaman dibangun seperti studio foto: lantai melengkung naik jadi latar (cyclorama) sewarna ruang di dalam adegan three.js, memudar ke transparan di keempat tepi layar dan di puncak lengkungan, jadi latar CSS tetap tampil tanpa garis. Bayangan dan AO lantai dipanggang Cycles (`tools/blender/roaster_floor.py`, `lantai-bayangan.webp` 5 KB), lampu kunci web dinaikkan ke 58 derajat searah matahari panggang. Kolam cahaya lantai dan ContactShadows dicabut. Varian A (lengkungan) dipilih Ferdi atas B (lantai datar) | Selesai |
 | Model roaster profesional | Stainless cermin di rumah drum dan kisi udara 3x3 di sisi kanan (foto right-center), logam tahan panas di pipa bakar, weighted normals di 219 bagian, render final Cycles OptiX dan `.blend` di `tools/blender/out/` (tidak di git) | Selesai |
 
 ## Yang sudah selesai di tahap 6, tidak perlu diulang

@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Gate visual lulus 2026-12-03 (Ferdi: "Lulus"; tanpa tombol berisi, penyimpangan "Tombol utama ditandai" diterima). Gate spec lulus 2026-12-03. Commit di sesi C |
+| Status | Gate visual lulus 2026-12-03 (Ferdi: "Lulus"; tanpa tombol berisi, penyimpangan "Tombol utama ditandai" diterima). Gate spec lulus 2026-12-03. Commit 17bf0ef (kode), efe2a00 (dokumen dan migrasi) |
 | Fitur PRD | F-03, F-04 |
 | Tanggal | 2026-12-03 |
 
