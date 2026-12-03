@@ -1,0 +1,161 @@
+/* Papan menu kedua tab (F-03 U4 sampai U7, F-04 U10). Cetak biru: docs/design/sections/menu.md.
+   Token dan .aa-sec dari modules/navigation/site-shell.css. */
+
+.mn-board {
+  background: var(--aa-ground);
+  padding-top: clamp(40px, 6vh, 72px);
+}
+
+/* Outlet: kelompok mengalir dalam dua kolom seimbang, tidak terbelah. */
+.mn-flow {
+  columns: 2;
+  column-gap: clamp(40px, 5vw, 96px);
+}
+
+.mn-flow > * {
+  break-inside: avoid;
+  margin-bottom: 56px;
+}
+
+/* Keliling: dua kelompok sejajar, Coffee kiri dan Non-Coffee kanan. */
+.mn-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 96px);
+  row-gap: 48px;
+  align-items: start;
+}
+
+.mn-group h2 {
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--aa-gold);
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+.mn-group dl {
+  margin: 0;
+}
+
+.mn-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--aa-line);
+}
+
+.mn-row dt {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.mn-row-name {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.mn-row dd {
+  flex: none;
+  margin: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--aa-ink-2);
+}
+
+/* Habis (R-078): nama dan harga dicoret, label tertulis; warna bukan satu-satunya pembawa. */
+.mn-row[data-sold-out="true"] :is(.mn-row-name, dd) {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  color: var(--aa-ink-2);
+}
+
+.mn-row-tag {
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid var(--aa-signal);
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--aa-signal);
+}
+
+.mn-row-fav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--aa-gold-text);
+}
+
+.mn-row-fav svg {
+  fill: currentColor;
+}
+
+.mn-notes h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--aa-ink-2);
+}
+
+.mn-notes ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Masuk: kelompok naik bertahap. Tersembunyi hanya bila gerak tidak dikurangi dan skrip aktif. */
+@media (prefers-reduced-motion: no-preference) {
+  .mn-board .mn-group,
+  .mn-board .mn-notes {
+    transition: opacity 500ms var(--aa-e), transform 600ms var(--aa-e);
+  }
+
+  .mn-board :is(.mn-group, .mn-notes):nth-child(2) { transition-delay: 60ms; }
+  .mn-board :is(.mn-group, .mn-notes):nth-child(3) { transition-delay: 120ms; }
+  .mn-board :is(.mn-group, .mn-notes):nth-child(n + 4) { transition-delay: 180ms; }
+
+  html[data-reveal="on"] .mn-board[data-enter]:not([data-shown]) :is(.mn-group, .mn-notes) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (max-width: 767px) {
+  .mn-flow {
+    columns: 1;
+  }
+
+  .mn-flow > * {
+    margin-bottom: 40px;
+  }
+
+  .mn-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mn-board :is(.mn-group, .mn-notes) {
+    transition-delay: 0ms !important;
+  }
+}

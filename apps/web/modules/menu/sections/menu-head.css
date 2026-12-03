@@ -1,0 +1,146 @@
+/* Kepala halaman Menu dan tab (F-03 dan F-04 U2, U3), bentuk split. Cetak biru:
+   docs/design/sections/menu.md. Ruang atas setinggi header seperti kepala Produk. */
+
+.mn-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 96px);
+  padding-top: calc(72px + clamp(48px, 8vh, 104px));
+  padding-bottom: clamp(32px, 5vh, 64px);
+}
+
+.mn-head .aa-place {
+  margin-bottom: 20px;
+}
+
+.mn-head h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 5.6vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.mn-head h1 > span {
+  display: block;
+  font-weight: 800;
+}
+
+.mn-head h1 > span + span {
+  font-weight: 300;
+}
+
+.mn-head-lede {
+  margin: 24px 0 32px;
+  max-width: 48ch;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--aa-ink-2);
+}
+
+/* Tab: dua sel sama lebar bergaris rambut; aktif bertinta tebal dengan garis bawah 3 px. */
+.mn-tabs ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 560px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--aa-line);
+  border-bottom: 1px solid var(--aa-line);
+}
+
+.mn-tabs li + li {
+  border-left: 1px solid var(--aa-line);
+}
+
+.mn-tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 12px;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--aa-ink-2);
+  border-bottom: 3px solid transparent;
+  transition: color 150ms var(--aa-e), border-color 150ms var(--aa-e);
+}
+
+.mn-tabs a:hover {
+  color: var(--aa-ink);
+  border-bottom-color: var(--aa-gold);
+}
+
+.mn-tabs a[aria-current="page"] {
+  font-weight: 700;
+  color: var(--aa-ink);
+  border-bottom-color: var(--aa-ink);
+}
+
+/* Panggung: grinder di atas lantai lembut, logo di atas plester. */
+.mn-stage {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+}
+
+.mn-head[data-stage="grinder"] .mn-stage {
+  background: radial-gradient(52% 46% at 50% 26%, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0) 72%);
+}
+
+.mn-head[data-stage="logo"] .mn-stage {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--aa-plaster);
+}
+
+/* Bayangan kontak di bawah alas grinder, sama dengan seksi menu beranda (alas di 83 persen tinggi still). */
+.mn-floor {
+  position: absolute;
+  left: 27%;
+  width: 56%;
+  top: 79%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(50 5 5 / 0.2), rgb(50 5 5 / 0.08) 60%, rgb(50 5 5 / 0));
+}
+
+.mn-stage img {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+.mn-head[data-stage="logo"] .mn-stage img {
+  width: 72%;
+}
+
+@media (max-width: 767px) {
+  .mn-head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+    padding-top: calc(64px + 40px);
+  }
+
+  .mn-tabs ul {
+    max-width: none;
+  }
+
+  .mn-stage {
+    max-width: 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-tabs a {
+    transition: none;
+  }
+}

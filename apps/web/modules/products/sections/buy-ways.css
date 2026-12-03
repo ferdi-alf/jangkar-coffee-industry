@@ -30,7 +30,7 @@
   border-left: 1px solid var(--aa-line);
 }
 
-.pp-way h3 {
+.pp-way :is(h2, h3) {
   margin: 0;
   font-size: 19px;
   font-weight: 700;

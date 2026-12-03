@@ -84,10 +84,11 @@ export function pickDrinks(menu: MenuCategory[], max = 6): PreviewDrink[] {
   }));
 }
 
-/** Jumlah item di seluruh kategori, untuk kalimat "{count} item di menu outlet". */
-export function countMenuItems(menu: MenuCategory[]): number {
-  return menu.reduce((total, category) => total + category.items.length, 0);
-}
+/**
+ * Jumlah item untuk kalimat "{count} item di menu outlet". Roastery Corner tidak
+ * dihitung: ia tidak ada di papan menu, jadi angkanya harus sama dengan papan.
+ */
+export { countMenuItems } from "@/modules/menu/lib/menu";
 
 type TemplateValue = string | number | null | undefined;
 

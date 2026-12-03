@@ -107,10 +107,25 @@ export function BuyWays({
   );
 }
 
-function BuyWay({ title, body, children }: { title: string; body: string; children?: ReactNode }) {
+/**
+ * Satu jalan di pita bergaris rambut; dipakai ulang pita outlet halaman Menu (F-03 U9). `level`
+ * mengikuti induknya: h3 di bawah h2 "Cara membeli", h2 di pita Menu yang tidak berjudul sendiri.
+ */
+export function BuyWay({
+  title,
+  body,
+  children,
+  level = "h3",
+}: {
+  title: string;
+  body: string;
+  children?: ReactNode;
+  level?: "h2" | "h3";
+}) {
+  const Heading = level;
   return (
     <li className="pp-way">
-      <h3>{title}</h3>
+      <Heading>{title}</Heading>
       {body ? <p>{body}</p> : null}
       <div className="pp-way-actions">{children}</div>
     </li>

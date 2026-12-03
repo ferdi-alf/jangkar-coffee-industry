@@ -1,11 +1,16 @@
 import "server-only";
 
 import { OUTLET_MENU, type MenuCategory } from "@/modules/home/constants/menu-data";
+import {
+  groupOutletMenu,
+  type MenuApiCategory,
+  type MenuApiProduct,
+} from "@/modules/menu/lib/menu";
 
 /**
  * Menu outlet, dibaca dari basis data.
  *
- * SEBELUM INI IA KONSTANTA. `MenuSection` mengimpor `OUTLET_MENU` langsung dari
+ * SEBELUM INI IA KONSTANTA. Seksi menu lama (kini dihapus) mengimpor `OUTLET_MENU` langsung dari
  * berkas kode, jadi menyunting harga di halaman /menu pada panel tidak pernah
  * berpengaruh apa pun terhadap situs. Itu kegagalan yang sama yang sudah dua
  * kali diperbaiki di proyek ini: panel yang mengelola data yang tidak dilihat
@@ -22,39 +27,12 @@ import { OUTLET_MENU, type MenuCategory } from "@/modules/home/constants/menu-da
  * hidup di `category_translation` dan tidak ikut di respons produk, yang hanya
  * membawa `categorySlug`.
  */
-interface ApiProduct {
-  sku: string;
-  title: string;
-  basePrice: number | null;
-  priceNote: string | null;
-  isSoldOut: boolean;
-  sortOrder: number;
-  categorySlug: string | null;
-}
-
-interface ApiCategory {
-  slug: string;
-  name: string;
-  sortOrder: number;
-  status: "draft" | "published" | "archived";
-}
 
 const API = process.env.API_ORIGIN ?? "http://localhost:4000";
 
-/**
- * "8000" jadi "8k", sesuai cara menu cetaknya menulis harga.
- *
- * Aturannya SAMA PERSIS dengan keliling-menu.ts, dan kesamaan itu wajib: satu
- * item yang muncul di kedua menu harus terbaca dengan harga yang sama bentuknya.
- * `priceNote` dipakai apa adanya, sehingga "15k / 100gr" tetap utuh.
- */
-function shortPrice(product: ApiProduct): string {
-  if (product.priceNote) return product.priceNote;
-  if (product.basePrice === null) return "";
-  return product.basePrice % 1000 === 0
-    ? `${product.basePrice / 1000}k`
-    : `Rp ${product.basePrice.toLocaleString("id-ID")}`;
-}
+/* Format harga ("8000" jadi "8k") dan pengelompokan kini ada di
+   `modules/menu/lib/menu.ts`, dipakai bersama menu keliling supaya satu item
+   di kedua menu terbaca dengan bentuk harga yang sama. */
 
 export async function getOutletMenu(locale: string): Promise<MenuCategory[]> {
   try {
@@ -75,33 +53,17 @@ export async function getOutletMenu(locale: string): Promise<MenuCategory[]> {
     if (!productRes.ok) throw new Error(`produk HTTP ${productRes.status}`);
     if (!categoryRes.ok) throw new Error(`kategori HTTP ${categoryRes.status}`);
 
-    const products = (await productRes.json()) as { success: boolean; data: ApiProduct[] };
-    const categories = (await categoryRes.json()) as { success: boolean; data: ApiCategory[] };
+    const products = (await productRes.json()) as { success: boolean; data: MenuApiProduct[] };
+    const categories = (await categoryRes.json()) as { success: boolean; data: MenuApiCategory[] };
     if (!products.success || products.data.length === 0) throw new Error("produk kosong");
     if (!categories.success || categories.data.length === 0) throw new Error("kategori kosong");
 
-    /* Ember dibuat dari KATEGORI, dan urutannya urutan kategori. Membuatnya
-       dari produk akan membuat urutan kartu mengikuti produk pertama yang
-       kebetulan muncul, bukan urutan yang disusun pemilik di /category. */
-    const groups = new Map<string, MenuCategory>();
-    const published = categories.data.filter((category) => category.status === "published");
-    for (const category of [...published].sort((a, b) => a.sortOrder - b.sortOrder)) {
-      groups.set(category.slug, { id: category.slug, name: category.name, items: [] });
-    }
-
-    const orphans: string[] = [];
-    for (const product of products.data) {
-      const group = product.categorySlug ? groups.get(product.categorySlug) : undefined;
-      if (!group) {
-        orphans.push(product.sku);
-        continue;
-      }
-      group.items.push({
-        name: product.title,
-        price: shortPrice(product),
-        ...(product.isSoldOut ? { soldOut: true } : {}),
-      });
-    }
+    /* Ember dibuat dari KATEGORI, dan urutannya urutan kategori (lihat
+       `groupOutletMenu`). Membuatnya dari produk akan membuat urutan kartu
+       mengikuti produk pertama yang kebetulan muncul, bukan urutan yang disusun
+       pemilik di /category. Kategori kosong dibuang di sana juga, jadi kategori
+       yang dibuat tapi belum diisi tidak meninggalkan kartu kosong. */
+    const { groups, orphans } = groupOutletMenu(products.data, categories.data);
 
     /* Produk tanpa kategori TIDAK bisa ditempatkan di kartu mana pun, karena
        kartu itu sendiri adalah kategorinya. Membuat kartu "Lainnya" berarti
@@ -115,9 +77,7 @@ export async function getOutletMenu(locale: string): Promise<MenuCategory[]> {
       );
     }
 
-    /* Kategori kosong dibuang, jadi kategori yang dibuat tapi belum diisi tidak
-       meninggalkan kartu kosong di halaman. */
-    return [...groups.values()].filter((group) => group.items.length > 0);
+    return groups;
   } catch (error) {
     console.warn(
       "[menu] gagal membaca menu outlet dari API, memakai konstanta cadangan:",

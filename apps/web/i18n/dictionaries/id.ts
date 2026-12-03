@@ -397,6 +397,54 @@ const id = {
       },
     },
   },
+  menus: {
+    meta: {
+      title: "Menu",
+      description:
+        "Menu outlet HQ Sako dan menu armada Jangkar Keliling di Palembang, lengkap dengan harganya. Diseduh dari kopi yang kami sangrai sendiri.",
+    },
+    kelilingMeta: {
+      title: "Menu Jangkar Keliling",
+      description:
+        "Menu armada Jangkar Keliling di Palembang: kopi dan non-kopi dengan harga yang sama dengan outlet.",
+    },
+    tabs: { label: "Pilih menu", outlet: "Outlet HQ Sako", keliling: "Jangkar Keliling" },
+    soldOut: "Habis",
+    favourite: "Favorit",
+    outlet: {
+      place: "Outlet HQ Sako",
+      strong: "Dipesan di bar,",
+      light: "diseduh dari biji kami.",
+      lede: "Menu lengkap outlet HQ Sako, {count} item. Kopinya dari biji yang kami sangrai di Sako, digiling di bar sesaat sebelum diseduh.",
+      grinderAlt:
+        "Grinder di bar outlet Jangkar: badan hitam doff, corong kaca gelap, lencana segitiga MANGKOCAK di rumah motor, dan emblem jangkar krom bertali di kolomnya",
+      notesTitle: "Tambahan",
+      /* Medan `list` di basis data: satu string dipisah baris baru, dipecah saat ditimpa. */
+      notes: ["Gratis extra shot"],
+      roastery: {
+        title: "Biji dan kopi kemasan",
+        body: "Roastery Corner di outlet ini juga menjual biji per asal dan kopi kemasan untuk dibawa pulang. Daftar dan harganya ada di halaman Produk.",
+        cta: "Lihat biji dan harganya",
+      },
+      visit: {
+        title: "Datang ke outlet",
+        body: "{address}. Buka {hours}.",
+        cta: "Lihat lokasi dan kontak",
+      },
+    },
+    keliling: {
+      place: "Jangkar Keliling",
+      strong: "Menu inti kami,",
+      light: "dibawa armada ke kota.",
+      lede: "{count} minuman dari menu outlet dibawa armada Jangkar Keliling ke titik-titik di Palembang, dengan harga yang sama.",
+      /* Cadangan, ditimpa medan gambar di /content. */
+      logo: "/brand/keliling-logo.webp",
+      logoAlt: "Logo Jangkar Keliling",
+      coffeeLabel: "Coffee",
+      nonCoffeeLabel: "Non-Coffee",
+      schedule: { title: "Di mana armada hari ini?", body: "Jadwal titik henti menyusul." },
+    },
+  },
   meta: {
     title: "Jangkar Coffee Industry, Kopi Robusta Semendo, Palembang",
     description:

@@ -14,7 +14,7 @@ import { resolve } from "node:path";
 
 import { chromium } from "playwright";
 
-const UNBUILT = /\/(id|en)\/(menu|tentang|about|kontak|contact)(\/|\?|$)/;
+const UNBUILT = /\/(id|en)\/(tentang|about|kontak|contact)(\/|\?|$)/;
 
 const launch = chromium.launch.bind(chromium);
 chromium.launch = async (...args) => {

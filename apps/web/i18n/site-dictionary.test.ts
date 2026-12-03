@@ -105,6 +105,19 @@ describe("getSiteDictionary", () => {
     expect(dict.products.beans.arabikaLabel).toBe("Arabica");
   });
 
+  it("menimpa kunci halaman Menu, memecah catatan per baris, dan menjatuhkan medan kosong", async () => {
+    stubApi({
+      "menus.outlet.lede": "Lede menu dari panel",
+      "menus.outlet.notes": "Gratis extra shot\nUpgrade ke Oatside +4k",
+      "menus.keliling.schedule.body": "",
+    });
+    const dict = await getSiteDictionary("id");
+
+    expect(dict.menus.outlet.lede).toBe("Lede menu dari panel");
+    expect(dict.menus.outlet.notes).toEqual(["Gratis extra shot", "Upgrade ke Oatside +4k"]);
+    expect(dict.menus.keliling.schedule.body).toBe(idDictionary.menus.keliling.schedule.body);
+  });
+
   it("memakai kamus statis dan mencatat peringatan ketika fetch ditolak", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("jaringan mati"); }));
 

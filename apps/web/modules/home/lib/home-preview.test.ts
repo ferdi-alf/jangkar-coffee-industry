@@ -105,6 +105,21 @@ describe("V6 pickDrinks dan countMenuItems", () => {
     expect(countMenuItems(menu)).toBe(8);
     expect(countMenuItems([])).toBe(0);
   });
+
+  it("countMenuItems tidak menghitung kelompok roastery-corner", () => {
+    const withRoastery: MenuCategory[] = [
+      ...menu,
+      {
+        id: "roastery-corner",
+        name: "Roastery Corner",
+        items: [
+          { name: "R1", price: "50k" },
+          { name: "R2", price: "60k" },
+        ],
+      },
+    ];
+    expect(countMenuItems(withRoastery)).toBe(8);
+  });
 });
 
 describe("V7 wholesaleHref, fillTemplate, hoursSentence", () => {

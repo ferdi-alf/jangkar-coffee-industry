@@ -1,6 +1,7 @@
 import "server-only";
 
 import { KELILING_MENU, type MenuCategory } from "@/modules/home/constants/menu-data";
+import { groupKelilingMenu, type MenuApiProduct } from "@/modules/menu/lib/menu";
 
 /**
  * Menu armada Keliling, DIBACA DARI BASIS DATA.
@@ -28,16 +29,6 @@ import { KELILING_MENU, type MenuCategory } from "@/modules/home/constants/menu-
  * yang tidak ada hubungannya dengan kodenya. Pola yang sama dipakai seksi
  * Roastery.
  */
-interface ApiProduct {
-  sku: string;
-  title: string;
-  basePrice: number | null;
-  priceNote: string | null;
-  isFavourite: boolean;
-  isSoldOut: boolean;
-  sortOrder: number;
-  categorySlug: string | null;
-}
 
 /**
  * SISI SERVER, jadi ia butuh URL ABSOLUT dan tidak bisa memakai proksi `/api`
@@ -47,15 +38,6 @@ interface ApiProduct {
  */
 const API = process.env.API_ORIGIN ?? "http://localhost:4000";
 
-/** "8000" -> "8k", sesuai cara menu cetaknya menulis harga. */
-function shortPrice(product: ApiProduct): string {
-  if (product.priceNote) return product.priceNote;
-  if (product.basePrice === null) return "";
-  return product.basePrice % 1000 === 0
-    ? `${product.basePrice / 1000}k`
-    : `Rp ${product.basePrice.toLocaleString("id-ID")}`;
-}
-
 export async function getKelilingMenu(locale: string): Promise<MenuCategory[]> {
   try {
     const res = await fetch(
@@ -64,28 +46,13 @@ export async function getKelilingMenu(locale: string): Promise<MenuCategory[]> {
     );
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-    const body = (await res.json()) as { success: boolean; data: ApiProduct[] };
+    const body = (await res.json()) as { success: boolean; data: MenuApiProduct[] };
     if (!body.success || body.data.length === 0) throw new Error("kosong");
 
-    const groups: MenuCategory[] = [
-      { id: "coffee", name: "Coffee", items: [] },
-      { id: "non-coffee", name: "Non-Coffee", items: [] },
-    ];
-
-    for (const product of body.data) {
-      const target = product.categorySlug === "non-coffee" ? groups[1] : groups[0];
-      target.items.push({
-        name: product.title,
-        price: shortPrice(product),
-        ...(product.isFavourite ? { favourite: true } : {}),
-        ...(product.isSoldOut ? { soldOut: true } : {}),
-      });
-    }
-
-    /* Kelompok kosong dibuang, jadi mematikan seluruh item non-kopi di panel
-       membuat judul kelompoknya ikut hilang, bukan menyisakan judul menggantung
-       tanpa isi. */
-    return groups.filter((group) => group.items.length > 0);
+    /* Aturan dua ember ada di `groupKelilingMenu`. Kelompok kosong dibuang
+       di sana, jadi mematikan seluruh item non-kopi di panel membuat judul
+       kelompoknya ikut hilang, bukan menyisakan judul menggantung tanpa isi. */
+    return groupKelilingMenu(body.data);
   } catch (error) {
     console.warn(
       "[keliling] gagal membaca menu dari API, memakai konstanta cadangan:",

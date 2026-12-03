@@ -388,6 +388,52 @@ const en: Dictionary = {
       },
     },
   },
+  menus: {
+    meta: {
+      title: "Menu",
+      description:
+        "The menu of our HQ Sako outlet and the Jangkar Keliling fleet in Palembang, with prices. Brewed from coffee we roast ourselves.",
+    },
+    kelilingMeta: {
+      title: "Jangkar Keliling menu",
+      description:
+        "The Jangkar Keliling fleet menu in Palembang: coffee and non-coffee at the same prices as the outlet.",
+    },
+    tabs: { label: "Choose a menu", outlet: "HQ Sako outlet", keliling: "Jangkar Keliling" },
+    soldOut: "Sold out",
+    favourite: "Favourite",
+    outlet: {
+      place: "HQ Sako outlet",
+      strong: "Ordered at the bar,",
+      light: "brewed from our beans.",
+      lede: "The full menu of our HQ Sako outlet, {count} items. The coffee comes from beans we roast in Sako, ground at the bar just before brewing.",
+      grinderAlt:
+        "The grinder at the Jangkar outlet bar: matte black body, dark glass hopper, a triangular MANGKOCAK badge on the motor housing, and a corded chrome anchor emblem on its column",
+      notesTitle: "Extras",
+      notes: ["Free extra shot"],
+      roastery: {
+        title: "Beans and packaged coffee",
+        body: "The Roastery Corner at this outlet also sells beans by origin and packaged coffee to take home. The list and prices are on the Products page.",
+        cta: "See beans and prices",
+      },
+      visit: {
+        title: "Visit the outlet",
+        body: "{address}. Open {hours}.",
+        cta: "See location and contact",
+      },
+    },
+    keliling: {
+      place: "Jangkar Keliling",
+      strong: "Our core menu,",
+      light: "carried across the city.",
+      lede: "{count} drinks from the outlet menu, taken across Palembang by the Jangkar Keliling fleet, at the same prices.",
+      logo: "/brand/keliling-logo.webp",
+      logoAlt: "Jangkar Keliling logo",
+      coffeeLabel: "Coffee",
+      nonCoffeeLabel: "Non-Coffee",
+      schedule: { title: "Where is the fleet today?", body: "Stop schedules are coming." },
+    },
+  },
   meta: {
     title: "Jangkar Coffee Industry, Semendo Robusta Coffee, Palembang",
     description:

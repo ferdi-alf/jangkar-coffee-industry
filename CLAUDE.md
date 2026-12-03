@@ -229,7 +229,29 @@ bawah ini adalah SEJARAH; komponennya dicabut dari beranda di F-01.
 - **Bahasa aktif di pengalih adalah `<span aria-current>`, bukan tautan**: di halaman selain beranda
   tautannya menuju tujuan yang sama dengan menu aktif (check-layout, ADR-0057).
 - Komposisi: `docs/design/sections/produk.md`. Tangkapan: `node tools/web/capture-produk.mjs`.
-  Sampai F-03 sampai F-06 ada, `check-layout` dijalankan lewat `tools/web/check-layout-noprefetch.mjs`.
+  Sampai F-05 dan F-06 ada, `check-layout` dijalankan lewat `tools/web/check-layout-noprefetch.mjs`
+  (Menu sudah tidak diblokir).
+
+### Halaman Menu (F-03 tab Outlet, F-04 tab Keliling)
+
+- **Tab adalah dua halaman**: `app/(site)/[locale]/menu/page.tsx` (`/id/menu`, `/en/menu`) dan
+  `menu/keliling/page.tsx`; slug sama di kedua bahasa, jadi satu folder untuk keduanya. Navigasi tab
+  berupa tautan `aria-current`, bukan `role="tablist"`. Keduanya merender `modules/menu/MenuPage.tsx`.
+- **Pengelompokan di `modules/menu/lib/menu.ts`, murni dan teruji** (`groupOutletMenu`,
+  `groupKelilingMenu`, `splitRoasteryCorner`, `countMenuItems`, `shortPrice`). Loader
+  `getOutletMenu` dan `getKelilingMenu` TETAP di `modules/home/lib/` karena beranda memakainya,
+  lengkap dengan cadangan konstantanya.
+- **Roastery Corner tidak tampil sebagai daftar di tab Outlet** (gate spec 2026-12-03): kategori slug
+  `roastery-corner` dipisah dan menjadi satu jalan ke `/id/produk#biji`. `countMenuItems` tidak
+  menghitungnya, jadi lede beranda dan tab Outlet sama-sama menulis 29, bukan 38.
+- **Favorit hanya di tab Keliling** (poster armada); baris `MenuRow` dipakai kedua tab, jadi status
+  habis (R-078) tampil di keduanya. Label Coffee dan Non-Coffee dari isi `menus.keliling.*Label`,
+  dipilih menurut `id` kelompok.
+- Teks dari seksi isi `menus` (migrasi `20261203_0300`, 32 medan; `outlet.notes` dan
+  `keliling.logo` disalin dari suntingan owner di seksi lama). Seksi lama `menu` dan `keliling`
+  diarsipkan lalu dihapus pada hari rilis (Q-077); `keliling.today` memuat klaim "Pelopor" yang
+  tidak dibawa.
+- Komposisi: `docs/design/sections/menu.md`. Tangkapan: `node tools/web/capture-menu.mjs`.
 
 ### Konsep 06 Arus (sejarah)
 
@@ -583,7 +605,7 @@ produksi. Perbaikannya store bersama, dan itu menunggu keputusan pemilik proyek.
 
 ### Keluaran build bergantung API, dan itu punya dua jebakan
 
-Halaman Produk (`modules/products/lib/get-catalog.ts`) dan `KelilingSection` mengambil datanya lewat `fetch` saat build. Akibatnya:
+Halaman Produk (`modules/products/lib/get-catalog.ts`) dan halaman Menu (`getOutletMenu`, `getKelilingMenu`) mengambil datanya lewat `fetch` saat build. Akibatnya:
 
 1. **Cache fetch Next** menyimpan respons selama `revalidate` (300 detik), jadi build ulang dalam
    rentang itu memakai data lama. Untuk memverifikasi perubahan data secara lokal:

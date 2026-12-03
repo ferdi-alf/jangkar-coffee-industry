@@ -1,0 +1,30 @@
+/* Pita penutup tab Outlet (F-03 U8, U9). Gaya jalan dari modules/products/sections/buy-ways.css. */
+
+.mn-band {
+  background: linear-gradient(180deg, var(--aa-ground) 0, var(--aa-plaster) 80px, var(--aa-plaster) 100%);
+}
+
+.mn-band .pp-ways {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mn-band .pp-way {
+    transition: opacity 500ms var(--aa-e), transform 600ms var(--aa-e);
+  }
+
+  .mn-band .pp-way + .pp-way {
+    transition-delay: 60ms;
+  }
+
+  html[data-reveal="on"] .mn-band[data-enter]:not([data-shown]) .pp-way {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (max-width: 767px) {
+  .mn-band .pp-ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
