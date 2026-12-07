@@ -1,0 +1,416 @@
+/* Panggung best seller di kedua tab Menu (docs/design/panggung-best-seller.md §2; tata letak templat Soda,
+   revisi Ferdi 2026-12-07): label dan judul di kiri atas, pemilih di kanan atas, nama minuman besar di
+   kanan bawah menimpa tepi panggung, panggung di tengah di belakang teks. Latar tidak pernah berubah saat
+   minuman berganti. Hanya token --z-*. */
+
+.bs {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "head picker"
+    ". ."
+    "count now";
+  column-gap: clamp(24px, 3vw, 56px);
+  min-height: clamp(660px, 94vh, 920px);
+  overflow: hidden;
+  /* Berakhir di --aa-ground lewat tepi 140 px: papan menu di bawahnya berlatar ground, jadi tanpa garis potong. */
+  background: linear-gradient(180deg, var(--aa-ground) 0%, var(--aa-plaster) calc(100% - 140px), var(--aa-ground) 100%);
+  border-top: 1px solid var(--aa-line);
+}
+
+/* Lantai cahaya milik seksi, bukan panggung, jadi tidak pernah terbaca sebagai kotak: kolam cahaya di
+   belakang gelas, garis horizon samar yang memudar di kedua ujung, lantai sedikit lebih gelap. */
+.bs::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 30% 44% at 59% 48%, var(--aa-void-light) 0%, rgb(253 251 247 / 0) 100%),
+    linear-gradient(180deg, rgb(228 219 206 / 0) 0%, rgb(228 219 206 / 0) 66%, rgb(228 219 206 / 0.5) calc(100% - 140px), rgb(228 219 206 / 0) 100%);
+}
+
+.bs::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 6%;
+  top: 66%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(214 203 192 / 0), rgb(214 203 192 / 0.85) 35%, rgb(214 203 192 / 0.85) 70%, rgb(214 203 192 / 0));
+}
+
+.bs-head,
+.bs-picker,
+.bs-count,
+.bs-now {
+  position: relative;
+  z-index: var(--z-copy);
+}
+
+/* ---------------------------------------------------------------- kiri atas */
+
+.bs-head {
+  grid-area: head;
+  max-width: min(440px, 32vw);
+}
+
+.bs-head .aa-place {
+  margin-bottom: 18px;
+}
+
+.aa-sec.bs h2 {
+  font-size: clamp(2.2rem, 3.6vw, 3.9rem);
+  line-height: 0.98;
+}
+
+.bs-lede {
+  margin: 22px 0 0;
+  max-width: 34ch;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--aa-ink-2);
+}
+
+/* ---------------------------------------------------------------- kanan bawah: nama minuman */
+
+.bs-now {
+  grid-area: now;
+  justify-self: end;
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  max-width: 100%;
+  text-align: right;
+}
+
+.bs-name-wrap {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.bs-name {
+  margin: 0;
+  font-size: clamp(2.8rem, 6.2vw, 6.6rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.bs-name[data-out="true"] {
+  position: absolute;
+  inset: 0 0 auto 0;
+}
+
+.bs-name-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0 14px;
+}
+
+.bs-name s {
+  text-decoration-thickness: 4px;
+}
+
+.bs-sold {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--aa-signal);
+}
+
+.bs-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--aa-ink-2);
+}
+
+.bs-price {
+  font-weight: 700;
+  color: var(--aa-ink);
+}
+
+.bs-count {
+  grid-area: count;
+  align-self: end;
+  margin: 0;
+  font-size: 12px;
+  color: var(--aa-ink-2);
+}
+
+/* ---------------------------------------------------------------- panggung (aspek tetap: still = kanvas) */
+
+.bs-stage {
+  position: absolute;
+  z-index: var(--z-stage);
+  top: 0;
+  bottom: 0;
+  left: 57%;
+  aspect-ratio: 1.25;
+  transform: translateX(-50%);
+  touch-action: pan-y;
+}
+
+.bs-still,
+.bs-host,
+.bs-host .bs-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bs-still img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bs-still {
+  opacity: 0;
+  transition: opacity 200ms linear;
+}
+
+.bs-still[data-on="true"] {
+  opacity: 1;
+}
+
+.bs-host .bs-canvas {
+  display: block;
+  opacity: 0;
+  transition: opacity 240ms linear;
+}
+
+.bs-stage[data-ready="true"] .bs-canvas {
+  opacity: 1;
+}
+
+.bs-stage[data-ready="true"] .bs-still {
+  opacity: 0;
+  transition-delay: 240ms;
+}
+
+/* ---------------------------------------------------------------- kanan atas: pemilih */
+
+.bs-picker {
+  grid-area: picker;
+  justify-self: end;
+  align-self: start;
+  display: grid;
+  justify-items: end;
+  gap: 14px;
+}
+
+.bs-thumbs,
+.bs-arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.bs-thumb,
+.bs-arrow {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  background: rgb(253 251 247 / 0.72);
+  border: 1px solid var(--aa-line);
+  border-radius: 4px;
+  color: var(--aa-ink);
+  transition: border-color 150ms var(--aa-e), background-color 150ms var(--aa-e);
+}
+
+.bs-thumb {
+  width: 72px;
+  height: 72px;
+}
+
+.bs-thumb img {
+  width: 64px;
+  height: 64px;
+}
+
+.bs-thumb[aria-checked="true"] {
+  border: 2px solid var(--aa-ink);
+  background: var(--aa-ground);
+}
+
+.bs-thumb:hover,
+.bs-arrow:hover {
+  border-color: var(--aa-gold);
+}
+
+.bs-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.bs-arrow svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bs-arrow svg .fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* ---------------------------------------------------------------- nama masuk dan keluar dari balik topeng */
+
+@media (prefers-reduced-motion: no-preference) {
+  .bs-name[data-out="true"] {
+    animation: bs-name-out 450ms cubic-bezier(0.5, 0, 0.75, 0) forwards;
+  }
+
+  .bs-name[data-in="true"] {
+    animation: bs-name-in 450ms cubic-bezier(0.2, 1.2, 0.3, 1) 450ms both;
+  }
+}
+
+@keyframes bs-name-out {
+  to {
+    transform: translateY(-108%);
+  }
+}
+
+@keyframes bs-name-in {
+  from {
+    transform: translateY(108%);
+  }
+}
+
+/* ---------------------------------------------------------------- ponsel: judul, panggung, nama, pemilih */
+
+@media (max-width: 1023px) {
+  .bs {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "head"
+      "stage"
+      "now"
+      "picker"
+      "count";
+    min-height: 0;
+  }
+
+  .bs::before {
+    background:
+      radial-gradient(ellipse 60% 26% at 50% 46%, var(--aa-void-light) 0%, rgb(253 251 247 / 0) 100%),
+      linear-gradient(180deg, rgb(228 219 206 / 0) 0%, rgb(228 219 206 / 0) 55%, rgb(228 219 206 / 0.5) calc(100% - 120px), rgb(228 219 206 / 0) 100%);
+  }
+
+  .bs::after {
+    display: none;
+  }
+
+  .bs-head {
+    max-width: 560px;
+  }
+
+  .bs-stage {
+    grid-area: stage;
+    position: relative;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    width: calc(100% + 2 * var(--aa-gutter));
+    margin-inline: calc(-1 * var(--aa-gutter));
+    aspect-ratio: 1 / 1.12;
+    margin-top: 4px;
+  }
+
+  .bs-now {
+    justify-self: start;
+    justify-items: start;
+    text-align: left;
+    /* Naik menimpa dasar gelas (revisi Ferdi 2026-12-07, pola nama templat Soda): kira-kira seperlima
+       tinggi panggung (lebar x 1,12). Teks di atas kanvas (--z-copy), kontras tetap pada tinta di atas
+       krem gelas dan latar. */
+    margin-top: calc(-0.2 * (100vw + 2 * var(--aa-gutter)));
+  }
+
+  .bs-name-line,
+  .bs-meta {
+    justify-content: flex-start;
+  }
+
+  .bs-meta {
+    order: 2;
+  }
+
+  .bs-name {
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+  }
+
+  .bs-picker {
+    justify-self: stretch;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .bs-thumbs,
+  .bs-arrows {
+    gap: 8px;
+  }
+
+  .bs-thumb {
+    width: 56px;
+    height: 56px;
+  }
+
+  .bs-thumb img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .bs-count {
+    margin-top: 16px;
+  }
+}
+
+/* 360: tiga thumbnail 48 px dan tiga tombol 44 px tetap satu baris (320 px isi). */
+@media (max-width: 379px) {
+  .bs-thumbs,
+  .bs-arrows {
+    gap: 6px;
+  }
+
+  .bs-thumb {
+    width: 48px;
+    height: 48px;
+  }
+
+  .bs-thumb img {
+    width: 42px;
+    height: 42px;
+  }
+}

@@ -374,6 +374,23 @@ const en: Dictionary = {
       nonCoffeeLabel: "Non-Coffee",
       schedule: { title: "Where is the fleet today?", body: "Stop schedules are coming." },
     },
+    best: {
+      place: "Best sellers",
+      strong: "The three",
+      light: "most ordered.",
+      available: "At the outlet and Jangkar Keliling",
+      pick: "Choose a drink",
+      prev: "Previous",
+      next: "Next",
+      pause: "Pause motion",
+      play: "Play motion",
+      lede: "Iced milk coffee, a golden latte, and matcha. The most ordered at the HQ Sako outlet and on the Jangkar Keliling fleet.",
+      alt: {
+        kopiSusu: "Kopi Susu Jangkar in a clear plastic cup with a black anchor logo, milk streaked with coffee and ice",
+        goldLatte: "Jangkar Gold Latte in a clear plastic cup with a gold anchor logo, golden caramel with gold flakes and ice",
+        matcha: "Matcha Latte in a clear plastic cup with a black anchor logo, pale green matcha with ice",
+      },
+    },
   },
   company: {
     meta: {

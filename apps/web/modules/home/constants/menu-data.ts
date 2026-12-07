@@ -18,6 +18,8 @@
 export interface MenuItem {
   name: string;
   price: string;
+  /** Slug produk bila datang dari API; konstanta cadangan tanpa slug. */
+  slug?: string;
   /** Bertanda jempol di poster Keliling. */
   favourite?: boolean;
   soldOut?: boolean;

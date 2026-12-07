@@ -12,6 +12,8 @@ import type { MenuCategory, MenuItem } from "@/modules/home/constants/menu-data"
 /** Bentuk produk dari `GET /products`, hanya medan yang dibutuhkan menu. */
 export interface MenuApiProduct {
   sku: string;
+  /** Dikunci (R-081); dipakai panggung best seller untuk mencari item. */
+  slug?: string;
   title: string;
   basePrice: number | null;
   priceNote: string | null;
@@ -60,6 +62,7 @@ function toItem(product: MenuApiProduct): MenuItem {
   return {
     name: product.title,
     price: shortPrice(product),
+    ...(product.slug ? { slug: product.slug } : {}),
     ...(product.isFavourite ? { favourite: true } : {}),
     ...(product.isSoldOut ? { soldOut: true } : {}),
   };

@@ -6,7 +6,10 @@ import { getSiteDictionary } from "@/i18n/site-dictionary";
 import { getKelilingMenu } from "@/modules/home/lib/keliling-menu";
 import { getHeadquarters } from "@/modules/home/lib/outlet";
 import { getOutletMenu } from "@/modules/home/lib/outlet-menu";
+import { OUTLET_MENU, type MenuCategory } from "@/modules/home/constants/menu-data";
 import { HomeReveal } from "@/modules/home/sections/HomeReveal";
+import { BestSellerStage } from "@/modules/menu/best/BestSellerStage";
+import { pickBestSellers } from "@/modules/menu/best/lib/best-sellers";
 import { countMenuItems, splitRoasteryCorner } from "@/modules/menu/lib/menu";
 import { SITE_ROUTES, pathFor } from "@/shared/constants/site-routes";
 
@@ -51,6 +54,7 @@ export async function MenuPage({ locale, tab }: { locale: Locale; tab: MenuTabKe
           stage={{ kind: "logo", src: copy.keliling.logo, alt: copy.keliling.logoAlt }}
         />
         <HomeReveal />
+        <BestSellers groups={groups} copy={copy} />
         {groups.length > 0 ? (
           <KelilingBoard
             heading={copy.tabs.keliling}
@@ -76,6 +80,7 @@ export async function MenuPage({ locale, tab }: { locale: Locale; tab: MenuTabKe
         stage={{ kind: "grinder", src: "/arah/grinder-kanan.webp", alt: copy.outlet.grinderAlt }}
       />
       <HomeReveal />
+      <BestSellers groups={groups} copy={copy} />
       {menu.length > 0 ? (
         <OutletBoard
           heading={copy.tabs.outlet}
@@ -96,13 +101,27 @@ export async function MenuPage({ locale, tab }: { locale: Locale; tab: MenuTabKe
   );
 }
 
+/**
+ * Panggung best seller di kedua tab (revisi 2026-12-04, docs/design/panggung-best-seller.md). Nama,
+ * harga, dan habis dari menu tab yang terbuka menurut slug; yang tidak ada di tab itu disembunyikan dan
+ * disebut di log build (Ferdi 2026-12-07). Konstanta outlet hanya saat API mati.
+ */
+function BestSellers({ groups, copy }: { groups: MenuCategory[]; copy: Awaited<ReturnType<typeof getSiteDictionary>>["menus"] }) {
+  const { items, missing } = pickBestSellers(groups, OUTLET_MENU);
+  if (missing.length > 0) {
+    console.warn(`[best] ${missing.length} best seller tidak ada di menu tab ini, disembunyikan: ${missing.join(", ")}`);
+  }
+  if (items.length === 0) return null;
+  return <BestSellerStage items={items} copy={copy.best} soldOut={copy.soldOut} />;
+}
+
 function MenuMain({ children }: { children: React.ReactNode }) {
   return (
     <main
       id="konten"
       data-page="menu"
       data-page-model="sections"
-      data-motion-plan="none"
+      data-motion-plan="interactive"
       data-style="minimalism"
       data-treatment="grain"
     >

@@ -385,6 +385,24 @@ const id = {
       nonCoffeeLabel: "Non-Coffee",
       schedule: { title: "Di mana armada hari ini?", body: "Jadwal titik henti menyusul." },
     },
+    /** Panggung best seller (revisi F-03 dan F-04, 2026-12-04); klaim dari Ferdi (R-085). */
+    best: {
+      place: "Best seller",
+      strong: "Tiga yang paling",
+      light: "sering dipesan.",
+      available: "Ada di outlet dan Jangkar Keliling",
+      pick: "Pilih minuman",
+      prev: "Sebelumnya",
+      next: "Berikutnya",
+      pause: "Jeda gerak",
+      play: "Putar gerak",
+      lede: "Kopi susu, latte keemasan, dan matcha. Paling banyak dipesan di outlet HQ Sako dan armada Jangkar Keliling.",
+      alt: {
+        kopiSusu: "Kopi Susu Jangkar dalam gelas plastik bening berlogo jangkar hitam, susu dengan guratan kopi dan es",
+        goldLatte: "Jangkar Gold Latte dalam gelas plastik bening berlogo jangkar emas, karamel keemasan dengan serpih emas dan es",
+        matcha: "Matcha Latte dalam gelas plastik bening berlogo jangkar hitam, matcha hijau pucat dengan es",
+      },
+    },
   },
   /**
    * Halaman Tentang (F-05). Ditimpa seksi isi `company` dengan jalur
