@@ -3,11 +3,12 @@
 import { ChevronDown, LogOut, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useId, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { ADMIN_PAGE_TITLE, navFor } from "@/modules/admin/constants/nav";
 import { useSession } from "@/modules/admin/hooks/useSession";
+import { ErrorState, NoAccessState } from "@/shared/components/States";
 import { api } from "@/shared/lib/api-client";
 
 /** Kunci localStorage untuk grup sidebar yang sedang tertutup. */
@@ -85,12 +86,38 @@ const navClosedStore = {
  * mengarang cookie. Lapis kedua tanpa lapis pertama membuat setiap navigasi
  * berkedip di halaman kosong lebih dulu.
  */
-export function AdminShell({ children }: { children: ReactNode }) {
+export function AdminShell({
+  children,
+  actions,
+  permission,
+  page: pageType = "app",
+}: {
+  children: ReactNode;
+  /** Aksi utama halaman di kanan kepala (docs/design/panel.md 2.2). Satu per halaman, hanya bila peran boleh. */
+  actions?: ReactNode;
+  /** Izin melihat halaman. Tanpa izin, badan diganti keadaan tanpa akses dan isi halaman tidak dirender. */
+  permission?: string;
+  /** Jenis halaman untuk check-layout (`data-page`). */
+  page?: "dashboard" | "app";
+}) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, permissions, isLoading, unauthenticated } = useSession();
+  const { user, permissions, isLoading, unauthenticated, error, refetch } = useSession();
   const [open, setOpen] = useState(false);
   const navId = useId();
+
+  /* Escape menutup laci navigasi ponsel, lalu fokus kembali ke tombol menu (panel.md T8). */
+  const burger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      burger.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   /**
    * Grup sidebar yang sedang TERTUTUP.
@@ -151,17 +178,43 @@ export function AdminShell({ children }: { children: ReactNode }) {
     );
   }
 
-  if (!user) return null;
+  /* Galat selain 401 dan 403 (API mati, jaringan putus) dulu menghasilkan layar kosong tanpa pesan (T7). */
+  if (!user) {
+    if (unauthenticated) return null;
+    return (
+      <div className="adm-shell" data-page={pageType}>
+        <aside className="adm-side" aria-label="Navigasi panel" />
+        <div className="adm-main">
+          <main className="adm-body">
+            {error ? (
+              <ErrorState
+                title="Panel belum bisa dimuat"
+                body="Server panel tidak menjawab. Periksa koneksi, lalu coba lagi."
+                onRetry={() => void refetch()}
+              />
+            ) : null}
+          </main>
+        </div>
+      </div>
+    );
+  }
 
   const groups = navFor(permissions);
+  const allowed = !permission || permissions.includes(permission);
 
   return (
-    <div className="adm-shell">
+    <div className="adm-shell" data-page={pageType}>
       {open ? (
         <div className="adm-scrim" onClick={() => setOpen(false)} aria-hidden="true" />
       ) : null}
 
-      <aside className="adm-side" data-open={open} aria-label="Navigasi panel">
+      <aside
+        className="adm-side"
+        data-open={open}
+        data-check="nav-menu"
+        data-nav-pattern="drawer"
+        aria-label="Navigasi panel"
+      >
         <Link className="adm-brand" href="/dashboard">
           <span className="brand-mark" aria-hidden="true" />
           <span>
@@ -257,21 +310,30 @@ export function AdminShell({ children }: { children: ReactNode }) {
       <div className="adm-main">
         <header className="adm-top">
           <button
+            ref={burger}
             type="button"
             className="adm-burger"
+            data-check="nav-toggle"
             aria-expanded={open}
             aria-label={open ? "Tutup navigasi" : "Buka navigasi"}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
-          <div>
+          <div className="adm-top-title">
             <h1>{page.title}</h1>
             {page.sub ? <p className="adm-top-sub">{page.sub}</p> : null}
           </div>
+          {allowed && actions ? <div className="adm-top-actions">{actions}</div> : null}
         </header>
 
-        <main className="adm-body">{children}</main>
+        <main className="adm-body">
+          {allowed ? (
+            children
+          ) : (
+            <NoAccessState />
+          )}
+        </main>
       </div>
     </div>
   );

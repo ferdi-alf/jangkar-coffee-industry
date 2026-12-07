@@ -113,9 +113,9 @@ export function navFor(permissions: readonly Permission[], nav: AdminNavGroup[] 
 }
 
 export const ADMIN_PAGE_TITLE: Record<string, { title: string; sub: string }> = {
-  "/dashboard": { title: "Ringkasan situs", sub: "Kunjungan situs dan ringkasan isinya." },
+  "/dashboard": { title: "Ringkasan situs", sub: "Yang perlu ditindak hari ini, lalu kunjungan dan kesiapan isi." },
   "/category": { title: "Kategori", sub: "Pengelompokan menu dan produk." },
-  "/menu": { title: "Menu utama", sub: "Daftar yang dipesan di gerai. Slug dibuat otomatis dari judul." },
+  "/menu": { title: "Menu utama", sub: "Daftar yang dipesan di gerai, per kategori seperti di situs." },
   "/keliling": { title: "Menu keliling", sub: "Item yang dibawa armada. Bisa diimpor dari menu utama." },
   "/ecommerce": { title: "Produk roastery", sub: "Kopi kemasan dan tautan marketplace-nya." },
   "/outlet": { title: "Outlet", sub: "Gerai tetap beserta alamat dan koordinatnya." },

@@ -128,7 +128,7 @@ export function VisitorMap({ rows }: { rows: CountryVisits[] }) {
 
       {undrawable.length > 0 ? (
         <p className="adm-hint">
-          Terlalu kecil untuk digambar di peta, lihat daftar di bawah:{" "}
+          Terlalu kecil untuk digambar, ada di daftar negara:{" "}
           {undrawable.map((row) => countryName(row.country)).join(", ")}.
         </p>
       ) : null}

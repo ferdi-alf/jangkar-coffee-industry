@@ -57,5 +57,6 @@ export function useSession() {
     isLoading: query.isLoading,
     unauthenticated,
     error: query.error,
+    refetch: query.refetch,
   };
 }

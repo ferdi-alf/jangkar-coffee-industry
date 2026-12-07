@@ -3,56 +3,60 @@
 import { useState } from "react";
 
 import { AdminShell } from "@/modules/admin/components/AdminShell";
-import { CatalogTable } from "@/modules/product/components/CatalogTable";
+import { useSession } from "@/modules/admin/hooks/useSession";
+import { DeleteMenuItem, MenuAddButton, MenuBoard } from "@/modules/product/components/MenuBoard";
 import { ProductFormDrawer } from "@/modules/product/components/ProductFormDrawer";
 import type { ProductDetail } from "@/modules/product/contracts/product";
-import { useProductDetail } from "@/modules/product/hooks/useProducts";
+import { useDeleteProduct, useProductDetail } from "@/modules/product/hooks/useProducts";
 
 /**
- * Menu utama, yaitu daftar yang dipesan di gerai.
+ * Menu utama: daftar yang dipesan di gerai (F-15, F-16), halaman acuan panel (docs/design/panel.md bagian 6).
  *
- * Menggantikan /management-product. Isinya HANYA produk yang `is_ecommerce`
- * bernilai false, dan barang marketplace punya halamannya sendiri di
- * /ecommerce. Pemisahan itu diminta pemilik proyek dan memang benar: menu
- * outlet dipesan di tempat dan tidak punya gambar maupun tautan toko,
- * sedangkan barang kemasan punya keduanya.
- *
- * /product yang lama, kartu baca-saja itu, sudah dihapus. Ia menampilkan
- * seluruh katalog tanpa memisahkan apa pun, dan setelah setiap tabel punya
- * halamannya sendiri ia hanya jadi salinan ketiga dari data yang sama.
+ * Isinya HANYA produk yang `is_ecommerce` false; barang kemasan ada di /ecommerce. Owner menambah, mengubah,
+ * dan menghapus; staff hanya memasang dan melepas tanda habis. Kanal `outlet` dinyalakan saat membuat, jadi
+ * item baru langsung tampil di menu situs; menu keliling disusun di /keliling.
  */
 export default function MenuPage() {
+  const { can } = useSession();
+  const manage = can("menu-products.manage");
   const [editing, setEditing] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
+  const [removing, setRemoving] = useState<ProductDetail | null>(null);
   const detail = useProductDetail(editing);
+  const remove = useDeleteProduct();
+  const product = (detail.data as ProductDetail | undefined) ?? null;
 
   return (
-    <AdminShell>
-      <CatalogTable
-        ecommerce={false}
-        emptyLabel="Belum ada item menu."
-        searchPlaceholder="Cari judul item menu..."
-        addLabel="Tambah item menu"
-        onAdd={() => setCreating(true)}
-        onEdit={setEditing}
-      />
+    <AdminShell
+      permission="menu-products.view"
+      actions={manage ? <MenuAddButton onAdd={() => setCreating(true)} /> : null}
+    >
+      <MenuBoard onEdit={setEditing} />
 
-      {/* Kanal `outlet` dinyalakan saat membuat, jadi item baru langsung tampil
-          di menu situs tanpa perlu diingat sebagai langkah kedua. Menu keliling
-          tetap disusun terpisah di /keliling. */}
-      <ProductFormDrawer
-        open={creating}
-        product={null}
-        variant="menu"
-        defaultChannels={["outlet"]}
-        onClose={() => setCreating(false)}
-      />
-      <ProductFormDrawer
-        open={Boolean(editing)}
-        product={(detail.data as ProductDetail | undefined) ?? null}
-        variant="menu"
-        onClose={() => setEditing(null)}
-      />
+      {manage ? (
+        <>
+          <ProductFormDrawer
+            open={creating}
+            product={null}
+            variant="menu"
+            defaultChannels={["outlet"]}
+            onClose={() => setCreating(false)}
+          />
+          <ProductFormDrawer
+            open={Boolean(editing)}
+            product={product}
+            variant="menu"
+            onClose={() => setEditing(null)}
+            onDelete={() => product && setRemoving(product)}
+          />
+          <DeleteMenuItem
+            item={removing}
+            onClose={() => setRemoving(null)}
+            remove={remove}
+            onDeleted={() => setEditing(null)}
+          />
+        </>
+      ) : null}
     </AdminShell>
   );
 }

@@ -173,6 +173,7 @@ export function ProductFormDrawer({
   variant,
   defaultChannels,
   onClose,
+  onDelete,
 }: {
   open: boolean;
   product: ProductDetail | null;
@@ -180,6 +181,8 @@ export function ProductFormDrawer({
   /** Kanal yang dinyalakan saat MEMBUAT. Diabaikan saat mengubah. */
   defaultChannels?: Channel[];
   onClose: () => void;
+  /** Hapus dari kaki form ubah. Dipakai di ponsel, tempat aksi hapus tidak lagi ada di baris (panel.md 4.1). */
+  onDelete?: () => void;
 }) {
   const isEcommerce = variant === "ecommerce";
 
@@ -283,6 +286,18 @@ export function ProductFormDrawer({
       onClose={onClose}
       footer={
         <>
+          {product && onDelete ? (
+            <button
+              type="button"
+              className="adm-btn adm-foot-start"
+              data-variant="ghost"
+              data-tone="danger"
+              onClick={onDelete}
+              disabled={pending}
+            >
+              Hapus
+            </button>
+          ) : null}
           <button type="button" className="adm-btn" onClick={onClose} disabled={pending}>
             Batal
           </button>
