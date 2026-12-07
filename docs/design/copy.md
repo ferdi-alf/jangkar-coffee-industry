@@ -367,3 +367,50 @@ Tonggak perjalanan datang dari `/timeline`, bukan dari copy ini. Tanpa "pertama"
 | `company.close.cta` | text | Hubungi kami | Contact us |
 
 Uji kalimat: "dari kebun sampai gelas" memakai rantai yang sudah tampil di beranda, bukan klaim pembelian langsung; "dipegang sendiri" benar untuk roastery, outlet, armada, dan kemasan, dan kebun ditulis sebagai asal biji tanpa klaim kepemilikan. Bila owner ingin "dibeli langsung dari petani" tampil, ia ditulis persis untuk asal yang owner sebut (Q-022).
+
+## Halaman Kontak (`contacts`, F-06 dan F-09, disetujui di gate spec 2026-12-04)
+
+Pertanyaan pengunjung: bagaimana cara tercepat menghubungi Jangkar, di mana dan kapan HQ Sako buka, dan apakah pertanyaan umumnya sudah terjawab? Seksi isi baru `contacts` (kunci `contact` dan `outlet` dipakai seksi lama, Q-082), cadangannya kamus `contacts`. Tiga sumber teks:
+
+- **Dipindah** dari seksi lama `contact`: 21 medan `form.*` (judul form, label, placeholder, tujuh galat, sukses, gagal, batas laju). Kuncinya tetap `form.*`, hanya pindah seksi. Tidak diulang di tabel ini.
+- **Disalin** dari seksi lama `outlet`: `outlet.directions` ke `contacts.visit.directions` ("Buka di Google Maps"), `outlet.mapLabel` ke `contacts.visit.mapLabel`, `outlet.mapPending` ke `contacts.visit.mapPending`.
+- **Baru** (32 medan, tabel di bawah).
+
+Alamat, jam buka, telepon, WhatsApp, sosial media, dan toko datang dari `/kontak` dan `/outlet` di panel, bukan dari copy ini. Jawaban tanya jawab alamat dan jam dirangkai dari data outlet; hanya pertanyaannya di sini. Tanpa janji waktu balas, harga grosir, jumlah minimum, atau superlatif (R-085). Kanal pesan antar dari Q-007; grosir dan reseller lewat WhatsApp dari Q-023 dan F-02. Tanya jawab mengikuti Q-064.
+
+| Kunci | Jenis | Indonesia | English |
+| --- | --- | --- | --- |
+| `contacts.meta.title` | text | Kontak | Contact |
+| `contacts.meta.description` | text | Hubungi Jangkar Coffee Industry di Palembang: WhatsApp, telepon, form pesan, alamat dan jam buka HQ Sako, dan tanya jawab singkat. | Contact Jangkar Coffee Industry in Palembang: WhatsApp, phone, message form, the address and opening hours of HQ Sako, and short answers. |
+| `contacts.head.place` | text | Kontak | Contact |
+| `contacts.head.strong` | text | Tanya langsung, | Ask us directly, |
+| `contacts.head.light` | text | kami di Sako. | we are in Sako. |
+| `contacts.head.lede` | longtext | Pesanan biji, grosir, reseller, atau sekadar menanyakan menu: tulis ke tim Sako lewat WhatsApp. | Bean orders, wholesale, resellers, or a question about the menu: write to the Sako team on WhatsApp. |
+| `contacts.head.whatsapp` | text | Chat WhatsApp | Chat on WhatsApp |
+| `contacts.head.whatsappMessage` | text | Halo Jangkar Coffee Industry, saya ingin bertanya. | Hello Jangkar Coffee Industry, I have a question. |
+| `contacts.head.call` | text | Telepon | Call |
+| `contacts.visit.place` | text | Kunjungi kami | Visit us |
+| `contacts.visit.strong` | text | Mampir ke HQ Sako, | Drop by HQ Sako, |
+| `contacts.visit.light` | text | roastery dan outlet kami. | our roastery and outlet. |
+| `contacts.visit.address` | text | Alamat | Address |
+| `contacts.visit.hours` | text | Jam buka | Opening hours |
+| `contacts.form.privacy` | text | Nama, email, dan pesan Anda hanya dipakai untuk membalas pesan ini. | Your name, email, and message are used only to reply to this message. |
+| `contacts.faq.place` | text | Tanya jawab | Questions |
+| `contacts.faq.strong` | text | Sebelum bertanya, | Before you ask, |
+| `contacts.faq.light` | text | mungkin jawabannya sudah di sini. | the answer may already be here. |
+| `contacts.faq.address.q` | text | Di mana alamat Jangkar Coffee Industry? | Where is Jangkar Coffee Industry? |
+| `contacts.faq.hours.q` | text | Jam berapa outlet HQ Sako buka? | When is the HQ Sako outlet open? |
+| `contacts.faq.beans.q` | text | Di mana saya bisa membeli kopi Jangkar untuk dibawa pulang? | Where can I buy Jangkar coffee to take home? |
+| `contacts.faq.beans.a` | longtext | Kopi kemasan dijual di Shopee dan Tokopedia. Biji sangrai per asal dijual di Roastery Corner outlet HQ Sako. Untuk jumlah besar, lihat pertanyaan grosir. | Packaged coffee is sold on Shopee and Tokopedia. Roasted beans by origin are sold at the Roastery Corner of the HQ Sako outlet. For larger amounts, see the wholesale question. |
+| `contacts.faq.wholesale.q` | text | Apakah Jangkar melayani grosir dan reseller? | Do you sell wholesale and to resellers? |
+| `contacts.faq.wholesale.a` | longtext | Ya. Biji dan bubuk untuk grosir dan reseller dipesan lewat WhatsApp; jumlah dan harganya dibahas langsung dengan tim Sako. | Yes. Wholesale and reseller orders of beans and ground coffee go through WhatsApp; quantity and price are agreed directly with the Sako team. |
+| `contacts.faq.delivery.q` | text | Bisakah menu outlet dipesan antar? | Can I order the outlet menu for delivery? |
+| `contacts.faq.delivery.a` | longtext | Bisa, lewat GrabFood, GoFood, dan ShopeeFood. | Yes, through GrabFood, GoFood, and ShopeeFood. |
+| `contacts.channels.place` | text | Kanal lain | Elsewhere |
+| `contacts.channels.strong` | text | Temukan kami | Find us |
+| `contacts.channels.light` | text | di tempat lain. | elsewhere too. |
+| `contacts.channels.social` | text | Sosial media | Social media |
+| `contacts.channels.stores` | text | Toko daring | Online stores |
+| `contacts.channels.storeVisit` | text | Kunjungi toko {toko} | Visit our {toko} store |
+
+Uji kalimat: "kami di Sako" dan "roastery dan outlet kami" mengulang pita kontak beranda yang sudah disetujui ("Mampir ke roastery dan outlet kami."). Jawaban beli kopi memisahkan kemasan (marketplace) dari biji per asal (Roastery Corner) sesuai katalog F-02; WhatsApp hanya disebut untuk grosir karena eceran lewat WhatsApp belum dikonfirmasi. "Kunjungi toko {toko}" hanya tampil bila halaman toko terisi. Kalimat privasi menggambarkan pemakaian yang berjalan (kotak masuk `/pesan`), bukan janji baru.

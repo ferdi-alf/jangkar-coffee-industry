@@ -36,8 +36,8 @@ konteks, baca ini sebelum menulis kode.
 > 4. **Tonggak di `/timeline` sudah ditulis ulang owner** (2026-09-26): tiga tonggak bertahun 2023, 2025,
 >    2024 menurut urutan owner, bukan lagi lima tonggak karangan. Halaman Tentang mengurutkannya menurut
 >    tahun (Q-078) dan menampilkan teksnya apa adanya, termasuk klaim "pelopor" (Q-079).
-> 5. **Tautan sosial media selain Instagram** di `/kontak`. Delapan platform didukung; hanya
->    Instagram yang punya data nyata, sisanya sengaja dibiarkan kosong daripada dikarang.
+> 5. **Tautan sosial media lain** di `/kontak`. Delapan platform didukung; Instagram dan TikTok
+>    punya data nyata (dibaca 2026-12-03), sisanya sengaja dibiarkan kosong daripada dikarang.
 > 6. **Alamat surel resmi** di `/kontak`, dibiarkan kosong karena memang belum pernah diberikan.
 >
 > Satu ambiguitas data menunggu keputusan Anda: "Americano" dan "Americano / Long Black" masuk
@@ -203,9 +203,8 @@ bawah ini adalah SEJARAH; komponennya dicabut dari beranda di F-01.
 - **Jangan jalankan `next start` lama berdampingan dengan build baru di folder `.next` yang sama.**
   Server lama menulis ulang HTML ISR dengan kode lamanya (terjadi 2026-12-01: `/en` kembali ke
   beranda Arus).
-- Prefetch tautan header ke halaman yang belum dibangun (F-02 sampai F-06) menghasilkan 404, dan
-  `check-layout.mjs` menunggu `networkidle` selamanya. Sampai F-06 selesai, jalankan dengan prefetch
-  itu diblokir (`docs/design/slices/beranda-layout.md`).
+- Sejak F-06 semua halaman di `SITE_ROUTES` ada, jadi `check-layout.mjs` dijalankan langsung untuk
+  semua halaman situs. Pembungkus `check-layout-noprefetch.mjs` sudah dihapus.
 
 ### Halaman Produk (F-02, `/id/produk` dan `/en/products`)
 
@@ -228,8 +227,6 @@ bawah ini adalah SEJARAH; komponennya dicabut dari beranda di F-01.
 - **Bahasa aktif di pengalih adalah `<span aria-current>`, bukan tautan**: di halaman selain beranda
   tautannya menuju tujuan yang sama dengan menu aktif (check-layout, ADR-0057).
 - Komposisi: `docs/design/sections/produk.md`. Tangkapan: `node tools/web/capture-produk.mjs`.
-  Sampai F-06 ada, `check-layout` dijalankan lewat `tools/web/check-layout-noprefetch.mjs`
-  (Menu dan Tentang sudah tidak diblokir, hanya Kontak).
 
 ### Halaman Menu (F-03 tab Outlet, F-04 tab Keliling)
 
@@ -291,6 +288,31 @@ bawah ini adalah SEJARAH; komponennya dicabut dari beranda di F-01.
 - **GLB mesin membawa AO verteks** (`COLOR_0`, T12): hanya bagian non-logam selebar 150 mm ke atas. Logam sengaja
   tanpa AO: warna dasar logam adalah warna pantulannya, jadi AO di sana meredupkan seluruh stainless.
 - **Lambang Cap Jangkar 999** di seksi prinsip: `/brand/cap-jangkar-999.webp`, dipotong dari `logo-3.PNG`.
+
+### Halaman Kontak (F-06 dan F-09, `/id/kontak` dan `/en/contact`)
+
+- **Dua folder tipis, satu komponen**, pola Produk: `kontak/page.tsx` hanya `id`, `contact/page.tsx` hanya `en`;
+  keduanya merender `modules/contact/ContactPage.tsx`. Seksi: kepala dengan plakat nomor, kunjungi HQ (`#lokasi`),
+  tanya jawab (`#tanya`), kirim pesan (`#pesan`), kanal lain (`#kanal`). Tanya jawab SEBELUM form (judulnya
+  "Sebelum bertanya"). Cetak biru `docs/design/sections/kontak.md`; pemeriksaan dan tangkapan
+  `node tools/web/capture-kontak.mjs --shots` (build produksi di 3301; respons form ditiru, tidak menulis ke kotak
+  masuk produksi).
+- **Teks dari seksi isi `contacts`** (migrasi `20261203_0500`, 56 medan): 21 medan `form.*` DIPINDAH dari seksi lama
+  `contact`, `visit.directions/mapLabel/mapPending` disalin dari seksi lama `outlet`. Seksi lama `contact` (4 medan)
+  dan `outlet` (6 medan) diarsipkan lalu dihapus pada hari rilis (Q-082), begitu pula kamus lamanya. Kamus `contacts`
+  cadangannya; `contacts.form.website` hanya di kamus (label honeypot).
+- **Fungsi murni di `modules/contact/lib/contact-page.ts`** (teruji): `headActions` (WhatsApp lewat `wholesaleHref`,
+  jatuh ke telepon, lalu tanpa aksi), `faqItems` (jawaban alamat dan jam DIRANGKAI dari data outlet, bukan teks kedua;
+  F-08 memakainya untuk `FAQPage`), `safeSocial` (hanya `https:`), `directionsHref` (R-083).
+- **Jam buka tampil apa adanya dari `/outlet`** (Q-081): id 08.00 dan en 07.00 berbeda; owner membetulkan sebelum rilis.
+- **Peta**: `OutletMap` (Leaflet polos, `keyboard: false`, `role="region"`, `detectRetina`) dipasang `LazyMap`:
+  observer dipasang sesudah `load` dan waktu senggang, layar penuh sebelum gulir pertama, satu layar sesudahnya. Kotak
+  `.ct-map` bertinggi tetap dengan `isolation: isolate`, jadi z-index Leaflet terkurung dan header tetap di atasnya.
+  `check-layout` di DPR 1 mencatat ubin 1x; di DPR 2 ubin 2x (diukur `capture-kontak.mjs`).
+- **Form** (`modules/contact/components/ContactForm.tsx`): kode 422 dari server dipetakan ke kamus dan ditaruh di
+  medannya, pesan server tidak pernah tampil mentah, isian tidak hilang saat gagal. Honeypot `website`: API menjawab
+  201 yang sama tanpa menyimpan, diperiksa sebelum validasi (`contact.routes.test.ts`).
+- **Bayang daun plakat hanya di desktop**: di ponsel gambar itu menjadi elemen LCP (2,4 s di 360).
 
 ### Konsep 06 Arus (sejarah)
 

@@ -217,7 +217,7 @@ Halaman Produk (F-02, 2026-12-03). Header sama dengan beranda, kecuali bahasa ak
 | Belum ada di {toko} | Kemasan | teks tidak aktif (`span aria-disabled`) | - | Toko yang belum ditautkan (R-082) | - |
 | Ke kopi kemasan | Cara membeli, Toko daring | link | `#kemasan` | Kembali ke tombol toko | Mengulang indeks kepala: muncul di akhir halaman, tempat pengunjung memutuskan |
 | Kunjungi toko {toko} | Cara membeli, Toko daring | link | halaman toko di `/kontak` (`stores`), tab baru | Toko Jangkar di marketplace; hanya bila diisi | - |
-| Lihat lokasi dan kontak | Cara membeli, Roastery Corner | link | `/id/kontak` | Alamat dan peta | Mengulang header Kontak: menyebut alasan membukanya |
+| Lihat lokasi dan kontak | Cara membeli, Roastery Corner | link | `/id/kontak#lokasi` (F-06 T12) | Alamat dan peta | Mengulang header Kontak: menyebut alasan membukanya |
 | Tanya lewat WhatsApp | Cara membeli, Grosir | link | `wa.me` berpesan grosir; tanpa WhatsApp jatuh ke `tel:` | Grosir dan reseller | Sama dengan beranda; halaman ini tujuan langsung pembeli besar |
 
 Halaman Menu (F-03 dan F-04, 2026-12-03). Header sama dengan Produk; Menu di header aktif di kedua tab. Halaman baca tanpa tombol berisi warna: check-layout mencatat "Tombol utama ditandai" gagal, dibawa ke gate visual.
@@ -240,6 +240,18 @@ Halaman Tentang (F-05, 2026-12-03). Header sama dengan Produk; Tentang aktif. Sa
 | Lihat menu keliling | Rantai, keliling | link | `/id/menu/keliling` | Menu armada | - |
 | Tanya lewat WhatsApp | Rantai, grosir | link | `wa.me` pesan grosir yang sama dengan Produk; tanpa WhatsApp `tel:` | Grosir dan reseller | - |
 | Hubungi kami | Penutup | link (tombol utama, tinta) | `/id/kontak` | Mampir ke outlet | Mengulang header Kontak di akhir halaman |
+
+Halaman Kontak (F-06 dan F-09, 2026-12-04). Header sama dengan Produk; Kontak aktif. Cetak biru `docs/design/sections/kontak.md`. Tautan "Lihat lokasi dan kontak" di Produk dan Menu kini menuju `#lokasi`.
+
+| Label | Lokasi | Jenis | Tujuan | Fungsi | Alasan bila mengulang |
+| --- | --- | --- | --- | --- | --- |
+| Chat WhatsApp | Kepala | link (tombol utama, emas) | `wa.me` berpesan `contacts.head.whatsappMessage`, tab baru; tanpa WhatsApp jatuh ke `tel:` | Aksi utama halaman | - |
+| Telepon {nomor} | Kepala | link | `tel:` | Telepon langsung | Hanya bila tombol utama WhatsApp; tanpa WhatsApp telepon menjadi tombol utama |
+| Buka di Google Maps | Kunjungi HQ | link (tombol, emas) | Google Maps: alamat teks selama koordinat perkiraan, `lat,lng` sesudahnya (R-083), tab baru | Petunjuk arah | - |
+| Kirim pesan | Form | tombol kirim | `POST /api/contact` | Pesan panjang ke kotak masuk `/pesan` | - |
+| WhatsApp | Status gagal form | link | `wa.me` yang sama dengan kepala | Jalan keluar saat kirim gagal | Mengulang tombol kepala hanya saat form gagal |
+| {Platform} {handle} | Kanal lain, Sosial media | link, tab baru | tautan sosial `https:` dari `/kontak` | Sosial media yang terisi | - |
+| Kunjungi toko {toko} | Kanal lain, Toko daring | link, tab baru | halaman toko `https:` | Hanya bila diisi | Sama dengan Produk; halaman ini daftar semua kanal |
 
 
 ### Treatment dan sumber UI

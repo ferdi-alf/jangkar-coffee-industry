@@ -73,7 +73,7 @@ Hal yang sudah diketahui dari sistem yang berjalan tidak ditanyakan lagi (misaln
 | Q-061 | 2 | Fitur BI | Target margin | ya, sebelum PRD | dijawab: usulan |
 | Q-062 | 2 | Isi dan merek | Halaman sendiri per produk roastery | ya, sebelum PRD | dijawab: usulan |
 | Q-063 | 2 | Fitur pendukung | Perangkat utama owner | tidak | terbuka |
-| Q-064 | 2 | Isi dan merek | Tanya jawab faktual di halaman Kontak | tidak | terbuka |
+| Q-064 | 2 | Isi dan merek | Tanya jawab faktual di halaman Kontak | tidak | dijawab: usulan, lima pasangan |
 | Q-065 | 4 | Operasional dan hosting | Paket Vercel yang menjadi batas rancangan | ya, sebelum system design | dijawab: muat di Hobby |
 | Q-066 | 4 | Operasional dan hosting | Paket Supabase | ya, sebelum system design | dijawab: Free |
 | Q-067 | 4 | Operasional dan hosting | Cara cadangan tanpa biaya | ya, sebelum system design | dijawab: ekspor manual mingguan |
@@ -90,6 +90,8 @@ Hal yang sudah diketahui dari sistem yang berjalan tidak ditanyakan lagi (misaln
 | Q-078 | 7 | Isi dan merek | Tahun tonggak yang sudah diisi owner di panel | ya, sebelum build T7 F-05 | dijawab: usulan, urut tahun |
 | Q-079 | 7 | Isi dan merek | Klaim "pelopor" di teks tonggak armada | ya, sebelum rilis situs | dijawab: usulan, tampil apa adanya |
 | Q-080 | 7 | Data | Seksi isi lama `about` | ya, sebelum rilis situs | dijawab: usulan |
+| Q-081 | 7 | Data | Jam buka HQ berbeda di bahasa Indonesia dan Inggris | ya, sebelum rilis situs | dijawab: tayang apa adanya, owner membetulkan sebelum rilis |
+| Q-082 | 7 | Data | Seksi isi lama `contact` dan `outlet` | ya, sebelum rilis situs | dijawab: usulan |
 
 Jumlah blocking per batch: batch 1 berisi 15 (14 dijawab; Q-018 terbuka karena owner belum bisa mengirim contoh laporan), batch 2 berisi 21 (semua dijawab), batch 3 berisi 11 (semua dijawab). Q-041 sampai Q-056 ditambahkan di tahap 2 (2026-11-26) dan aturan yang menautnya ada di `docs/domain/rules.md`. Jawaban tahap 2 diberikan Ferdi di dialog pada hari yang sama. Q-057 sampai Q-064 ditambahkan di tahap 3 (2026-11-26).
 
@@ -1036,9 +1038,9 @@ Ditambahkan di tahap 3 (2026-11-26) dari checklist fitur pendukung PRD dan dari 
 - **Kenapa ditanyakan:** Mesin pencari dan mesin jawaban AI mengutip jawaban yang tertulis jelas (input §7, GEO). Isinya hanya fakta yang sudah ada di panel atau sudah dikonfirmasi owner (R-085).
 - **Usulan jawaban:** Ya. Pertanyaan dan jawaban dua bahasa disunting owner di halaman Isi situs.
 - **Jawaban klien:**
-  - [ ] Setuju dengan usulan
+  - [x] Setuju dengan usulan (Ferdi, 2026-12-04, gate spec F-06): lima pasangan, alamat dan jam dijawab dari data outlet
   - [ ] Diubah: _(tulis jawaban)_
-- **Status:** terbuka
+- **Status:** dijawab
 
 ## Topik: System design (tahap 4)
 
@@ -1271,5 +1273,33 @@ Ditambahkan di tahap 4 (2026-11-26). Q-065 sampai Q-067 ditanyakan dan dijawab d
 - **Usulan jawaban:** Sama dengan Q-072, Q-076, Q-077: simpan nilainya ke `docs/discovery/isi-lama.md`, lalu hapus dengan migrasi hari rilis.
 - **Jawaban klien:**
   - [x] Setuju dengan usulan (Ferdi, 2026-12-03, gate spec F-05)
+  - [ ] Diubah: _(tulis jawaban)_
+- **Status:** dijawab
+
+### Q-081: Jam buka HQ berbeda di bahasa Indonesia dan Inggris
+
+- **Tahap:** Feature loop (F-06)
+- **Kelas:** data
+- **Blocking:** ya, sebelum rilis situs (tidak memblokir build)
+- **Pertanyaan:** HQ Sako buka jam berapa? Panel `/outlet` menyimpan "Buka Setiap Hari, 08.00 sampai 20.00" (Indonesia) dan "Open Everyday, 07.00 to 20.00" (Inggris).
+- **Kenapa ditanyakan:** Halaman Kontak dan tanya jawabnya menampilkan jam dari data outlet apa adanya, jadi pengunjung Indonesia dan Inggris membaca jam buka yang berbeda satu jam.
+- **Pilihan lain:** Ferdi tahu jam yang benar dan membetulkan terjemahan yang keliru sekarang lewat satu UPDATE.
+- **Usulan jawaban:** Tayang apa adanya selama build; owner membetulkan terjemahan yang keliru di `/outlet` sebelum rilis.
+- **Jawaban klien:**
+  - [x] Setuju dengan usulan (Ferdi, 2026-12-04, gate spec F-06). Jam yang benar masih ditanyakan ke owner
+  - [ ] Diubah: _(tulis jawaban)_
+- **Status:** dijawab, tugas owner sebelum rilis
+
+### Q-082: Seksi isi lama `contact` dan `outlet`
+
+- **Tahap:** Feature loop (F-06)
+- **Kelas:** data
+- **Blocking:** ya, sebelum rilis situs
+- **Pertanyaan:** Setelah halaman Kontak tayang, apa yang dilakukan pada seksi isi lama `contact` (4 medan tersisa sesudah 21 medan `form.*` dipindah) dan `outlet` (6 medan) di panel `/content`?
+- **Kenapa ditanyakan:** Komponen yang membacanya (`ContactSection`, `OutletSection`) tidak dipakai halaman mana pun sejak beranda F-01, dan F-06 menghapusnya. Medan form dipindah dan tiga medan peta disalin ke seksi baru `contacts` oleh migrasi F-06.
+- **Pilihan lain:** pakai ulang seksi `contact` untuk halaman Kontak (medan lama dan baru bercampur di satu editor).
+- **Usulan jawaban:** Sama dengan Q-072, Q-076, Q-077, Q-080: simpan nilainya ke `docs/discovery/isi-lama.md`, lalu hapus dengan migrasi hari rilis.
+- **Jawaban klien:**
+  - [x] Setuju dengan usulan (Ferdi, 2026-12-04, gate spec F-06)
   - [ ] Diubah: _(tulis jawaban)_
 - **Status:** dijawab

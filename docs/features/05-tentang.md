@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Gate visual lulus 2026-12-03 putaran 2 (Ferdi: "lulus, sudah saya check"; revisi T14 sampai T17). Gate spec lulus 2026-12-03 (Ferdi: "Padatkan babak"; usulan tingkat 2 keduanya disetujui; Q-078 urut tahun, Q-079 tampil apa adanya, Q-080 arsip lalu hapus saat rilis). Commit 0c56d75 (kode) |
+| Status | Gate visual lulus 2026-12-03 putaran 2 (Ferdi: "lulus, sudah saya check"; revisi T14 sampai T17). Gate spec lulus 2026-12-03 (Ferdi: "Padatkan babak"; usulan tingkat 2 keduanya disetujui; Q-078 urut tahun, Q-079 tampil apa adanya, Q-080 arsip lalu hapus saat rilis). Commit 0c56d75 (kode), 8da39a6 (dokumen dan migrasi) |
 | Fitur PRD | F-05 |
 | Tanggal | 2026-12-03 |
 
