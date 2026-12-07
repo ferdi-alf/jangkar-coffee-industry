@@ -92,6 +92,7 @@ Hal yang sudah diketahui dari sistem yang berjalan tidak ditanyakan lagi (misaln
 | Q-080 | 7 | Data | Seksi isi lama `about` | ya, sebelum rilis situs | dijawab: usulan |
 | Q-081 | 7 | Data | Jam buka HQ berbeda di bahasa Indonesia dan Inggris | ya, sebelum rilis situs | dijawab: tayang apa adanya, owner membetulkan sebelum rilis |
 | Q-082 | 7 | Data | Seksi isi lama `contact` dan `outlet` | ya, sebelum rilis situs | dijawab: usulan |
+| Q-083 | 7 | Data | Cara menguji tampilan dan tindakan staff di panel | ya, sebelum build gelombang e panel (T24) | dijawab: usulan, respons tiruan |
 
 Jumlah blocking per batch: batch 1 berisi 15 (14 dijawab; Q-018 terbuka karena owner belum bisa mengirim contoh laporan), batch 2 berisi 21 (semua dijawab), batch 3 berisi 11 (semua dijawab). Q-041 sampai Q-056 ditambahkan di tahap 2 (2026-11-26) dan aturan yang menautnya ada di `docs/domain/rules.md`. Jawaban tahap 2 diberikan Ferdi di dialog pada hari yang sama. Q-057 sampai Q-064 ditambahkan di tahap 3 (2026-11-26).
 
@@ -1301,5 +1302,19 @@ Ditambahkan di tahap 4 (2026-11-26). Q-065 sampai Q-067 ditanyakan dan dijawab d
 - **Usulan jawaban:** Sama dengan Q-072, Q-076, Q-077, Q-080: simpan nilainya ke `docs/discovery/isi-lama.md`, lalu hapus dengan migrasi hari rilis.
 - **Jawaban klien:**
   - [x] Setuju dengan usulan (Ferdi, 2026-12-04, gate spec F-06)
+  - [ ] Diubah: _(tulis jawaban)_
+- **Status:** dijawab
+
+### Q-083: Cara menguji tampilan dan tindakan staff di panel
+
+- **Tahap:** Feature loop (panel F-10 sampai F-24, `docs/features/10-panel.md`)
+- **Kelas:** data
+- **Blocking:** ya, sebelum build gelombang e panel (T24); gelombang a sampai d tidak tertahan
+- **Pertanyaan:** Tampilan staff (tombol tulis tersembunyi, halaman khusus owner, sakelar habis) diuji dengan respons tiruan atau dengan akun staff sungguhan?
+- **Kenapa ditanyakan:** Basis data hanya punya satu akun owner, dan API lokal menulis ke basis data produksi. Akun staff sungguhan berarti satu baris akun di produksi dan sakelar yang benar-benar mengubah menu situs.
+- **Pilihan lain:** owner membuat satu akun staff di `/pengguna` untuk uji tangan sebelum rilis, lalu menonaktifkannya.
+- **Usulan jawaban:** Respons tiruan lewat `capture-panel.mjs --role staff` (sesi owner, `/auth/me` ditiru berperan staff dengan izin dari `permissions.ts`, semua tulis ditiru atau diblokir), ditambah uji Supertest pagar server (K26). Uji tangan dengan akun staff sungguhan boleh dilakukan owner sebelum rilis, tidak memblokir build.
+- **Jawaban klien:**
+  - [x] Setuju dengan usulan (Ferdi, 2026-12-07, gate spec panel)
   - [ ] Diubah: _(tulis jawaban)_
 - **Status:** dijawab

@@ -280,6 +280,8 @@ function args(argv) {
     if (key === "--tools") out.tools = value;
     if (key === "--manifest") out.manifest = value;
     if (key === "--root") out.root = value;
+    // Penyesuaian proyek Jangkar 2026-12-07: halaman panel butuh sesi masuk (storageState Playwright).
+    if (key === "--storage") out.storage = value;
     if (key === "--slice") out.slice = true;
     if (key === "--laptops") out.laptops = value === "none" ? [] : value.split(",").map((size) => size.split("x").map(Number));
   }
@@ -2816,7 +2818,23 @@ if (process.argv[1] && (import.meta.url === `file:///${process.argv[1].replace(/
     console.error("usage: node check-layout.mjs --url <url> [--widths 1440,390] [--laptops 1366x768,1536x864|none] [--tools <asset-tools.json>] [--manifest <asset-manifest.md>] [--root <dir>] [--slice] [--out <file>] [--json <file>] [--channel chrome]");
     process.exit(2);
   }
-  const result = await checkLayout({ ...opts, playwright: loadPlaywright(opts.playwright) });
+  let playwright = loadPlaywright(opts.playwright);
+  if (opts.storage) {
+    /* Penyesuaian proyek Jangkar: setiap konteks dan halaman membawa sesi masuk panel. */
+    const withState = (o = {}) => ({ storageState: opts.storage, ...o });
+    const launch = playwright.chromium.launch.bind(playwright.chromium);
+    const chromium = Object.create(playwright.chromium);
+    chromium.launch = async (o) => {
+      const browser = await launch(o);
+      const newPage = browser.newPage.bind(browser);
+      const newContext = browser.newContext.bind(browser);
+      browser.newPage = (o2) => newPage(withState(o2));
+      browser.newContext = (o2) => newContext(withState(o2));
+      return browser;
+    };
+    playwright = { ...playwright, chromium };
+  }
+  const result = await checkLayout({ ...opts, playwright });
   console.log(result.text);
   if (opts.out) writeFileSync(opts.out, `${result.text}\n`);
   if (opts.json) writeFileSync(opts.json, `${JSON.stringify(toJson({ url: opts.url, ...result }), null, 2)}\n`);
