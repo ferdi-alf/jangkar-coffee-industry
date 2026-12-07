@@ -315,6 +315,26 @@ Pertanyaan pengunjung: apa yang bisa saya pesan di outlet HQ Sako dan di armada 
 
 `{count}` dihitung dari item yang tampil (tab Outlet tanpa Roastery Corner, karena kartu itu menaut ke Produk). Bila 0, kalimat jumlah tidak tampil. `{address}` dan `{hours}` dari outlet HQ; jam kosong membuang kalimat kedua (`hoursSentence` beranda). "Lihat biji dan harganya" menuju `/id/produk#biji`; "Lihat lokasi dan kontak" menuju `/id/kontak` (F-06). Label kelompok Coffee dan Non-Coffee ditulis dalam bahasa Inggris di kedua bahasa, mengikuti poster armada; owner bisa mengubahnya di `/content` tanpa memindahkan item (R-080, R-081).
 
+## Panggung best seller (`menus.best`, revisi F-03 dan F-04, 2026-12-04)
+
+Pertanyaan pengunjung: minuman apa yang paling sering dipesan, dan berapa harganya? Seksi di kedua tab Menu, di antara kepala dan papan. Klaim "best seller" dan daftar tiga minuman bersumber dari Ferdi, 2026-12-04 (R-085: klaim bersumber, bukan karangan). Nama, harga, dan status habis datang dari katalog menurut slug, bukan dari copy ini. Migrasi `20261204_0100_menus_best.sql`, `sort_order` 33 sampai 45. Tata letak templat Soda (revisi Ferdi 2026-12-07): judul dan lede di kiri atas, nama minuman besar di kanan bawah.
+
+| Kunci | Jenis | Indonesia | English |
+| --- | --- | --- | --- |
+| `menus.best.place` | text | Best seller | Best sellers |
+| `menus.best.strong` | text | Tiga yang paling | The three |
+| `menus.best.light` | text | sering dipesan. | most ordered. |
+| `menus.best.lede` | longtext | Kopi susu, latte keemasan, dan matcha. Paling banyak dipesan di outlet HQ Sako dan armada Jangkar Keliling. | Iced milk coffee, a golden latte, and matcha. The most ordered at the HQ Sako outlet and on the Jangkar Keliling fleet. |
+| `menus.best.available` | text | Ada di outlet dan Jangkar Keliling | At the outlet and Jangkar Keliling |
+| `menus.best.pick` | text | Pilih minuman | Choose a drink |
+| `menus.best.prev` | text | Sebelumnya | Previous |
+| `menus.best.next` | text | Berikutnya | Next |
+| `menus.best.pause` | text | Jeda gerak | Pause motion |
+| `menus.best.play` | text | Putar gerak | Play motion |
+| `menus.best.alt.kopiSusu` | text | Kopi Susu Jangkar dalam gelas plastik bening berlogo jangkar hitam, susu dengan guratan kopi dan es | Kopi Susu Jangkar in a clear plastic cup with a black anchor logo, milk streaked with coffee and ice |
+| `menus.best.alt.goldLatte` | text | Jangkar Gold Latte dalam gelas plastik bening berlogo jangkar emas, karamel keemasan dengan serpih emas dan es | Jangkar Gold Latte in a clear plastic cup with a gold anchor logo, golden caramel with gold flakes and ice |
+| `menus.best.alt.matcha` | text | Matcha Latte dalam gelas plastik bening berlogo jangkar hitam, matcha hijau pucat dengan es | Matcha Latte in a clear plastic cup with a black anchor logo, pale green matcha with ice |
+
 ## Halaman Tentang (`company`, F-05, disetujui di gate spec 2026-12-03)
 
 Pertanyaan pengunjung: siapa Jangkar Coffee Industry, bagaimana kopinya disangrai, dari mana ia mulai, dan apa saja yang dikerjakannya? Seksi isi baru `company` (kunci `about` dipakai seksi lama berisi teks owner, Q-080), cadangannya kamus `company`. Tiga sumber teks:

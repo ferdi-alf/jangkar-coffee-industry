@@ -282,6 +282,26 @@ Ditulis juga di `docs/questions-for-client.md`.
 - Review independen (`implementation-reviewer`): tanpa blocker. Diperbaiki: jalan pita outlet kini ber-h2 (prop `level` di `BuyWay`), jadi tidak terbaca sebagai anak kelompok terakhir papan; kunci daftar catatan memakai indeks; dua komentar yang masih menyebut komponen lama; gambar panggung dimuat segera (elemen LCP terukur). Q-077 di `questions-for-client.md`: penggantian teks sesi ini sempat menandai pertanyaan lain di baris 276 sebagai dijawab. Sudah dikembalikan, dan jawaban dipindah ke Q-077.
 - Tangkapan: `.screenshots/f03/*-r1.png`.
 
+## Revisi 2026-12-04: panggung best seller
+
+Permintaan Ferdi sesudah gate F-06 (2026-12-04). Cetak biru lengkap: `docs/design/panggung-best-seller.md` (nilai mesin, komposisi, gerak, aset, kode, verifikasi, syarat berhenti). Di kedua tab, di antara kepala dan papan menu, tampil panggung tiga best seller (Kopi Susu Jangkar, Jangkar Gold Latte, Matcha Latte): gelas plastik bening 2.5D tanpa tutup berisi es, dari gambar AI lalu dipotong dengan logo asli ditempel (pengecualian Q-028 seperti cangkir beranda), pita cairan berputar 35 derajat, transisi gaya templat Soda. Sumber klaim "best seller": Ferdi, 2026-12-04 (R-085 di `copy.md`). Daftar statis; nama, harga, dan status habis dibaca dari katalog menurut slug.
+
+**Revisi Ferdi 2026-12-07 (menggantikan bagian blueprint yang bertentangan):** (1) tata letak templat Soda: label, judul, dan lede di kiri atas, pemilih di kanan atas, nama minuman besar di kanan bawah menimpa tepi panggung, panggung di tengah di belakang teks; di ponsel kelompok nama, harga, dan tombol naik menimpa dasar gelas. (2) Pita prosedural (`stage/ribbon.ts`) DIHAPUS: cairan adalah cipratan HD di gambar AI yang "seolah" bergerak lewat peta aliran (`<minuman>-data.png`, pola pembuka cangkir): aliran dua fase, kilau berjalan, tetes dari ujung cipratan. Urutan kedalaman benar karena cipratan bagian dari gambar. (3) Kandidat maksimal tiga per minuman. (4) Still hanya dirender untuk minuman yang pernah tampil dan baru saat panggung terlihat 35 % (LCP Keliling 1440 sempat 4,5 s). Bukti 2026-12-07 (build produksi 3301): `capture-best.mjs` 15 lolos (transisi 908 ms, 16,7 ms per bingkai di CPU 4x, jeda 0 rAF, mode statis dan gerak dikurangi tanpa aset panggung, usap, target 44 sampai 56 px, 360 tanpa gulir samping); `check-layout` keempat alamat hanya "Tombol utama ditandai" (penyimpangan gate F-03); LCP /id/menu 1,05 dan 1,03 s, Keliling 1,40 dan 1,36 s (360, 1440), CLS 0. Review `implementation-reviewer`: dua cacat mayor (kanvas tidak cocok dengan nama saat kembali di tengah transisi atau memilih sebelum siap) diperbaiki dan diuji ulang di peramban; minor diperbaiki (gagal muat, kode sisa pita, wilayah hidup mencakup harga, label habis di pemilih, Home dan End). Keputusan Ferdi 2026-12-07: best seller yang tidak ada di menu tab dari API disembunyikan; konstanta hanya saat API mati.
+
+Foto menu acuan warna belum ada di `jangkar-coffee-reference/menu-best/` saat build dimulai (2026-12-07), jadi warna memakai nilai cetak biru §1.
+
+| K | Maka |
+| --- | --- |
+| KB1 | Di kedua tab, seksi best seller tampil di antara kepala dan papan menu. Ada tiga minuman dengan nama, harga, dan status habis dari katalog. |
+| KB2 | Gelas tampil 2.5D miring, bibir terlihat, logo hitam (kopi susu dan matcha) atau emas (gold latte) di depan-samping. |
+| KB3 | Ganti minuman memakai transisi 900 ms (putar, kabur, tukar, pegas) tanpa loncatan geometri dan tanpa perubahan latar. |
+| KB4 | Cipratan cairan sewarna minuman melingkari gelas dan "seolah" bergerak (peta aliran, kilau, tetes), lewat di belakang dan di depan gelas dengan urutan kedalaman benar (revisi 2026-12-07; semula pita berputar 35 derajat). |
+| KB5 | Idle loop berhenti di luar layar, di tab tersembunyi, dan dengan tombol jeda. 60 fps di CPU 4x (rata-rata waktu bingkai di bawah 16,7 ms; tier turun bila tidak). |
+| KB6 | Mode statis tanpa three.js dan tanpa kanvas: still berganti dengan pudar silang. |
+| KB7 | LCP halaman Menu tidak memburuk lebih dari 0,1 s dari angka gate F-03 dan elemen LCP tetap kepala; CLS di bawah 0,1. |
+| KB8 | Ponsel 360: tanpa gulir samping, usap berfungsi, target 44 px. |
+| KB9 | API mati saat build: kamus dan konstanta cadangan dipakai. |
+
 ## Definition of Done
 
 - [x] Sesuai feature spec dan kriteria penerimaan; usulan tingkat 2 yang disetujui sudah dikerjakan.

@@ -248,6 +248,14 @@ bawah ini adalah SEJARAH; komponennya dicabut dari beranda di F-01.
   diarsipkan lalu dihapus pada hari rilis (Q-077); `keliling.today` memuat klaim "Pelopor" yang
   tidak dibawa.
 - Komposisi: `docs/design/sections/menu.md`. Tangkapan: `node tools/web/capture-menu.mjs`.
+- **Panggung best seller** di kedua tab (`modules/menu/best/`, cetak biru `docs/design/panggung-best-seller.md`, revisi Ferdi
+  2026-12-07): tiga gelas 2.5D (Kopi Susu, Gold Latte, Matcha) dipilih menurut SLUG dari katalog, tata letak templat Soda. Cipratan
+  bagian dari gambar AI dan "mengalir" lewat peta aliran (`<minuman>-data.png`), bukan pita prosedural. Ketiga gelas disejajarkan
+  ke satu bibir dan sumbu (`best_assets.py align --stretch`), jadi pergantian tidak meloncat; aset baru harus lewat langkah yang sama.
+  Panggung selalu menuju pilihan TERAKHIR (`wanted`/`pump` di `BestStage.ts`), dibandingkan dengan tujuan, bukan `current`. Still
+  dirender hanya untuk minuman yang pernah tampil dan saat panggung terlihat 35 %: still yang tiba belakangan merebut LCP dari kepala
+  Keliling 1440 (4,5 s). Teks dari isi `menus.best.*` (migrasi `20261204_0100`). Pemeriksaan `node tools/web/capture-best.mjs`
+  (`--shots`, `--gif`, `--stills`).
 
 ### Halaman Tentang (F-05, `/id/tentang` dan `/en/about`)
 
