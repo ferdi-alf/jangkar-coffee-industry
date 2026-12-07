@@ -1,0 +1,576 @@
+/* Halaman Kontak (F-06, F-09). Dasar (.aa-sec, .aa-place, .aa-mline, .aa-btn, .aa-link, reveal judul)
+   ada di navigation/site-shell.css; berkas ini menambah tata letak tiap seksi menurut
+   docs/design/sections/kontak.md. Awalan `ct-`. Tanpa angka z-index: peta mengurung lapisan Leaflet
+   dengan `isolation: isolate`. */
+
+/* Jangkar tidak tertutup header 72 px (K21). */
+.ct-visit,
+.ct-faq,
+.ct-message,
+.ct-channels {
+  scroll-margin-top: 96px;
+}
+
+/* Kolom bersama seksi 2 sampai 5: kepala kiri, isi kanan. */
+.ct-faq,
+.ct-message,
+.ct-channels {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 32px clamp(32px, 5vw, 96px);
+  align-items: start;
+}
+
+.ct-side {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------- 1. kepala */
+
+.ct-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: clamp(32px, 5vw, 96px);
+  padding-top: calc(72px + clamp(48px, 8vh, 104px));
+  padding-bottom: clamp(48px, 8vh, 96px);
+}
+
+.ct-head .aa-place {
+  margin-bottom: 20px;
+}
+
+.ct-head h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 5.6vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.ct-head h1 > span {
+  display: block;
+  font-weight: 800;
+}
+
+.ct-head h1 > span + span {
+  font-weight: 300;
+}
+
+.ct-head-lede {
+  margin: 24px 0 0;
+  max-width: 50ch;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--aa-ink-2);
+}
+
+.ct-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 32px;
+}
+
+/* Plakat nomor: jawaban "bagaimana menghubungi" ditulis besar, di atas bayang daun statis. */
+.ct-plaque {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(28px, 3vw, 44px);
+  border-radius: 3px;
+  background: var(--aa-plaster);
+}
+
+.ct-plaque > :not(.ct-plaque-leaf) {
+  position: relative;
+}
+
+.ct-plaque-leaf {
+  position: absolute;
+  inset: -16px;
+  background: url("/kopi/bayang-daun.webp") center / cover no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.22;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 85% 85% at 70% 40%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 85% at 70% 40%, #000 35%, transparent 100%);
+}
+
+.ct-plaque .aa-place {
+  margin-bottom: 18px;
+}
+
+.ct-plaque-number {
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.ct-plaque-address {
+  margin: 22px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgb(176 138 22 / 0.55);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--aa-ink-2);
+}
+
+/* ---------------------------------------------------------------- 2. kunjungi HQ */
+
+.ct-visit {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 40px clamp(32px, 5vw, 96px);
+  align-items: start;
+  /* Tepi gradien 140 px ke lantai kepala dan tanya jawab, bukan potongan keras (pola Tentang). */
+  background: linear-gradient(
+    180deg,
+    var(--aa-ground) 0,
+    var(--aa-plaster) 140px,
+    var(--aa-plaster) calc(100% - 140px),
+    var(--aa-ground) 100%
+  );
+}
+
+.ct-facts {
+  display: grid;
+  gap: 22px;
+  margin: 0 0 32px;
+}
+
+.ct-facts > div {
+  padding-top: 12px;
+  border-top: 1px solid rgb(176 138 22 / 0.55);
+}
+
+.ct-facts dt {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aa-gold-text);
+}
+
+.ct-facts dd {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Kotak peta bertinggi tetap: memasang Leaflet tidak menggeser apa pun (K7, CLS). */
+.ct-map {
+  position: relative;
+  isolation: isolate;
+  height: 460px;
+  overflow: hidden;
+  border-radius: 3px;
+  border: 1px solid var(--aa-line);
+  background: var(--aa-plaster-2);
+}
+
+.ct-map-canvas {
+  width: 100%;
+  height: 100%;
+  /* Ubin berwarna penuh akan jadi satu-satunya benda yang tidak patuh palet. */
+  filter: sepia(0.32) saturate(0.62) hue-rotate(-12deg) brightness(1.04) contrast(0.94);
+}
+
+.ct-pin-dot {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--aa-signal);
+  border: 3px solid var(--aa-ground);
+  box-shadow: 0 2px 10px -2px rgb(50 5 5 / 0.5);
+}
+
+.ct-map-canvas .leaflet-control-attribution {
+  background: rgb(251 250 248 / 0.88);
+  color: var(--aa-ink-2);
+  font-size: 11px;
+}
+
+.ct-map-canvas .leaflet-control-attribution a {
+  color: var(--aa-gold-text);
+}
+
+.ct-map-canvas .leaflet-bar a {
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  background: var(--aa-ground);
+  color: var(--aa-ink);
+  border-color: var(--aa-line);
+}
+
+.ct-map-note {
+  margin: 12px 0 0;
+  max-width: 56ch;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--aa-ink-2);
+}
+
+/* ---------------------------------------------------------------- 3. tanya jawab */
+
+@media (min-width: 1024px) {
+  .ct-faq .ct-side {
+    position: sticky;
+    top: 112px;
+  }
+}
+
+.ct-faq-list {
+  margin: 0;
+  max-width: 62ch;
+}
+
+.ct-faq-item {
+  padding: 22px 0;
+  border-top: 1px solid var(--aa-line);
+}
+
+.ct-faq-item:last-child {
+  border-bottom: 1px solid var(--aa-line);
+}
+
+.ct-faq-item dt {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ct-faq-item dd {
+  margin: 8px 0 0;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--aa-ink-2);
+}
+
+/* ---------------------------------------------------------------- 4. form */
+
+/* Naik dari lantai tanya jawab ke plester; berakhir plester, sama dengan awal pita kanal. */
+.ct-message {
+  background: linear-gradient(180deg, var(--aa-ground) 0, var(--aa-plaster) 140px, var(--aa-plaster) 100%);
+}
+
+.ct-message-form {
+  max-width: 720px;
+}
+
+.ct-form {
+  position: relative;
+  display: grid;
+  gap: 22px;
+}
+
+.ct-form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+}
+
+.ct-field {
+  display: grid;
+  gap: 8px;
+}
+
+.ct-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--aa-ink);
+}
+
+/* 16 px supaya iOS tidak memperbesar halaman saat medan disentuh. Tepi tinta kedua: 3:1 batas komponen. */
+.ct-field input,
+.ct-field textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 14px;
+  border: 1px solid var(--aa-ink-2);
+  border-radius: 3px;
+  background: var(--aa-void-light);
+  color: var(--aa-ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.ct-field textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.ct-field input::placeholder,
+.ct-field textarea::placeholder {
+  color: #7a6f69;
+}
+
+.ct-field input[aria-invalid="true"],
+.ct-field textarea[aria-invalid="true"] {
+  border-color: var(--aa-signal);
+  border-width: 2px;
+}
+
+/* Galat dibawa teks, bukan warna saja. */
+.ct-error {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--aa-signal);
+}
+
+.ct-trap {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.ct-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+
+/* Lebar tetap: "Mengirim" tidak menggeser tata letak (K8). */
+.ct-submit {
+  min-width: 200px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ct-submit:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.ct-status {
+  margin: 0;
+  flex: 1 1 240px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--aa-signal);
+}
+
+.ct-status[data-status="sent"] {
+  color: var(--aa-ink);
+}
+
+.ct-status:empty {
+  display: none;
+}
+
+.ct-status a {
+  text-decoration-color: var(--aa-gold);
+  text-underline-offset: 4px;
+}
+
+.ct-privacy {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--aa-ink-2);
+}
+
+/* ---------------------------------------------------------------- 5. kanal lain */
+
+.ct-channels {
+  background: linear-gradient(180deg, var(--aa-plaster) 0, var(--aa-void) 100%);
+}
+
+.ct-channel-groups {
+  display: grid;
+  gap: 36px;
+}
+
+.ct-channel-group h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aa-gold-text);
+}
+
+.ct-channel-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ct-channel-group a {
+  display: grid;
+  grid-template-columns: 20px auto minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  border-top: 1px solid rgb(176 138 22 / 0.55);
+  text-decoration: none;
+}
+
+.ct-channel-group li:last-child a {
+  border-bottom: 1px solid rgb(176 138 22 / 0.55);
+}
+
+.ct-channel-name {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.ct-channel-handle {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--aa-ink-2);
+  overflow-wrap: anywhere;
+}
+
+.ct-channel-group a:hover .ct-channel-name {
+  text-decoration: underline;
+  text-decoration-color: var(--aa-gold);
+  text-underline-offset: 5px;
+}
+
+.ct-out {
+  transition: transform 200ms var(--aa-e);
+}
+
+.ct-channel-group a:hover .ct-out {
+  transform: translate(2px, -2px);
+}
+
+/* ---------------------------------------------------------------- ponsel dan tablet */
+
+@media (max-width: 1023px) {
+  .ct-head,
+  .ct-visit,
+  .ct-faq,
+  .ct-message,
+  .ct-channels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ct-head {
+    align-items: start;
+    gap: 36px;
+    padding-top: calc(64px + 40px);
+  }
+
+  .ct-visit {
+    gap: 32px;
+  }
+
+  /* Bayang daun hanya di desktop, tempat plakat berdiri di samping h1. Di ponsel plakat ada di bawah aksi,
+     dan gambar 60 KB itu menjadi elemen LCP (terukur 2,4 s di 360): hiasan tidak boleh menahan LCP. */
+  .ct-plaque-leaf {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .ct-form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Tombol utama selebar layar dan 52 px di ponsel. */
+  .ct-head-actions .aa-btn,
+  .ct-directions,
+  .ct-submit {
+    display: flex;
+    width: 100%;
+  }
+
+  .ct-head-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ct-head-actions .aa-link {
+    align-self: flex-start;
+  }
+
+  .ct-map {
+    height: 300px;
+  }
+
+  /* Nomor tetap satu baris: nomor yang patah di tengah tidak terbaca sebagai nomor. Diukur di 360. */
+  .ct-plaque-number {
+    font-size: min(6.8vw, 2.6rem);
+  }
+
+  .ct-channel-group a {
+    grid-template-columns: 20px minmax(0, 1fr) 18px;
+    padding: 8px 0;
+  }
+
+  .ct-channel-handle {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .ct-out {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+}
+
+/* ---------------------------------------------------------------- gerak masuk (regular)
+
+   Dipicu sekali oleh HomeReveal (`[data-enter]` mendapat `data-shown`). Isi kanan naik bergiliran 70 ms
+   sesudah judul. Keadaan tersembunyi hanya ada tanpa permintaan kurangi gerak dan saat skrip jalan. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter="ct"] :is(.ct-facts > div, .ct-directions, .ct-visit-map, .ct-stagger > *, .ct-message-form) {
+    transition: opacity 600ms var(--aa-e), transform 760ms var(--aa-e);
+    transition-delay: 220ms;
+  }
+
+  [data-enter="ct"] .ct-facts > div:nth-child(2),
+  [data-enter="ct"] .ct-stagger > :nth-child(2) {
+    transition-delay: 290ms;
+  }
+
+  [data-enter="ct"] .ct-directions,
+  [data-enter="ct"] .ct-stagger > :nth-child(3) {
+    transition-delay: 360ms;
+  }
+
+  [data-enter="ct"] .ct-stagger > :nth-child(4) {
+    transition-delay: 430ms;
+  }
+
+  [data-enter="ct"] .ct-stagger > :nth-child(n + 5) {
+    transition-delay: 500ms;
+  }
+
+  html[data-reveal="on"] [data-enter="ct"]:not([data-shown])
+    :is(.ct-facts > div, .ct-directions, .ct-visit-map, .ct-stagger > *, .ct-message-form) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-out {
+    transition: none;
+  }
+}

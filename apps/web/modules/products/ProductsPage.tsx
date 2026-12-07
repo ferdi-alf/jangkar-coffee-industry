@@ -68,7 +68,7 @@ export async function ProductsPage({ locale }: { locale: Locale }) {
         outlet={outlet}
         contact={settings.contact}
         stores={settings.stores}
-        contactHref={pathFor("contact", locale)}
+        contactHref={pathFor("contact", locale, "lokasi")}
         packsHref={hasPacks ? "#kemasan" : null}
       />
     </main>

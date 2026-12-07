@@ -134,6 +134,23 @@ describe("getSiteDictionary", () => {
     expect(dict.home).not.toHaveProperty("process");
   });
 
+  it("menimpa kunci halaman Kontak, termasuk form yang dipindah dari seksi lama", async () => {
+    stubApi({
+      "contacts.head.lede": "Lede kontak dari panel",
+      "contacts.form.submit": "Kirim sekarang",
+      "contacts.faq.wholesale.a": "",
+      "contacts.visit.mapPending": "Titik perkiraan",
+      "contact.form.submit": "jalur lama",
+    });
+    const dict = await getSiteDictionary("id");
+
+    expect(dict.contacts.head.lede).toBe("Lede kontak dari panel");
+    expect(dict.contacts.form.submit).toBe("Kirim sekarang");
+    expect(dict.contacts.faq.wholesale.a).toBe(idDictionary.contacts.faq.wholesale.a);
+    expect(dict.contacts.visit.mapPending).toBe("Titik perkiraan");
+    expect(dict.contact).not.toHaveProperty("form");
+  });
+
   it("memakai kamus statis dan mencatat peringatan ketika fetch ditolak", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("jaringan mati"); }));
 

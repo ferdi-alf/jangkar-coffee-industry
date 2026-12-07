@@ -7,7 +7,8 @@ import "leaflet/dist/leaflet.css";
 import type { OutletInfo } from "@/modules/home/lib/outlet";
 
 /**
- * Peta HQ Sako.
+ * Peta HQ Sako (F-06 U4), dipindah dari `modules/home/components`. Dipasang `LazyMap`, tidak pernah
+ * langsung oleh halaman.
  *
  * Leaflet polos, BUKAN react-leaflet. Pembungkus React-nya menambah sekitar
  * 100 KB untuk kemudahan yang tidak dibutuhkan di sini: satu peta, satu
@@ -44,12 +45,17 @@ export function OutletMap({ label, outlet }: { label: string; outlet: OutletInfo
         center: [outlet.lat, outlet.lng],
         zoom: 15,
         scrollWheelZoom: false,
+        /* Kontainer peta tidak dijadikan perhentian Tab. Tombol zoom dan tautan atribusi tetap terjangkau
+           papan ketik dan bisa ditinggalkan dengan Tab berikutnya (V8). */
+        keyboard: false,
         attributionControl: true,
       });
       map = instance;
 
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
+        /* Layar 2x meminta ubin satu tingkat lebih rinci, supaya peta tidak buram di ponsel. */
+        detectRetina: true,
         attribution: "&copy; OpenStreetMap",
       }).addTo(instance);
 
@@ -57,8 +63,8 @@ export function OutletMap({ label, outlet }: { label: string; outlet: OutletInfo
       // ada permintaan gambar tambahan dan warnanya patuh palet.
       L.marker([outlet.lat, outlet.lng], {
         icon: L.divIcon({
-          className: "outlet-pin",
-          html: '<span class="outlet-pin-dot"></span>',
+          className: "ct-pin",
+          html: '<span class="ct-pin-dot"></span>',
           iconSize: [22, 22],
           iconAnchor: [11, 11],
         }),
@@ -69,7 +75,9 @@ export function OutletMap({ label, outlet }: { label: string; outlet: OutletInfo
       cancelled = true;
       map?.remove();
     };
-  }, [label, outlet.lat, outlet.lng]);
+  }, [outlet.lat, outlet.lng]);
 
-  return <div className="outlet-map" ref={holder} role="img" aria-label={label} />;
+  /* `region`, bukan `img`: peta memuat tombol zoom dan tautan atribusi yang bisa difokus, dan `img`
+     menyembunyikan anak-anaknya dari pembaca layar. */
+  return <div className="ct-map-canvas" ref={holder} role="region" aria-label={label} />;
 }

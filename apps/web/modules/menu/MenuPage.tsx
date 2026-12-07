@@ -90,7 +90,7 @@ export async function MenuPage({ locale, tab }: { locale: Locale; tab: MenuTabKe
         roasteryCount={roasteryCount}
         outlet={outlet}
         productsHref={pathFor("products", locale, "biji")}
-        contactHref={pathFor("contact", locale)}
+        contactHref={pathFor("contact", locale, "lokasi")}
       />
     </MenuMain>
   );

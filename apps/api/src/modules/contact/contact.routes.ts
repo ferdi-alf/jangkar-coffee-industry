@@ -57,7 +57,22 @@ const ContactInput = z.object({
     .trim()
     .min(10, "message.tooShort")
     .max(2000, "message.tooLong"),
+  /* Honeypot (F-06 T11): medan tersembunyi yang tidak pernah diisi manusia. Kosong atau tidak ada
+     lolos; terisi sudah dijawab lebih dulu di handler, sebelum validasi. */
+  website: z.string().max(0).optional(),
 });
+
+/**
+ * Bot yang mengisi honeypot dijawab 201 yang SAMA PERSIS dengan kiriman sungguhan, tanpa menyimpan
+ * apa pun. Kalau ia dijawab galat, skripnya tahu medan mana yang harus dikosongkan.
+ */
+function isHoneypotFilled(body: unknown): boolean {
+  if (!body || typeof body !== "object") return false;
+  const value = (body as Record<string, unknown>).website;
+  /* Nilai apa pun selain kosong dianggap terisi, termasuk spasi dan bukan string: kalau tidak, skema
+     menolaknya dengan 422 ber-`field: "website"` dan bot tahu medan mana jebakannya. */
+  return value !== undefined && value !== null && value !== "";
+}
 
 /**
  * IP disimpan sebagai hash, bukan apa adanya.
@@ -75,6 +90,11 @@ function hashIp(ip: string | undefined): string | null {
 }
 
 contactRouter.post("/", limiter, requireCsrf, async (req, res) => {
+  if (isHoneypotFilled(req.body)) {
+    sendData(res, 201, { received: true });
+    return;
+  }
+
   const parsed = ContactInput.safeParse(req.body);
   if (!parsed.success) {
     const details: ErrorDetail[] = parsed.error.issues.map((issue) => ({
