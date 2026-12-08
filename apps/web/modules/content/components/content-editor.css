@@ -4,7 +4,6 @@
   grid-template-columns: 260px minmax(0, 1fr);
   gap: 16px;
   align-items: start;
-  max-width: 1120px;
 }
 .adm-content-skel {
   display: grid;
@@ -87,7 +86,7 @@
   display: block;
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: var(--a-radius-pill);
   background: var(--a-accent);
 }
 .adm-sections-select {

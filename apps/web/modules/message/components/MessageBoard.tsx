@@ -170,6 +170,7 @@ export function MessageBoard({
       onRetry={() => void list.refetch()}
       errorBody="Pesan belum bisa dimuat. Periksa koneksi, lalu coba lagi."
       empty={{
+          illustration: "inbox",
         title: "Belum ada pesan",
         body: "Kiriman dari form kontak situs akan masuk ke sini.",
       }}

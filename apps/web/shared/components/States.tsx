@@ -1,48 +1,39 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+
+import { StateIllustration, type StateIllustrationKind } from "@/shared/components/StateIllustration";
 
 /**
  * Keadaan kosong, galat, dan tanpa akses untuk panel (docs/design/panel.md 2.7).
  *
- * Ilustrasinya potongan dari keluarga halaman masuk L1, bukan ikon: tumpuk biji hijau untuk "belum ada"
- * (bahan yang belum disangrai), tumpuk matang untuk "semua beres". Tidak ada aset baru.
+ * Ilustrasinya `StateIllustration` dari workbench (polish putaran 1, P4), bukan ikon dan bukan lagi tumpuk biji:
+ * map dengan kertas untuk kosong, tanpa hasil, tanpa akses, dan galat; adegan per halaman (keranjang untuk menu,
+ * papan klip untuk kategori dan isi, kalender untuk timeline, orang untuk pengguna, kotak masuk untuk pesan, grafik
+ * untuk asal pengunjung). Bloknya `.adm-state`, jadi sorot atau fokus di blok mengipas kertasnya.
  *
  * Galat TIDAK PERNAH tampil sebagai kosong. Dulu sebelas halaman menampilkan "Belum ada ..." saat API
  * gagal, dan pemilik tidak punya cara membedakan data yang hilang dari server yang mati (T6).
  */
-const ART = {
-  green: { src: "/kopi/tumpuk-hijau.webp", width: 640, height: 366 },
-  roasted: { src: "/kopi/tumpuk-matang.webp", width: 640, height: 422 },
-} as const;
+export type { StateIllustrationKind };
 
 export function EmptyState({
   title,
   body,
   action,
-  art = "green",
+  illustration = "empty",
   compact = false,
 }: {
   title: string;
   body?: string;
   action?: ReactNode;
-  art?: keyof typeof ART;
+  illustration?: StateIllustrationKind;
   compact?: boolean;
 }) {
-  const image = ART[art];
   return (
     <div className="adm-state" data-compact={compact}>
-      <Image
-        className="adm-state-art"
-        src={image.src}
-        alt=""
-        aria-hidden="true"
-        width={image.width}
-        height={image.height}
-        sizes="120px"
-      />
+      <StateIllustration kind={illustration} />
       <p className="adm-state-title">{title}</p>
       {body ? <p className="adm-state-body">{body}</p> : null}
       {action ? <div className="adm-state-action">{action}</div> : null}
@@ -59,6 +50,7 @@ export function SearchEmptyState({ query, onClear }: { query: string; onClear: (
   return (
     <EmptyState
       compact
+      illustration="search"
       title="Tidak ada yang cocok"
       body={q ? `Tidak ada baris dengan kata "${q}" di saringan ini.` : "Tidak ada baris di saringan ini."}
       action={
@@ -81,6 +73,7 @@ export function ErrorState({
 }) {
   return (
     <div className="adm-state" data-tone="error" role="alert">
+      <StateIllustration kind="error" />
       <p className="adm-state-title">{title}</p>
       <p className="adm-state-body">{body}</p>
       {onRetry ? (
@@ -98,6 +91,7 @@ export function NoAccessState() {
   return (
     <div className="adm-card">
       <div className="adm-state">
+        <StateIllustration kind="locked" />
         <p className="adm-state-title">Halaman ini khusus owner</p>
         <p className="adm-state-body">Akun Anda bisa membuka ringkasan, menu, dan pesan.</p>
         <div className="adm-state-action">

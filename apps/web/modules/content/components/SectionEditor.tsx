@@ -220,7 +220,7 @@ export function SectionEditor({
 
       <div className="adm-card-body">
         {section.fields.length === 0 ? (
-          <EmptyState compact title="Seksi ini belum punya medan" />
+          <EmptyState compact illustration="clipboard" title="Seksi ini belum punya medan" />
         ) : (
           <LocaleTabs
             id={<>{renderFields("id")}</>}

@@ -11,7 +11,7 @@
   margin-top: 8px;
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
   border: 1px solid var(--a-line);
-  border-radius: var(--a-radius-sm);
+  border-radius: var(--a-radius);
   background: var(--a-surface);
   box-shadow: 0 -6px 18px rgba(31, 26, 24, 0.06);
 }
@@ -45,11 +45,10 @@
   line-height: 1.5;
 }
 @media (max-width: 640px) {
-  .adm-savebar { margin-inline: -4px; }
   .adm-savebar-row .adm-btn[data-variant="primary"] { min-height: 52px; }
   /* Selebar penuh hanya saat bisa ditekan; nonaktif tetap selebar isinya di samping kalimat status (T27). */
   .adm-savebar-row .adm-btn[data-variant="primary"]:not(:disabled) { flex: 1 1 100%; }
 }
 
 /* Form halaman (SEO, Kontak, Outlet, Profil): kartu bertumpuk selebar baca, bilah simpan di ujungnya. */
-.adm-page-form { display: grid; gap: 16px; max-width: 720px; }
+.adm-page-form { display: grid; gap: 16px; }

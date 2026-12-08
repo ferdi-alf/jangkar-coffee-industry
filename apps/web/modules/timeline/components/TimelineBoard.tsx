@@ -110,6 +110,7 @@ export function TimelineBoard({
       onRetry={() => void list.refetch()}
       errorBody="Timeline belum bisa dimuat. Periksa koneksi, lalu coba lagi."
       empty={{
+          illustration: "calendar",
         title: "Belum ada tonggak",
         body: "Tonggak tampil di bagian Perjalanan halaman Tentang.",
         action: (

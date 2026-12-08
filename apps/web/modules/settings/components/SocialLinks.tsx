@@ -77,6 +77,14 @@ export function SocialLinks() {
           <span className="adm-social-text">
             <RowTitle
               title={SOCIAL_LABEL[link.platform]}
+              badges={
+                /* Ponsel: status di samping nama, jadi ikon aksi berdiri sendiri di kanan atas (polish P3). */
+                <span className="adm-list-inline">
+                  <span className="adm-badge" data-tone={link.isActive ? "ok" : "muted"}>
+                    {link.isActive ? "Tampil" : "Disembunyikan"}
+                  </span>
+                </span>
+              }
               meta={
                 <span className="adm-ellipsis">
                   <span>{link.url}</span>
@@ -91,7 +99,7 @@ export function SocialLinks() {
       key: "status",
       header: "Status",
       width: "120px",
-      mobile: "side",
+      mobile: "hidden",
       cell: (link) => (
         <span className="adm-badge" data-tone={link.isActive ? "ok" : "muted"}>
           {link.isActive ? "Tampil" : "Disembunyikan"}
@@ -102,7 +110,7 @@ export function SocialLinks() {
       key: "actions",
       header: <span className="adm-sr">Aksi</span>,
       width: "100px",
-      mobile: "control",
+      mobile: "side",
       cell: (link) => (
         <RowActions>
           <RowAction

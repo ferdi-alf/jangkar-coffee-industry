@@ -214,3 +214,69 @@ export function groupAudit(rows: Overview["recentAudit"], limit = 6): AuditEntry
 }
 
 export const shortDay = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+
+/* ── Kartu Hari ini (polish putaran 1, P6) ─────────────────────────────────────────────────────────────── */
+
+export type WeekDay = Overview["visitsByDay"][number];
+
+/** Perubahan hari ini terhadap kemarin, sebagai kalimat yang membawa makna sendiri (bukan warna saja). */
+export function dayChange(week: WeekDay[]): { delta: number; direction: "up" | "down" | "same"; text: string } | null {
+  if (week.length < 2) return null;
+  const delta = week[week.length - 1]!.visits - week[week.length - 2]!.visits;
+  if (delta > 0) return { delta, direction: "up", text: `naik ${num(delta)} dari kemarin` };
+  if (delta < 0) return { delta, direction: "down", text: `turun ${num(-delta)} dari kemarin` };
+  return { delta: 0, direction: "same", text: "sama dengan kemarin" };
+}
+
+/** Rata-rata muat halaman per hari dalam jendela minggu, dibulatkan. Nol bila tidak ada hari. */
+export function weekAverage(week: WeekDay[]): number {
+  if (week.length === 0) return 0;
+  return Math.round(week.reduce((sum, d) => sum + d.visits, 0) / week.length);
+}
+
+const WEEKDAY = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+
+/** Inisial hari dari tanggal ISO `YYYY-MM-DD` (tanggal kalender, jadi dibaca sebagai UTC agar tidak bergeser). */
+export function weekdayShort(iso: string): string {
+  const day = new Date(`${iso}T00:00:00Z`).getUTCDay();
+  return WEEKDAY[day] ?? "";
+}
+
+/**
+ * Garis lengkung dari nilai minggu untuk sudut kartu Hari ini: kurva Catmull-Rom yang diubah ke Bezier kubik,
+ * melewati setiap titik. Bentuknya dari data (bukan hiasan acak); semua nol menjadi garis datar di dasar.
+ */
+export function arcPath(values: number[], width: number, height: number, pad = 6): string {
+  if (values.length === 0) return "";
+  const max = Math.max(...values, 0);
+  const step = values.length > 1 ? (width - pad * 2) / (values.length - 1) : 0;
+  const points = values.map((v, i) => ({
+    x: pad + i * step,
+    y: max === 0 ? height - pad : height - pad - (v / max) * (height - pad * 2),
+  }));
+  const r = (n: number) => Math.round(n * 10) / 10;
+  if (points.length === 1) return `M${r(points[0]!.x)} ${r(points[0]!.y)}`;
+  let d = `M${r(points[0]!.x)} ${r(points[0]!.y)}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[i - 1] ?? points[i]!;
+    const p1 = points[i]!;
+    const p2 = points[i + 1]!;
+    const p3 = points[i + 2] ?? p2;
+    const c1 = { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 };
+    const c2 = { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 };
+    /* Lengkung tidak boleh menembus dasar atau atap (cacah tidak bisa negatif). */
+    const clamp = (y: number) => Math.min(height - pad, Math.max(pad, y));
+    d += ` C${r(c1.x)} ${r(clamp(c1.y))} ${r(c2.x)} ${r(clamp(c2.y))} ${r(p2.x)} ${r(p2.y)}`;
+  }
+  return d;
+}
+
+/* ── Asal pengunjung (P7) ─────────────────────────────────────────────────────────────────────────────── */
+
+/** Negara teratas untuk desktop; sisanya di balik "Tampilkan semua". */
+export const ORIGIN_TOP = 10;
+
+export function originRows<T>(rows: T[], expanded: boolean, limit = ORIGIN_TOP): { shown: T[]; hidden: number } {
+  if (expanded || rows.length <= limit) return { shown: rows, hidden: 0 };
+  return { shown: rows.slice(0, limit), hidden: rows.length - limit };
+}

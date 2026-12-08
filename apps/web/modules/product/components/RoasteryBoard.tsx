@@ -138,6 +138,7 @@ export function RoasteryBoard({ onEdit }: { onEdit: (id: string) => void }) {
         onRetry={() => void list.refetch()}
         errorBody="Produk roastery belum bisa dimuat. Periksa koneksi, lalu coba lagi."
         empty={{
+          illustration: "cart",
           title: "Belum ada produk roastery",
           body: "Kopi kemasan yang ditambahkan di sini tampil di halaman Produk situs.",
         }}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { attentionItems, auditSentence, catalogFigures, entityLabel, greeting, groupAudit, primaryAction, summarySentence, today, totalVisits, type Overview } from "./overview";
+import { arcPath, attentionItems, auditSentence, catalogFigures, dayChange, entityLabel, greeting, groupAudit, originRows, primaryAction, summarySentence, today, totalVisits, weekAverage, weekdayShort, type Overview } from "./overview";
 
 const base: Overview = {
   counts: {
@@ -126,5 +126,45 @@ describe("catalogFigures (K8)", () => {
       ],
     });
     expect(items.at(-1)).toMatchObject({ key: "translation", text: "3 entri belum punya versi English" });
+  });
+});
+
+describe("kartu Hari ini (P6)", () => {
+  const week = [3, 5, 2, 8, 6, 4, 7].map((visits, i) => ({ date: `2026-12-0${i + 1}`, visits, uniques: 1 }));
+
+  it("menyebut perubahan dari kemarin dengan kata, termasuk turun dan sama", () => {
+    expect(dayChange(week)).toEqual({ delta: 3, direction: "up", text: "naik 3 dari kemarin" });
+    expect(dayChange(week.slice(0, 6))?.text).toBe("turun 2 dari kemarin");
+    expect(dayChange([week[0]!, { ...week[0]!, date: "2026-12-02" }])?.direction).toBe("same");
+    expect(dayChange(week.slice(0, 1))).toBeNull();
+  });
+
+  it("menghitung rata-rata minggu dibulatkan, nol untuk minggu kosong", () => {
+    expect(weekAverage(week)).toBe(5);
+    expect(weekAverage([])).toBe(0);
+  });
+
+  it("membaca hari dari tanggal kalender tanpa bergeser zona", () => {
+    expect(weekdayShort("2026-12-07")).toBe("Sen");
+    expect(weekdayShort("2026-12-13")).toBe("Min");
+  });
+
+  it("membentuk garis lengkung dari data, datar di dasar bila semua nol, tidak menembus batas", () => {
+    const d = arcPath([0, 0, 0], 100, 40);
+    expect(d).toBe("M6 34 C13.3 34 35.3 34 50 34 C64.7 34 86.7 34 94 34");
+    const curve = arcPath(week.map((w) => w.visits), 140, 56);
+    const ys = [...curve.matchAll(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g)].map((m) => Number(m[2]));
+    expect(Math.min(...ys)).toBeGreaterThanOrEqual(6);
+    expect(Math.max(...ys)).toBeLessThanOrEqual(50);
+    expect(curve.startsWith("M6 ")).toBe(true);
+  });
+});
+
+describe("asal pengunjung (P7)", () => {
+  const rows = Array.from({ length: 45 }, (_, i) => i);
+  it("membatasi ke 10 teratas dan menghitung sisanya", () => {
+    expect(originRows(rows, false)).toEqual({ shown: rows.slice(0, 10), hidden: 35 });
+    expect(originRows(rows, true).shown).toHaveLength(45);
+    expect(originRows(rows.slice(0, 7), false)).toEqual({ shown: rows.slice(0, 7), hidden: 0 });
   });
 });

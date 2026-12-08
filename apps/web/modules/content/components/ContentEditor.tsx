@@ -65,6 +65,7 @@ export function ContentEditor() {
   if (!active) {
     return (
       <EmptyState
+        illustration="clipboard"
         title="Belum ada seksi isi"
         body="Seksi isi situs dibuat lewat migrasi basis data."
       />

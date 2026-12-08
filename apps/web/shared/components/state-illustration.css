@@ -1,0 +1,114 @@
+/*
+ * Ilustrasi keadaan panel (StateIllustration.tsx), port dari workbench ui-react states. Diimpor komponennya saja,
+ * jadi nol byte di situs publik (K28). Ukuran 176 x 128 (padat 132 x 96).
+ *
+ * Peta warna ke token panel: belakang = pasir hangat, depan = plester terang, halaman = putih, garis = tinta 28 %.
+ * Emas (--a-accent) hanya satu bidang per ilustrasi; sisanya batu hangat dan tinta.
+ */
+.adm-ill {
+  --ill-back: #ECE5DA;
+  --ill-front: #F6F2EC;
+  --ill-page: #FFFFFF;
+  --ill-line: rgba(31, 26, 24, 0.3);
+  --ill-primary: var(--a-accent);
+  --ill-secondary: #D3C6B6;
+  --ill-accent: var(--a-text-2);
+  --ill-muted: var(--a-text-3);
+  position: relative;
+  display: block;
+  width: 176px;
+  height: 128px;
+  flex: none;
+  user-select: none;
+}
+.adm-state[data-compact="true"] .adm-ill { transform: scale(0.75); margin: -16px -22px; }
+
+.adm-ill-fill { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+.adm-ill-f-back { fill: var(--ill-back); }
+.adm-ill-f-front { fill: var(--ill-front); }
+.adm-ill-f-page { fill: var(--ill-page); }
+.adm-ill-f-primary { fill: var(--ill-primary); }
+.adm-ill-f-secondary { fill: var(--ill-secondary); }
+.adm-ill-f-accent { fill: var(--ill-accent); }
+.adm-ill-f-muted { fill: var(--ill-muted); opacity: 0.6; }
+.adm-ill-f-shadow { fill: var(--ill-line); opacity: 0.4; }
+.adm-ill-s-line { stroke: var(--ill-line); }
+.adm-ill-s-back { stroke: var(--ill-back); }
+.adm-ill-s-page { stroke: var(--ill-page); }
+.adm-ill-s-primary { stroke: var(--ill-primary); }
+.adm-ill-s-muted { stroke: var(--ill-muted); opacity: 0.7; }
+.adm-ill-s-danger { stroke: var(--a-danger); }
+
+/* Map: belakang map bertab. */
+.adm-ill-back { position: absolute; left: 8px; bottom: 0; width: 160px; height: 104px; }
+
+/* Kertas: mengintip sekali, mengipas saat blok disorot atau memegang fokus. */
+.adm-ill-papers { position: absolute; inset: 20px 0 auto; display: flex; justify-content: center; }
+.adm-ill-fan {
+  position: absolute;
+  transition: transform 500ms var(--a-e);
+}
+.adm-ill-fan[data-i="0"] { z-index: 1; transform: translate(-30px, 8px) rotate(-7deg); }
+.adm-ill-fan[data-i="1"] { z-index: 2; transform: translate(0, 2px); }
+.adm-ill-fan[data-i="2"] { z-index: 1; transform: translate(30px, 8px) rotate(7deg); }
+.adm-state:hover .adm-ill-fan[data-i="0"],
+.adm-state:focus-within .adm-ill-fan[data-i="0"] { transform: translate(-46px, -24px) rotate(-11deg); }
+.adm-state:hover .adm-ill-fan[data-i="1"],
+.adm-state:focus-within .adm-ill-fan[data-i="1"] { transform: translate(0, -34px) rotate(1deg); }
+.adm-state:hover .adm-ill-fan[data-i="2"],
+.adm-state:focus-within .adm-ill-fan[data-i="2"] { transform: translate(46px, -24px) rotate(11deg); }
+
+.adm-ill-peek { display: block; animation: adm-ill-peek 900ms var(--a-e) both; }
+@keyframes adm-ill-peek {
+  0% { opacity: 0; transform: translateY(36px); }
+  55% { opacity: 1; transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+.adm-ill-paper {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  width: 54px;
+  height: 70px;
+  padding: 8px;
+  border: 1px solid var(--ill-line);
+  border-radius: 6px;
+  background: var(--ill-page);
+  box-shadow: 0 1px 2px rgba(31, 26, 24, 0.06);
+}
+.adm-ill-paper[data-torn="true"] {
+  clip-path: polygon(0 0, 100% 0, 100% 82%, 86% 92%, 72% 84%, 58% 95%, 44% 85%, 30% 94%, 16% 84%, 0 93%);
+}
+.adm-ill-paper-head { display: block; width: 75%; height: 4px; border-radius: var(--a-radius-pill); background: var(--ill-back); }
+.adm-ill-paper-line { display: flex; gap: 4px; }
+.adm-ill-paper-line span { flex: 1; height: 4px; border-radius: var(--a-radius-pill); background: var(--ill-back); }
+
+/* Kelopak depan: miring ke belakang saat disorot. */
+.adm-ill-flap {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  display: block;
+  height: 78px;
+  transform-origin: bottom;
+  transform: perspective(600px) rotateX(0deg);
+  transition: transform 500ms var(--a-e);
+}
+.adm-state:hover .adm-ill-flap,
+.adm-state:focus-within .adm-ill-flap { transform: perspective(600px) rotateX(-26deg); }
+.adm-ill-flap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.adm-ill-glyph { position: relative; display: grid; place-items: center; width: 100%; height: 100%; padding-top: 4px; }
+
+/* Adegan: objek naik sekali, terangkat sedikit saat disorot. */
+.adm-ill-lift { position: absolute; inset: 0; display: block; transition: transform 500ms var(--a-e); }
+.adm-state:hover .adm-ill-lift,
+.adm-state:focus-within .adm-ill-lift { transform: translateY(-6px) rotate(-2deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-ill-peek { animation: none; }
+  .adm-ill-fan,
+  .adm-ill-flap,
+  .adm-ill-lift { transition: none; }
+}

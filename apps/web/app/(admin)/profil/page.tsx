@@ -6,7 +6,7 @@ import { ProfileForm } from "@/modules/user/components/ProfileForm";
 /** Profil (F-25): akun sendiri, owner dan staff (`profile.update`). */
 export default function ProfilPage() {
   return (
-    <AdminShell permission="profile.update">
+    <AdminShell width="form" permission="profile.update">
       <ProfileForm />
     </AdminShell>
   );

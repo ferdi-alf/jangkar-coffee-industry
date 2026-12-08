@@ -81,7 +81,12 @@ export function useProductDetail(id: string | null, enabled = true) {
  */
 function useInvalidate() {
   const client = useQueryClient();
-  return () => client.invalidateQueries({ queryKey: qk.product.all });
+  /* Ringkasan ikut basi: hitungan habis dan katalog di dashboard dan di pil sidebar (polish P5). */
+  return () =>
+    Promise.all([
+      client.invalidateQueries({ queryKey: qk.product.all }),
+      client.invalidateQueries({ queryKey: qk.stats }),
+    ]);
 }
 
 export function useCreateProduct() {

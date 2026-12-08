@@ -1,23 +1,23 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
-import { ArrowRight } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import { VisitorMap } from "@/modules/admin/components/VisitorMap";
 import { countryName } from "@/modules/admin/constants/country-centroids";
+import { useOverview } from "@/modules/admin/hooks/useOverview";
 import { useSession } from "@/modules/admin/hooks/useSession";
 import { EmptyState, ErrorState } from "@/shared/components/States";
-import { qk } from "@/shared/constants/query-keys";
-import { api } from "@/shared/lib/api-client";
 
 import {
   attentionItems,
   auditSentence,
+  arcPath,
   catalogFigures,
+  dayChange,
   entityLabel,
   greeting,
   groupAudit,
@@ -27,8 +27,11 @@ import {
   shortDateTime,
   shortDay,
   summarySentence,
+  originRows,
   today,
   totalVisits,
+  weekAverage,
+  weekdayShort,
   type Overview,
 } from "./overview";
 
@@ -47,9 +50,6 @@ const INK = "var(--a-text)";
 const AXIS = "var(--a-text-3)";
 const GRID = "var(--a-line)";
 
-export function useOverview() {
-  return useQuery({ queryKey: qk.stats, queryFn: () => api.get<Overview>("/stats/overview") });
-}
 
 /** Aksi utama di kepala halaman: berubah menurut keadaan, jadi ia membaca kueri yang sama dengan isi. */
 export function DashboardAction() {
@@ -170,7 +170,7 @@ function VisitsCard({ data }: { data?: Overview }) {
       </div>
       <div className="adm-card-body adm-chart-body">
         {empty ? (
-          <EmptyState compact title="Belum ada kunjungan tercatat" body="Grafik terisi begitu situs dibuka pengunjung." />
+          <EmptyState compact illustration="chart" title="Belum ada kunjungan tercatat" body="Grafik terisi begitu situs dibuka pengunjung." />
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={days} margin={{ top: 8, right: 8, bottom: 0, left: -14 }}>
@@ -188,7 +188,7 @@ function VisitsCard({ data }: { data?: Overview }) {
               <Tooltip
                 labelFormatter={(value) => `Tanggal ${shortDay(String(value))}`}
                 formatter={(value, name) => [num(Number(value ?? 0)), name === "uniques" ? "Pengunjung berbeda" : "Muat halaman"]}
-                contentStyle={{ fontSize: 12, borderRadius: 4, border: "1px solid #E6DED4" }}
+                contentStyle={{ fontSize: 12, borderRadius: 10, border: "1px solid #E6DED4" }}
               />
               {/* `linear`, bukan `monotone`: spline melengkung di bawah nol, dan cacah tidak bisa negatif. */}
               <Line type="linear" dataKey="visits" stroke={SERIES} strokeWidth={2} dot={false} isAnimationActive={false} />
@@ -214,40 +214,148 @@ function VisitsCard({ data }: { data?: Overview }) {
   );
 }
 
+/**
+ * Kartu Hari ini (polish putaran 1, P6). Panel tinta, satu angka besar, kalimat perubahan dari kemarin, tujuh kolom
+ * berlabel hari dengan garis rata-rata, dan di sudut kanan atas garis lengkung dari tujuh nilai yang sama di atas
+ * grid titik. Entrance sekali, hanya bila kartu terlihat saat dipasang: batang tumbuh berselang 40 ms, angka
+ * menghitung naik, garis menggambar diri; total di bawah 900 ms. Kartu di bawah lipatan (ponsel) tampil langsung
+ * dalam keadaan akhir, supaya tangkapan dan pembaca yang melompat tidak pernah melihat kartu kosong. Gerak dikurangi:
+ * keadaan akhir langsung.
+ */
+const ARC_W = 112;
+const ARC_H = 44;
+
 function TodayTile({ data }: { data?: Overview }) {
   const now = data ? today(data) : null;
-  const peak = Math.max(1, ...(now?.week ?? []).map((d) => d.visits));
+  const tile = useRef<HTMLElement>(null);
+  const figure = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const root = tile.current;
+    const label = figure.current;
+    if (!root || !label || !now) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const rect = root.getBoundingClientRect();
+    const visible = rect.top < window.innerHeight && rect.bottom > 0;
+    if (reduce || !visible) {
+      root.dataset.enter = "done";
+      return;
+    }
+    root.dataset.enter = "start";
+    const target = now.visits;
+    const start = performance.now();
+    let frame = requestAnimationFrame(function tick(t) {
+      if (root.dataset.enter === "start") root.dataset.enter = "run";
+      const k = Math.min(1, (t - start) / 700);
+      const eased = 1 - Math.pow(1 - k, 3);
+      label.textContent = num(Math.round(target * eased));
+      if (k < 1) frame = requestAnimationFrame(tick);
+      else root.dataset.enter = "done";
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      label.textContent = num(target);
+      root.dataset.enter = "done";
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- sekali per data yang tiba, bukan per objek `now` baru
+  }, [now?.visits, now?.date]);
+
+  if (!now) {
+    return (
+      <section className="adm-card adm-today" data-check="widget" data-widget="sparkline" aria-labelledby="dash-today">
+        <h2 id="dash-today" className="adm-mini-title">
+          Hari ini
+        </h2>
+        <div className="adm-skel" style={{ height: 120, opacity: 0.2 }} />
+      </section>
+    );
+  }
+
+  const week = now.week;
+  const peak = Math.max(1, ...week.map((d) => d.visits));
+  const peakIndex = week.findIndex((d) => d.visits === peak);
+  const average = weekAverage(week);
+  const change = dayChange(week);
+  const arc = arcPath(week.map((d) => d.visits), ARC_W, ARC_H);
+  const last = week.length - 1;
+
   return (
-    <section className="adm-card adm-tile-ink" data-check="widget" data-widget="sparkline" aria-labelledby="dash-today">
+    <section
+      ref={tile}
+      className="adm-card adm-today"
+      data-check="widget"
+      data-widget="sparkline"
+      data-enter="idle"
+      aria-labelledby="dash-today"
+    >
+      <svg className="adm-today-arc" viewBox={`0 0 ${ARC_W} ${ARC_H}`} aria-hidden="true">
+        <defs>
+          <pattern id="dash-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+            <circle cx="1.5" cy="1.5" r="1" />
+          </pattern>
+        </defs>
+        <rect className="adm-today-dots" width={ARC_W} height={ARC_H} fill="url(#dash-dots)" />
+        <path className="adm-today-curve" d={arc} pathLength={1} />
+      </svg>
+
       <h2 id="dash-today" className="adm-mini-title">
         Hari ini
       </h2>
-      {now ? (
-        <>
-          <p className="adm-figure" data-size="lg">
-            <b>{num(now.visits)}</b>
-            <span>muat halaman</span>
-          </p>
-          <p className="adm-tile-note">{num(now.uniques)} pengunjung berbeda</p>
-          {/* Satu label untuk seluruh batang: label per batang yang tersembunyi saling bertumpuk (check-layout). */}
-          <div
-            className="adm-spark"
-            role="img"
-            aria-label={`Muat halaman tujuh hari terakhir: ${now.week.map((d) => `${shortDay(d.date)} ${num(d.visits)}`).join(", ")}`}
-          >
-            {now.week.map((day, index) => (
-              <span
-                key={day.date}
-                style={{ height: `${Math.max(6, (day.visits / peak) * 100)}%` }}
-                data-today={index === now.week.length - 1}
-              />
-            ))}
-          </div>
-          <p className="adm-spark-note">7 hari terakhir, paling kanan hari ini</p>
-        </>
-      ) : (
-        <div className="adm-skel" style={{ height: 96, opacity: 0.2 }} />
-      )}
+      <p className="adm-today-figure">
+        <b ref={figure}>{num(now.visits)}</b>
+        <span>muat halaman</span>
+      </p>
+      <p className="adm-today-meta">
+        {change ? (
+          <span className="adm-today-change" data-direction={change.direction}>
+            {change.direction === "up" ? (
+              <ArrowUpRight size={14} aria-hidden="true" />
+            ) : change.direction === "down" ? (
+              <ArrowDownRight size={14} aria-hidden="true" />
+            ) : (
+              <ArrowRight size={14} aria-hidden="true" />
+            )}
+            {change.text}
+          </span>
+        ) : null}
+        <span>{num(now.uniques)} pengunjung berbeda</span>
+      </p>
+
+      {/* Satu label untuk seluruh kolom: label per batang yang tersembunyi saling bertumpuk (check-layout). */}
+      <div
+        className="adm-week"
+        role="img"
+        aria-label={`Muat halaman tujuh hari terakhir: ${week.map((d) => `${weekdayShort(d.date)} ${shortDay(d.date)} ${num(d.visits)}`).join(", ")}. Rata-rata ${num(average)} sehari.`}
+      >
+        {/* Keterangan garis rata-rata di atas plot, bukan di atas garisnya: label di garis menimpa batang. */}
+        <p className="adm-week-legend" aria-hidden="true">
+          <i />
+          rata-rata {num(average)} sehari
+        </p>
+        <div className="adm-week-plot">
+          <span className="adm-week-avg" style={{ bottom: `${(average / peak) * 100}%` }} aria-hidden="true" />
+          {week.map((day, index) => {
+            const share = Math.max(4, (day.visits / peak) * 100);
+            return (
+              <span key={day.date} className="adm-week-col" data-today={index === last}>
+                <span className="adm-week-bar" style={{ height: `${share}%`, transitionDelay: `${index * 40}ms` }} />
+                {index === last || index === peakIndex ? (
+                  <span className="adm-week-value" style={{ bottom: `${share}%` }}>
+                    {num(day.visits)}
+                  </span>
+                ) : null}
+              </span>
+            );
+          })}
+        </div>
+        <div className="adm-week-days" aria-hidden="true">
+          {week.map((day, index) => (
+            <span key={day.date} data-today={index === last}>
+              {weekdayShort(day.date)}
+            </span>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
@@ -275,10 +383,17 @@ function ChannelCard({ data }: { data?: Overview }) {
   );
 }
 
+/**
+ * Asal pengunjung (P7): peta dan daftar sejajar atas. Desktop dan ponsel sama-sama menampilkan 10 teratas dulu, sisanya
+ * di balik "Tampilkan semua" (`aria-expanded`), jadi daftar 45 negara tidak lagi memanjangkan kartu dan meregangkan
+ * kolom tetangganya.
+ */
 function OriginCard({ data }: { data?: Overview }) {
   const rows = data?.visitsByCountry ?? [];
+  const [expanded, setExpanded] = useState(false);
+  const { shown, hidden } = originRows(rows, expanded);
   return (
-    <section className="adm-card" data-fixed="true" data-check="widget" data-widget="chart" aria-labelledby="dash-origin">
+    <section className="adm-card" data-check="widget" data-widget="chart" aria-labelledby="dash-origin">
       <div className="adm-card-head">
         <div>
           <h2 id="dash-origin">Asal pengunjung</h2>
@@ -287,23 +402,36 @@ function OriginCard({ data }: { data?: Overview }) {
       </div>
       <div className="adm-card-body adm-origin">
         {data && rows.length === 0 ? (
-          <EmptyState compact title="Belum ada kunjungan tercatat" />
+          <EmptyState compact illustration="chart" title="Belum ada kunjungan tercatat" />
         ) : (
           <>
             <div className="adm-origin-map" aria-hidden="true">
               <VisitorMap rows={rows} />
             </div>
-            <ol className="adm-geo-list adm-origin-list" aria-label={`${rows.length} asal pengunjung`}>
-              {rows.map((row, index) => (
-                <li key={row.country ?? "unknown"}>
-                  <span>
-                    <i>{index + 1}</i>
-                    {countryName(row.country)}
-                  </span>
-                  <b>{num(row.visits)}</b>
-                </li>
-              ))}
-            </ol>
+            <div className="adm-origin-side">
+              <ol id="dash-origin-list" className="adm-geo-list adm-origin-list" aria-label={`${rows.length} asal pengunjung`}>
+                {shown.map((row, index) => (
+                  <li key={row.country ?? "unknown"}>
+                    <span>
+                      <i>{index + 1}</i>
+                      {countryName(row.country)}
+                    </span>
+                    <b>{num(row.visits)}</b>
+                  </li>
+                ))}
+              </ol>
+              {hidden > 0 || expanded ? (
+                <button
+                  type="button"
+                  className="adm-linkbtn adm-origin-more"
+                  aria-expanded={expanded}
+                  aria-controls="dash-origin-list"
+                  onClick={() => setExpanded((v) => !v)}
+                >
+                  {expanded ? "Tampilkan 10 teratas" : `Tampilkan semua ${num(rows.length)} negara`}
+                </button>
+              ) : null}
+            </div>
           </>
         )}
       </div>
@@ -342,7 +470,7 @@ function ReadinessCard({ data }: { data?: Overview }) {
   );
 }
 
-/** Katalog dalam angka tercetak, dipisah garis rambut (`divider-stat`); setinggi sisa kolom. */
+/** Katalog dalam angka tercetak: empat ubin 2x2 setinggi isinya (P7), tidak lagi meregang mengikuti kolom. */
 function CatalogBlock({ data }: { data?: Overview }) {
   return (
     <section className="adm-card" data-check="widget" data-widget="divider-stat" aria-labelledby="dash-catalog">
@@ -376,7 +504,7 @@ function ActivityCard({ data }: { data?: Overview }) {
         </div>
       </div>
       {data && rows.length === 0 ? (
-        <EmptyState compact art="roasted" title="Belum ada perubahan tercatat" />
+        <EmptyState compact illustration="clipboard" title="Belum ada perubahan tercatat" />
       ) : (
         <ol className="adm-activity">
           {rows.map(({ row, times }, index) => (

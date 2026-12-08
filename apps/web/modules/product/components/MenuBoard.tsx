@@ -183,6 +183,7 @@ export function MenuBoard({ onEdit }: { onEdit: (id: string) => void }) {
         onRetry={() => void list.refetch()}
         errorBody="Menu belum bisa dimuat. Periksa koneksi, lalu coba lagi."
         empty={{
+          illustration: "cart",
           title: "Belum ada item menu",
           body: "Item yang ditambahkan di sini tampil di menu outlet situs.",
         }}

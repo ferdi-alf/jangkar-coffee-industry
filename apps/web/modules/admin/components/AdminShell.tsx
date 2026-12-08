@@ -3,14 +3,16 @@
 import { ChevronDown, LogOut, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { ADMIN_PAGE_TITLE, navFor } from "@/modules/admin/constants/nav";
+import { useOverview } from "@/modules/admin/hooks/useOverview";
 import { useSession } from "@/modules/admin/hooks/useSession";
 import { DiscardDialog, useHasUnsaved } from "@/shared/components/SaveBar";
 import { ErrorState, NoAccessState } from "@/shared/components/States";
 import { api } from "@/shared/lib/api-client";
+import { initials } from "@/shared/lib/initials";
 
 /** Kunci localStorage untuk grup sidebar yang sedang tertutup. */
 const NAV_CLOSED_KEY = "jangkar.nav.closed";
@@ -87,6 +89,20 @@ const narrowStore = {
   server: (): boolean => false,
 };
 
+/**
+ * Posisi terakhir penanda aktif sidebar, di luar komponen. Tiap halaman panel memasang AdminShell-nya sendiri, jadi
+ * tanpa ingatan ini penanda selalu lahir di tempat barunya dan tidak pernah terlihat berpindah.
+ */
+let lastMarker: { top: number; height: number } | null = null;
+
+/** Pil hitungan hidup di tautan sidebar (P5): dari ringkasan bersama, angka nol tidak tampil. */
+function navCount(href: string, data: ReturnType<typeof useOverview>["data"]): { value: number; label: string } | null {
+  if (!data) return null;
+  if (href === "/pesan" && data.counts.contactNew > 0) return { value: data.counts.contactNew, label: "belum dibaca" };
+  if (href === "/menu" && data.counts.soldOutProducts > 0) return { value: data.counts.soldOutProducts, label: "habis" };
+  return null;
+}
+
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /**
@@ -110,6 +126,7 @@ export function AdminShell({
   actions,
   permission,
   page: pageType = "app",
+  width = "wide",
 }: {
   children: ReactNode;
   /** Aksi utama halaman di kanan kepala (docs/design/panel.md 2.2). Satu per halaman, hanya bila peran boleh. */
@@ -118,6 +135,12 @@ export function AdminShell({
   permission?: string;
   /** Jenis halaman untuk check-layout (`data-page`). */
   page?: "dashboard" | "app";
+  /**
+   * Lebar bingkai halaman (polish putaran 1, P2). Kepala dan badan memakai bingkai yang SAMA di tengah, jadi judul
+   * selalu sejajar tepi kiri isinya: `wide` 1180 px (Ringkasan, daftar, Pesan, Isi situs), `form` 760 px (Outlet,
+   * SEO, Kontak, Profil).
+   */
+  width?: "wide" | "form";
 }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -189,6 +212,45 @@ export function AdminShell({
    */
   const closed = useSyncExternalStore(navClosedStore.subscribe, navClosedStore.get, () => EMPTY);
 
+  const { data: overview } = useOverview(Boolean(user));
+
+  /* Penanda aktif yang berpindah (P5): pil putih digeser dengan transform dari posisi halaman sebelumnya ke tautan
+     aktif. Ditulis langsung ke DOM, bukan state. `data-marker`: off (sebelum terukur), moving (pil tampil dan
+     bergeser), rest (pil disembunyikan, tautan aktif membawa pilnya sendiri). Gerak dikurangi: langsung rest. */
+  const marker = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const panel = side.current;
+    const pill = marker.current;
+    if (!panel || !pill) return;
+    let settle = 0;
+    const link = panel.querySelector<HTMLElement>('.adm-nav-item[aria-current="page"]');
+    if (!link || link.offsetParent === null) {
+      panel.dataset.marker = "off";
+      return;
+    }
+    const top = link.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop;
+    const next = { top, height: link.offsetHeight };
+    const from = lastMarker;
+    lastMarker = next;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!from || reduce || Math.abs(from.top - next.top) < 1) {
+      panel.dataset.marker = "rest";
+      return;
+    }
+    pill.style.transition = "none";
+    pill.style.transform = `translateY(${from.top}px)`;
+    pill.style.height = `${from.height}px`;
+    panel.dataset.marker = "moving";
+    void pill.offsetHeight;
+    pill.style.transition = "";
+    pill.style.transform = `translateY(${next.top}px)`;
+    pill.style.height = `${next.height}px`;
+    settle = window.setTimeout(() => {
+      panel.dataset.marker = "rest";
+    }, 240);
+    return () => window.clearTimeout(settle);
+  }, [pathname, closed, user]);
+
   const toggleGroup = useCallback((key: string) => {
     navClosedStore.toggle(key);
   }, []);
@@ -234,7 +296,7 @@ export function AdminShell({
   if (!user) {
     if (unauthenticated) return null;
     return (
-      <div className="adm-shell" data-page={pageType}>
+      <div className="adm-shell" data-page={pageType} data-width={width}>
         <aside className="adm-side" aria-label="Navigasi panel" />
         <div className="adm-main">
           <main className="adm-body">
@@ -255,7 +317,7 @@ export function AdminShell({
   const allowed = !permission || permissions.includes(permission);
 
   return (
-    <div className="adm-shell" data-page={pageType}>
+    <div className="adm-shell" data-page={pageType} data-width={width}>
       {drawerOpen ? <div className="adm-scrim" onClick={closeDrawer} aria-hidden="true" /> : null}
 
       <aside
@@ -265,8 +327,10 @@ export function AdminShell({
         inert={narrow && !open}
         data-check="nav-menu"
         data-nav-pattern="drawer"
+        data-marker="off"
         aria-label="Navigasi panel"
       >
+        <span ref={marker} className="adm-nav-marker" aria-hidden="true" />
         <Link className="adm-brand" href="/dashboard">
           <span className="brand-mark" aria-hidden="true" />
           <span>
@@ -314,6 +378,7 @@ export function AdminShell({
                 {group.items.map((item) => {
                   const Icon = item.icon;
                   const active = pathname === item.href;
+                  const count = navCount(item.href, overview);
                   return (
                     <Link
                       key={item.href}
@@ -333,8 +398,17 @@ export function AdminShell({
                         }
                       }}
                     >
-                      <Icon size={17} aria-hidden="true" />
-                      <span>{item.label}</span>
+                      <span className="adm-nav-icon" aria-hidden="true">
+                        <Icon size={16} />
+                      </span>
+                      <span className="adm-nav-text">{item.label}</span>
+                      {count ? (
+                        <span className="adm-nav-count">
+                          <span className="adm-sr">, </span>
+                          {count.value}
+                          <span className="adm-sr"> {count.label}</span>
+                        </span>
+                      ) : null}
                     </Link>
                   );
                 })}
@@ -344,28 +418,33 @@ export function AdminShell({
         })}
 
         <div className="adm-side-foot">
-          <div className="adm-user">
-            <b>{user.name}</b>
-            <span>
-              {user.email} &middot; {user.role === "owner" ? "Owner" : "Staff"}
+          <div className="adm-account">
+            <span className="adm-account-initials" aria-hidden="true">
+              {initials(user.name)}
             </span>
+            <span className="adm-account-who">
+              <b>{user.name}</b>
+              <span>{user.email}</span>
+            </span>
+            <span className="adm-account-role">{user.role === "owner" ? "Owner" : "Staff"}</span>
+            <button
+              type="button"
+              className="adm-account-out"
+              onClick={() => {
+                toast.info("Keluar dari panel.");
+                void signOut();
+              }}
+            >
+              <LogOut size={15} aria-hidden="true" />
+              <span>Keluar</span>
+            </button>
           </div>
-          <button
-            type="button"
-            className="adm-nav-item adm-signout"
-            onClick={() => {
-              toast.info("Keluar dari panel.");
-              void signOut();
-            }}
-          >
-            <LogOut size={17} aria-hidden="true" />
-            <span>Keluar</span>
-          </button>
         </div>
       </aside>
 
       <div className="adm-main">
         <header className="adm-top">
+          <div className="adm-frame adm-top-row">
           <button
             ref={burger}
             type="button"
@@ -382,6 +461,7 @@ export function AdminShell({
             {page.sub ? <p className="adm-top-sub">{page.sub}</p> : null}
           </div>
           {allowed && actions ? <div className="adm-top-actions">{actions}</div> : null}
+          </div>
         </header>
 
         <main className="adm-body">

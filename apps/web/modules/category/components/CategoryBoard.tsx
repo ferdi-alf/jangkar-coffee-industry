@@ -132,6 +132,7 @@ export function CategoryBoard({
       onRetry={data.retry}
       errorBody="Kategori belum bisa dimuat. Periksa koneksi, lalu coba lagi."
       empty={{
+          illustration: "clipboard",
         title: "Belum ada kategori",
         body: "Kategori menjadi kartu di menu situs. Item tanpa kategori tidak tampil.",
       }}

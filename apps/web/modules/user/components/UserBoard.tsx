@@ -8,6 +8,7 @@ import { ListBoard, RowAction, RowActions, RowTitle, type ListColumn } from "@/s
 import { ROLE_LABEL, type AdminUser } from "../contracts/user";
 import { useUserList } from "../hooks/useUsers";
 import { countActiveOwners, userActions } from "../lib/user-actions";
+import { initials } from "@/shared/lib/initials";
 
 /**
  * Daftar akun panel (F-12, U15). Orang tampil dengan identitasnya: inisial, nama, surel, peran, status.
@@ -116,7 +117,7 @@ export function UserBoard({ onEdit, onDelete }: { onEdit: (user: AdminUser) => v
       error={Boolean(list.error)}
       onRetry={() => void list.refetch()}
       errorBody="Daftar akun belum bisa dimuat. Periksa koneksi, lalu coba lagi."
-      empty={{ title: "Belum ada akun lain", body: "Tambah akun staff untuk orang yang menjaga menu harian." }}
+      empty={{ illustration: "users", title: "Belum ada akun lain", body: "Tambah akun staff untuk orang yang menjaga menu harian." }}
       footer={
         <>
           {list.isLoading ? "Memuat..." : `${users.length} akun, ${owners} owner aktif.`} Owner boleh segalanya; staff
@@ -126,10 +127,4 @@ export function UserBoard({ onEdit, onDelete }: { onEdit: (user: AdminUser) => v
       }
     />
   );
-}
-
-export function initials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "?";
-  return (parts[0]![0]! + (parts.length > 1 ? parts[parts.length - 1]![0]! : "")).toUpperCase();
 }

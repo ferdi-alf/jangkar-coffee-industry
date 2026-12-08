@@ -172,6 +172,7 @@ export function KelilingBoard({ onEdit, onImport }: { onEdit: (id: string) => vo
         onRetry={() => void list.refetch()}
         errorBody="Menu keliling belum bisa dimuat. Periksa koneksi, lalu coba lagi."
         empty={{
+          illustration: "cart",
           title: "Belum ada item di menu keliling",
           body: "Impor item dari menu utama supaya tampil di menu armada situs.",
           action: manageKeliling ? (

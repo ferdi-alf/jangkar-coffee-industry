@@ -1,12 +1,13 @@
 "use client";
 
 import { Pencil, Plus, Search, Trash2, X } from "lucide-react";
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 import {
   EmptyState,
   ErrorState,
   SearchEmptyState,
+  type StateIllustrationKind,
 } from "@/shared/components/States";
 
 import "./list-board.css";
@@ -97,7 +98,7 @@ export function ListBoard<T, K extends string = string>({
   onRetry: () => void;
   errorBody?: string;
   /** Keadaan kosong saat tidak ada satu baris pun (sebelum disaring). */
-  empty: { title: string; body?: string; action?: ReactNode };
+  empty: { title: string; body?: string; action?: ReactNode; illustration?: StateIllustrationKind };
   /** Dipanggil "Hapus saringan"; dipakai juga untuk tahu apakah ada saringan aktif. */
   onClearFilters?: () => void;
   footer?: ReactNode;
@@ -140,7 +141,7 @@ export function ListBoard<T, K extends string = string>({
     );
   } else if (rows === 0) {
     body = (
-      <EmptyState title={empty.title} body={empty.body} action={empty.action} />
+      <EmptyState title={empty.title} body={empty.body} action={empty.action} illustration={empty.illustration} />
     );
   } else {
     body = (
@@ -238,7 +239,14 @@ export function ListBoard<T, K extends string = string>({
   );
 }
 
-/** Tombol bersegmen berjumlah. Dipakai bilah alat daftar dan status pesan. */
+/**
+ * Tombol bersegmen berjumlah. Dipakai bilah alat daftar dan status pesan.
+ *
+ * Pil dengan jempol tinta yang bergeser (polish putaran 1): saat pilihan berganti, satu `span` di belakang tombol
+ * meluncur dari tombol lama ke tombol baru dengan transform (`data-thumb="moving"`), lalu disembunyikan dan tombol
+ * terpilih membawa isinya sendiri (`rest`). Posisi diukur langsung di DOM, bukan state. Muat pertama dan gerak
+ * dikurangi tidak meluncur.
+ */
 export function SegmentedFilter<K extends string>({
   label,
   options,
@@ -253,8 +261,49 @@ export function SegmentedFilter<K extends string>({
   /** Untuk pemilih status (laci pesan), bukan saringan. */
   hideCounts?: boolean;
 }) {
+  const group = useRef<HTMLDivElement>(null);
+  const thumb = useRef<HTMLSpanElement>(null);
+
+  const previous = useRef<{ x: number; y: number; w: number; h: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const root = group.current;
+    const knob = thumb.current;
+    if (!root || !knob) return;
+    const pressed = root.querySelector<HTMLElement>('button[aria-pressed="true"]');
+    if (!pressed) {
+      root.dataset.thumb = "off";
+      previous.current = null;
+      return;
+    }
+    const next = { x: pressed.offsetLeft, y: pressed.offsetTop, w: pressed.offsetWidth, h: pressed.offsetHeight };
+    const from = previous.current;
+    previous.current = next;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!from || reduce || (from.x === next.x && from.y === next.y)) {
+      root.dataset.thumb = "rest";
+      return;
+    }
+    const put = (b: typeof next) => {
+      knob.style.width = `${b.w}px`;
+      knob.style.height = `${b.h}px`;
+      knob.style.transform = `translate(${b.x}px, ${b.y}px)`;
+    };
+    knob.style.transition = "none";
+    put(from);
+    root.dataset.thumb = "moving";
+    void knob.offsetWidth;
+    knob.style.transition = "";
+    put(next);
+    const settle = window.setTimeout(() => {
+      root.dataset.thumb = "rest";
+    }, 260);
+    return () => window.clearTimeout(settle);
+  }, [value, options]);
+
   return (
-    <div className="adm-seg" role="group" aria-label={label}>
+    <div ref={group} className="adm-seg" role="group" aria-label={label} data-thumb="off">
+      <span ref={thumb} className="adm-seg-thumb" aria-hidden="true" />
       {options.map((f) => (
         <button
           key={f.key}

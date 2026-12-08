@@ -6,7 +6,7 @@ import { OutletForm } from "@/modules/outlet/components/OutletForm";
 /** Outlet (F-19): owner mengubah, staff melihat saja (`outlets.view`). */
 export default function OutletPage() {
   return (
-    <AdminShell permission="outlets.view">
+    <AdminShell width="form" permission="outlets.view">
       <OutletForm />
     </AdminShell>
   );
