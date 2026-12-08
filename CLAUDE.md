@@ -92,7 +92,7 @@ docs/design/  dokumentasi fase 1–7, sumber kebenaran desain
 app/(site)/[locale]/   publik, layout akar dengan <html lang={locale}>
 app/(admin)/           panel, layout akar dengan <html lang="id">, tanpa prefiks locale
 app/globals.css        gaya situs publik
-app/admin.css          gaya panel, HANYA diimpor (admin)/layout.tsx
+app/admin.css          gaya dasar panel, diimpor (admin)/layout.tsx; CSS per komponen panel diimpor komponennya
 ```
 
 **DUA LAYOUT AKAR, dan keduanya wajib berada di route group tingkat atas.** Itu aturan Next, bukan
@@ -102,7 +102,10 @@ locale, dan satu layout akar tidak bisa melayani keduanya. Karena itu `[locale]`
 
 **`admin.css` terpisah karena alasan performa, jangan digabung ke `globals.css`.** Terukur: gaya
 panel 4.031 byte setelah gzip, dan pemisahan ini membuat nol byte di antaranya diunduh pengunjung
-halaman publik. Rute admin: `/login`, `/dashboard`, `/category`, `/menu`, `/keliling`,
+halaman publik. Sejak F-10 gaya komponen panel yang besar ada di berkas sendiri yang diimpor komponennya
+(`shared/components/list-board.css`, `save-bar.css`, `modules/content/components/content-editor.css`,
+`modules/outlet/components/outlet-form.css`). Tujuannya tetap: nol aturan `.adm-` di CSS halaman publik (K28),
+jadi berkas itu tidak boleh diimpor dari modul situs. Rute admin: `/login`, `/dashboard`, `/category`, `/menu`, `/keliling`,
 `/ecommerce`, `/outlet`, `/content`, `/timeline`, `/seo`, `/kontak`, `/profil`, `/pengguna`,
 `/pesan`. Menambah satu berarti menambah satu entri di `shared/constants/routes.ts`, karena daftar
 itulah yang dipakai middleware untuk tahu bahwa segmen tersebut bukan kode bahasa.
@@ -443,11 +446,35 @@ Tiga hal yang mudah dirusak tanpa sadar:
   5 MB berkas dibaca ke memori lebih dulu baru ditolak.
 
 Panelnya memakai TanStack Query terhadap Express, sonner untuk toast (posisi **kanan atas**, diubah dari kiri atas atas permintaan pemilik pada 2026-09-04), dan
-recharts untuk grafik. Komponen bersama ada di `shared/components/`: `DataTable`, `FormDrawer`
+recharts untuk grafik. Sistem dan pola panel (F-10, arah "Meja pagi") ada di `docs/design/panel.md`. Komponen
+bersama ada di `shared/components/`: `ListBoard` (daftar berkelompok untuk semua halaman daftar, plus
+`SegmentedFilter`, `SoldOutSwitch`, `RowActions`, `AddButton`, `RowTitle`), `SaveBar` (bilah simpan form halaman,
+lengket hanya saat ada perubahan, plus `useUnsavedGuard` dan `useDiscardConfirm`), `States` (`EmptyState`,
+`SearchEmptyState`, `ErrorState`, `NoAccessState`: galat tidak pernah tampil sebagai kosong), `Field`, `FormDrawer`
 (kanan, panah kiri di kiri atas, berhenti di batas sidebar), `DetailDrawer` (bawah, 85 persen),
 `ConfirmDialog` (form sampai 3 medan), `FormDialog` (modal lebih dari 3 medan), `DropzoneField`,
-`MediaUploadField`, `PasswordField`, `LocaleTabs`, `StatCard`, `ChartCard`. Aturan bentuk input dari pemilik proyek ditegakkan komponen-komponen itu, bukan
-diingat manusia tiap halaman.
+`MediaUploadField`, `PasswordField`, `LocaleTabs` (jumlah galat per bahasa di tab). `DataTable`, `CatalogTable`,
+`StatCard`, dan `ChartCard` DIHAPUS di F-10 T27 (nol pemakai). Aturan bentuk input dari pemilik proyek ditegakkan
+komponen-komponen itu, bukan diingat manusia tiap halaman.
+
+**Galat 422 dari API dipetakan lewat `shared/lib/form-errors.ts`** (`fieldErrors` ke medannya, `errorSentence`
+untuk kalimat ringkas, `localeOfField` dan `countByLocale` untuk tab bahasa). Pesan server tidak pernah tampil
+mentah. Form baru memakainya, bukan memetakan sendiri.
+
+**Staff menerima halaman yang sama dengan aksi tulis TIDAK dirender**, bukan tombol yang lalu dijawab 403. Form
+yang hanya boleh dilihat staff (Outlet) dibungkus `fieldset disabled` tanpa bilah simpan; medannya bertepi
+putus-putus dan berlatar redup supaya tampak terkunci.
+
+**Tangkapan panel: `node tools/web/capture-panel.mjs`** (web dan API berjalan; bawaan build produksi :3301). API
+lokal menulis ke basis data PRODUKSI, jadi alat ini memblokir setiap tulis yang tidak ditiru dan melaporkannya
+sebagai `writesBlocked`; laporan harus nol tulis diblokir yang tidak disengaja. Opsi: `--only`, `--widths`,
+`--tag`, `--no-shots`, `--state <berkas>` (simpan sesi untuk `check-layout --storage`; berkas itu berisi cookie,
+simpan di scratchpad dan hapus di akhir sesi), `--storage <berkas>` (pakai sesi, lewati login), `--role staff`
+(tiru peran staff dari `permissions.ts`, karena tidak ada akun staff sungguhan, Q-083; bawaan owner),
+`--mock error,empty,soldout-ok,soldout-reject,me-500,me-401`, `--mock-file <js>` (rute tiruan tambahan),
+`--interact <js>` (langkah sebelum tangkapan). `check-layout` panel: tambahkan `--storage <berkas>` (penyesuaian
+proyek di salinan `.workbench`). API lokal untuk tangkapan panjang: `npx tsx src/server.ts` dari `apps/api`,
+karena `tsx watch` pernah mati diam-diam.
 
 **Grafik dashboard hanya memakai data yang benar-benar ada.** Tidak ada pendapatan dan tidak ada
 konversi: sistem ini tidak mencatat satu pun transaksi, jadi grafik penjualan hanya akan jadi angka

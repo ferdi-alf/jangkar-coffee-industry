@@ -220,8 +220,11 @@ pesan baru hanya di perhatian.
 
 - Halaman form berupa kartu-kartu bagian dengan judul dan satu kalimat, satu kolom 720 px, label di atas medan,
   contoh di placeholder.
-- Satu bilah simpan lengket di bawah badan (bukan `adm-drawer-foot` di dalam kartu), muncul aktif hanya bila ada
-  perubahan; tombol Simpan adalah aksi utama layar.
+- Satu bilah simpan di bawah badan (bukan `adm-drawer-foot` di dalam kartu); tombol Simpan adalah aksi utama layar.
+  Bilah lengket hanya selama ada perubahan; bilah bersih duduk di tempatnya di bawah form, dan tombolnya yang
+  nonaktif netral bergaris tepi selebar isinya, bukan emas pucat selebar penuh (T27, catatan gate 2026-12-08).
+- Form yang hanya boleh dilihat (staff di Outlet) memakai `fieldset disabled`: medan berlatar redup, bertepi
+  putus-putus, kursor larangan, tanpa bilah simpan.
 - Medan dari kanan ke kiri tidak pernah berdampingan di ponsel.
 
 ### 4.3 Form dua bahasa dengan `LocaleTabs` (Kategori, produk, Outlet, Timeline, SEO, Isi situs)
@@ -290,3 +293,38 @@ Dipilih karena paling padat dan dipakai staff setiap hari (alur 4).
 | ui-behavior: `DetailDrawer` adalah laci samping | Laci bawah 85 % untuk Pesan | Aturan proyek di CLAUDE.md |
 | dashboard-composition: admin paling sedikit empat grup dan tiga grafik | Empat grup, dua grafik bersumbu ditambah peta dan dua anatomi tanpa sumbu | Grafik hanya dari data nyata (CLAUDE.md); tidak ada data ketiga yang layak bersumbu |
 | ui-behavior: ilustrasi keadaan dari set ilustrasi | Potongan aset login L1 | Keluarga S1 yang sudah disetujui, tanpa aset baru |
+
+## 8. Status halaman (2026-12-08)
+
+Gate visual 13 halaman owner dan staff di 1440 dan 390 LULUS 2026-12-08 (`docs/gate-log.md`,
+`.screenshots/panel/*-final-*.png`). Tiga detail dari gate dirapikan di T27: tombol simpan nonaktif, medan staff
+yang tampak bisa disunting, celah di bawah form Kontak di 390.
+
+| Halaman | Status |
+| --- | --- |
+| Ringkasan situs `/dashboard` | Selesai, acuan (bagian 3) |
+| Menu utama `/menu` | Selesai, acuan (bagian 6), sakelar habis owner dan staff |
+| Produk roastery `/ecommerce`, Menu keliling `/keliling`, Kategori `/category`, Timeline `/timeline`, Pengguna `/pengguna` | Selesai, `ListBoard` |
+| Outlet `/outlet` | Selesai, form halaman dengan pratinjau peta (T29); staff baca saja |
+| Isi situs `/content` | Selesai, editor seksi dua bahasa |
+| SEO `/seo`, Kontak dan sosial `/kontak`, Profil `/profil` | Selesai, form halaman dengan `SaveBar` |
+| Pesan `/pesan` | Selesai, daftar berhalaman dan laci bawah |
+
+Ditunda tanpa tanggal (gate 2026-12-08): lebar konten yang tidak seragam antarhalaman, kartu Katalog yang melar,
+daftar negara di desktop, pengelompokan Isi situs. Sisi Bisnis (BI) menunggu halaman BI pertama.
+
+## 9. Catatan untuk learning loop workbench
+
+- **`check-layout --storage <berkas>`**: penyesuaian proyek di `.workbench/skills/visual-qa/scripts/check-layout.mjs`
+  (2026-12-07) supaya halaman di balik login bisa diperiksa dengan storageState Playwright. Kandidat untuk
+  workbench: opsi resmi, dengan peringatan bahwa berkasnya berisi cookie dan tidak boleh di repo.
+- **Celah pemeriksa "teks menimpa teks"**: teks yang langsung berada di elemen terpotong (`.adm-sr` dengan `clip`,
+  isi `.adm-ellipsis` dengan `overflow: hidden`) terhitung menimpa, karena pemeriksa mengklip kotak teks hanya lewat
+  induk teksnya, bukan elemen teks itu sendiri. Di proyek ini teksnya dibungkus `span`; perbaikan sebenarnya di alat.
+- **`check-feature-spec` `relations-complete`** gagal untuk laci detail atas entitas tanpa foreign key
+  (`contact_message`), karena entitas itu tidak pernah ada di erDiagram. Batas alat, diterima di gate spec panel.
+- **Bilah simpan lengket dan tangkapan halaman penuh**: elemen `position: sticky` di tangkapan halaman penuh
+  tercetak di posisi viewport dan meninggalkan tempat alurnya kosong. Pola: lengket hanya saat ada perubahan.
+- **Butir "Kontras tombol utama dengan latarnya" tidak membebaskan tombol nonaktif** dan hanya membaca warna isi:
+  tombol utama nonaktif bergaris tepi gagal 1:1, sedangkan tombol emas dengan `opacity: 0.5` lolos 3,1:1 padahal
+  tampilannya pucat. Usul untuk alat: lewati `:disabled` dan `aria-disabled`, dan hitung `opacity` serta tepi.

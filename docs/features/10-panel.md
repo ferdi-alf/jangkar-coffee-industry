@@ -400,7 +400,71 @@ Catatan gelombang: semua tugas `utama` dijalankan berurutan di satu sesi eksekus
 
 | V | Jaminan | Tes | Jenis | Merah | Hijau |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
+| V1 | K1, K2 | `check-layout` 13 rute 1440 dan 390 (`--storage`, build produksi :3301); `interact-v1` laci 390 | browser | pesan, timeline, kategori, produk roastery: teks pembaca layar dan potongan elipsis terhitung menimpa (lihat T26) | 13 lolos, 0 gagal; laci tertutup `inert`, Tab tidak masuk sidebar, buka: fokus di Ringkasan situs, Tab tetap di laci, Escape kembali ke Buka navigasi |
+| V2 | K4 | `--mock me-500`, `--mock me-401` | browser | - | 500: Panel belum bisa dimuat dan Coba lagi; 401: shell meminta `/login` (proksi memantulkan balik karena cookie sesi asli masih sah, akibat tiruan) |
+| V3 | K5, K6 | `shared/lib/form-errors.test.ts` | unit | - | lulus |
+| V4 | K15, K27, K28 | `capture-panel --mock empty`; grep CSS `/id` | browser | - | kosong berilustrasi, aksi sesuai izin; 0 aturan `.adm-` di 5 CSS `/id` |
+| V5 | K7 | `interact-b` celah kolom | browser | kolom kanal lebar (diperbaiki T14) | Item ke Kanal 128 px, Kanal ke Harga 71 px |
+| V6 | K8 | `overview.test.ts` | unit | - | 16 lulus |
+| V7 | K23, K24, K25 | `capture-panel --role staff` 13 halaman | browser | - | nol tulis diblokir yang tidak disengaja |
+| V8 | K9, K11, K12 | `menu-board.test.ts`, `list-boards.test.ts` | unit | - | lulus |
+| V9 | K1, K3, K15, K24 | `capture-panel` owner, staff, `--mock empty`, `--mock error` | browser | kaki 0 item saat galat (diperbaiki T14) | lolos |
+| V10 | K9, K10 | `interact-b` keliling | browser | - | lolos |
+| V11 | K11 | `capture-panel` ecommerce | browser | harga ganda di ponsel (diperbaiki T14) | lolos |
+| V12 | K12 | `interact-b` kategori | browser | - | tanpa medan slug; dialog menyebut 13 item |
+| V13 | K13 | `user-actions.test.ts` | unit | - | lulus |
+| V14 | K14 | `interact-b` pesan | browser | - | laci 0,85; mailto; Hapus hanya owner |
+| V15 | K16 | `content-groups.test.ts` | unit | segmen arsip tanpa label (ditambah ke kamus) | 7 lulus |
+| V16 | K16, K17 | `interact-c` isi situs | browser | - | PATCH satu medan; Buang perubahan? fokus di Batal |
+| V17 | K5, K6, K17 | `interact-c`, `interact-d` dengan `--mock-file` | browser | Kategori menimpa isian sesudah 503, Kontak dan Profil tanpa fokus (diperbaiki T21) | enam form lolos |
+| V18 | K18 | `interact-d` SEO dan Kontak, GET tiruan toko | browser | - | lolos |
+| V19 | K19 | `interact-d` outlet owner dan staff | browser | - | lolos |
+| V20 | K20 | `timeline-board.test.ts`, `interact-d` | unit, browser | - | 2 lulus; urut 2023, 2024, 2025 |
+| V21 | K21 | `useMediaCleanup.test.ts` | unit | - | 6 lulus |
+| V22 | K22 | `interact-d` profil, 400 dan 429 ditiru | browser | - | lolos |
+| V23 | K23 | `capture-panel --role staff` | browser | - | 5 halaman khusus owner, nol form |
+| V24 | K24, K25 | `interact-staff` `--mock soldout-ok` dan `soldout-reject` | browser | - | seketika; ditolak kembali dengan toast bernama item |
+| V25 | K26 | `product.routes.test.ts` | unit | - | lulus |
+| V26 | K1, K28 | grep pemakai komponen lama; seluruh gerbang | unit | - | gerbang hijau (web 213, api 35); T27: grep nol pemakai, empat berkas dihapus, gerbang ulang hijau (web 213, api 35, `turbo run build --force` 2 tugas) |
+| V27 | K1, K3 | satu kali `visual-reviewer` atas tangkapan `-final` | browser | kata patah di tabel sosial, medan dua kolom tidak rata | diperbaiki; sisanya dicatat untuk gate |
+| V28 | K2, K27 | `interact-rm` gerak dikurangi 390, 13 halaman owner | browser | - | nol animasi tak berujung; nol gulir samping |
+| V29 | K29 | `stats.test.ts`, `overview.test.ts`, dashboard nyata | unit | - | Isi situs 258 dari 258, Timeline 3 dari 3 |
+| V30 | K30 | `interact-v1` outlet, ubin peta diblokir | browser | - | peta lama masih ada di 300 ms, dibangun ulang sesudah jeda; kotak tetap 260 px; bilah simpan ada |
+| V31 | K31 | `content-groups.test.ts` | unit | - | lulus |
+
+### Pemeriksaan gelombang
+
+**T14, gelombang b (2026-12-08).** typecheck, lint, vitest web 197 lulus. `capture-panel` di dev :3300 dengan sesi tersimpan (satu kali masuk), enam halaman (`menu`, `keliling`, `ecommerce`, `category`, `pengguna`, `pesan`), 1440 dan 390: owner, `--role staff`, `--mock empty` (1440), `--mock error` (390). Semua: `overflowX` false, nol galat konsol selain respons 500 tiruan, nol "tulis diblokir". Interaksi (`--interact`, PATCH status pesan ditiru): tautan "Buat item baru" owner 1 dan staff 0; konfirmasi Keluarkan menyebut "tetap ada di Menu utama" dengan fokus di Batal; baris keliling staff tidak bisa diklik (0 dari 10); form kategori tanpa medan slug; dialog hapus kategori menyebut "13 item ... menjadi tanpa kategori"; laci pesan 0,85 tinggi layar dengan "Balas lewat email" `mailto:`, Hapus hanya owner. K7: papan Menu utama 800 px, celah tingkat kolom Item ke Kanal 128 px dan Kanal ke Harga 71 px (batas 160); per baris, nama terpendek menyisakan sampai 248 px, sifat tabel berkolom. Diperbaiki selama pemeriksaan: label sakelar patah ("Tersedi a"), kartu daftar setinggi layar dengan isi sedikit (kini setinggi isi, paling tinggi satu layar), harga ganda di Produk roastery ponsel, ikon Ubah ganda di ponsel, kaki "0 item" dan jumlah saringan yang tampil saat galat (kini disembunyikan, K3).
+
+**T21, gelombang c dan d (2026-12-08).** typecheck, lint, vitest web 212 lulus (24 berkas). `capture-panel` di dev :3300, enam halaman form (`content`, `seo`, `kontak`, `outlet`, `timeline`, `profil`) di 1440 dan 390: nol gulir samping, nol galat konsol, nol "tulis diblokir". V17 lewat `--mock-file` yang memenuhi setiap PATCH dan POST (tidak ada tulis ke API sungguhan): 422 bergalat di medan English pada Isi situs, SEO, Outlet, Timeline, Kategori membuka tab "English · 1 galat", fokus di medannya, kalimat kamus di bawah medan; Kontak (tanpa tab) memfokuskan medan WhatsApp; 503 memberi toast "Server belum siap dipakai untuk ini. Hubungi pengelola situs." dan isian utuh di keenam form. V16: badan PATCH Isi situs berisi satu medan; pindah seksi dengan perubahan memunculkan "Buang perubahan?" dengan fokus di Batal (`beforeunload` terpasang lewat `useUnsavedGuard`, tidak diuji otomatis). V18: peringatan izin indeks tampil di kartu dan di atas bilah simpan; Kontak hari ini hanya punya Instagram dan TikTok (Shopee dan Tokopedia belum diisi owner), kelompok "Toko daring" dibuktikan dengan GET tiruan yang menambah kedua toko. V19: catatan R-083 tampil; staff `fieldset disabled`, nol bilah simpan; kotak peta 260 px. V20: urut 2023, 2024, 2025, tanpa "kini", teks bantuan tampil. V22 (tiruan): medan kata sandi saat ini tersembunyi selama kata sandi baru kosong; 400 menaruh "Kata sandi saat ini salah." di medannya dengan fokus; 429 toast "Terlalu banyak percobaan. Tunggu satu menit." V21: uji unit `useMediaCleanup` 6 lulus. Diperbaiki selama pemeriksaan: form Kategori menimpa isian saat data dimuat ulang sesudah simpan gagal (kini diisi sekali per pembukaan), Kontak dan Profil tidak memfokuskan medan bergalat, tombol "Tambah tautan" patah dua baris.
+
+**T24, audit staff (2026-12-08).** `capture-panel --role staff` ke 13 halaman di 1440 dan 390: nol gulir samping, nol galat konsol, nol "tulis diblokir". Sidebar staff 8 tautan. `/content`, `/timeline`, `/seo`, `/kontak`, `/pengguna`: "Halaman ini khusus owner", nol form. `/category` dan `/ecommerce`: nol aksi baris, nol baris yang bisa diklik, nol aksi utama. `/menu`: 36 sakelar, nol aksi ubah. `/keliling`: 10 sakelar, 10 aksi Keluarkan, Impor sebagai aksi utama, baris tidak bisa diklik. `/outlet`: `fieldset disabled`, nol bilah simpan. `/pesan`: baris bisa dibuka (membaca diizinkan), Hapus tidak ada. `/profil`: bilah simpan (akun sendiri). V24: `--mock soldout-ok` sakelar dan coretan berubah seketika, toast "Americano ditandai habis."; sesudah muat ulang daftar nilai kembali karena tiruan tidak menulis ke basis data (di pemakaian nyata penimpa baru dilepas sesudah `onSuccess` menunggu muat ulang). `--mock soldout-reject`: kembali ke Tersedia, toast "Tanda habis Americano belum tersimpan. Peran Anda tidak berwenang melakukan ini." Catatan: API lokal :4000 sempat mati di tengah pemeriksaan (halaman "Panel belum bisa dimuat"); dinyalakan ulang lalu pemeriksaan diulang.
+
+**T28, kesiapan isi (2026-12-08).** Dua kueri baca saja di `stats.repository.ts` (tanpa migrasi): medan non-`image` seksi aktif (`home`, `products`, `menus`, `company`, `contacts`, berstatus published) dan tonggak timeline. Hitungan murni `contentTranslation` dan `timelineTranslation` teruji (`stats.test.ts`, 2); `overview.test.ts` 16. Data hari ini: Isi situs 258 dari 258, Timeline 3 dari 3.
+
+**T26, penutup (2026-12-08).** typecheck, lint, vitest web 213 dan api 35 lulus; `turbo run build --force` dua tugas lulus. `check-layout` 13 rute di build produksi :3301 dengan sesi owner, 1440 dan 390: 13 lolos, nol gagal. Sebelum itu lima rute gagal "teks menimpa teks": teks `.adm-sr` dan isi `.adm-ellipsis` yang langsung berada di elemen terpotong terhitung menimpa baris pertama, karena pemeriksa hanya mengklip lewat induk teksnya; teksnya kini dibungkus `span` (celah alat, untuk laporan learning loop T27), dan potongan pesan dijepit `min(520px, 100%)`. K28: nol aturan `.adm-` di lima CSS `/id`. LCP build produksi (`measure-lcp.mjs` dari PowerShell, median tiga kali): `/id` 1.960 ms di 360 dan 1.972 ms di 1440, CLS 0; `/login` 828 dan 832 ms. Gerak dikurangi di 390: nol animasi tak berujung di 13 halaman. `visual-reviewer` satu kali atas tangkapan `-final`: dua cacat objektif diperbaiki sebelum gate (nama platform patah di tabel sosial karena `RowTitle` berupa fragmen, kini satu kolom `.adm-social-text`; medan dua kolom meregang di samping medan berbantuan, kini `.adm-row-2 { align-items: start }`), sisanya dibawa ke gate. API lokal :4000 dua kali mati diam-diam di bawah `tsx watch`; dijalankan tanpa watch, tangkapan yang kena 500 diulang.
+
+**Keamanan, mode panduan (izin dan unggah).** Sumber saja. Tulis katalog owner, sold-out dan channels owner dan staff (`product.routes.test.ts`); semua rute tulis di modul panel memakai `requireAuth`, `requireRole` dan `requireCsrf`, kecuali `PATCH /contact/messages/:id` dan `PATCH /users/me` yang sengaja terbuka untuk setiap peran masuk. Hapus media lewat URL: owner, CSRF, hanya berkas yang punya baris `media`; pembersih klien hanya menghapus unggahan sesi saat batal, berkas lama baru sesudah simpan berhasil. Ditolak: tidak ada batas kepercayaan yang jebol di diff F-10. Catatan kebijakan, bukan kerentanan: `PATCH /contact/messages/:id` menerima `new`, `read`, `replied`, `spam` dari staff, sedangkan izinnya bernama `contact-messages.mark-read`; panel staff hanya menandai dibaca. Catatan kebenaran: `commit` menghapus berkas lama walau URL yang sama dipakai di tempat lain (misalnya gambar OG sama dengan gambar isi); sebelum F-10 berkas dihapus lebih awal lagi, saat tombol Hapus ditekan.
+
+**T27, dokumen dan pembersihan (2026-12-08).** Tiga detail gate: (1) tombol simpan nonaktif kini bergaris tepi putus-putus `--a-line-strong` dengan teks `--a-text-2` (sekitar 3,9:1 dan 7,9:1 terhadap putih), selebar isinya di ponsel; (2) medan `:disabled` (staff di Outlet) berlatar `--a-surface-2`, bertepi putus-putus, kursor larangan; (3) `SaveBar` lengket hanya saat `data-dirty="true"`, bilah bersih duduk di bawah form, jadi celah sekitar 150 px di bawah form Kontak 390 hilang (diperiksa: saat ada perubahan bilah `sticky` di dasar viewport dan tombol emas aktif). `DataTable`, `CatalogTable`, `StatCard`, `ChartCard` dihapus (grep nol pemakai) beserta CSS yatim `.adm-stat*`, `.adm-table*`, `.adm-pager-actions`. `CLAUDE.md` dan `docs/design/panel.md` (pola 4.2, status halaman bagian 8, catatan learning loop bagian 9) diperbarui. Gerbang: typecheck, lint, vitest web 213 dan api 35, `turbo run build --force`. `capture-panel` owner 8 halaman dan staff 3 halaman di 1440 dan 390: nol gulir samping, nol galat, nol tulis diblokir. `check-layout` 13 rute: 8 lolos; lima halaman form (Outlet, Isi situs, SEO, Kontak, Profil) gagal satu butir "Kontras tombol utama dengan latarnya" 1:1, karena pemeriksa membandingkan isi tombol dengan latarnya dan tidak membebaskan tombol nonaktif (WCAG 1.4.11 membebaskannya). Gaya lama emas 0,5 lolos hanya karena pemeriksa tidak membaca `opacity`. Dibawa ke Ferdi sebagai penyimpangan, bukan diselesaikan diam-diam.
+
+## Revisi polish putaran 1 (2026-12-08, direncanakan)
+
+Koreksi Ferdi sesudah T27 (gate-log 2026-12-08). Cetak biru lengkap dengan nilai dan kriteria terima:
+`C:\Users\User\.claude\plans\oke-pilihan-saya-dan-enumerated-pond-of-69d7e3cc-fcce-40c1-a10b-2c4a86c35527.md` langkah B.
+Polish berarti komposisi baru dan entrance yang dirancang, bukan permainan warna. Panel saja; situs tidak disentuh.
+
+| Tugas | Isi | Terima |
+| --- | --- | --- |
+| P1 | Radius sedang: kartu 14 px, kontrol 10 px, lencana pil; sakelar Tersedia tanpa bingkai, `SegmentedFilter` pil | Nol radius angka mentah di CSS panel |
+| P2 | `AdminShell` `width` wide 1180 atau form 760, kepala dan badan satu kontainer di tengah; `ListBoard` mengisi lebar | Menu utama 1440 tanpa sepertiga kanan kosong, tepi kiri kepala dan papan sama |
+| P3 | Audit perataan sel `tools/web/panel-align.mjs` (modul `--interact`) | 0 sel meleset di atas 2 px, 13 halaman, 1440 dan 390 |
+| P4 | `StateIllustration` diport dari workbench ui-react ke CSS `adm-ill-`, pemetaan per halaman; tumpuk biji dicabut dari panel | Ilustrasi tampil di `--mock empty` dan `--mock error`, diam di reduced motion |
+| P5 | Sidebar: aktif tanpa garis kiri (pil dan chip ikon, indikator berpindah), hitungan Pesan dan Habis, kartu akun | Tiga penanda aktif, kontras 3:1, nol permintaan berlebih |
+| P6 | Kartu Hari ini: angka besar menghitung, perubahan dari kemarin, tujuh kolom berlabel hari, rata-rata, garis lengkung dari data minggu yang menggambar diri | Entrance sekali di bawah 900 ms, statis di reduced motion |
+| P7 | Katalog 2x2 setinggi isi; asal pengunjung 10 teratas plus "Tampilkan semua" | Tanpa sel kosong tinggi; daftar tidak memanjang |
+| P8 | Seluruh gerbang, `capture-panel`, `check-layout`, satu `visual-reviewer` | Hijau kecuali penyimpangan yang diterima |
+| P9 | Dokumen dan gate visual | Keputusan Ferdi di gate-log |
 
 ## Definition of Done
 
@@ -409,7 +473,7 @@ Catatan gelombang: semua tugas `utama` dijalankan berurutan di satu sesi eksekus
 - [ ] Validasi server lengkap, dan error tampil di tempat yang benar sesuai tabel pemetaan error.
 - [ ] Semua state ada: loading (skeleton), kosong, kosong hasil filter, error, dan tanpa akses.
 - [ ] Aturan layout form, drawer, dan tombol dipatuhi; tampilan mobile sudah dicek.
-- [ ] Halaman utama (dashboard per role, list utama, detail utama) sudah melewati visual QA dan satu putaran polish (`skills/visual-qa/SKILL.md`), dan Ferdi menyetujui tampilannya lewat screenshot desktop dan mobile. Catat tanggal dan catatannya di sini.
+- [x] Halaman utama (dashboard per role, list utama, detail utama) sudah melewati visual QA dan satu putaran polish (`skills/visual-qa/SKILL.md`), dan Ferdi menyetujui tampilannya lewat screenshot desktop dan mobile. Catat tanggal dan catatannya di sini. 2026-12-08: Ferdi "setujui" atas 13 halaman owner dan staff; tiga detail kecil dirapikan di T27, sisanya dicatat di gate-log.
 - [ ] Komposisi memakai komponen penegak: group horizontal dengan `SectionRow`, panel data yang bisa bertambah dengan `DataPanel`, media + field dengan `MediaFieldGroup`, select orang dengan `entity="user"`, input satu baris berikon, container sesuai tabel di `references/frontend/ui-behavior.md`, dan tanpa angka z-index manual.
 - [ ] Tanggal, uang, dan zona waktu memakai helper.
 - [ ] Tidak ada N+1 query, list memakai pagination atau limit, dan index untuk filter dan sort tersedia.
