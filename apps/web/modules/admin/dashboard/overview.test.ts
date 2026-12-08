@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { attentionItems, auditSentence, greeting, groupAudit, primaryAction, summarySentence, today, totalVisits, type Overview } from "./overview";
+import { attentionItems, auditSentence, catalogFigures, entityLabel, greeting, groupAudit, primaryAction, summarySentence, today, totalVisits, type Overview } from "./overview";
 
 const base: Overview = {
   counts: {
@@ -91,5 +91,40 @@ describe("angka", () => {
     expect(auditSentence({ action: "login", entity: "admin_user", summary: null, at: "", actor: null })).toBe("Masuk panel");
     expect(auditSentence({ action: "update", entity: "product", summary: null, at: "", actor: null })).toBe("Mengubah produk");
     expect(auditSentence({ action: "delete", entity: "timeline", summary: null, at: "", actor: null })).toBe("Menghapus tonggak");
+  });
+});
+
+describe("catalogFigures (K8)", () => {
+  it("empat angka katalog, masing-masing sekali, tanpa habis dan pesan baru", () => {
+    const figs = catalogFigures(base);
+    expect(figs.map((f) => [f.key, f.value])).toEqual([
+      ["published", 40],
+      ["roastery", 4],
+      ["categories", 6],
+      ["outlets", 1],
+    ]);
+    expect(figs[0]!.unit).toBe("dari 40 produk tayang");
+    const values = figs.map((f) => f.value);
+    expect(values).not.toContain(base.counts.contactNew);
+  });
+
+  it("menulis 0, bukan kosong, untuk katalog kosong", () => {
+    const empty = { counts: { ...base.counts, publishedProducts: 0, products: 0, ecommerceProducts: 0, categories: 0, outlets: 0 } };
+    expect(catalogFigures(empty).every((f) => f.value === 0)).toBe(true);
+    expect(catalogFigures(empty)[0]!.unit).toBe("dari 0 produk tayang");
+  });
+
+  it("isi situs dan timeline ikut kesiapan dan daftar perhatian (K29, V29)", () => {
+    expect(entityLabel("page_content")).toBe("Isi situs");
+    expect(entityLabel("timeline_entry")).toBe("Timeline");
+    const items = attentionItems({
+      ...base,
+      translation: [
+        { entity: "product", total: 40, id: 40, en: 40 },
+        { entity: "page_content", total: 230, id: 230, en: 228 },
+        { entity: "timeline_entry", total: 3, id: 3, en: 2 },
+      ],
+    });
+    expect(items.at(-1)).toMatchObject({ key: "translation", text: "3 entri belum punya versi English" });
   });
 });

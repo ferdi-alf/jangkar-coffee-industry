@@ -9,7 +9,6 @@ import { TextField } from "@/shared/components/Field";
 import {
   ALLOWED_MIME,
   MAX_UPLOAD_BYTES,
-  useDeleteMedia,
   useUploadMedia,
 } from "@/modules/media/hooks/useMedia";
 import { ApiError } from "@/shared/lib/api-client";
@@ -53,21 +52,26 @@ export function MediaUploadField({
   const [error, setError] = useState<string | undefined>();
 
   const upload = useUploadMedia();
-  const remove = useDeleteMedia();
 
   /* Hanya URL storage Supabase yang boleh dihapus. Nilai lama berupa jalur
      statis di public/ TIDAK punya baris media dan bukan milik kita untuk
      dihapus; mencoba menghapusnya hanya menghasilkan galat yang membingungkan. */
-  const isUploaded = Boolean(value && value.includes("/storage/v1/object/public/"));
+  const isUploaded = Boolean(
+    value && value.includes("/storage/v1/object/public/"),
+  );
 
   async function submit(): Promise<void> {
     setError(undefined);
     if (!file) return setError("Pilih berkas gambar lebih dulu.");
     if (file.size > MAX_UPLOAD_BYTES) {
-      return setError(`Berkas terlalu besar. Maksimum ${Math.round(MAX_UPLOAD_BYTES / 1024 / 1024)} MB.`);
+      return setError(
+        `Berkas terlalu besar. Maksimum ${Math.round(MAX_UPLOAD_BYTES / 1024 / 1024)} MB.`,
+      );
     }
-    if (!ALLOWED_MIME.includes(file.type)) return setError("Jenis berkas tidak didukung.");
-    if (!altId.trim() || !altEn.trim()) return setError("Alt text wajib diisi di kedua bahasa.");
+    if (!ALLOWED_MIME.includes(file.type))
+      return setError("Jenis berkas tidak didukung.");
+    if (!altId.trim() || !altEn.trim())
+      return setError("Alt text wajib diisi di kedua bahasa.");
 
     try {
       const created = await upload.mutateAsync({
@@ -82,27 +86,19 @@ export function MediaUploadField({
         setError("Isi berkas tidak cocok dengan jenisnya.");
         return;
       }
-      setError(err instanceof ApiError ? err.message : "Gagal mengunggah gambar.");
+      setError(
+        err instanceof ApiError ? err.message : "Gagal mengunggah gambar.",
+      );
     }
   }
 
-  async function clear(): Promise<void> {
-    const previous = value;
+  /* Hanya melepas nilai. Berkasnya TIDAK dihapus di sini (T22, K21): form pemanggil memegang
+     `useMediaCleanup`, yang menghapus berkas lama hanya sesudah simpan berhasil dan membuang unggahan sesi
+     saat form ditutup tanpa simpan. Menghapus seketika dulu membuat situs menunjuk berkas yang sudah hilang
+     bila form akhirnya tidak disimpan. */
+  function clear(): void {
     onChange(null);
     setFile(null);
-
-    /* Berkas lama dibuang dari storage supaya tidak menumpuk jadi sampah yang
-       tidak terlihat di panel mana pun sejak halaman Media dihapus. Kegagalan
-       DITELAN: yang penting bagi pemakai adalah gambarnya lepas dari produk,
-       dan berkas yatim jauh lebih ringan akibatnya daripada form yang menolak
-       menyimpan karena pembersihan gagal. */
-    if (previous && previous.includes("/storage/v1/object/public/")) {
-      try {
-        await remove.mutateAsync({ url: previous });
-      } catch {
-        /* sengaja diabaikan, lihat alasan di atas */
-      }
-    }
   }
 
   return (
@@ -123,8 +119,7 @@ export function MediaUploadField({
               type="button"
               className="adm-btn"
               data-variant="ghost"
-              onClick={() => void clear()}
-              disabled={remove.isPending}
+              onClick={clear}
             >
               <Trash2 size={15} aria-hidden="true" />
               <span>{isUploaded ? "Hapus gambar" : "Lepas gambar"}</span>

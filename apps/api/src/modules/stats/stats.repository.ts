@@ -17,6 +17,44 @@ async function count(
   return n ?? 0;
 }
 
+/**
+ * Seksi isi yang dibaca situs hari ini (K29). Seksi lama yang diarsipkan (hero, chain, about, contact, outlet, menu,
+ * keliling, roastery, origin) menunggu dihapus pada hari rilis dan tidak dihitung: kekurangan di sana tidak pernah
+ * terlihat pengunjung. Sama dengan peta `CONTENT_PAGE_OF` di apps/web/modules/content/lib/content-groups.ts.
+ */
+export const ACTIVE_CONTENT_SECTIONS = ["home", "products", "menus", "company", "contacts"] as const;
+
+type Translated = { locale: string; value?: string | null; title?: string | null };
+
+function filled(rows: Translated[] | null | undefined, locale: "id" | "en", key: "value" | "title"): boolean {
+  return (rows ?? []).some((r) => r.locale === locale && (r[key] ?? "").trim().length > 0);
+}
+
+/** Medan teks seksi aktif: total, berapa yang terisi id, berapa yang terisi en. Medan `image` tidak dihitung. */
+export function contentTranslation(
+  rows: { kind: string; page_content_translation: Translated[] | null }[],
+): { entity: string; total: number; id: number; en: number } {
+  const text = rows.filter((r) => r.kind !== "image");
+  return {
+    entity: "page_content",
+    total: text.length,
+    id: text.filter((r) => filled(r.page_content_translation, "id", "value")).length,
+    en: text.filter((r) => filled(r.page_content_translation, "en", "value")).length,
+  };
+}
+
+/** Tonggak timeline: total, berapa yang berjudul id, berapa yang berjudul en. */
+export function timelineTranslation(
+  rows: { timeline_entry_translation: Translated[] | null }[],
+): { entity: string; total: number; id: number; en: number } {
+  return {
+    entity: "timeline_entry",
+    total: rows.length,
+    id: rows.filter((r) => filled(r.timeline_entry_translation, "id", "title")).length,
+    en: rows.filter((r) => filled(r.timeline_entry_translation, "en", "title")).length,
+  };
+}
+
 function isoDate(d: Date): string {
   return d.toISOString().slice(0, 10);
 }
@@ -88,7 +126,7 @@ export async function overview(
     }
   }
 
-  const translation = await Promise.all(
+  const translation: { entity: string; total: number; id: number; en: number }[] = await Promise.all(
     (
       [
         ["product", "product_translation"],
@@ -103,6 +141,23 @@ export async function overview(
       ]);
       return { entity, total, id: idCount, en: enCount };
     }),
+  );
+
+  /* Dua kueri baca saja (K29, T28): kesiapan English isi situs dan timeline. Baris kecil (puluhan sampai ratusan),
+     jadi dihitung di sini; tanpa migrasi. */
+  const [contentRows, timelineRows] = await Promise.all([
+    supabase
+      .from("page_content")
+      .select("kind, page_section!inner(key, status), page_content_translation(locale, value)")
+      .in("page_section.key", [...ACTIVE_CONTENT_SECTIONS])
+      .eq("page_section.status", "published"),
+    supabase.from("timeline_entry").select("timeline_entry_translation(locale, title)"),
+  ]);
+  if (contentRows.error) throw new Error(contentRows.error.message);
+  if (timelineRows.error) throw new Error(timelineRows.error.message);
+  translation.push(
+    contentTranslation((contentRows.data ?? []) as unknown as Parameters<typeof contentTranslation>[0]),
+    timelineTranslation((timelineRows.data ?? []) as unknown as Parameters<typeof timelineTranslation>[0]),
   );
 
   const { data: auditRows } = await supabase

@@ -30,7 +30,8 @@ export type SeoPayload = Partial<Omit<SeoSettings, "translations">> & {
 export function useSaveSeo() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (payload: SeoPayload) => api.patch<SeoSettings>("/settings/seo", payload),
+    mutationFn: (payload: SeoPayload) =>
+      api.patch<SeoSettings>("/settings/seo", payload),
     /* Respons PATCH adalah bentuk tersimpan yang baru, jadi ia dipasang
        langsung ke cache. Tanpa ini form berkedip ke nilai lama sesaat sebelum
        refetch selesai. */
@@ -85,7 +86,13 @@ function useInvalidateSocial() {
 export function useSaveSocial() {
   const invalidate = useInvalidateSocial();
   return useMutation({
-    mutationFn: ({ id, payload }: { id: string | null; payload: SocialPayload }) =>
+    mutationFn: ({
+      id,
+      payload,
+    }: {
+      id: string | null;
+      payload: SocialPayload;
+    }) =>
       id
         ? api.patch<{ id: string }>(`/settings/social/${id}`, payload)
         : api.post<{ id: string }>("/settings/social", payload),
@@ -96,7 +103,8 @@ export function useSaveSocial() {
 export function useDeleteSocial() {
   const invalidate = useInvalidateSocial();
   return useMutation({
-    mutationFn: (id: string) => api.remove<{ id: string }>(`/settings/social/${id}`),
+    mutationFn: (id: string) =>
+      api.remove<{ id: string }>(`/settings/social/${id}`),
     onSuccess: invalidate,
   });
 }

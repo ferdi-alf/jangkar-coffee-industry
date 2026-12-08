@@ -3,51 +3,56 @@
 import { useState } from "react";
 
 import { AdminShell } from "@/modules/admin/components/AdminShell";
-import { CatalogTable } from "@/modules/product/components/CatalogTable";
+import { useSession } from "@/modules/admin/hooks/useSession";
+import { DeleteMenuItem } from "@/modules/product/components/MenuBoard";
 import { ProductFormDrawer } from "@/modules/product/components/ProductFormDrawer";
+import { RoasteryBoard } from "@/modules/product/components/RoasteryBoard";
 import type { ProductDetail } from "@/modules/product/contracts/product";
-import { useProductDetail } from "@/modules/product/hooks/useProducts";
+import { useDeleteProduct, useProductDetail } from "@/modules/product/hooks/useProducts";
+import { AddButton } from "@/shared/components/ListBoard";
 
 /**
- * Produk ecommerce, yaitu barang yang dijual di Shopee dan Tokopedia.
+ * Produk roastery (F-18): barang kemasan yang dijual di Shopee dan Tokopedia.
  *
- * Terpisah dari /menu atas permintaan pemilik proyek, dan pemisahannya nyata di
- * basis data lewat `product.is_ecommerce`, bukan sekadar tampilan. Halaman ini
- * membuat produk dengan penanda itu menyala, /menu membuatnya mati, jadi satu
- * produk tidak bisa nyasar ke daftar yang salah karena centang yang keliru.
- *
- * Bedanya dengan form menu hanya dua: ada UNGGAH GAMBAR, dan ada tautan Shopee
- * serta Tokopedia. Keduanya memang hanya berarti di sini, karena kartu Roastery
- * di beranda merender gambar dan tombol tokonya, sedangkan menu outlet tidak.
+ * Terpisah dari /menu, dan pemisahannya nyata di basis data lewat `product.is_ecommerce`. Halaman ini membuat
+ * produk dengan penanda itu menyala, jadi satu produk tidak bisa nyasar ke daftar yang salah. Form ecommerce
+ * membawa unggah gambar dan tautan toko, karena halaman Produk situs merender keduanya.
  */
 export default function EcommercePage() {
+  const { can } = useSession();
+  const manage = can("roastery-products.manage");
   const [editing, setEditing] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
+  const [removing, setRemoving] = useState<ProductDetail | null>(null);
   const detail = useProductDetail(editing);
+  const remove = useDeleteProduct();
+  const product = (detail.data as ProductDetail | undefined) ?? null;
 
   return (
-    <AdminShell>
-      <CatalogTable
-        ecommerce
-        emptyLabel="Belum ada produk ecommerce."
-        searchPlaceholder="Cari nama produk..."
-        addLabel="Tambah produk"
-        onAdd={() => setCreating(true)}
-        onEdit={setEditing}
-      />
+    <AdminShell
+      permission="roastery-products.view"
+      actions={manage ? <AddButton label="Tambah produk roastery" onClick={() => setCreating(true)} /> : null}
+    >
+      <RoasteryBoard onEdit={setEditing} />
 
-      <ProductFormDrawer
-        open={creating}
-        product={null}
-        variant="ecommerce"
-        onClose={() => setCreating(false)}
-      />
-      <ProductFormDrawer
-        open={Boolean(editing)}
-        product={(detail.data as ProductDetail | undefined) ?? null}
-        variant="ecommerce"
-        onClose={() => setEditing(null)}
-      />
+      {manage ? (
+        <>
+          <ProductFormDrawer open={creating} product={null} variant="ecommerce" onClose={() => setCreating(false)} />
+          <ProductFormDrawer
+            open={Boolean(editing)}
+            product={product}
+            variant="ecommerce"
+            onClose={() => setEditing(null)}
+            onDelete={() => product && setRemoving(product)}
+          />
+          <DeleteMenuItem
+            item={removing}
+            onClose={() => setRemoving(null)}
+            remove={remove}
+            onDeleted={() => setEditing(null)}
+          />
+        </>
+      ) : null}
     </AdminShell>
   );
 }

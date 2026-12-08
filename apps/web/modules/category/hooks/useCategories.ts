@@ -16,7 +16,8 @@ export interface CategoryItem {
 }
 
 export interface CategoryPayload {
-  slug: string;
+  /** Tidak dikirim panel: server membuatnya dari nama Indonesia lalu menguncinya (R-081). */
+  slug?: string;
   sortOrder: number;
   status: "draft" | "published" | "archived";
   translations: Record<"id" | "en", { name: string; description: string | null }>;

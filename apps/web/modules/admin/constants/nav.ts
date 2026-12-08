@@ -124,6 +124,6 @@ export const ADMIN_PAGE_TITLE: Record<string, { title: string; sub: string }> = 
   "/seo": { title: "SEO", sub: "Judul, deskripsi, kata kunci, dan gambar berbagi." },
   "/kontak": { title: "Kontak dan sosial", sub: "Nomor, surel, dan tautan sosial yang tampil di situs." },
   "/profil": { title: "Profil", sub: "Akun Anda sendiri." },
-  "/pengguna": { title: "Pengguna", sub: "Akun admin lain dan perannya." },
+  "/pengguna": { title: "Pengguna", sub: "Akun panel, peran, dan siapa yang boleh masuk." },
   "/pesan": { title: "Pesan", sub: "Kiriman dari form kontak situs." },
 };

@@ -8,6 +8,7 @@ import { toast } from "sonner";
 
 import { ADMIN_PAGE_TITLE, navFor } from "@/modules/admin/constants/nav";
 import { useSession } from "@/modules/admin/hooks/useSession";
+import { DiscardDialog, useHasUnsaved } from "@/shared/components/SaveBar";
 import { ErrorState, NoAccessState } from "@/shared/components/States";
 import { api } from "@/shared/lib/api-client";
 
@@ -71,6 +72,24 @@ const navClosedStore = {
 };
 
 /**
+ * Lebar di bawah 1024 px, tempat sidebar menjadi laci. Dibaca lewat
+ * `useSyncExternalStore` di atas `matchMedia`, bukan state di dalam effect:
+ * server menganggap desktop (laci tidak `inert`), klien menyelaraskan sesudah hidrasi.
+ */
+const NARROW_QUERY = "(max-width: 1023px)";
+const narrowStore = {
+  subscribe(listener: () => void): () => void {
+    const mq = window.matchMedia(NARROW_QUERY);
+    mq.addEventListener("change", listener);
+    return () => mq.removeEventListener("change", listener);
+  },
+  get: (): boolean => window.matchMedia(NARROW_QUERY).matches,
+  server: (): boolean => false,
+};
+
+const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/**
  * Kerangka panel: sidebar, topbar, dan penjaga sesi di sisi klien.
  *
  * DUA LAPIS PENJAGA, dan keduanya perlu.
@@ -105,19 +124,52 @@ export function AdminShell({
   const { user, permissions, isLoading, unauthenticated, error, refetch } = useSession();
   const [open, setOpen] = useState(false);
   const navId = useId();
+  /* Form halaman dengan perubahan belum disimpan: tautan sidebar bertanya dulu (K17). */
+  const hasUnsaved = useHasUnsaved();
+  const [leaveTo, setLeaveTo] = useState<string | null>(null);
 
-  /* Escape menutup laci navigasi ponsel, lalu fokus kembali ke tombol menu (panel.md T8). */
+  /* Laci ponsel (panel.md T8, K2): `inert` saat tertutup, fokus ke tautan pertama saat dibuka, Tab
+     berputar di dalam laci, Escape menutup lalu fokus kembali ke tombol menu. */
   const burger = useRef<HTMLButtonElement>(null);
+  const side = useRef<HTMLElement>(null);
+  const narrow = useSyncExternalStore(narrowStore.subscribe, narrowStore.get, narrowStore.server);
+  const drawerOpen = narrow && open;
+
+  const closeDrawer = useCallback(() => {
+    setOpen(false);
+    burger.current?.focus();
+  }, []);
+
   useEffect(() => {
-    if (!open) return;
+    if (!drawerOpen) return;
+    const panel = side.current;
+    panel?.querySelector<HTMLElement>(".adm-nav-item")?.focus();
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setOpen(false);
-      burger.current?.focus();
+      if (event.key === "Escape") {
+        /* Overlay yang terbuka di atas laci menangani Escape-nya sendiri lebih dulu. */
+        if (event.defaultPrevented) return;
+        closeDrawer();
+        return;
+      }
+      if (event.key !== "Tab" || !panel) return;
+      const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+        (el) => el.offsetParent !== null,
+      );
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const inside = panel.contains(document.activeElement);
+      if (event.shiftKey && (document.activeElement === first || !inside)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !inside)) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [drawerOpen, closeDrawer]);
 
   /**
    * Grup sidebar yang sedang TERTUTUP.
@@ -204,13 +256,13 @@ export function AdminShell({
 
   return (
     <div className="adm-shell" data-page={pageType}>
-      {open ? (
-        <div className="adm-scrim" onClick={() => setOpen(false)} aria-hidden="true" />
-      ) : null}
+      {drawerOpen ? <div className="adm-scrim" onClick={closeDrawer} aria-hidden="true" /> : null}
 
       <aside
+        ref={side}
         className="adm-side"
-        data-open={open}
+        data-open={drawerOpen}
+        inert={narrow && !open}
         data-check="nav-menu"
         data-nav-pattern="drawer"
         aria-label="Navigasi panel"
@@ -273,7 +325,13 @@ export function AdminShell({
                          dalam efek, yang memicu render bertingkat setiap kali
                          halaman berpindah. Menutupnya di tempat kejadian lebih
                          murah dan lebih jelas sebabnya. */
-                      onClick={() => setOpen(false)}
+                      onClick={(event) => {
+                        if (drawerOpen) closeDrawer();
+                        if (hasUnsaved && !active) {
+                          event.preventDefault();
+                          setLeaveTo(item.href);
+                        }
+                      }}
                     >
                       <Icon size={17} aria-hidden="true" />
                       <span>{item.label}</span>
@@ -294,8 +352,7 @@ export function AdminShell({
           </div>
           <button
             type="button"
-            className="adm-nav-item"
-            style={{ width: "100%", background: "transparent", border: "none", cursor: "pointer", font: "inherit", textAlign: "left" }}
+            className="adm-nav-item adm-signout"
             onClick={() => {
               toast.info("Keluar dari panel.");
               void signOut();
@@ -314,11 +371,11 @@ export function AdminShell({
             type="button"
             className="adm-burger"
             data-check="nav-toggle"
-            aria-expanded={open}
-            aria-label={open ? "Tutup navigasi" : "Buka navigasi"}
-            onClick={() => setOpen((v) => !v)}
+            aria-expanded={drawerOpen}
+            aria-label={drawerOpen ? "Tutup navigasi" : "Buka navigasi"}
+            onClick={() => (drawerOpen ? closeDrawer() : setOpen(true))}
           >
-            {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+            {drawerOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
           <div className="adm-top-title">
             <h1>{page.title}</h1>
@@ -335,6 +392,16 @@ export function AdminShell({
           )}
         </main>
       </div>
+
+      <DiscardDialog
+        open={leaveTo !== null}
+        onCancel={() => setLeaveTo(null)}
+        onDiscard={() => {
+          const href = leaveTo;
+          setLeaveTo(null);
+          if (href) router.push(href);
+        }}
+      />
     </div>
   );
 }

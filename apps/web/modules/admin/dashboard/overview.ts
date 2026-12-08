@@ -126,6 +126,8 @@ const ENTITY: Record<string, string> = {
   product: "Produk",
   category: "Kategori",
   outlet: "Outlet",
+  page_content: "Isi situs",
+  timeline_entry: "Timeline",
   timeline: "Tonggak",
   media: "Gambar",
   seo: "Setelan SEO",
@@ -136,6 +138,26 @@ const ENTITY: Record<string, string> = {
   content: "Isi situs",
   content_section: "Isi situs",
 };
+
+/**
+ * Angka katalog untuk blok Katalog di kolom Kesiapan isi (catatan gate 2, K8). Menggantikan kalimat katalog lama,
+ * jadi tiap angka muncul sekali di halaman: habis dan pesan baru tetap hanya di daftar perhatian.
+ */
+export interface CatalogFigure {
+  key: "published" | "roastery" | "categories" | "outlets";
+  value: number;
+  unit: string;
+}
+
+export function catalogFigures(data: Pick<Overview, "counts">): CatalogFigure[] {
+  const c = data.counts;
+  return [
+    { key: "published", value: c.publishedProducts, unit: `dari ${num(c.products)} produk tayang` },
+    { key: "roastery", value: c.ecommerceProducts, unit: "produk roastery" },
+    { key: "categories", value: c.categories, unit: "kategori" },
+    { key: "outlets", value: c.outlets, unit: "outlet" },
+  ];
+}
 
 export const entityLabel = (entity: string) => ENTITY[entity] ?? "Isi situs";
 

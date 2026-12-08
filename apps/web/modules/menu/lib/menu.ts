@@ -35,7 +35,9 @@ export interface MenuApiCategory {
 export const ROASTERY_CORNER = "roastery-corner";
 
 /** Slug kategori non-kopi. Slug dikunci (R-081), jadi aman jadi pembeda. */
-export const NON_COFFEE = "non-coffee";
+export const NON_COFFEE_SLUG = "non-coffee";
+/** Nama lama, masih dipakai KelilingBoard. */
+export const NON_COFFEE = NON_COFFEE_SLUG;
 
 /**
  * "8000" jadi "8k", sesuai cara menu cetaknya menulis harga.
@@ -111,10 +113,10 @@ export function groupOutletMenu(
  */
 export function groupKelilingMenu(products: MenuApiProduct[]): MenuCategory[] {
   const coffee: MenuCategory = { id: "coffee", name: "Coffee", items: [] };
-  const nonCoffee: MenuCategory = { id: NON_COFFEE, name: "Non-Coffee", items: [] };
+  const nonCoffee: MenuCategory = { id: NON_COFFEE_SLUG, name: "Non-Coffee", items: [] };
 
   for (const product of products) {
-    (product.categorySlug === NON_COFFEE ? nonCoffee : coffee).items.push(toItem(product));
+    (product.categorySlug === NON_COFFEE_SLUG ? nonCoffee : coffee).items.push(toItem(product));
   }
 
   return [coffee, nonCoffee].filter((group) => group.items.length > 0);

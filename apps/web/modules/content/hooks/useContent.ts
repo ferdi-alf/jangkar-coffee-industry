@@ -35,8 +35,13 @@ export function useContentSections() {
 export function useSaveContent() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: ({ key, fields }: { key: string; fields: { id: string; values: Record<"id" | "en", string> }[] }) =>
-      api.patch<{ key: string }>(`/content/${key}`, { fields }),
+    mutationFn: ({
+      key,
+      fields,
+    }: {
+      key: string;
+      fields: { id: string; values: Record<"id" | "en", string> }[];
+    }) => api.patch<{ key: string }>(`/content/${key}`, { fields }),
     onSuccess: () => client.invalidateQueries({ queryKey: qk.content.all }),
   });
 }

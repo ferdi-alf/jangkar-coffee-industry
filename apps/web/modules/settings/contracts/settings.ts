@@ -80,7 +80,8 @@ export const SETTINGS_ERROR: Record<string, string> = {
   "url.invalid": "Tautan tidak valid.",
   "url.insecure": "Tautan harus diawali https://",
   "url.tooLong": "Tautan terlalu panjang.",
-  "handle.invalid": "Handle hanya huruf, angka, dan garis bawah, tanpa tanda @.",
+  "handle.invalid":
+    "Handle hanya huruf, angka, dan garis bawah, tanpa tanda @.",
   "color.invalid": "Warna harus berbentuk #RRGGBB.",
   "phoneHref.invalid": "Format tautan telepon harus seperti tel:+628123456789.",
   "email.invalid": "Alamat surel tidak valid.",

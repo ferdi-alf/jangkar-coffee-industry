@@ -1,13 +1,22 @@
 "use client";
 
 import { useEffect } from "react";
-import { useForm, useWatch, type Control, type UseFormSetValue } from "react-hook-form";
+import {
+  useForm,
+  useWatch,
+  type Control,
+  type UseFormSetValue,
+} from "react-hook-form";
 import { toast } from "sonner";
 
 import { useCategoryList } from "@/modules/category/hooks/useCategories";
 import { TextAreaField, TextField } from "@/shared/components/Field";
 import { FormDrawer } from "@/shared/components/FormDrawer";
 import { LocaleTabs } from "@/shared/components/LocaleTabs";
+import {
+  useMediaCleanup,
+  type MediaCleanup,
+} from "@/modules/media/hooks/useMediaCleanup";
 import { MediaUploadField } from "@/shared/components/MediaUploadField";
 import { ApiError } from "@/shared/lib/api-client";
 
@@ -149,9 +158,11 @@ const FIELD_MAP: Record<string, keyof Values> = {
 function ProductImageField({
   control,
   setValue,
+  cleanup,
 }: {
   control: Control<Values>;
   setValue: UseFormSetValue<Values>;
+  cleanup: MediaCleanup;
 }) {
   const titleId = useWatch({ control, name: "titleId" });
   const image = useWatch({ control, name: "image" });
@@ -161,7 +172,10 @@ function ProductImageField({
       label="Gambar produk"
       hint="Tampil di kartu Roastery pada beranda. JPG, PNG, WebP, atau AVIF."
       value={image || null}
-      onChange={(url) => setValue("image", url ?? "", { shouldDirty: true })}
+      onChange={(url) => {
+        cleanup.track(image, url);
+        setValue("image", url ?? "", { shouldDirty: true });
+      }}
       defaultAlt={titleId}
     />
   );
@@ -184,6 +198,13 @@ export function ProductFormDrawer({
   /** Hapus dari kaki form ubah. Dipakai di ponsel, tempat aksi hapus tidak lagi ada di baris (panel.md 4.1). */
   onDelete?: () => void;
 }) {
+  /* Unggahan sesi dibuang saat form ditutup tanpa simpan; berkas lama dihapus hanya sesudah simpan (K21). */
+  const cleanup = useMediaCleanup();
+  const close = () => {
+    void cleanup.discard();
+    onClose();
+  };
+
   const isEcommerce = variant === "ecommerce";
 
   const create = useCreateProduct();
@@ -204,7 +225,6 @@ export function ProductFormDrawer({
     formState: { errors },
   } = useForm<Values>({ defaultValues: EMPTY, mode: "onBlur" });
 
-
   useEffect(() => {
     if (!open) return;
     reset(toValues(product));
@@ -214,7 +234,10 @@ export function ProductFormDrawer({
     if (error instanceof ApiError && error.code === "VALIDATION_ERROR") {
       for (const detail of error.details) {
         const field = FIELD_MAP[detail.field];
-        if (field) setError(field, { message: PRODUCT_ERROR[detail.message] ?? detail.message });
+        if (field)
+          setError(field, {
+            message: PRODUCT_ERROR[detail.message] ?? detail.message,
+          });
       }
       toast.error("Ada isian yang belum benar.");
       return;
@@ -242,8 +265,11 @@ export function ProductFormDrawer({
     const payload: ProductPayload = {
       sku: values.sku.trim(),
       categoryId: values.categoryId || null,
-      image: isEcommerce ? values.image.trim() || null : (product?.image ?? null),
-      basePrice: values.basePrice.trim() === "" ? null : Number(values.basePrice),
+      image: isEcommerce
+        ? values.image.trim() || null
+        : (product?.image ?? null),
+      basePrice:
+        values.basePrice.trim() === "" ? null : Number(values.basePrice),
       priceNote: values.priceNote.trim() || null,
       isSignature: values.isSignature,
       isFavourite: values.isFavourite,
@@ -255,8 +281,14 @@ export function ProductFormDrawer({
       status: values.status,
       sortOrder: Number(values.sortOrder) || 0,
       translations: {
-        id: { title: values.titleId.trim(), description: values.descId.trim() || null },
-        en: { title: values.titleEn.trim(), description: values.descEn.trim() || null },
+        id: {
+          title: values.titleId.trim(),
+          description: values.descId.trim() || null,
+        },
+        en: {
+          title: values.titleEn.trim(),
+          description: values.descEn.trim() || null,
+        },
       },
       marketplaceLinks: links,
     };
@@ -265,14 +297,19 @@ export function ProductFormDrawer({
        seluruh daftar kanal, jadi menyunting harga dari halaman /menu akan
        diam-diam mencabut item itu dari menu keliling. */
     if (!product && defaultChannels?.length) {
-      payload.channels = defaultChannels.map((channel) => ({ channel, available: true }));
+      payload.channels = defaultChannels.map((channel) => ({
+        channel,
+        available: true,
+      }));
     }
 
     const done = () => {
+      void cleanup.commit([values.image]);
       toast.success(product ? "Perubahan disimpan." : "Item ditambahkan.");
       onClose();
     };
-    if (product) update.mutate({ id: product.id, payload }, { onSuccess: done, onError });
+    if (product)
+      update.mutate({ id: product.id, payload }, { onSuccess: done, onError });
     else create.mutate(payload, { onSuccess: done, onError });
   });
 
@@ -282,8 +319,10 @@ export function ProductFormDrawer({
     <FormDrawer
       open={open}
       title={product ? `Ubah ${noun}` : `Tambah ${noun}`}
-      description={product ? product.sku : "Isi kedua bahasa sebelum menyimpan."}
-      onClose={onClose}
+      description={
+        product ? product.sku : "Isi kedua bahasa sebelum menyimpan."
+      }
+      onClose={close}
       footer={
         <>
           {product && onDelete ? (
@@ -298,7 +337,12 @@ export function ProductFormDrawer({
               Hapus
             </button>
           ) : null}
-          <button type="button" className="adm-btn" onClick={onClose} disabled={pending}>
+          <button
+            type="button"
+            className="adm-btn"
+            onClick={close}
+            disabled={pending}
+          >
             Batal
           </button>
           <button
@@ -320,11 +364,17 @@ export function ProductFormDrawer({
               <TextField
                 id="p-title-id"
                 label="Judul (Indonesia)"
-                hint={product ? undefined : "Slug dibuat otomatis dari judul ini."}
+                hint={
+                  product ? undefined : "Slug dibuat otomatis dari judul ini."
+                }
                 error={errors.titleId?.message}
                 {...register("titleId", { required: "Judul wajib diisi." })}
               />
-              <TextAreaField id="p-desc-id" label="Deskripsi (Indonesia)" {...register("descId")} />
+              <TextAreaField
+                id="p-desc-id"
+                label="Deskripsi (Indonesia)"
+                {...register("descId")}
+              />
             </>
           }
           en={
@@ -333,9 +383,15 @@ export function ProductFormDrawer({
                 id="p-title-en"
                 label="Judul (English)"
                 error={errors.titleEn?.message}
-                {...register("titleEn", { required: "Judul bahasa Inggris wajib diisi." })}
+                {...register("titleEn", {
+                  required: "Judul bahasa Inggris wajib diisi.",
+                })}
               />
-              <TextAreaField id="p-desc-en" label="Deskripsi (English)" {...register("descEn")} />
+              <TextAreaField
+                id="p-desc-en"
+                label="Deskripsi (English)"
+                {...register("descEn")}
+              />
             </>
           }
           shared={
@@ -350,7 +406,11 @@ export function ProductFormDrawer({
                 />
                 <div className="adm-field">
                   <label htmlFor="p-category">Kategori</label>
-                  <select id="p-category" className="adm-select" {...register("categoryId")}>
+                  <select
+                    id="p-category"
+                    className="adm-select"
+                    {...register("categoryId")}
+                  >
                     <option value="">Tanpa kategori</option>
                     {(categories.data?.data ?? []).map((category) => (
                       <option key={category.id} value={category.id}>
@@ -359,7 +419,8 @@ export function ProductFormDrawer({
                     ))}
                   </select>
                   <p className="adm-hint">
-                    Kategori `non-coffee` menentukan kelompok Non-Coffee di menu keliling.
+                    Kategori `non-coffee` menentukan kelompok Non-Coffee di menu
+                    keliling.
                   </p>
                 </div>
               </div>
@@ -387,7 +448,11 @@ export function ProductFormDrawer({
               <div className="adm-row-2">
                 <div className="adm-field">
                   <label htmlFor="p-status">Status</label>
-                  <select id="p-status" className="adm-select" {...register("status")}>
+                  <select
+                    id="p-status"
+                    className="adm-select"
+                    {...register("status")}
+                  >
                     <option value="draft">Draf, belum tayang</option>
                     <option value="published">Tayang</option>
                     <option value="archived">Arsip</option>
@@ -424,7 +489,11 @@ export function ProductFormDrawer({
                       fontSize: "0.84rem",
                     }}
                   >
-                    <input id={`p-${name}`} type="checkbox" {...register(name)} />
+                    <input
+                      id={`p-${name}`}
+                      type="checkbox"
+                      {...register(name)}
+                    />
                     {label}
                   </label>
                 ))}
@@ -432,7 +501,11 @@ export function ProductFormDrawer({
 
               {isEcommerce ? (
                 <>
-                  <ProductImageField control={control} setValue={setValue} />
+                  <ProductImageField
+                    control={control}
+                    setValue={setValue}
+                    cleanup={cleanup}
+                  />
 
                   {/* Tautan produk: contoh yang disebut aturan produk sebagai
                       input yang TIDAK bergantung bahasa, jadi ia memang di bawah

@@ -50,6 +50,26 @@ export function EmptyState({
   );
 }
 
+/**
+ * Saringan atau cari tanpa hasil (K15): kalimat dengan kata kuncinya dan "Hapus saringan" yang mengosongkan cari
+ * dan saringan sekaligus. Bukan keadaan kosong: datanya ada, saringannya yang menyembunyikan.
+ */
+export function SearchEmptyState({ query, onClear }: { query: string; onClear: () => void }) {
+  const q = query.trim();
+  return (
+    <EmptyState
+      compact
+      title="Tidak ada yang cocok"
+      body={q ? `Tidak ada baris dengan kata "${q}" di saringan ini.` : "Tidak ada baris di saringan ini."}
+      action={
+        <button type="button" className="adm-btn" onClick={onClear}>
+          Hapus saringan
+        </button>
+      }
+    />
+  );
+}
+
 export function ErrorState({
   title = "Data belum bisa dimuat",
   body = "Server tidak menjawab. Periksa koneksi, lalu coba lagi.",

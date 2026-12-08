@@ -1,0 +1,123 @@
+/* Isi situs (U19 sampai U21). Diimpor ContentEditor saja: nol byte di halaman publik (K28). */
+.adm-content {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  max-width: 1120px;
+}
+.adm-content-skel {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+.adm-content-picker {
+  position: sticky;
+  top: 16px;
+}
+
+.adm-sections {
+  display: grid;
+  gap: 4px;
+  max-height: calc(100dvh - 132px);
+  overflow-y: auto;
+  padding: 6px 0;
+  border: 1px solid var(--a-line);
+  border-radius: var(--a-radius);
+  background: var(--a-surface);
+}
+.adm-sections-group {
+  padding: 6px 0;
+}
+.adm-sections-group + .adm-sections-group {
+  border-top: 1px solid var(--a-line);
+}
+.adm-sections-name {
+  margin: 0;
+  padding: 6px 14px 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--a-text-3);
+}
+.adm-sections-group[data-archive="true"] .adm-sections-label {
+  color: var(--a-text-2);
+}
+.adm-sections ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.adm-sections-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--a-text);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.adm-sections-item:hover {
+  background: var(--a-surface-2, rgba(0, 0, 0, 0.03));
+}
+.adm-sections-item[aria-current="true"] {
+  background: var(--a-accent-soft);
+  box-shadow: inset 3px 0 0 var(--a-accent);
+  font-weight: 700;
+}
+.adm-sections-label {
+  flex: 1;
+  min-width: 0;
+}
+.adm-sections-count {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--a-text-3);
+  white-space: nowrap;
+}
+.adm-sections-dirty > span[aria-hidden] {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--a-accent);
+}
+.adm-sections-select {
+  display: none;
+}
+
+.adm-content-editor h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.adm-content-field .adm-hint code {
+  font-size: 0.7rem;
+  color: var(--a-text-3);
+}
+.adm-content-editor .adm-savebar {
+  border-radius: 0 0 var(--a-radius) var(--a-radius);
+}
+
+@media (max-width: 1023px) {
+  .adm-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .adm-content-picker {
+    position: static;
+  }
+  .adm-sections {
+    display: none;
+  }
+  .adm-sections-select {
+    display: grid;
+  }
+}

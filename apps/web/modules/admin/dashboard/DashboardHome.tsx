@@ -17,6 +17,7 @@ import { api } from "@/shared/lib/api-client";
 import {
   attentionItems,
   auditSentence,
+  catalogFigures,
   entityLabel,
   greeting,
   groupAudit,
@@ -87,9 +88,12 @@ export function DashboardHome() {
         </div>
       </div>
 
-      <div className="adm-row" data-split="60-40">
+      <div className="adm-row" data-split="60-40" data-row="origin">
         <OriginCard data={data} />
-        <ReadinessCard data={data} />
+        <div className="adm-stack" data-variant="ready">
+          <ReadinessCard data={data} />
+          <CatalogBlock data={data} />
+        </div>
       </div>
 
       <ActivityCard data={data} />
@@ -309,7 +313,7 @@ function OriginCard({ data }: { data?: Overview }) {
 
 function ReadinessCard({ data }: { data?: Overview }) {
   return (
-    <section className="adm-card" data-fixed="true" data-check="widget" data-widget="divider-stat" aria-labelledby="dash-ready">
+    <section className="adm-card" data-check="widget" data-widget="divider-stat" aria-labelledby="dash-ready">
       <div className="adm-card-head">
         <div>
           <h2 id="dash-ready">Kesiapan isi dua bahasa</h2>
@@ -333,14 +337,30 @@ function ReadinessCard({ data }: { data?: Overview }) {
             );
           })}
         </ul>
-        {data ? (
-          <p className="adm-ready-note">
-            Katalog: {num(data.counts.publishedProducts)} dari {num(data.counts.products)} produk tayang,{" "}
-            {num(data.counts.ecommerceProducts)} produk roastery, {num(data.counts.categories)} kategori,{" "}
-            {num(data.counts.outlets)} outlet.
-          </p>
-        ) : null}
       </div>
+    </section>
+  );
+}
+
+/** Katalog dalam angka tercetak, dipisah garis rambut (`divider-stat`); setinggi sisa kolom. */
+function CatalogBlock({ data }: { data?: Overview }) {
+  return (
+    <section className="adm-card" data-check="widget" data-widget="divider-stat" aria-labelledby="dash-catalog">
+      <div className="adm-card-head">
+        <div>
+          <h2 id="dash-catalog">Katalog</h2>
+        </div>
+      </div>
+      <dl className="adm-figs">
+        {data
+          ? catalogFigures(data).map((f) => (
+              <div key={f.key}>
+                <dt>{f.unit}</dt>
+                <dd>{num(f.value)}</dd>
+              </div>
+            ))
+          : Array.from({ length: 4 }, (_, i) => <div key={i} className="adm-skel" style={{ height: 44 }} />)}
+      </dl>
     </section>
   );
 }

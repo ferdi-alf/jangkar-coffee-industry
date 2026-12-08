@@ -1,0 +1,55 @@
+/*
+ * Bilah simpan lengket form halaman (SaveBar, F-10 T3). Diimpor SaveBar.tsx; nol byte di situs publik (K28).
+ * Lengket di bawah badan, di atas area aman bawah ponsel, HANYA selama ada perubahan (T27). Bilah bersih duduk di
+ * tempatnya di bawah form: tidak menutupi medan, dan tangkapan halaman penuh tidak menyisakan celah selebar bilah.
+ * sticky dan static sama-sama memegang tempat di alur, jadi pergantiannya tidak menggeser tata letak.
+ */
+.adm-savebar {
+  position: relative;
+  z-index: 5;
+  max-width: none;
+  margin-top: 8px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  border: 1px solid var(--a-line);
+  border-radius: var(--a-radius-sm);
+  background: var(--a-surface);
+  box-shadow: 0 -6px 18px rgba(31, 26, 24, 0.06);
+}
+.adm-savebar[data-dirty="true"] {
+  position: sticky;
+  bottom: 0;
+  border-color: var(--a-line-strong);
+}
+.adm-savebar[data-dirty="false"] { box-shadow: none; }
+.adm-savebar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.adm-savebar-status {
+  flex: 1 1 200px;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--a-text-2);
+}
+.adm-savebar[data-dirty="true"] .adm-savebar-status { color: var(--a-text); font-weight: 600; }
+.adm-savebar-notice {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--a-danger);
+  background: var(--a-danger-soft);
+  color: var(--a-danger);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+@media (max-width: 640px) {
+  .adm-savebar { margin-inline: -4px; }
+  .adm-savebar-row .adm-btn[data-variant="primary"] { min-height: 52px; }
+  /* Selebar penuh hanya saat bisa ditekan; nonaktif tetap selebar isinya di samping kalimat status (T27). */
+  .adm-savebar-row .adm-btn[data-variant="primary"]:not(:disabled) { flex: 1 1 100%; }
+}
+
+/* Form halaman (SEO, Kontak, Outlet, Profil): kartu bertumpuk selebar baca, bilah simpan di ujungnya. */
+.adm-page-form { display: grid; gap: 16px; max-width: 720px; }

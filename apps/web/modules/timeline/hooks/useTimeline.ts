@@ -29,7 +29,13 @@ function useInvalidate() {
 export function useSaveTimeline() {
   const invalidate = useInvalidate();
   return useMutation({
-    mutationFn: ({ id, payload }: { id: string | null; payload: TimelinePayload }) =>
+    mutationFn: ({
+      id,
+      payload,
+    }: {
+      id: string | null;
+      payload: TimelinePayload;
+    }) =>
       id
         ? api.patch<{ id: string }>(`/timeline/${id}`, payload)
         : api.post<{ id: string }>("/timeline", payload),

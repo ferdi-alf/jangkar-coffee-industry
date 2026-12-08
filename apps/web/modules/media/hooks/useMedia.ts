@@ -19,12 +19,21 @@ export interface MediaItem {
 }
 
 /** Sama persis dengan daftar putih di apps/api. Kalau berbeda, pengguna lolos di sini lalu ditolak server. */
-export const ALLOWED_MIME = ["image/jpeg", "image/png", "image/webp", "image/avif"];
+export const ALLOWED_MIME = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/avif",
+];
 /* 4 MB, ditentukan batas body Vercel Functions (4,5 MB), bukan selera.
    Harus sama dengan apps/api/src/modules/media/media.contract.ts. */
 export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 
-export function useMediaList(params: { page: number; perPage: number; q?: string }) {
+export function useMediaList(params: {
+  page: number;
+  perPage: number;
+  q?: string;
+}) {
   return useQuery({
     queryKey: qk.media.list(params as unknown as Record<string, unknown>),
     queryFn: () => api.list<MediaItem>(`/media${listQuery(params)}`),
@@ -45,7 +54,13 @@ function useInvalidate() {
 export function useUploadMedia() {
   const invalidate = useInvalidate();
   return useMutation({
-    mutationFn: ({ file, alt }: { file: File; alt: Record<"id" | "en", string> }) => {
+    mutationFn: ({
+      file,
+      alt,
+    }: {
+      file: File;
+      alt: Record<"id" | "en", string>;
+    }) => {
       const form = new FormData();
       form.append("file", file);
       form.append("alt", JSON.stringify(alt));
@@ -74,12 +89,16 @@ export function useDeleteMedia() {
        memulangkan bentuk yang berbeda, dan membiarkan tipenya berupa gabungan
        memaksa setiap pemanggil menebak yang mana yang ia dapat padahal tidak
        satu pun memakainya. */
-    mutationFn: async (target: { id: string } | { url: string }): Promise<{ deleted: boolean }> => {
+    mutationFn: async (
+      target: { id: string } | { url: string },
+    ): Promise<{ deleted: boolean }> => {
       if ("id" in target) {
         await api.remove<{ id: string }>(`/media/${target.id}`);
         return { deleted: true };
       }
-      return api.remove<{ deleted: boolean }>(`/media?url=${encodeURIComponent(target.url)}`);
+      return api.remove<{ deleted: boolean }>(
+        `/media?url=${encodeURIComponent(target.url)}`,
+      );
     },
     onSuccess: invalidate,
   });

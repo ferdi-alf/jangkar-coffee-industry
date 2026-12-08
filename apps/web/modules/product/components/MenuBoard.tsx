@@ -1,17 +1,25 @@
 "use client";
 
-import { Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import { useSession } from "@/modules/admin/hooks/useSession";
 import { useCategoryList } from "@/modules/category/hooks/useCategories";
 import { ConfirmDialog } from "@/shared/components/ConfirmDialog";
-import { EmptyState, ErrorState } from "@/shared/components/States";
-import { ApiError } from "@/shared/lib/api-client";
+import {
+  AddButton,
+  ListBoard,
+  RowAction,
+  RowActions,
+  RowTitle,
+  SoldOutSwitch,
+  type ListColumn,
+} from "@/shared/components/ListBoard";
+import { errorSentence } from "@/shared/lib/form-errors";
 
 import type { ProductListItem } from "../contracts/product";
-import { useDeleteProduct, useProductList, useToggleSoldOut } from "../hooks/useProducts";
+import { useDeleteProduct, useProductList } from "../hooks/useProducts";
+import { useSoldOutSwitch } from "../hooks/useSoldOutSwitch";
 import { channelText, filterCounts, groupMenu, priceText, type MenuFilter } from "../lib/menu-board";
 
 /**
@@ -37,13 +45,7 @@ const FILTERS: { key: MenuFilter; label: string }[] = [
 const STATUS = { draft: "Draf", archived: "Arsip", published: "Tayang" } as const;
 
 export function MenuAddButton({ onAdd }: { onAdd: () => void }) {
-  return (
-    <button type="button" className="adm-btn" data-variant="primary" data-check="primary-action" onClick={onAdd}>
-      <Plus size={16} aria-hidden="true" />
-      <span className="adm-label-long">Tambah item menu</span>
-      <span className="adm-label-short">Tambah</span>
-    </button>
-  );
+  return <AddButton label="Tambah item menu" onClick={onAdd} />;
 }
 
 export function MenuBoard({ onEdit }: { onEdit: (id: string) => void }) {
@@ -53,18 +55,14 @@ export function MenuBoard({ onEdit }: { onEdit: (id: string) => void }) {
 
   const [filter, setFilter] = useState<MenuFilter>("all");
   const [query, setQuery] = useState("");
-  const [override, setOverride] = useState<Record<string, boolean>>({});
   const [removing, setRemoving] = useState<ProductListItem | null>(null);
 
   const list = useProductList({ page: 1, perPage: 100, ecommerce: false });
   const categories = useCategoryList({ page: 1, perPage: 100 });
-  const toggle = useToggleSoldOut();
   const remove = useDeleteProduct();
+  const soldOut = useSoldOutSwitch();
 
-  const items = useMemo(
-    () => (list.data?.data ?? []).map((i) => (i.id in override ? { ...i, isSoldOut: override[i.id]! } : i)),
-    [list.data, override],
-  );
+  const items = useMemo(() => soldOut.apply(list.data?.data ?? []), [list.data, soldOut]);
   const counts = useMemo(() => filterCounts(items), [items]);
   const groups = useMemo(
     () =>
@@ -77,222 +75,132 @@ export function MenuBoard({ onEdit }: { onEdit: (id: string) => void }) {
     [items, categories.data, filter, query],
   );
 
-  function setSoldOut(item: ProductListItem, isSoldOut: boolean) {
-    setOverride((o) => ({ ...o, [item.id]: isSoldOut }));
-    toggle.mutate(
-      { id: item.id, isSoldOut },
-      {
-        onSuccess: () => toast.success(isSoldOut ? `${item.title} ditandai habis.` : `${item.title} tersedia lagi.`),
-        onError: () => toast.error(`Tanda habis ${item.title} belum tersimpan. Coba lagi.`),
-        /* Sesudah daftar dimuat ulang (onSuccess hook menunggu invalidasi), nilai server yang berlaku. */
-        onSettled: () =>
-          setOverride((o) => {
-            const next = { ...o };
-            delete next[item.id];
-            return next;
-          }),
-      },
-    );
+  const columns: ListColumn<ProductListItem>[] = [
+    {
+      key: "switch",
+      header: "Tersedia",
+      width: "132px",
+      mobile: "control",
+      cell: (item) =>
+        toggleAllowed ? (
+          <SoldOutSwitch title={item.title} soldOut={item.isSoldOut} onToggle={(v) => soldOut.toggle(item, v)} />
+        ) : null,
+    },
+    {
+      key: "item",
+      header: "Item",
+      cell: (item) => (
+        <RowTitle
+          title={item.title}
+          badges={
+            <>
+              {item.isSoldOut ? (
+                <span className="adm-badge" data-tone="danger">
+                  Habis
+                </span>
+              ) : null}
+              {item.isFavourite ? (
+                <span className="adm-badge" data-tone="muted">
+                  Favorit
+                </span>
+              ) : null}
+              {item.status !== "published" ? (
+                <span className="adm-badge" data-tone="warn">
+                  {STATUS[item.status]}
+                </span>
+              ) : null}
+            </>
+          }
+          meta={
+            <>
+              <code>{item.sku}</code>
+              <span className="adm-list-inline">{channelText(item)}</span>
+            </>
+          }
+        />
+      ),
+    },
+    {
+      key: "channel",
+      header: "Kanal",
+      width: "130px",
+      mobile: "hidden",
+      cell: (item) => <span className="adm-list-muted">{channelText(item)}</span>,
+    },
+    {
+      key: "price",
+      header: "Harga",
+      width: "130px",
+      numeric: true,
+      mobile: "side",
+      cell: (item) => (
+        <span className={item.basePrice === null && !item.priceNote ? "adm-list-empty" : undefined}>
+          {priceText(item)}
+        </span>
+      ),
+    },
+  ];
+  if (manage) {
+    columns.push({
+      key: "actions",
+      header: <span className="adm-sr">Aksi</span>,
+      width: "100px",
+      mobile: "hidden",
+      cell: (item) => (
+        <RowActions>
+          <RowAction kind="edit" label={`Ubah ${item.title}`} onClick={() => onEdit(item.id)} />
+          <RowAction kind="delete" label={`Hapus ${item.title}`} onClick={() => setRemoving(item)} />
+        </RowActions>
+      ),
+    });
   }
 
-  const loading = list.isLoading;
-  const failed = Boolean(list.error);
-  const filtered = filter !== "all" || query.trim() !== "";
-
   return (
-    <div className="adm-card adm-board" data-fixed="fill">
-      <div className="adm-toolbar">
-        <label className="adm-search">
-          <Search size={16} aria-hidden="true" />
-          <span className="adm-sr">Cari item menu</span>
-          <input
-            className="adm-input"
-            type="search"
-            value={query}
-            placeholder="Cari nama atau SKU"
-            onChange={(event) => setQuery(event.target.value)}
-          />
-        </label>
-        <div className="adm-seg" role="group" aria-label="Saring menu">
-          {FILTERS.map((f) => (
-            <button
-              key={f.key}
-              type="button"
-              aria-pressed={filter === f.key}
-              onClick={() => setFilter(f.key)}
-              data-attn={f.key !== "all" && counts[f.key] > 0 ? "true" : undefined}
-            >
-              {f.label}
-              <span className="adm-seg-count">{counts[f.key]}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="adm-board-body">
-        {failed ? (
-          <ErrorState body="Menu belum bisa dimuat. Periksa koneksi, lalu coba lagi." onRetry={() => void list.refetch()} />
-        ) : loading ? (
-          <div className="adm-board-skel" aria-label="Memuat menu">
-            {Array.from({ length: 8 }, (_, i) => (
-              <div key={i} className="adm-skel" style={{ height: 40 }} />
-            ))}
-          </div>
-        ) : groups.length === 0 ? (
-          filtered ? (
-            <EmptyState
-              compact
-              title="Tidak ada item yang cocok"
-              body={query ? `Tidak ada item dengan kata "${query.trim()}".` : "Tidak ada item di saringan ini."}
-              action={
-                <button
-                  type="button"
-                  className="adm-btn"
-                  onClick={() => {
-                    setFilter("all");
-                    setQuery("");
-                  }}
-                >
-                  Hapus saringan
-                </button>
-              }
-            />
-          ) : (
-            <EmptyState title="Belum ada item menu" body="Item yang ditambahkan di sini tampil di menu outlet situs." />
-          )
-        ) : (
-          <table className="adm-menu" data-manage={manage}>
-            <caption className="adm-sr">Menu utama per kategori</caption>
-            <thead>
-              <tr>
-                <th scope="col">Tersedia</th>
-                <th scope="col">Item</th>
-                <th scope="col">Kanal</th>
-                <th scope="col" data-numeric="true">
-                  Harga
-                </th>
-                {manage ? (
-                  <th scope="col">
-                    <span className="adm-sr">Aksi</span>
-                  </th>
-                ) : null}
-              </tr>
-            </thead>
-            {groups.map((group) => (
-              <tbody key={group.id} data-uncategorized={group.uncategorized}>
-                <tr className="adm-menu-group">
-                  <th scope="rowgroup" colSpan={manage ? 5 : 4}>
-                    <span>{group.name}</span>
-                    <span className="adm-menu-group-count">{group.items.length} item</span>
-                    {group.uncategorized ? (
-                      <span className="adm-menu-group-note">Tidak tampil di situs sampai diberi kategori.</span>
-                    ) : null}
-                  </th>
-                </tr>
-                {group.items.map((item) => (
-                  <tr
-                    key={item.id}
-                    data-soldout={item.isSoldOut}
-                    data-clickable={manage}
-                    onClick={manage ? () => onEdit(item.id) : undefined}
-                  >
-                    <td className="adm-menu-switch">
-                      {toggleAllowed ? (
-                        <button
-                          type="button"
-                          role="switch"
-                          aria-checked={!item.isSoldOut}
-                          aria-label={`Tersedia: ${item.title}`}
-                          className="adm-switch"
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            setSoldOut(item, !item.isSoldOut);
-                          }}
-                        >
-                          <span className="adm-switch-knob" aria-hidden="true" />
-                          <span className="adm-switch-text" aria-hidden="true">
-                            {item.isSoldOut ? "Habis" : "Tersedia"}
-                          </span>
-                        </button>
-                      ) : null}
-                    </td>
-                    <td className="adm-menu-item">
-                      <span className="adm-menu-name">
-                        <span className="adm-menu-title">{item.title}</span>
-                        {item.isSoldOut ? (
-                          <span className="adm-badge" data-tone="danger">
-                            Habis
-                          </span>
-                        ) : null}
-                        {item.isFavourite ? (
-                          <span className="adm-badge" data-tone="muted">
-                            Favorit
-                          </span>
-                        ) : null}
-                        {item.status !== "published" ? (
-                          <span className="adm-badge" data-tone="warn">
-                            {STATUS[item.status]}
-                          </span>
-                        ) : null}
-                      </span>
-                      <span className="adm-menu-meta">
-                        <code>{item.sku}</code>
-                        <span className="adm-menu-channel-inline">{channelText(item)}</span>
-                      </span>
-                    </td>
-                    <td className="adm-menu-channel">{channelText(item)}</td>
-                    <td className="adm-menu-price" data-numeric="true" data-empty={item.basePrice === null && !item.priceNote}>
-                      {priceText(item)}
-                    </td>
-                    {manage ? (
-                      <td className="adm-menu-actions">
-                        <div className="adm-cell-actions">
-                          <button
-                            type="button"
-                            className="adm-btn"
-                            data-variant="ghost"
-                            data-icon="true"
-                            aria-label={`Ubah ${item.title}`}
-                            title="Ubah"
-                            onClick={(event) => {
-                              event.stopPropagation();
-                              onEdit(item.id);
-                            }}
-                          >
-                            <Pencil size={15} aria-hidden="true" />
-                          </button>
-                          <button
-                            type="button"
-                            className="adm-btn"
-                            data-variant="ghost"
-                            data-icon="true"
-                            aria-label={`Hapus ${item.title}`}
-                            title="Hapus"
-                            onClick={(event) => {
-                              event.stopPropagation();
-                              setRemoving(item);
-                            }}
-                          >
-                            <Trash2 size={15} aria-hidden="true" />
-                          </button>
-                        </div>
-                      </td>
-                    ) : null}
-                  </tr>
-                ))}
-              </tbody>
-            ))}
-          </table>
-        )}
-      </div>
-
-      <p className="adm-board-foot">
-        {loading ? "Memuat..." : `${counts.all} item di menu outlet.`} Tanda habis langsung tampil di situs, dicoret dan berlabel.
-        {manage ? <span className="adm-board-tap"> Ketuk baris untuk mengubah item.</span> : null}
-      </p>
+    <>
+      <ListBoard<ProductListItem, MenuFilter>
+        caption="Menu utama per kategori"
+        width="narrow"
+        columns={columns}
+        groups={groups.map((g) => ({
+          id: g.id,
+          name: g.name,
+          items: g.items,
+          tone: g.uncategorized ? "warn" : undefined,
+          note: g.uncategorized ? "Tidak tampil di situs sampai diberi kategori." : undefined,
+        }))}
+        rowKey={(item) => item.id}
+        rowAttrs={(item) => ({ "data-soldout": item.isSoldOut })}
+        onRowClick={manage ? (item) => onEdit(item.id) : undefined}
+        search={{ value: query, onChange: setQuery, placeholder: "Cari nama atau SKU", label: "Cari item menu" }}
+        filters={{
+          label: "Saring menu",
+          value: filter,
+          onChange: setFilter,
+          options: FILTERS.map((f) => ({ ...f, count: counts[f.key], attention: f.key !== "all" })),
+        }}
+        loading={list.isLoading}
+        error={Boolean(list.error)}
+        onRetry={() => void list.refetch()}
+        errorBody="Menu belum bisa dimuat. Periksa koneksi, lalu coba lagi."
+        empty={{
+          title: "Belum ada item menu",
+          body: "Item yang ditambahkan di sini tampil di menu outlet situs.",
+        }}
+        onClearFilters={() => {
+          setFilter("all");
+          setQuery("");
+        }}
+        footer={
+          <>
+            {list.isLoading ? "Memuat..." : `${counts.all} item di menu outlet.`} Tanda habis langsung tampil di situs,
+            dicoret dan berlabel.
+            {manage ? <span className="adm-board-tap"> Ketuk baris untuk mengubah item.</span> : null}
+          </>
+        }
+      />
 
       <DeleteMenuItem item={removing} onClose={() => setRemoving(null)} remove={remove} />
-    </div>
+    </>
   );
 }
 
@@ -332,12 +240,7 @@ export function DeleteMenuItem({
                   onClose();
                   onDeleted?.();
                 },
-                onError: (error) =>
-                  toast.error(
-                    error instanceof ApiError && error.status === 403
-                      ? "Peran Anda tidak berwenang menghapus item."
-                      : "Item belum terhapus. Coba lagi.",
-                  ),
+                onError: (error) => toast.error(errorSentence(error, `${item.title} belum terhapus. Coba lagi.`)),
               });
             }}
           >

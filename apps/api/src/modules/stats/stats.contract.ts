@@ -54,6 +54,8 @@ export interface StatsOverview {
    * situsnya dua bahasa, dan medan yang tertinggal di satu bahasa adalah lubang
    * yang tidak terlihat sampai ada pengunjung yang menemukannya.
    */
+  /** Entitas: product, category, outlet (baris terjemahan per bahasa), page_content (medan teks seksi aktif yang
+      terisi) dan timeline_entry (tonggak berjudul), K29. */
   translation: { entity: string; total: number; id: number; en: number }[];
   /**
    * Jumlah item menu per kanal.

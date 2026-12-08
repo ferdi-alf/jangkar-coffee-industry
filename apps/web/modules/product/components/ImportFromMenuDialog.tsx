@@ -6,7 +6,7 @@ import { toast } from "sonner";
 
 import { ConfirmDialog } from "@/shared/components/ConfirmDialog";
 import { useDebounce } from "@/shared/hooks/useDebounce";
-import { ApiError } from "@/shared/lib/api-client";
+import { errorSentence } from "@/shared/lib/form-errors";
 
 import type { ProductListItem } from "../contracts/product";
 import { useProductList, useSetChannel } from "../hooks/useProducts";
@@ -35,9 +35,12 @@ export function ImportFromMenuDialog({
   open,
   onClose,
   alreadyIn,
+  onCreate,
 }: {
   open: boolean;
   onClose: () => void;
+  /** Owner saja (K10): membuka form produk dengan kanal keliling menyala. Staff tidak boleh membuat produk. */
+  onCreate?: () => void;
   /** Id yang sudah ada di menu keliling, apa pun status ketersediaannya. */
   alreadyIn: Set<string>;
 }) {
@@ -59,7 +62,7 @@ export function ImportFromMenuDialog({
       {
         onSuccess: () => toast.success(`${row.title} masuk menu keliling.`),
         onError: (error) =>
-          toast.error(error instanceof ApiError ? error.message : "Gagal menambahkan."),
+          toast.error(`${row.title} belum masuk menu keliling. ${errorSentence(error, "Coba lagi.")}`),
       },
     );
   }
@@ -95,6 +98,10 @@ export function ImportFromMenuDialog({
         <p className="adm-empty" style={{ padding: "18px 0" }}>
           <Search size={16} aria-hidden="true" />
           <span style={{ marginLeft: 8 }}>Ketik nama item untuk mulai mencari.</span>
+        </p>
+      ) : list.error ? (
+        <p className="adm-empty" role="alert" style={{ padding: "18px 0" }}>
+          Pencarian gagal. Periksa koneksi, lalu ketik ulang.
         </p>
       ) : list.isLoading ? (
         <div className="adm-skel" style={{ height: 96 }} />
@@ -139,6 +146,15 @@ export function ImportFromMenuDialog({
           ) : null}
         </ul>
       )}
+
+      {onCreate ? (
+        <p className="adm-pick-create">
+          Item tidak ada di menu utama?{" "}
+          <button type="button" className="adm-linkbtn" onClick={onCreate}>
+            Buat item baru
+          </button>
+        </p>
+      ) : null}
     </ConfirmDialog>
   );
 }
