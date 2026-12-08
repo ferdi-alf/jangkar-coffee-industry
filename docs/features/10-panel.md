@@ -448,7 +448,7 @@ Catatan gelombang: semua tugas `utama` dijalankan berurutan di satu sesi eksekus
 
 **T27, dokumen dan pembersihan (2026-12-08).** Tiga detail gate: (1) tombol simpan nonaktif kini bergaris tepi putus-putus `--a-line-strong` dengan teks `--a-text-2` (sekitar 3,9:1 dan 7,9:1 terhadap putih), selebar isinya di ponsel; (2) medan `:disabled` (staff di Outlet) berlatar `--a-surface-2`, bertepi putus-putus, kursor larangan; (3) `SaveBar` lengket hanya saat `data-dirty="true"`, bilah bersih duduk di bawah form, jadi celah sekitar 150 px di bawah form Kontak 390 hilang (diperiksa: saat ada perubahan bilah `sticky` di dasar viewport dan tombol emas aktif). `DataTable`, `CatalogTable`, `StatCard`, `ChartCard` dihapus (grep nol pemakai) beserta CSS yatim `.adm-stat*`, `.adm-table*`, `.adm-pager-actions`. `CLAUDE.md` dan `docs/design/panel.md` (pola 4.2, status halaman bagian 8, catatan learning loop bagian 9) diperbarui. Gerbang: typecheck, lint, vitest web 213 dan api 35, `turbo run build --force`. `capture-panel` owner 8 halaman dan staff 3 halaman di 1440 dan 390: nol gulir samping, nol galat, nol tulis diblokir. `check-layout` 13 rute: 8 lolos; lima halaman form (Outlet, Isi situs, SEO, Kontak, Profil) gagal satu butir "Kontras tombol utama dengan latarnya" 1:1, karena pemeriksa membandingkan isi tombol dengan latarnya dan tidak membebaskan tombol nonaktif (WCAG 1.4.11 membebaskannya). Gaya lama emas 0,5 lolos hanya karena pemeriksa tidak membaca `opacity`. Dibawa ke Ferdi sebagai penyimpangan, bukan diselesaikan diam-diam.
 
-## Revisi polish putaran 1 (2026-12-08, direncanakan)
+## Revisi polish putaran 1 (2026-12-08, dibangun, gate lulus 2026-12-09)
 
 Koreksi Ferdi sesudah T27 (gate-log 2026-12-08). Cetak biru lengkap dengan nilai dan kriteria terima:
 `C:\Users\User\.claude\plans\oke-pilihan-saya-dan-enumerated-pond-of-69d7e3cc-fcce-40c1-a10b-2c4a86c35527.md` langkah B.
@@ -465,6 +465,24 @@ Polish berarti komposisi baru dan entrance yang dirancang, bukan permainan warna
 | P7 | Katalog 2x2 setinggi isi; asal pengunjung 10 teratas plus "Tampilkan semua" | Tanpa sel kosong tinggi; daftar tidak memanjang |
 | P8 | Seluruh gerbang, `capture-panel`, `check-layout`, satu `visual-reviewer` | Hijau kecuali penyimpangan yang diterima |
 | P9 | Dokumen dan gate visual | Keputusan Ferdi di gate-log |
+
+Catatan pembangunan (2026-12-09):
+
+- P1 selesai: token radius 14/10/pil/4, nol radius angka mentah di CSS panel (kecuali reset 0), sakelar tanpa bingkai,
+  segmen pil dengan jempol tinta, `:focus-visible` tidak lagi mengganti radius elemen.
+- P2 selesai: `AdminShell width`, bingkai `.adm-frame`; empat halaman form memakai `form`. Menu utama 1440 terisi,
+  tepi kiri judul dan papan sama.
+- P3 selesai: `tools/web/panel-align.mjs`; 0 meleset dan 0 membungkus di 13 rute, 1440 dan 390, owner dan staff.
+  Kontak 390: status sosial pindah ke samping nama, aksi ke kanan atas; tautan panjang terpotong elipsis.
+- P4 selesai: `StateIllustration`, pemetaan per halaman; tumpuk biji dicabut dari keadaan panel.
+- P5 selesai: pil aktif yang meluncur (hanya saat berpindah), chip ikon tinta, pil hitungan Pesan dan Menu utama dari
+  `useOverview` bersama (mutasi produk ikut membatalkan ringkasan), kartu akun.
+- P6 selesai: kartu Hari ini baru; fungsi `dayChange`, `weekAverage`, `weekdayShort`, `arcPath` teruji.
+- P7 selesai: Katalog 2x2, asal pengunjung 10 teratas (`originRows`), stack satu kolom di ponsel.
+- P8: typecheck, lint, vitest web 218 dan api 35 hijau, `turbo build --force` hijau; `check-layout` 13 rute lolos
+  kecuali penyimpangan tombol nonaktif yang diterima; K28 nol `.adm-` di CSS `/id`; LCP `/login` 852 ms (360),
+  848 ms (1440); nol tulis diblokir.
+- P9 selesai: gate visual polish lulus 2026-12-09 (gate-log).
 
 ## Definition of Done
 

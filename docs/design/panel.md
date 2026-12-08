@@ -82,7 +82,8 @@ bergaris, tanpa bayangan kecuali overlay.
 
 ### 2.6 Satu aksen per layar
 
-Emas antik `--a-accent` hanya untuk: isi tombol utama (satu per layar), garis halaman aktif, dan seri utama grafik.
+Emas antik `--a-accent` hanya untuk: isi tombol utama (satu per layar), tab bahasa terpilih, dan seri utama grafik.
+Sejak polish putaran 1 halaman aktif sidebar tidak lagi bergaris emas; penandanya chip ikon tinta (bagian 10).
 Seri kedua grafik memakai tinta (`--a-text`) bergaris putus, bukan emas kedua. Lencana memakai nada semantis (ok,
 warn, danger, muted); kategori dan kelompok memakai muted. Maroon hanya di lambang. Satu ubin gelap (tinta) paling
 banyak per layar, untuk hal yang sedang terjadi.
@@ -92,9 +93,9 @@ banyak per layar, untuk hal yang sedang terjadi.
 | Keadaan | Tampilan | Komponen |
 | --- | --- | --- |
 | Memuat | Kerangka berbentuk isinya (baris tabel, angka, grafik), tanpa angka "..." | `adm-skel` |
-| Kosong | Ilustrasi kecil dari keluarga login L1 (tumpuk biji hijau untuk "belum ada", tumpuk matang untuk "semua beres"), judul, satu kalimat, paling banyak satu aksi, setinggi bloknya | `EmptyState` baru |
+| Kosong | `StateIllustration` dari workbench (polish putaran 1): map berkertas, atau adegan per halaman (keranjang untuk menu dan produk, papan klip untuk kategori dan isi, kalender untuk timeline, orang untuk pengguna, kotak masuk untuk pesan, grafik untuk kunjungan dan asal pengunjung); judul, satu kalimat, paling banyak satu aksi | `EmptyState` (`illustration`), `ListBoard` (`empty.illustration`) |
 | Tidak ada hasil | Kalimat dengan kata kunci dan tombol "Hapus saringan" | `EmptyState` varian cari |
-| Galat | Kalimat sehari-hari tanpa nama variabel atau kode, tombol "Coba lagi" yang memanggil ulang kueri | `ErrorState` baru, dipakai `DataTable` lewat prop `error` |
+| Galat | Map dengan kertas sobek dan tanda seru merah, kalimat sehari-hari tanpa nama variabel atau kode, tombol "Coba lagi" yang memanggil ulang kueri | `ErrorState` |
 | Tanpa izin | Halaman owner yang dibuka staff: "Halaman ini khusus owner", tautan ke Ringkasan situs. Form tidak dirender | `NoAccess` baru, dipasang lewat prop `permission` di `AdminShell` |
 | Galat kerangka | Sesi gagal dimuat selain 401: kalimat dan tombol "Muat ulang", bukan layar kosong | `AdminShell` |
 
@@ -103,8 +104,11 @@ dioptimistis dan kembali bila server menolak, dengan toast yang menyebut itemnya
 
 ### 2.8 Gerak
 
-Tenang. Overlay masuk dengan keyframe yang sudah ada; sakelar habis bergeser 160 ms; angka tidak dihitung naik.
-Tidak ada loop latar di panel (aturan dashboard-signature). `prefers-reduced-motion` mematikan semuanya.
+Tenang. Overlay masuk dengan keyframe yang sudah ada; sakelar habis bergeser 160 ms. Polish putaran 1 menambah
+gerak yang dirancang, semuanya sekali dan tanpa loop: pil aktif sidebar meluncur 220 ms ke tautan baru, jempol
+segmen meluncur 240 ms, ilustrasi keadaan naik sekali (900 ms) dan mengipas saat bloknya disorot atau difokus, kartu
+Hari ini masuk sekali di bawah 900 ms (bagian 10). Tidak ada loop latar di panel (aturan dashboard-signature).
+`prefers-reduced-motion` mematikan semuanya dan menampilkan keadaan akhir.
 
 ## 3. Komposisi Ringkasan situs (design-composition)
 
@@ -289,10 +293,9 @@ Dipilih karena paling padat dan dipakai staff setiap hari (alur 4).
 
 | Aturan workbench | Penyimpangan | Alasan |
 | --- | --- | --- |
-| dashboard-signature: radius kartu 28 sampai 32 px | 4 px | Arah A (radius 3 dan 4 px) adalah keputusan tahap 5 |
+| dashboard-signature: radius kartu 28 sampai 32 px | 14 px kartu, 10 px kontrol, pil untuk lencana (polish putaran 1) | Ferdi: "panel saja, sedang", "tidak semuanya harus se-industri itu". Menyimpang juga dari arah A (radius 3 dan 4 px), tetapi HANYA di panel: situs publik tetap arah A |
 | ui-behavior: `DetailDrawer` adalah laci samping | Laci bawah 85 % untuk Pesan | Aturan proyek di CLAUDE.md |
 | dashboard-composition: admin paling sedikit empat grup dan tiga grafik | Empat grup, dua grafik bersumbu ditambah peta dan dua anatomi tanpa sumbu | Grafik hanya dari data nyata (CLAUDE.md); tidak ada data ketiga yang layak bersumbu |
-| ui-behavior: ilustrasi keadaan dari set ilustrasi | Potongan aset login L1 | Keluarga S1 yang sudah disetujui, tanpa aset baru |
 
 ## 8. Status halaman (2026-12-08)
 
@@ -310,8 +313,8 @@ yang tampak bisa disunting, celah di bawah form Kontak di 390.
 | SEO `/seo`, Kontak dan sosial `/kontak`, Profil `/profil` | Selesai, form halaman dengan `SaveBar` |
 | Pesan `/pesan` | Selesai, daftar berhalaman dan laci bawah |
 
-Ditunda tanpa tanggal (gate 2026-12-08): lebar konten yang tidak seragam antarhalaman, kartu Katalog yang melar,
-daftar negara di desktop, pengelompokan Isi situs. Sisi Bisnis (BI) menunggu halaman BI pertama.
+Ditunda di gate 2026-12-08 lalu dikerjakan di polish putaran 1: lebar konten yang tidak seragam, kartu Katalog yang
+melar, daftar negara di desktop. Masih ditunda: pengelompokan Isi situs. Sisi Bisnis (BI) menunggu halaman BI pertama.
 
 ## 9. Catatan untuk learning loop workbench
 
@@ -328,3 +331,35 @@ daftar negara di desktop, pengelompokan Isi situs. Sisi Bisnis (BI) menunggu hal
 - **Butir "Kontras tombol utama dengan latarnya" tidak membebaskan tombol nonaktif** dan hanya membaca warna isi:
   tombol utama nonaktif bergaris tepi gagal 1:1, sedangkan tombol emas dengan `opacity: 0.5` lolos 3,1:1 padahal
   tampilannya pucat. Usul untuk alat: lewati `:disabled` dan `aria-disabled`, dan hitung `opacity` serta tepi.
+- **Pemeriksa "Status terpilih terlihat jelas" mengukur elemen terpilih itu sendiri** (isi, tepi 2 px, `::before`,
+  warna teks). Penanda yang bergeser sebagai elemen saudara (pil sidebar, jempol segmen) tidak terhitung. Pola panel:
+  penanda bergeser hanya tampil selama berpindah (`moving`), lalu elemen terpilih membawa penandanya sendiri (`rest`).
+- **Audit perataan sel** (`tools/web/panel-align.mjs`, modul `--interact` untuk `capture-panel`): kandidat pemeriksa
+  workbench untuk tabel dan daftar.
+
+## 10. Polish putaran 1 (2026-12-08)
+
+Koreksi Ferdi sesudah T27, tugas P1 sampai P9 di `docs/features/10-panel.md`.
+
+- **Radius panel**: `--a-radius` 14 px (kartu, laci, dialog, bilah simpan), `--a-radius-sm` 10 px (tombol, medan,
+  segmen, tautan sidebar), `--a-radius-pill` (lencana, hitungan, chip bulat), `--a-radius-xs` 4 px (tanda kecil).
+  Nol radius angka mentah di CSS panel. Situs publik tidak disentuh.
+- **Bingkai halaman**: `AdminShell width` `wide` 1180 px (Ringkasan, daftar, Pesan, Isi situs) atau `form` 760 px
+  (Outlet, SEO, Kontak, Profil). Kepala dan badan satu bingkai di tengah (`.adm-frame`, `--a-frame`, `--a-pad`), jadi
+  tepi kiri judul sama dengan tepi kiri isi. `ListBoard` mengisi bingkai; batas 800 px T4 dicabut.
+- **Sidebar**: tanpa garis tepi kiri. Aktif = pil putih bertepi `--a-line-strong`, chip ikon tinta dengan ikon emas
+  terang, teks 600; pilnya meluncur dari tautan halaman sebelumnya. Pil hitungan Pesan (belum dibaca) dan Menu utama
+  (habis) dari kueri ringkasan bersama (`useOverview`, `staleTime` 60 s; mutasi produk dan pesan membatalkannya); nol
+  tidak tampil. Kaki: kartu akun (inisial, nama, surel, chip peran, Keluar).
+- **Kartu Hari ini**: angka besar menghitung naik, kalimat "naik/turun N dari kemarin" dengan panah, tujuh kolom
+  berujung bulat berlabel hari (hari ini emas), nilai hari ini dan puncak, garis rata-rata putus-putus berlabel,
+  garis lengkung dari tujuh nilai yang sama di atas grid titik yang menggambar diri. Entrance hanya bila kartu terlihat
+  saat dipasang; di bawah lipatan (ponsel) langsung keadaan akhir. Fungsi murni teruji: `dayChange`, `weekAverage`,
+  `weekdayShort`, `arcPath`.
+- **Katalog** empat ubin 2x2 setinggi isinya. **Asal pengunjung** 10 teratas plus "Tampilkan semua N negara"
+  (`aria-expanded`), peta dan daftar sejajar atas (`originRows`).
+- **Segmen** pil dengan jempol tinta; **sakelar Tersedia** tanpa bingkai (kenop dan kata); tab bahasa terpilih
+  bertepi 2 px emas gelap.
+- **Ilustrasi keadaan**: `shared/components/StateIllustration.tsx` + `state-illustration.css` (port workbench, CSS
+  `adm-ill-`). Tumpuk biji tidak lagi dipakai panel kecuali adegan login L1.
+

@@ -457,6 +457,16 @@ lengket hanya saat ada perubahan, plus `useUnsavedGuard` dan `useDiscardConfirm`
 `StatCard`, dan `ChartCard` DIHAPUS di F-10 T27 (nol pemakai). Aturan bentuk input dari pemilik proyek ditegakkan
 komponen-komponen itu, bukan diingat manusia tiap halaman.
 
+**Polish panel putaran 1 (2026-12-08, `docs/design/panel.md` bagian 10).** Radius panel SEDANG dan HANYA di panel:
+`--a-radius` 14 px, `--a-radius-sm` 10 px, `--a-radius-pill`, `--a-radius-xs` 4 px; jangan menulis radius angka mentah
+di CSS panel, dan jangan bawa radius ini ke situs publik (tetap arah A). `AdminShell width="wide"` (1180, bawaan) atau
+`"form"` (760): kepala dan badan satu bingkai di tengah, halaman form baru memakai `form`. Keadaan kosong dan galat
+memakai `StateIllustration` (port workbench, CSS `adm-ill-`) lewat `EmptyState illustration` atau
+`ListBoard empty.illustration`, bukan tumpuk biji. Penanda terpilih yang bergeser (pil sidebar, jempol segmen) hanya
+tampil selama berpindah; saat diam elemen terpilih membawa penandanya sendiri, karena `check-layout` mengukur elemen itu.
+Pil hitungan sidebar dan dashboard berbagi `modules/admin/hooks/useOverview.ts`. Audit perataan sel:
+`node tools/web/capture-panel.mjs --interact tools/web/panel-align.mjs --no-shots`.
+
 **Galat 422 dari API dipetakan lewat `shared/lib/form-errors.ts`** (`fieldErrors` ke medannya, `errorSentence`
 untuk kalimat ringkas, `localeOfField` dan `countByLocale` untuk tab bahasa). Pesan server tidak pernah tampil
 mentah. Form baru memakainya, bukan memetakan sendiri.

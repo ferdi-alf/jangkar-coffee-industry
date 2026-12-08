@@ -65,7 +65,7 @@ Tidak ada kolom yang dihapus atau diganti namanya. Rutenya juga tetap, karena re
 | `page_section`, `page_content`, `page_content_translation` | baris seksi baru untuk halaman Produk, Menu, Tentang, dan Kontak, lewat migrasi data saat fitur situs dibangun | F-01 sampai F-06, F-20 |
 | `media`, `media_translation` | tidak ada | F-15, F-18, F-20 |
 | `timeline_entry`, `timeline_entry_translation` | tidak ada | F-05, F-21 |
-| `site_seo`, `site_seo_translation` | tetap sebagai setelan seluruh situs (nama organisasi, logo, favicon, URL). Judul dan deskripsi per halaman pindah ke `page_seo` | F-08, F-22 |
+| `site_seo`, `site_seo_translation` | tetap sebagai setelan seluruh situs (nama organisasi, logo, favicon, URL). Judul dan deskripsi beranda tetap di sini; halaman lain di seksi isi `*.meta.*` (`page_seo` tidak dibangun, Q-084) | F-08, F-22 |
 | `site_contact`, `site_social_link` | tidak ada | F-06, F-23 |
 | `contact_message` | tidak ada | F-06, F-24 |
 | `site_visit` | tidak ada | F-13 |
@@ -230,6 +230,8 @@ Tanya jawab faktual di halaman Kontak (F-09), disunting owner di Isi situs (F-20
 | answer | text | tidak | check 1 sampai 1.000 karakter | hanya fakta yang sudah dikonfirmasi (R-085) |
 
 #### page_seo
+
+**Tidak dibangun (Q-084, Ferdi 2026-12-09).** Judul dan deskripsi per halaman sudah tersimpan di seksi isi (`products.meta`, `menus.meta`, `menus.kelilingMeta`, `company.meta`, `contacts.meta`) dan disunting di `/content`; beranda, gambar berbagi, dan izin indeks satu untuk seluruh situs di `site_seo` (`/seo`). Rancangan di bawah disimpan sebagai sejarah.
 
 Metadata per halaman (F-22). Diisi awal dari `site_seo_translation` untuk Beranda.
 
@@ -734,7 +736,7 @@ Data contoh (R-013) hanya ada di basis data lokal dan basis data uji, dibuat skr
 
 Nama mengikuti pola yang berjalan, `YYYYMMDD_NNNN_nama.sql`, bertanggal hari dibuat. Urutannya membuat setiap foreign key bisa diselesaikan.
 
-1. `_0100_site_pages.sql`: `faq_entry`, `faq_entry_translation`, `page_seo`, `page_seo_translation`; isi awal `page_seo` Beranda dari `site_seo_translation`; RLS menyala. (fitur situs F-08, F-09, F-22)
+1. `_0100_site_pages.sql`: `faq_entry`, `faq_entry_translation` (`page_seo` tidak dibangun, Q-084); RLS menyala. (fitur situs F-08, F-09, F-22)
 2. `_0110_rate_limit.sql`: `rate_limit_counter` dan fungsi `rate_limit_hit` (ADR-0005).
 3. `_0200_bi_channels.sql`: `channel_source` (tujuh baris), `sales_channel` (delapan baris), `qris_terminal`.
 4. `_0210_bi_ingestion.sql`: `sync_run`, `import_batch`, `import_batch_error`, `raw_record`; bucket privat `import-files` dan `exports`.
@@ -943,9 +945,9 @@ Tetap seperti sekarang: `/auth` (login, refresh, logout, me), `/users`, `/catego
 | PATCH | `/faq-entries/{id}` | Ubah | `site-content.manage` | sebagian medan | FAQ | |
 | PUT | `/faq-entries/order` | Urutkan | `site-content.manage` | `{ ids: [] }` | 204 | |
 | DELETE | `/faq-entries/{id}` | Hapus | `site-content.manage` | | 204 | |
-| GET | `/page-seo/public` | Metadata semua halaman | publik | `locale` | `[{ pageKey, title, description, ogImageUrl, robotsIndex }]` | tidak |
-| GET | `/page-seo` | Untuk panel | `seo.manage` | | dengan kedua terjemahan | tidak |
-| PATCH | `/page-seo/{pageKey}` | Ubah | `seo.manage` | `{ robotsIndex, ogImageUrl, translations }` | metadata | |
+| GET (tidak dibangun, Q-084) | `/page-seo/public` | Metadata semua halaman | publik | `locale` | `[{ pageKey, title, description, ogImageUrl, robotsIndex }]` | tidak |
+| GET (tidak dibangun, Q-084) | `/page-seo` | Untuk panel | `seo.manage` | | dengan kedua terjemahan | tidak |
+| PATCH (tidak dibangun, Q-084) | `/page-seo/{pageKey}` | Ubah | `seo.manage` | `{ robotsIndex, ogImageUrl, translations }` | metadata | |
 
 ### Rute baru: Bisnis, ringkasan dan analisis
 

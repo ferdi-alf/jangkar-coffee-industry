@@ -93,6 +93,8 @@ Hal yang sudah diketahui dari sistem yang berjalan tidak ditanyakan lagi (misaln
 | Q-081 | 7 | Data | Jam buka HQ berbeda di bahasa Indonesia dan Inggris | ya, sebelum rilis situs | dijawab: tayang apa adanya, owner membetulkan sebelum rilis |
 | Q-082 | 7 | Data | Seksi isi lama `contact` dan `outlet` | ya, sebelum rilis situs | dijawab: usulan |
 | Q-083 | 7 | Data | Cara menguji tampilan dan tindakan staff di panel | ya, sebelum build gelombang e panel (T24) | dijawab: usulan, respons tiruan |
+| Q-084 | 7 | Data | Tabel `page_seo` dari desain sistem | ya, sebelum T2 F-07/F-08 | dijawab: usulan, tidak dibangun |
+| Q-085 | 7 | Isi dan merek | Host kanonik situs (`www` atau tanpa) | ya, sebelum rilis situs | dijawab: usulan, www |
 
 Jumlah blocking per batch: batch 1 berisi 15 (14 dijawab; Q-018 terbuka karena owner belum bisa mengirim contoh laporan), batch 2 berisi 21 (semua dijawab), batch 3 berisi 11 (semua dijawab). Q-041 sampai Q-056 ditambahkan di tahap 2 (2026-11-26) dan aturan yang menautnya ada di `docs/domain/rules.md`. Jawaban tahap 2 diberikan Ferdi di dialog pada hari yang sama. Q-057 sampai Q-064 ditambahkan di tahap 3 (2026-11-26).
 
@@ -1316,5 +1318,32 @@ Ditambahkan di tahap 4 (2026-11-26). Q-065 sampai Q-067 ditanyakan dan dijawab d
 - **Usulan jawaban:** Respons tiruan lewat `capture-panel.mjs --role staff` (sesi owner, `/auth/me` ditiru berperan staff dengan izin dari `permissions.ts`, semua tulis ditiru atau diblokir), ditambah uji Supertest pagar server (K26). Uji tangan dengan akun staff sungguhan boleh dilakukan owner sebelum rilis, tidak memblokir build.
 - **Jawaban klien:**
   - [x] Setuju dengan usulan (Ferdi, 2026-12-07, gate spec panel)
+  - [ ] Diubah: _(tulis jawaban)_
+- **Status:** dijawab
+
+### Q-084: Tabel `page_seo` dari desain sistem
+
+- **Tahap:** Feature loop (F-07 dan F-08, `docs/features/07-bahasa-seo.md`)
+- **Kelas:** data
+- **Blocking:** ya, sebelum T2 dan T5 F-07/F-08
+- **Pertanyaan:** Apakah tabel `page_seo` dan `page_seo_translation` dari desain sistem tetap dibangun?
+- **Kenapa ditanyakan:** Judul dan deskripsi tiap halaman sudah tersimpan di seksi isi (`*.meta.*`) sejak F-02 sampai F-06 dan disunting owner di `/content`; beranda di `/seo`. Tabel baru berarti dua tempat untuk judul yang sama.
+- **Pilihan lain:** bangun `page_seo` (migrasi, modul API, form panel, pemindahan 10 medan `meta`) supaya gambar berbagi dan izin indeks bisa per halaman.
+- **Usulan jawaban:** Tidak dibangun. Desain sistem diperbarui; gambar berbagi dan izin indeks satu untuk seluruh situs di `/seo`.
+- **Jawaban klien:**
+  - [x] Setuju dengan usulan (Ferdi, 2026-12-09, gate spec F-07/F-08)
+  - [ ] Diubah: _(tulis jawaban)_
+- **Status:** dijawab
+
+### Q-085: Host kanonik situs
+
+- **Tahap:** Feature loop (F-08)
+- **Kelas:** isi dan merek
+- **Blocking:** ya, sebelum rilis situs; tidak memblokir build
+- **Pertanyaan:** Apakah domain kopijangkar.com milik Jangkar dan sudah aktif, dan alamat utamanya `https://www.kopijangkar.com` atau `https://kopijangkar.com`?
+- **Kenapa ditanyakan:** `/seo` berisi `https://www.kopijangkar.com`, `DEPLOY.md` mencontohkan `https://kopijangkar.com`. Kanonik, `hreflang`, peta situs, dan data terstruktur harus memakai satu host, dan host lain dialihkan ke sana.
+- **Usulan jawaban:** `https://www.kopijangkar.com` seperti yang owner isi; apex dialihkan 308 di Vercel.
+- **Jawaban klien:**
+  - [x] Setuju dengan usulan (Ferdi, 2026-12-09, gate spec F-07/F-08)
   - [ ] Diubah: _(tulis jawaban)_
 - **Status:** dijawab

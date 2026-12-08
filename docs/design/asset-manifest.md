@@ -78,3 +78,11 @@ Revisi F-03 dan F-04, `docs/design/panggung-best-seller.md` §4. **Pengecualian 
 | `apps/web/public/menu/best/es.webp` | `tools/assets-raw/best/es/es-3201..3204.png`, `-cut.png` | `Studio photograph of one clear ice cube with soft rounded edges and tiny bubbles, isolated on a plain light grey background, soft light, photorealistic, no text` | Z-Image-Turbo Q4_K (stable-diffusion.cpp) | Apache-2.0 (models), MIT (stable-diffusion.cpp) | 3201, 3202, 3203, 3204 | 1024 x 512 (4 x 2 sel 256) | BiRefNet lite (MIT) `cutout --trim 8`, `best_assets.py ice` (tegak, 200 px, kabur premultiplied 0 dan 6) | Es tiga kedalaman |
 | `apps/web/public/menu/best/still-<minuman>.webp`, `still-<minuman>-ponsel.webp` | Tangkapan kanvas sendiri (`?still=1`) | - | Bukan AI | Milik proyek | - | 2112 x 1690, 780 x 874 | `capture-best.mjs --stills` (1440 DPR 2 dan 390 DPR 2,5, WebP 88) | Mode statis panggung |
 | Biji | `apps/web/public/kopi/cangkir/biji-hd.webp` (pembuka cangkir) | - | - | - | - | - | Dipakai ulang | Biji tiga kedalaman |
+
+## Ilustrasi keadaan panel (polish putaran 1, 2026-12-08)
+
+`apps/web/shared/components/StateIllustration.tsx` dan `state-illustration.css` adalah port SVG dan gerak dari
+workbench Ferdi (`engineering-workbench/packages/ui-react/src/states/illustrations.tsx`, `scenes.tsx`; milik Ferdi,
+dibaca saja, workbench tidak diubah). Tanpa berkas gambar; warna dari token panel. `tumpuk-hijau` dan `tumpuk-matang`
+tidak lagi dipakai keadaan panel; keduanya tetap dipakai adegan login L1 dan situs.
+
