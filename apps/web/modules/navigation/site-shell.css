@@ -334,13 +334,9 @@
   color: var(--aa-ink);
 }
 
-/* Produk adalah aksi utama situs, tetapi header tanpa tombol (S-54): penekanannya bobot dan garis emas. */
-.aa-links a[data-main="true"] {
-  color: var(--aa-ink);
-  font-weight: 700;
-}
-
-.aa-links a[data-main="true"]::after,
+/* Garis emas HANYA untuk halaman yang sedang dibuka. Produk dulu membawa garis dan bobot 700 permanen sebagai
+   "aksi utama" (S-54), tetapi di desktop itu terbaca sebagai dua tautan aktif sekaligus (laporan Ferdi pascarilis
+   2026-12-09), jadi penekanan permanen itu dicabut. */
 .aa-links a[aria-current="page"]::after {
   content: "";
   position: absolute;

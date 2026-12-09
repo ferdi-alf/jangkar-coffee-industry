@@ -118,6 +118,27 @@
   color: var(--a-sidebar-text);
   overflow-y: auto;
 }
+/* Desktop: sidebar FIXED ke tepi jendela, bukan sticky (perbaikan pascarilis 2026-12-09, laporan Ferdi: di bawah
+   sidebar "bocor" saat halaman utama digulir). Sticky hanya menempel selama kolomnya setinggi halaman dan ikut
+   terpental saat gulir elastis touchpad atau layar sentuh, sehingga latar halaman yang lebih terang terlihat di
+   bawahnya. Fixed tidak bergantung pada tinggi kolom. Karena elemen fixed keluar dari aliran grid, `.adm-main`
+   dipaku ke kolom kedua; kolom pertama tetap 248px sebagai ruang sidebar. */
+@media (min-width: 1024px) {
+  .adm-side {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 248px;
+    height: auto;
+  }
+  .adm-main { grid-column: 2; }
+  /* Jaring kedua: kalau jendela tetap terpental, yang tampak di bawah sidebar adalah warna sidebar sendiri. */
+  [data-admin] {
+    background: linear-gradient(90deg, var(--a-sidebar) 0 248px, var(--a-bg) 248px);
+  }
+}
+/* Gulir panel tidak memantul di ujung halaman; pantulan itulah yang memperlihatkan latar di luar kerangka. */
+html:has(> body[data-admin]) { overscroll-behavior-y: none; }
+
 @media (max-width: 1023px) {
   .adm-side {
     position: fixed;

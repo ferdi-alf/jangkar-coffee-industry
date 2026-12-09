@@ -24,8 +24,8 @@ export interface HeaderLabels {
 }
 
 /** Empat halaman di header, urut seperti peta navigasi tahap 5. Produk adalah aksi utama situs. */
-const PAGES: { page: SitePage; key: keyof HeaderLabels; main?: true }[] = [
-  { page: "products", key: "products", main: true },
+const PAGES: { page: SitePage; key: keyof HeaderLabels }[] = [
+  { page: "products", key: "products" },
   { page: "menu", key: "menu" },
   { page: "about", key: "about" },
   { page: "contact", key: "contact" },
@@ -79,12 +79,11 @@ export function SiteHeader({ locale, labels }: { locale: Locale; labels: HeaderL
   }, []);
 
   const currentPage = pairOf(pathname).page;
-  const links: (NavLink & { main?: true })[] = PAGES.map(({ page, key, main }) => ({
+  const links: NavLink[] = PAGES.map(({ page, key }) => ({
     href: pathFor(page, locale),
     label: labels[key],
     // Menu keliling adalah tab di dalam Menu, jadi tautan Menu ikut menyala di sana.
     current: currentPage === page || (page === "menu" && currentPage === "keliling"),
-    main,
   }));
   const homeHref = pathFor("home", locale);
 
@@ -106,7 +105,6 @@ export function SiteHeader({ locale, labels }: { locale: Locale; labels: HeaderL
                   <Link
                     href={link.href}
                     aria-current={link.current ? "page" : undefined}
-                    data-main={link.main ? "true" : undefined}
                   >
                     {link.label}
                   </Link>
