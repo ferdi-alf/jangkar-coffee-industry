@@ -78,7 +78,7 @@ Hal yang sudah diketahui dari sistem yang berjalan tidak ditanyakan lagi (misaln
 | Q-066 | 4 | Operasional dan hosting | Paket Supabase | ya, sebelum system design | dijawab: Free |
 | Q-067 | 4 | Operasional dan hosting | Cara cadangan tanpa biaya | ya, sebelum system design | dijawab: ekspor manual mingguan |
 | Q-068 | 4 | Aturan BI | Pembagian potongan pesanan ke produk | ya, sebelum fitur laba per produk (F-36) | terbuka |
-| Q-069 | 4 | Operasional dan hosting | Syarat non-komersial paket Hobby Vercel | ya, sebelum rilis BI (tahap 8) | terbuka |
+| Q-069 | 4 | Operasional dan hosting | Syarat non-komersial paket Hobby Vercel | ya, sebelum rilis BI (tahap 8) | dijawab: tetap Hobby, risiko diterima (ADR-0011) |
 | Q-070 | 7 | Rilis situs | Kapan beranda baru boleh tayang | ya, sebelum build F-01 | dijawab: usulan |
 | Q-071 | 7 | Data | Migrasi isi beranda ke basis data produksi | ya, sebelum T1 F-01 | dijawab: usulan |
 | Q-072 | 7 | Data | Seksi isi lama `hero` dan `chain` | ya, sebelum rilis situs | dijawab: usulan |
@@ -1118,10 +1118,10 @@ Ditambahkan di tahap 4 (2026-11-26). Q-065 sampai Q-067 ditanyakan dan dijawab d
 - **Pilihan lain:** Pindah ke Pro sebelum BI dirilis. Hosting lain yang menjalankan Next.js dan Express tanpa batas komersial.
 - **Usulan jawaban:** Tidak ada usulan dari developer, karena ini syarat hukum. Rancangan tidak berubah oleh jawabannya (ADR-0001).
 - **Jawaban klien:**
-  - [ ] Tetap Hobby, risiko diterima owner
+  - [x] Tetap Hobby, risiko diterima owner (Ferdi, gate tahap 8, 2026-12-09; ADR-0011)
   - [ ] Pindah ke Pro
   - [ ] Lainnya: _(tulis jawaban)_
-- **Status:** terbuka
+- **Status:** dijawab
 
 ### Q-070: Kapan beranda baru boleh tayang
 

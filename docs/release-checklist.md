@@ -1,0 +1,183 @@
+# Tahap 8: audit produksi rilis revamp
+
+Tanggal 2026-12-09. Branch `revamp-situs` pada `4f9383e`, 28 commit di depan `main` (418 berkas, +46.027 / -12.964).
+Cakupan rilis: situs publik F-01 sampai F-09 dan panel F-10 sampai F-24. BI (F-30 sampai F-52) di luar rilis pertama
+(PRD, "Batas rilis pertama"). Dikerjakan Opus 5.5, tier kuat, dengan `.workbench/skills/production-audit/SKILL.md`.
+
+**Audit produksi: 74/100, bisa rilis dengan catatan.** Tidak ada temuan keamanan terkonfirmasi dan gerbang mutu hijau.
+Dua risiko utama: `npm audit` masih mencatat satu `critical` (cross-spawn, hanya alat pengembangan di Windows), dan tiga
+keputusan owner atau Ferdi belum diambil (Q-069 paket Vercel, batas laju per instance, perlindungan kata sandi bocor).
+
+## Apa yang ikut rilis
+
+| Bagian | Isi |
+| --- | --- |
+| Web (`apps/web`) | Situs arah A tujuh halaman dua bahasa, 404 berstatus 404, SEO dan JSON-LD, panel 13 halaman F-10 |
+| API (`apps/api`) | Tambahan saja: honeypot form kontak, pemisahan `stores` dari `social` di setelan, statistik; 9 berkas |
+| Basis data | 11 migrasi di branch, **semuanya sudah diterapkan** di produksi saat fitur dibangun. Tidak ada migrasi yang tertunda |
+| Hari rilis | Satu migrasi data baru: arsipkan lalu hapus 9 seksi isi lama (lihat langkah 4) |
+
+## Verifikasi (verification-loop)
+
+```
+Verifikasi: jangkar monorepo pada 4f9383e
+
+Build       LULUS    npx turbo run build --force (2 tugas, 0 dari cache, 41 halaman)
+Tipe        LULUS    npm run typecheck
+Lint        LULUS    npm run lint
+Tes         LULUS    npx turbo run test --force: api 35/35 (7 berkas), web 271/271 (30 berkas), 0 dilewati
+Dependensi  GAGAL    npm audit --omit=dev: 5 temuan (1 critical cross-spawn, 4 moderate minimatch lewat shadcn/ts-morph)
+            CATATAN  check-deps: 15 upgrade minor atau patch, 7 tunggu (next 16.5.1 baru dari 2026-12-14); @eslint/js 10 mayor
+Rahasia     LULUS    diff main...HEAD: nol kunci, nol .env, nol console.log baru; apps/api/.env dan secrets/ diabaikan git
+Database    LULUS    list_migrations (MCP supabase, baca saja): 25 baris riwayat; 0300_home_hero_title dan 0100_seed
+                     dijalankan lewat execute_sql (efeknya terverifikasi: hero.strong longtext dua bahasa)
+Diff        SEBAGIAN gate fitur F-01 sampai F-24 masing-masing ditinjau saat build; audit ini membaca ulang lapisan
+                     keamanan dan operasi, bukan 418 berkas satu per satu
+
+Status: BELUM SIAP sampai temuan audit dependensi ditutup atau diterima Ferdi
+```
+
+Catatan `npm audit`: cross-spawn 7.0.6 datang dari `eslint`, `cross-env` (lewat `@react-three/drei`), dan `shadcn`.
+Ketiga celahnya injeksi perintah **di Windows**; Vercel berjalan di Linux dan tidak ada kode runtime yang memanggil
+`spawn`, jadi tidak terjangkau di produksi. Tetap ditutup karena aturan gerbang: `npm audit fix` (perbaikan tersedia,
+non-mayor) dan `shadcn` dipindah ke `devDependencies` (ia CLI, bukan pustaka runtime).
+
+## Keputusan gate (Ferdi, 2026-12-09)
+
+- Rilis: **perbaiki dulu.** P1 sampai P7 dikerjakan dan gerbang mutu dijalankan ulang sebelum merge.
+- Q-069: **tetap Hobby, risiko diterima.** Batas laju dan kata sandi bocor: **diterima di ADR.** Ketiganya di
+  `docs/decisions/0011-risiko-diterima-rilis-pertama.md`. Butir di bawah ini sudah diputuskan; syaratnya tetap langkah 6
+  (kata sandi owner diganti, `ADMIN_BOOTSTRAP_PASSWORD` dihapus).
+
+## Pemblokir
+
+Tidak ada pemblokir kode. Tiga keputusan harus diambil sebelum merge (diputuskan, lihat di atas):
+
+1. **Q-069, paket Vercel Hobby untuk usaha (keputusan owner).** Syarat Vercel membatasi Hobby untuk pemakaian pribadi
+   atau non-komersial; Jangkar adalah usaha. Risikonya akun dibatasi Vercel, bukan kerusakan teknis. Pilihan: Pro
+   (US$20 per anggota per bulan, rekomendasi bila situs ini kanal penjualan), atau tetap Hobby dengan risiko diterima
+   tertulis. Rancangan tidak berubah oleh jawabannya (ADR-0001).
+2. **Batas laju per instance di serverless.** `express-rate-limit` di memori: "5 percobaan masuk per menit" berarti per
+   instance. Pilihan: (a) terima untuk rilis pertama dengan ADR, karena hanya satu akun owner dan kata sandinya kuat
+   (rekomendasi); (b) store bersama Upstash Redis (layanan dan akun baru, tingkat gratis ada).
+3. **Perlindungan kata sandi bocor (HaveIBeenPwned) masih mati** (advisor Supabase, WARN, dibaca 2026-12-09).
+   *Perlu validasi oleh Ferdi:* menurut dokumentasi Supabase fitur ini hanya ada di paket Pro ke atas; buka
+   Authentication, Policies di dashboard. Kalau terkunci di Free: terima risiko di ADR yang sama dengan butir 2, dengan
+   syarat kata sandi owner diganti ke kata sandi unik yang panjang (langkah 6).
+
+## Perbaikan bernilai tinggi (kecil, sebelum merge)
+
+| # | Perbaikan | Lensa | Bukti |
+| --- | --- | --- | --- |
+| P1 | `npm audit fix` dan `shadcn` ke `devDependencies`, lalu gerbang mutu ulang | Keamanan | `npm audit --omit=dev`, `apps/web/package.json:50` |
+| P2 | Header keamanan di halaman web: `X-Frame-Options: DENY` atau `frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`. Hari ini hanya respons `/api` yang membawa header helmet; `/login` bisa dibingkai situs lain. Penyimpangan baseline, bukan kerentanan | Keamanan | `apps/web/next.config.ts` tanpa `headers()` |
+| P3 | Persempit `images.remotePatterns` dari `**.supabase.co` ke `fylxkwqwuaidbfpmdwhu.supabase.co`. Pola sekarang membuat pengoptimal gambar Vercel mau memproses gambar dari bucket publik Supabase milik siapa pun, dan kuota optimasi gambar Hobby terbatas | Operasi | `apps/web/next.config.ts` |
+| P4 | Galat 500 di produksi tidak dicatat sama sekali (`errorHandler` hanya `console.error` di luar produksi). Catat `requestId`, metode, jalur, dan nama galat, tanpa badan permintaan | Operasi | `apps/api/src/shared/middleware/errorHandler.ts` |
+| P5 | `/health` tidak menyentuh basis data. Tambah `/health/ready` yang menjalankan satu `select` ringan, untuk pemeriksaan hari rilis | Operasi | `apps/api/src/modules/health/health.routes.ts` |
+| P6 | `DEPLOY.md` usang di beberapa baris: toast "kiri atas" (sekarang kanan atas), rute `/management-product` (tidak ada lagi), "Seksi Roastery dan Keliling" dan prefiks log `[roastery]` (sekarang `[produk]`, halaman Menu), langkah peramban di Langkah 4 | Operasi | `DEPLOY.md` baris 214 sampai 216, 305, 375 sampai 381 |
+| P7 | Putuskan `/arah/b` dan `/arah/b/login` (slice arah B tahap 5) ikut ke produksi atau tidak. Keduanya `noindex`, tetapi halaman login kedua yang tidak berfungsi di domain publik membingungkan | UX | build: `○ /arah/b`, `○ /arah/b/login`; `apps/web/proxy.ts:109` |
+
+## Lima lensa
+
+**Keamanan dan akses.** Rute publik, panel, dan API terpisah; panel dijaga `proxy.ts` (cookie) dan setiap aksi tulis
+diperiksa server (`requireAuth`, `permissions.ts`, uji `auth.test.ts`, `permissions.test.ts`). CSRF sebelum multer,
+`loginLimiter` dengan `ipKeyGenerator`, helmet dan `trust proxy 1` di API (`apps/api/src/app.ts`). Kunci Supabase hanya
+di proyek API Vercel (nama env dibaca lewat MCP Vercel, nilai tidak didekripsi); proyek web tanpa kredensial Supabase.
+RLS menyala di 24 tabel tanpa policy, disengaja (advisor INFO). Tidak ada temuan terkonfirmasi. Perlu validasi: nilai
+`TRACK_SECRET` sama di kedua proyek (Ferdi, dashboard). Penyimpangan baseline: P2. Audit keamanan penuh belum dijalankan.
+
+**Integritas data.** Semua migrasi sudah di produksi dan bersifat menambah; satu-satunya perubahan destruktif adalah
+penghapusan 9 seksi isi lama di hari rilis, yang didahului arsip ke `docs/discovery/isi-lama.md` (belum ada, dibuat di
+langkah 4). Form kontak: honeypot menjawab 201 tanpa menyimpan (`contact.routes.test.ts`). Tidak ada uang atau stok.
+
+**Pembayaran dan webhook.** Tidak ada di rilis ini.
+
+**Operasi.** Build bersih dari checkout (`turbo --force`). Env kedua proyek terdokumentasi di `DEPLOY.md` dan cocok dengan
+nama env di Vercel (web: `API_ORIGIN`, `NEXT_PUBLIC_SITE_URL`, `TRACK_SECRET`; API: delapan nama sesuai tabel).
+Catatan: `SUPABASE_SECRET_KEY` dan `CONTACT_IP_SALT` API hanya di Production, jadi preview API tanpa basis data. API tidak
+gagal cepat saat env hilang (disengaja, `shared/db/supabase.ts`). Log membawa `requestId` di amplop, tetapi galat
+produksi tidak tercatat (P4). Health tanpa basis data (P5). Cadangan: tidak ada bukti cadangan atau uji pulih; paket
+Free Supabase tidak menyediakan cadangan yang bisa diunduh, jadi langkah 4 membuat arsip sendiri. Rollback web: Promote
+deployment produksi sekarang `dpl_2Sbc15VkrS3nc72k3wMDaxjcafEJ` (situs lama, READY). Deployment produksi API terakhir
+`dpl_92qJzm6NF9yAZRKoaEZCeaKDUHVq` berstatus CANCELED; yang melayani adalah deployment sebelumnya, catat id-nya di
+dashboard sebelum merge.
+
+**Pengalaman pengguna.** Halaman situs lulus gate visual di 360 dan 1440 dengan gerak dikurangi; panel 13 halaman lulus
+dengan keadaan kosong, galat, dan tanpa akses (gate-log 2026-12-09). Form kontak memetakan 422 ke medannya. Yang belum
+diuji ujung ke ujung di produksi: kirim pesan sungguhan dan masuk panel pada deployment revamp (langkah 5).
+
+## Skor
+
+Dasar 80 (gerbang hijau, tanpa temuan terkonfirmasi, rollback ada, migrasi aman). Dikurangi: audit dependensi gagal (-3),
+galat produksi tak tercatat dan health tanpa basis data (-2), tanpa cadangan teruji (-1). **74.** Batas 84 berlaku
+karena gerbang dependensi belum hijau dan perjalanan kritis belum diuji di deployment revamp; tidak ada batas 49 atau 69
+yang terpicu.
+
+## Bukti yang dicek
+
+- `git log main..revamp-situs` (28 commit), `git diff --stat main...HEAD`, `git diff main...HEAD -- apps/api`
+- Log gerbang mutu di scratchpad sesi: build, typecheck, lint, test (perintah di atas)
+- `npm audit --omit=dev --json`, `npm ls cross-spawn shadcn`, `engineering-workbench/scripts/check-deps.mjs --project .`
+- MCP supabase (baca saja): `list_migrations`, advisor keamanan dan performa, jumlah medan per seksi, harga katalog,
+  outlet, setelan SEO, tautan sosial
+- MCP Vercel (baca saja): proyek `jangkar-web` dan `jangkar-api`, nama env, domain (`kopijangkar.com` 308 ke `www`, terverifikasi)
+- `curl` baca saja ke produksi: `/id` 200, `/api/health` 200 env production, `/api/products` 200, apex 308
+- `apps/api/src/app.ts`, `health.routes.ts`, `errorHandler.ts`, `shared/db/supabase.ts`, `apps/web/next.config.ts`,
+  `apps/web/proxy.ts`, `tools/web/check-seo.mjs`, `DEPLOY.md`, PRD, `questions-for-client.md`, gate-log
+
+## Bukti yang belum ada
+
+- Uji pulih cadangan basis data
+- Nilai env di Vercel (sengaja tidak didekripsi): `TRACK_SECRET` sama, `NEXT_PUBLIC_SITE_URL` sama dengan `site_url`
+- Status 404 dan `check-seo.mjs` di Vercel (hanya terbukti di `next start` lokal)
+- Ketersediaan perlindungan kata sandi bocor di paket Free
+- Audit keamanan penuh (`security-audit`) belum diminta
+
+## Daftar hari rilis (berurutan, belum dijalankan)
+
+**0. Sebelum merge.** P1 sampai P7 selesai atau ditolak, gerbang mutu hijau ulang, tiga keputusan di "Pemblokir"
+tercatat (ADR untuk risiko yang diterima). Catat id deployment produksi web dan API sekarang sebagai titik rollback.
+Buat cadangan: `pg_dump` skema `public` oleh Ferdi dari mesinnya (string koneksi dari dashboard, tidak lewat chat).
+
+**1. Merge ke `main` (Q-070).** `main` adalah branch produksi kedua proyek, jadi push memicu dua deployment sekaligus.
+Tunggu deployment API READY dan `curl https://www.kopijangkar.com/api/health` menjawab, lalu **Redeploy proyek web**
+supaya build membaca API baru (atau tunggu ISR 5 menit). Kalau deployment API batal lagi seperti `dpl_92qJ...`, baca
+build log sebelum lanjut.
+
+**2. Env Vercel.** Web: `NEXT_PUBLIC_SITE_URL=https://www.kopijangkar.com` (sama persis dengan `site_url` di `/seo`,
+sudah benar di basis data), `TRACK_SECRET`, `API_ORIGIN`. API: `TRACK_SECRET` **sama persis** dengan web,
+`CORS_ORIGINS=https://www.kopijangkar.com`, `COOKIE_DOMAIN` kosong, `NODE_ENV=production`. Nama-nama ini sudah ada;
+periksa nilainya. Perubahan env perlu Redeploy.
+
+**3. Domain (Q-085).** Sudah terpasang dan terverifikasi: `www.kopijangkar.com` utama, `kopijangkar.com` 308 ke `www`.
+Hari rilis hanya memeriksa: `curl -sI https://kopijangkar.com/` menjawab 308 ke `www`.
+
+**4. Seksi isi lama (Q-072, Q-076, Q-077, Q-080, Q-082).** Sembilan seksi, 67 medan, tidak dibaca komponen mana pun:
+`hero` 10, `chain` 11 (Q-072); `roastery` 8, `origin` 5 (Q-076, ikut karena keputusannya sama); `menu` 6,
+`keliling` 10 (Q-077); `about` 7 (Q-080); `contact` 4, `outlet` 6 (Q-082). Urutan: (a) kueri baca semua nilai kedua
+bahasa ke `docs/discovery/isi-lama.md` dan commit; (b) Claude menulis migrasi `supabase/migrations/2026MMDD_0100_drop_old_sections.sql`
+yang menghapus kesembilan kunci dalam satu transaksi dan memeriksa jumlah baris; (c) **Ferdi membaca SQL-nya**; (d)
+dijalankan atas persetujuan Ferdi; (e) kamus lama yang hanya melayani seksi itu dihapus di commit terpisah, build ulang.
+
+**5. Periksa di Vercel.** `curl -s -o /dev/null -w "%{http_code}" https://www.kopijangkar.com/id/xyz` harus 404 dengan
+halaman situs; `node tools/web/check-seo.mjs --base https://www.kopijangkar.com` semua lolos; langkah curl dan peramban
+di `DEPLOY.md` Langkah 4 (masuk panel, kirim satu pesan dan lihat di `/pesan`); Rich Results Test untuk `/id`,
+`/id/menu`, `/id/kontak`; owner mendaftarkan properti domain di Search Console dan mengirim `sitemap.xml`, tanggalnya
+dicatat di `docs/features/07-bahasa-seo.md`.
+
+**6. Tugas owner (data, bukan kode).**
+- Ganti kata sandi owner di `/profil` ke kata sandi unik yang panjang, lalu hapus `ADMIN_BOOTSTRAP_PASSWORD` dari
+  `apps/api/.env` (hari ini masih terisi).
+- Harga: 10 produk Roastery Corner (6 biji, 4 kemasan) semuanya tanpa harga (Q-075); asal biji yang belum ada (Q-074).
+  Selama kosong, `Product` JSON-LD tidak terbit dan halaman menulis "Harga tertera di toko daring".
+- Deskripsi beranda di `/seo` (hari ini id 107 karakter, en 89 karakter: periksa isinya, bukan panjangnya).
+- Koordinat HQ di `/outlet` (`coords_approximate` masih menyala).
+- Jam buka (Q-081): id "08.00 sampai 20.00", en "07.00 to 20.00", berbeda; owner memilih yang benar.
+- Tautan halaman toko Shopee dan Tokopedia di `/kontak` (hari ini hanya Instagram dan TikTok yang terisi).
+
+**Rollback.** Web: Promote `dpl_2Sbc15VkrS3nc72k3wMDaxjcafEJ`. API: Promote deployment yang dicatat di langkah 0. Basis
+data tidak ikut mundur; situs lama tidak membaca seksi isi baru, dan seksi lama baru dihapus di langkah 4, jadi rollback
+sebelum langkah 4 aman sepenuhnya. Sesudah langkah 4, pulihkan dari arsip `isi-lama.md` dengan migrasi baru.
+
+**Langkah berikutnya:** Ferdi memutuskan tiga butir pemblokir, lalu satu sesi mengerjakan P1 sampai P7 dan menjalankan
+gerbang mutu ulang sebelum merge.
