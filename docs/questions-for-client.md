@@ -81,17 +81,17 @@ Hal yang sudah diketahui dari sistem yang berjalan tidak ditanyakan lagi (misaln
 | Q-069 | 4 | Operasional dan hosting | Syarat non-komersial paket Hobby Vercel | ya, sebelum rilis BI (tahap 8) | dijawab: tetap Hobby, risiko diterima (ADR-0011) |
 | Q-070 | 7 | Rilis situs | Kapan beranda baru boleh tayang | ya, sebelum build F-01 | dijawab: usulan |
 | Q-071 | 7 | Data | Migrasi isi beranda ke basis data produksi | ya, sebelum T1 F-01 | dijawab: usulan |
-| Q-072 | 7 | Data | Seksi isi lama `hero` dan `chain` | ya, sebelum rilis situs | dijawab: usulan |
+| Q-072 | 7 | Data | Seksi isi lama `hero` dan `chain` | ya, sebelum rilis situs | selesai: dihapus 2026-12-09 |
 | Q-073 | 7 | Isi dan merek | Fakta mesin dan grinder yang dibaca dari foto | tidak | terbuka |
 | Q-074 | 7 | Isi dan merek | Empat asal biji yang belum ada di katalog | tidak untuk build F-02; ya, sebelum rilis situs | dijawab: usulan, owner mengisi |
 | Q-075 | 7 | Data | Harga kopi kemasan yang kosong di katalog | tidak untuk build F-02; ya, sebelum rilis situs | dijawab: usulan, owner mengisi |
-| Q-076 | 7 | Data | Seksi isi lama `roastery` dan `origin` | ya, sebelum rilis situs | dijawab: usulan |
-| Q-077 | 7 | Data | Seksi isi lama `menu` dan `keliling` | ya, sebelum rilis situs | dijawab: usulan |
+| Q-076 | 7 | Data | Seksi isi lama `roastery` dan `origin` | ya, sebelum rilis situs | selesai: dihapus 2026-12-09 |
+| Q-077 | 7 | Data | Seksi isi lama `menu` dan `keliling` | ya, sebelum rilis situs | selesai: dihapus 2026-12-09 |
 | Q-078 | 7 | Isi dan merek | Tahun tonggak yang sudah diisi owner di panel | ya, sebelum build T7 F-05 | dijawab: usulan, urut tahun |
 | Q-079 | 7 | Isi dan merek | Klaim "pelopor" di teks tonggak armada | ya, sebelum rilis situs | dijawab: usulan, tampil apa adanya |
-| Q-080 | 7 | Data | Seksi isi lama `about` | ya, sebelum rilis situs | dijawab: usulan |
+| Q-080 | 7 | Data | Seksi isi lama `about` | ya, sebelum rilis situs | selesai: dihapus 2026-12-09 |
 | Q-081 | 7 | Data | Jam buka HQ berbeda di bahasa Indonesia dan Inggris | ya, sebelum rilis situs | dijawab: tayang apa adanya, owner membetulkan sebelum rilis |
-| Q-082 | 7 | Data | Seksi isi lama `contact` dan `outlet` | ya, sebelum rilis situs | dijawab: usulan |
+| Q-082 | 7 | Data | Seksi isi lama `contact` dan `outlet` | ya, sebelum rilis situs | selesai: dihapus 2026-12-09 |
 | Q-083 | 7 | Data | Cara menguji tampilan dan tindakan staff di panel | ya, sebelum build gelombang e panel (T24) | dijawab: usulan, respons tiruan |
 | Q-084 | 7 | Data | Tabel `page_seo` dari desain sistem | ya, sebelum T2 F-07/F-08 | dijawab: usulan, tidak dibangun |
 | Q-085 | 7 | Isi dan merek | Host kanonik situs (`www` atau tanpa) | ya, sebelum rilis situs | dijawab: usulan, www |
@@ -1163,7 +1163,7 @@ Ditambahkan di tahap 4 (2026-11-26). Q-065 sampai Q-067 ditanyakan dan dijawab d
 - **Jawaban klien:**
   - [x] Setuju dengan usulan (Ferdi, 2026-12-01, gate F-01)
   - [ ] Diubah: _(tulis jawaban)_
-- **Status:** dijawab: diarsipkan lalu dihapus saat rilis
+- **Status:** dijawab: diarsipkan lalu dihapus saat rilis; **selesai 2026-12-09** (migrasi `20261209_0100`, arsip `docs/discovery/isi-lama.md`)
 
 ### Q-073: Fakta mesin dan grinder yang dibaca dari foto
 
@@ -1221,7 +1221,7 @@ Ditambahkan di tahap 4 (2026-11-26). Q-065 sampai Q-067 ditanyakan dan dijawab d
 - **Jawaban klien:**
   - [x] Setuju dengan usulan (Ferdi, 2026-12-03, gate spec F-02)
   - [ ] Diubah: _(tulis jawaban)_
-- **Status:** dijawab: diarsipkan lalu dihapus saat rilis, bersama Q-072
+- **Status:** dijawab: diarsipkan lalu dihapus saat rilis, bersama Q-072; **selesai 2026-12-09** (migrasi `20261209_0100`, arsip `docs/discovery/isi-lama.md`)
 
 ### Q-077: Seksi isi lama `menu` dan `keliling`
 
@@ -1235,7 +1235,7 @@ Ditambahkan di tahap 4 (2026-11-26). Q-065 sampai Q-067 ditanyakan dan dijawab d
 - **Jawaban klien:**
   - [x] Setuju dengan usulan (Ferdi, 2026-12-03, gate spec F-03)
   - [ ] Diubah: _(tulis jawaban)_
-- **Status:** dijawab: diarsipkan lalu dihapus saat rilis, bersama Q-072 dan Q-076
+- **Status:** dijawab: diarsipkan lalu dihapus saat rilis, bersama Q-072 dan Q-076; **selesai 2026-12-09** (migrasi `20261209_0100`, arsip `docs/discovery/isi-lama.md`)
 
 ### Q-078: Tahun tonggak yang sudah diisi owner di panel
 
@@ -1277,7 +1277,7 @@ Ditambahkan di tahap 4 (2026-11-26). Q-065 sampai Q-067 ditanyakan dan dijawab d
 - **Jawaban klien:**
   - [x] Setuju dengan usulan (Ferdi, 2026-12-03, gate spec F-05)
   - [ ] Diubah: _(tulis jawaban)_
-- **Status:** dijawab
+- **Status:** dijawab; **dihapus 2026-12-09** (migrasi `20261209_0100`, arsip `docs/discovery/isi-lama.md`)
 
 ### Q-081: Jam buka HQ berbeda di bahasa Indonesia dan Inggris
 
@@ -1305,7 +1305,7 @@ Ditambahkan di tahap 4 (2026-11-26). Q-065 sampai Q-067 ditanyakan dan dijawab d
 - **Jawaban klien:**
   - [x] Setuju dengan usulan (Ferdi, 2026-12-04, gate spec F-06)
   - [ ] Diubah: _(tulis jawaban)_
-- **Status:** dijawab
+- **Status:** dijawab; **dihapus 2026-12-09** (migrasi `20261209_0100`, arsip `docs/discovery/isi-lama.md`)
 
 ### Q-083: Cara menguji tampilan dan tindakan staff di panel
 

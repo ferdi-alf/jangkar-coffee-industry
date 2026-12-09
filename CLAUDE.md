@@ -5,12 +5,15 @@ konteks, baca ini sebelum menulis kode.
 
 > ## Status proyek: hidup, basis data terisi, panel bisa dimasuki
 >
+> **Revamp arah A TAYANG sejak 2026-12-09** (`revamp-situs` fast-forward ke `main`, tahap 8 selesai). Jejak rilis,
+> titik rollback, dan sisa tugas owner ada di `docs/release-checklist.md` bagian "Hari rilis".
+>
 > Situs publik dua bahasa, Express bermodul lengkap, panel admin di `/dashboard` dan seterusnya,
 > Supabase `fylxkwqwuaidbfpmdwhu` sudah bermigrasi dan terisi. Semuanya sudah diuji ujung ke ujung
 > dengan login sungguhan pada 2026-09-03.
 >
 > **Isi basis data:** 34 produk (68 terjemahan, 68 penanda kanal, 33 aktif di kanal outlet dan 10
-> di kanal keliling), 6 kategori, 1 outlet, 9 seksi konten dengan 88 medan (86 teks + 2 gambar),
+> di kanal keliling), 6 kategori, 1 outlet, 5 seksi isi aktif dengan 259 medan dua bahasa (sesudah hari rilis 2026-12-09),
 > 3 tonggak timeline (ditulis ulang owner 2026-09-26), 1 baris setelan SEO, 1 baris kontak, 1 tautan sosial, 1 akun owner.
 >
 > **Situs membaca hampir seluruh isinya dari basis data sejak 2026-09-04.** Yang tersisa di kode
@@ -198,7 +201,7 @@ bawah ini adalah SEJARAH; komponennya dicabut dari beranda di F-01.
   Indonesia dan Inggris sengaja berbeda (`/id/produk`, `/en/products`).
 - Teks beranda dari seksi isi `home` (migrasi `20261201_0100_home_content.sql`, kunci bersarang
   `home.hero.lede`), cadangannya kamus `home`. Seksi lama `hero` dan `chain` diarsipkan lalu dihapus
-  pada hari rilis (Q-072), bukan sebelumnya.
+  pada hari rilis 2026-12-09 (Q-072; migrasi `20261209_0100`, arsip `docs/discovery/isi-lama.md`).
 - Panggung mesin bersama ada di `modules/machine/` (dipakai proses Tentang di `modules/about/process/`
   dan `/arah/b`).
 - **Halaman `/arah/*` hanya hidup di lokal** (P7, keputusan Ferdi 2026-12-09): di produksi `proxy.ts`
@@ -252,7 +255,7 @@ bawah ini adalah SEJARAH; komponennya dicabut dari beranda di F-01.
   dipilih menurut `id` kelompok.
 - Teks dari seksi isi `menus` (migrasi `20261203_0300`, 32 medan; `outlet.notes` dan
   `keliling.logo` disalin dari suntingan owner di seksi lama). Seksi lama `menu` dan `keliling`
-  diarsipkan lalu dihapus pada hari rilis (Q-077); `keliling.today` memuat klaim "Pelopor" yang
+  diarsipkan lalu dihapus pada hari rilis 2026-12-09 (Q-077); `keliling.today` memuat klaim "Pelopor" yang
   tidak dibawa.
 - Komposisi: `docs/design/sections/menu.md`. Tangkapan: `node tools/web/capture-menu.mjs`.
 - **Panggung best seller** di kedua tab (`modules/menu/best/`, cetak biru `docs/design/panggung-best-seller.md`, revisi Ferdi
@@ -272,7 +275,7 @@ bawah ini adalah SEJARAH; komponennya dicabut dari beranda di F-01.
   `docs/design/sections/tentang.md`; tangkapan `node tools/web/capture-tentang.mjs`.
 - **Teks dari seksi isi `company`** (migrasi `20261203_0400`, 59 medan): 18 medan `process.*` DIPINDAH dari
   `home` (bukan disalin), `craft.*` disalin dari teks owner di seksi lama `about`. Kunci `about` sendiri milik
-  seksi lama yang diarsipkan lalu dihapus pada hari rilis (Q-080). Kamus `company` cadangannya.
+  seksi lama yang dihapus pada hari rilis 2026-12-09 (Q-080). Kamus `company` cadangannya.
 - **Tonggak dari `/timeline` lewat `modules/about/lib/get-journey.ts`**, diurut `orderJourney` mode `year`;
   `yearEnd` null berarti SATU tahun, bukan "sampai kini". Cadangan saat API mati adalah salinan tiga tonggak owner
   (`modules/about/constants/journey-fallback.ts`), dengan peringatan `[tentang]`. Lima tonggak karangan lama dan
@@ -314,7 +317,7 @@ bawah ini adalah SEJARAH; komponennya dicabut dari beranda di F-01.
   masuk produksi).
 - **Teks dari seksi isi `contacts`** (migrasi `20261203_0500`, 56 medan): 21 medan `form.*` DIPINDAH dari seksi lama
   `contact`, `visit.directions/mapLabel/mapPending` disalin dari seksi lama `outlet`. Seksi lama `contact` (4 medan)
-  dan `outlet` (6 medan) diarsipkan lalu dihapus pada hari rilis (Q-082), begitu pula kamus lamanya. Kamus `contacts`
+  dan `outlet` (6 medan) dihapus pada hari rilis 2026-12-09 (Q-082), begitu pula kamus lamanya. Kamus `contacts`
   cadangannya; `contacts.form.website` hanya di kamus (label honeypot).
 - **Fungsi murni di `modules/contact/lib/contact-page.ts`** (teruji): `headActions` (WhatsApp lewat `wholesaleHref`,
   jatuh ke telepon, lalu tanpa aksi), `faqItems` (jawaban alamat dan jam DIRANGKAI dari data outlet, bukan teks kedua;
@@ -623,7 +626,7 @@ Dua hal yang mudah dirusak di berkas itu:
   komponen mana pun memang tidak punya tempat untuk ditampilkan, dan menyuntikkannya hanya membuat
   objeknya berbeda dari tipenya sendiri.
 
-`about.body` dan `menu.notes` adalah ARRAY di kamus tapi satu string dipisah baris baru di basis
+Medan daftar seperti `menus.outlet.notes` adalah ARRAY di kamus tapi satu string dipisah baris baru di basis
 data, karena begitulah skrip seed menyimpannya dan begitu pula editor menampilkannya. Penimpaannya
 memecah dengan `split("\n")` saat targetnya array.
 
