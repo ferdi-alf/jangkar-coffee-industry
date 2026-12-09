@@ -173,8 +173,8 @@ menyentuh basis data secara langsung.
 > satu-satunya gejalanya adalah grafik kunjungan yang rata nol. Kalau salah satunya kosong,
 > endpointnya mati sama sekali, dan itu memang disengaja: gagal tertutup, bukan gagal terbuka.
 
-> **`API_ORIGIN` dibaca saat BUILD, bukan hanya saat runtime.** Seksi Roastery dan Keliling
-> mengambil datanya saat build. Karena itu **proyek API harus sudah hidup sebelum proyek web
+> **`API_ORIGIN` dibaca saat BUILD, bukan hanya saat runtime.** Beranda, halaman Produk, dan
+> halaman Menu (tab Outlet dan Keliling) mengambil datanya saat build. Karena itu **proyek API harus sudah hidup sebelum proyek web
 > dibangun.** Kalau tidak, situs tetap terbangun tapi memakai konstanta cadangan di
 > `modules/home/constants/menu-data.ts`, dan tombol marketplace tidak akan menavigasi ke mana pun.
 > Kalau itu terjadi, cukup Redeploy proyek web setelah API hidup.
@@ -196,6 +196,7 @@ curl -s -o /dev/null -w "%{redirect_url}\n" -H "Accept-Language: en-GB,en;q=0.9"
 
 # 3. Proksi API hidup di origin situs
 curl -s $WEB/api/health                                    # amplop success
+curl -s $WEB/api/health/ready                              # database "ok"; 503 DB_UNAVAILABLE = basis data tak terjangkau
 curl -s $WEB/api/stats/overview                            # UNAUTHENTICATED, bukan 404
 
 # 4. Panel terkunci
@@ -211,8 +212,8 @@ curl -s -X POST $WEB/api/auth/login -H "Content-Type: application/json" \
 Lalu dengan peramban:
 
 1. Buka `/login`, masuk. Harus mendarat di `/dashboard` dengan angka yang benar.
-2. Buka `/keliling`, matikan satu item, pastikan toast muncul di **kiri atas**.
-3. Buka `/id`, gulir ke Roastery. Tombol Shopee dan Tokopedia harus tampil.
+2. Buka `/keliling`, matikan satu item, pastikan toast muncul di **kanan atas**.
+3. Buka `/id/produk`. Tombol Shopee dan Tokopedia harus tampil pada kemasan yang tautannya terisi.
 4. Kirim satu pesan dari form kontak, pastikan muncul di `/pesan`.
 
 Kalau langkah 1 gagal dengan galat sesi, itu hampir pasti `API_ORIGIN` salah atau `COOKIE_DOMAIN`
@@ -279,7 +280,13 @@ menembus, dan tidak ada satu pun jalur dari peramban ke basis data. Alasannya te
 
 ## Keterbatasan yang diketahui
 
-Tiga hal yang sudah terukur dan sebaiknya Anda tahu, bukan ditemukan sendiri nanti.
+Empat hal yang sudah terukur dan sebaiknya Anda tahu, bukan ditemukan sendiri nanti.
+
+Tiga risiko untuk rilis pertama sudah diterima secara tertulis di
+[`docs/decisions/0011-risiko-diterima-rilis-pertama.md`](docs/decisions/0011-risiko-diterima-rilis-pertama.md):
+Vercel Hobby untuk situs usaha (Q-069), batas laju per instance (butir 1 di bawah), dan
+perlindungan kata sandi bocor yang masih mati. ADR itu juga mencatat kapan masing-masing harus
+ditinjau ulang.
 
 ### 1. Batas laju melemah di serverless
 
@@ -302,7 +309,7 @@ yang benar dan dua bahasa.
 
 ### 3. Keluaran build bergantung data API
 
-Seksi Roastery dan Keliling mengambil datanya saat build. Akibatnya di lokal ada dua lapis cache
+Beranda, halaman Produk, dan halaman Menu mengambil datanya saat build. Akibatnya di lokal ada dua lapis cache
 yang bisa membuat verifikasi menyesatkan:
 
 ```bash
@@ -372,10 +379,12 @@ karena alur masuk memakai klien sekali pakai, tapi kalau muncul, periksa `create
 komentar berkas itu.
 
 **Tombol marketplace tidak menavigasi.**
-Bukan kerusakan. Tautan tokonya belum diisi. Buka `/management-product`, isi URL Shopee dan
-Tokopedia pada produk yang dijual, lalu tunggu lima menit atau Redeploy proyek web.
+Bukan kerusakan. Tautan tokonya belum diisi. Buka `/ecommerce` di panel, isi URL Shopee dan
+Tokopedia pada produk yang dijual (hanya alamat `https:` yang menjadi tautan), lalu tunggu lima menit atau Redeploy proyek web.
 
 **Build web gagal dengan galat fetch.**
-Tidak seharusnya terjadi: kedua pengambilan data punya cadangan dan menangkap galatnya. Kalau tetap
-terjadi, baca Build Logs dan cari baris berawalan `[roastery]` atau `[keliling]`, keduanya mencetak
-sebab kegagalannya.
+Tidak seharusnya terjadi: setiap pengambilan data saat build punya cadangan dan menangkap galatnya.
+Kalau tetap terjadi, baca Build Logs dan cari baris berawalan `[produk]` (halaman Produk), `[menu]`
+atau `[keliling]` (halaman Menu dan beranda), `[roastery]` (seksi produk beranda), `[tentang]`
+(perjalanan di halaman Tentang), `[outlet]`, atau `[settings]` (kontak dan setelan situs); semuanya
+mencetak sebab kegagalannya.

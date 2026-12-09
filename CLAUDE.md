@@ -201,6 +201,10 @@ bawah ini adalah SEJARAH; komponennya dicabut dari beranda di F-01.
   pada hari rilis (Q-072), bukan sebelumnya.
 - Panggung mesin bersama ada di `modules/machine/` (dipakai proses Tentang di `modules/about/process/`
   dan `/arah/b`).
+- **Halaman `/arah/*` hanya hidup di lokal** (P7, keputusan Ferdi 2026-12-09): di produksi `proxy.ts`
+  menulis ulangnya ke halaman tidak ditemukan dengan status 404. Aset `public/arah/` (poster, GLB, draco,
+  lantai) tetap dilayani karena matcher proxy melewati setiap jalur berekstensi; jangan mempersempit
+  aturan itu tanpa memindahkan asetnya.
 - **Mode statis pembuka**: gerak dikurangi, Save-Data, atau WebGL gagal menampilkan poster cangkir
   dan lapisan biji diam, tanpa kanvas dan tanpa three.js diminta (K13).
 - **Jangan jalankan `next start` lama berdampingan dengan build baru di folder `.next` yang sama.**

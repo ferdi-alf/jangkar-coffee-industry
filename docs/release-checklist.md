@@ -4,7 +4,10 @@ Tanggal 2026-12-09. Branch `revamp-situs` pada `4f9383e`, 28 commit di depan `ma
 Cakupan rilis: situs publik F-01 sampai F-09 dan panel F-10 sampai F-24. BI (F-30 sampai F-52) di luar rilis pertama
 (PRD, "Batas rilis pertama"). Dikerjakan Opus 5.5, tier kuat, dengan `.workbench/skills/production-audit/SKILL.md`.
 
-**Audit produksi: 74/100, bisa rilis dengan catatan.** Tidak ada temuan keamanan terkonfirmasi dan gerbang mutu hijau.
+**Sesudah perbaikan P1 sampai P7: 79/100, bisa rilis dengan catatan** (lihat "Skor"). Ringkasan audit awal di bawah
+dibiarkan sebagai catatan.
+
+**Audit produksi awal: 74/100, bisa rilis dengan catatan.** Tidak ada temuan keamanan terkonfirmasi dan gerbang mutu hijau.
 Dua risiko utama: `npm audit` masih mencatat satu `critical` (cross-spawn, hanya alat pengembangan di Windows), dan tiga
 keputusan owner atau Ferdi belum diambil (Q-069 paket Vercel, batas laju per instance, perlindungan kata sandi bocor).
 
@@ -18,6 +21,26 @@ keputusan owner atau Ferdi belum diambil (Q-069 paket Vercel, batas laju per ins
 | Hari rilis | Satu migrasi data baru: arsipkan lalu hapus 9 seksi isi lama (lihat langkah 4) |
 
 ## Verifikasi (verification-loop)
+
+Sesudah P1 sampai P7 (kode akhir, termasuk perbaikan nit reviewer):
+
+```
+Verifikasi: jangkar monorepo, f1e7b26 plus diff perbaikan P1 sampai P7
+
+Build       LULUS    npx turbo run build --force (2 tugas, 0 dari cache, 41 halaman)
+Tipe        LULUS    npm run typecheck (2 tugas)
+Lint        LULUS    npm run lint (2 tugas, 0 masalah)
+Tes         LULUS    npx turbo run test --force: api 43/43 (9 berkas), web 271/271 (30 berkas), 0 dilewati
+Dependensi  LULUS    npm audit --omit=dev: 0 temuan; npm audit (dengan dev): 0 temuan
+Rahasia     LULUS    git diff HEAD dan 3 berkas baru: nol kunci, nol .env
+SEO         LULUS    node tools/web/check-seo.mjs terhadap next start :3301: 374/374
+Header      LULUS    curl -sI /id dan /login: keempat header; /arah/b 404
+Review      LULUS    implementation-reviewer: siap, nol blocker, 4 nit (3 dikerjakan, 1 diterima)
+
+Status: SIAP MERGE menurut gerbang mutu; keputusan merge di gate Ferdi
+```
+
+Audit awal pada `4f9383e`:
 
 ```
 Verifikasi: jangkar monorepo pada 4f9383e
@@ -77,6 +100,23 @@ Tidak ada pemblokir kode. Tiga keputusan harus diambil sebelum merge (diputuskan
 | P6 | `DEPLOY.md` usang di beberapa baris: toast "kiri atas" (sekarang kanan atas), rute `/management-product` (tidak ada lagi), "Seksi Roastery dan Keliling" dan prefiks log `[roastery]` (sekarang `[produk]`, halaman Menu), langkah peramban di Langkah 4 | Operasi | `DEPLOY.md` baris 214 sampai 216, 305, 375 sampai 381 |
 | P7 | Putuskan `/arah/b` dan `/arah/b/login` (slice arah B tahap 5) ikut ke produksi atau tidak. Keduanya `noindex`, tetapi halaman login kedua yang tidak berfungsi di domain publik membingungkan | UX | build: `○ /arah/b`, `○ /arah/b/login`; `apps/web/proxy.ts:109` |
 
+### Status perbaikan (2026-12-09, sesi perbaikan)
+
+Semua selesai. Dokumen tahap 8 di-commit lebih dulu (`f1e7b26`) supaya diff perbaikan bersih.
+
+| # | Yang dikerjakan | Bukti |
+| --- | --- | --- |
+| P1 | `npm audit fix` tanpa `--force` (40 paket berubah, `package-lock.json`); `shadcn` ke `devDependencies` (dipakai hanya `@import "shadcn/tailwind.css"` saat build, dan Vercel memasang devDependencies saat build) | `npm audit --omit=dev` dan `npm audit`: `found 0 vulnerabilities` |
+| P2 | `headers()` di `apps/web/next.config.ts`: `X-Frame-Options: DENY`, `Content-Security-Policy: frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`. Sumber `/:path((?!api(?:/|$)).*)`: `/api` dikecualikan supaya tidak ada dua `X-Frame-Options` yang bertentangan dengan helmet | `curl -sI` ke `next start` lokal: `/id` dan `/login` 200 dengan keempat header; `/api/health` hanya membawa header helmet. Reviewer menguji polanya dengan pencocok jalur Next: `/apiary`, `/api-docs`, `/id/api` kena; `/api`, `/api/x` tidak |
+| P3 | `remotePatterns` ke `fylxkwqwuaidbfpmdwhu.supabase.co`, jalur tetap `/storage/v1/object/public/**` | `/_next/image?url=https://abc.supabase.co/...` menjawab 400 |
+| P4 | `errorHandler` mencatat satu baris JSON di semua lingkungan: `requestId`, metode, jalur tanpa query, nama galat, pesan (maks. 500 karakter). Nilai bukan `Error` tidak dicetak. Respons ke klien tidak berubah | `errorHandler.test.ts` 3 uji; dua gagal di kode lama, semua lulus di kode baru. Uji memastikan query, cookie, badan, dan IP tidak masuk log |
+| P5 | `GET /health/ready`: `select id` `head` `limit 1` ke `site_seo` lewat `health.repository.ts`, batas tunggu 3 detik; 200 `database: "ok"`, 503 `DB_UNAVAILABLE` bila klien null atau kueri gagal (pesan basis data tidak dikirim). Batas laju sendiri 30 per menit (`readyLimiter`, temuan reviewer: tanpa itu endpoint di atas `generalLimiter` bisa menggandakan kueri). `/health` tidak berubah. `curl $WEB/api/health/ready` di `DEPLOY.md` Langkah 4 | `health.routes.test.ts` 5 uji (200, 503 tanpa klien, 503 kueri gagal, 429 pada permintaan ke-31, `/health` tanpa basis data). API kode baru lokal: `/health/ready` 200 dengan basis data (satu select baca), 503 tanpa kredensial |
+| P6 | `DEPLOY.md`: toast kanan atas, `/ecommerce`, halaman Produk dan Menu, prefiks log `[produk]` `[menu]` `[keliling]` `[roastery]` `[tentang]` `[outlet]` `[settings]` (dicocokkan dengan `console.warn` di loader), rujukan ADR-0011 di "Keterbatasan yang diketahui" | reviewer mencocokkan setiap prefiks dengan kodenya |
+| P7 | Ferdi: keluarkan dari produksi. `proxy.ts` menulis ulang halaman `/arah/*` ke halaman tidak ditemukan dengan status 404 saat `NODE_ENV=production`; slice tetap jalan di `npm run dev`. CLAUDE.md diperbarui | `next start` lokal: `/arah/b` dan `/arah/b/login` 404 dengan halaman 404 situs; `/arah/tentang-proses.webp`, `/arah/roaster.glb`, `/arah/lantai-bayangan.webp` tetap 200 (matcher melewati jalur berekstensi) |
+
+Nit reviewer yang tidak dikerjakan: `/API/x` huruf besar tidak membawa keempat header (pencocok tidak peka huruf); jalur itu
+hanya halaman 404 Next, dampaknya nol.
+
 ## Lima lensa
 
 **Keamanan dan akses.** Rute publik, panel, dan API terpisah; panel dijaga `proxy.ts` (cookie) dan setiap aksi tulis
@@ -108,6 +148,12 @@ diuji ujung ke ujung di produksi: kirim pesan sungguhan dan masuk panel pada dep
 
 ## Skor
 
+**Sesudah perbaikan: 79.** Dasar 80. Audit dependensi hijau (potongan -3 hilang), galat produksi tercatat dan
+`/health/ready` menyentuh basis data (potongan -2 hilang), tanpa cadangan teruji tetap (-1). Batas 84 tetap berlaku:
+perjalanan kritis (masuk panel, kirim pesan) belum diuji ujung ke ujung di deployment revamp, itu langkah 5 hari rilis.
+Pita: **bisa rilis dengan catatan** (70 sampai 84). Tidak ada batas 49 atau 69 yang terpicu.
+
+Skor awal:
 Dasar 80 (gerbang hijau, tanpa temuan terkonfirmasi, rollback ada, migrasi aman). Dikurangi: audit dependensi gagal (-3),
 galat produksi tak tercatat dan health tanpa basis data (-2), tanpa cadangan teruji (-1). **74.** Batas 84 berlaku
 karena gerbang dependensi belum hijau dan perjalanan kritis belum diuji di deployment revamp; tidak ada batas 49 atau 69
@@ -179,5 +225,11 @@ dicatat di `docs/features/07-bahasa-seo.md`.
 data tidak ikut mundur; situs lama tidak membaca seksi isi baru, dan seksi lama baru dihapus di langkah 4, jadi rollback
 sebelum langkah 4 aman sepenuhnya. Sesudah langkah 4, pulihkan dari arsip `isi-lama.md` dengan migrasi baru.
 
-**Langkah berikutnya:** Ferdi memutuskan tiga butir pemblokir, lalu satu sesi mengerjakan P1 sampai P7 dan menjalankan
-gerbang mutu ulang sebelum merge.
+**7. Bersihkan salinan lokal (permintaan Ferdi 2026-12-09, langkah terakhir sesudah 1 sampai 6 lulus).** Proyek ini akan
+diaudit ulang oleh agen engineering workbench, jadi salinan lokal hanya memuat yang perlu dibaca: hapus `apps/web/.next`
+dan `node_modules` (pengecualian tertulis dari aturan "jangan hapus node_modules", yang berlaku untuk memperbaiki npm);
+susun daftar gambar dan dokumen yang tidak lagi dirujuk (berkas `public/` tanpa rujukan di kode atau
+`docs/design/asset-manifest.md`, tangkapan sementara, sisa generasi) beserta ukurannya, tunjukkan ke Ferdi, dan hapus hanya
+yang disetujui. `prototypes/`, `secrets/`, dan `jangkar-coffee-reference/` tidak disentuh.
+
+**Langkah berikutnya:** Ferdi memutuskan merge di gate; hari rilis (langkah 0 sampai 7) berjalan di sesi terpisah.
