@@ -221,7 +221,9 @@ dicatat di `docs/features/07-bahasa-seo.md`.
 - Jam buka (Q-081): id "08.00 sampai 20.00", en "07.00 to 20.00", berbeda; owner memilih yang benar.
 - Tautan halaman toko Shopee dan Tokopedia di `/kontak` (hari ini hanya Instagram dan TikTok yang terisi).
 
-**Rollback.** Web: Promote `dpl_2Sbc15VkrS3nc72k3wMDaxjcafEJ`. API: Promote deployment yang dicatat di langkah 0. Basis
+**Rollback.** Web: Promote `dpl_2Sbc15VkrS3nc72k3wMDaxjcafEJ` (READY, `8d76f24`). API: Promote
+`dpl_A9RWSsKCzay5AQg26HsnMBQdogqm` (READY, `5865ee6`, yang melayani sebelum rilis; dua deploy API sesudahnya CANCELED karena
+commit itu tidak menyentuh `apps/api`). Basis
 data tidak ikut mundur; situs lama tidak membaca seksi isi baru, dan seksi lama baru dihapus di langkah 4, jadi rollback
 sebelum langkah 4 aman sepenuhnya. Sesudah langkah 4, pulihkan dari arsip `isi-lama.md` dengan migrasi baru.
 
@@ -233,3 +235,11 @@ susun daftar gambar dan dokumen yang tidak lagi dirujuk (berkas `public/` tanpa 
 yang disetujui. `prototypes/`, `secrets/`, dan `jangkar-coffee-reference/` tidak disentuh.
 
 **Langkah berikutnya:** Ferdi memutuskan merge di gate; hari rilis (langkah 0 sampai 7) berjalan di sesi terpisah.
+
+## Hari rilis (2026-12-09, dijalankan)
+
+**Langkah 0.** Titik rollback dicatat di bagian Rollback (MCP Vercel, baca saja). Nama env lengkap di kedua proyek (nilai
+tidak didekripsi): web `API_ORIGIN`, `NEXT_PUBLIC_SITE_URL`, `TRACK_SECRET`; API `TRACK_SECRET`, `SUPABASE_URL`,
+`SUPABASE_SECRET_KEY`, `SUPABASE_MEDIA_BUCKET`, `NODE_ENV`, `CONTACT_IP_SALT`, `CORS_ORIGINS`, `COOKIE_DOMAIN`. Cadangan:
+**tanpa pg_dump, keputusan Ferdi**; seksi lama diarsipkan lebih dulu ke `docs/discovery/isi-lama.md` (9 seksi, 67 medan,
+`execute_sql` baca saja), dicatat di ADR-0011.

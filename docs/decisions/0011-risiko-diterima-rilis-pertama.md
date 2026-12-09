@@ -46,3 +46,6 @@ Audit produksi tahap 8 (`docs/release-checklist.md`, 2026-12-09) mengangkat tiga
 - Peringatan batas laju yang dicetak API saat start di produksi tetap ada.
 - Advisor Supabase akan terus melaporkan `auth_leaked_password_protection` sampai fitur itu menyala.
 - Q-069 berstatus dijawab, dengan risiko diterima; jawabannya tidak mengubah rancangan (ADR-0001).
+- Tambahan hari rilis (Ferdi, 2026-12-09): **tanpa pg_dump**. Satu-satunya perubahan basis data hari rilis, yaitu penghapusan
+  sembilan seksi isi lama, dicadangkan lewat arsip `docs/discovery/isi-lama.md` (67 medan dua bahasa). Tidak ada cadangan
+  menyeluruh basis data; paket Free Supabase tidak menyediakan cadangan yang bisa diunduh. Tinjau ulang bersama butir 5.
