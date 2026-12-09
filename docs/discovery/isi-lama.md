@@ -126,4 +126,6 @@ dipertahankan apa adanya.
 ## Rujukan berkas
 
 Dua medan gambar menunjuk berkas statis di `apps/web/public`, bukan baris `media`: `/brand/keliling-logo.webp` dan
-`/rantai/kebun-semendo.webp`. Berkasnya tidak ikut terhapus bersama baris basis data.
+`/rantai/kebun-semendo.webp`. Keduanya tidak terhapus bersama baris basis data, tetapi `kebun-semendo.webp` dihapus
+sebagai berkas yatim di pembersihan hari rilis yang sama. Ambil dari riwayat git bila perlu:
+`git show 6a25b1a:apps/web/public/rantai/kebun-semendo.webp > kebun-semendo.webp`.
