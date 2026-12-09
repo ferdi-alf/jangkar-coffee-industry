@@ -278,3 +278,10 @@ lama di kode situs lama, dan halaman tetap tampil. Untuk memulihkan teks owner, 
 - Langkah 6 seluruhnya. Sesudah owner mengganti kata sandi, `ADMIN_BOOTSTRAP_PASSWORD` dihapus dari `apps/api/.env`.
 
 **Skor sesudah rilis: 79, tetap.** Batas 84 masih berlaku sampai langkah peramban di atas dijalankan di produksi.
+
+**Langkah 7 (pembersihan lokal, pilihan Ferdi di dialog).** Dihapus: `.screenshots/` (1.062 tangkapan, 435 MB),
+`backups/` (14 salinan sumber lama, semuanya ada di git), `.playwright-mcp/`, `apps/api/dist/`, `__pycache__`, dan
+`tools/assets-raw/` (289 MB bahan mentah; catatan di `docs/design/asset-manifest.md`). Tiga gambar publik yatim dihapus
+lewat commit `ef0da28`. Yang tetap: `tools/blender/out/`, `tools/blender/hdri/`, `jangkar-roaster-grinder/` (sumber 3D dan
+foto), `prototypes/`, `secrets/`, `jangkar-coffee-reference/`. Terakhir `apps/web/.next`, `.turbo`, dan `node_modules`
+dihapus; jalankan `npm install` dari akar sebelum perintah apa pun berikutnya.

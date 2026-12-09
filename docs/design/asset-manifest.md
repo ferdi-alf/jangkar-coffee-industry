@@ -1,5 +1,10 @@
 # Manifest aset (tahap 5, slice arah A dan B)
 
+> **Bahan mentah dihapus 2026-12-09** (pembersihan hari rilis, keputusan Ferdi): `tools/assets-raw/` (hasil generasi
+> mentah dan potongan) tidak ada lagi di salinan lokal. Perintah pipa di dokumen desain yang membaca folder itu
+> (`revisi_assets.py`, `best_assets.py`, `cangkir_assets.py`) hanya bisa dijalankan ulang dengan generasi baru.
+> Berkas jadi di `apps/web/public/` dan sumber 3D (`tools/blender/out/`, foto mesin) tetap ada.
+
 Setiap subjek pembuka ditandai `data-asset="<jalur dari akar repo>"` di halamannya. Tidak ada gambar AI yang menggambarkan tempat, produk, atau orang Jangkar (Q-028).
 
 | Berkas | Isi | Sumber | Alat | Lisensi | Dipakai |
