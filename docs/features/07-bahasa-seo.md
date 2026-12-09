@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Gate spec lulus 2026-12-09 (Ferdi: "Setujui"; tanpa usulan tingkat 2; Q-084 tidak dibangun; Q-085 host `www`). Build di sesi berikutnya (`/wb-build`) |
+| Status | Dibangun 2026-12-09; gate visual 404 lulus (Ferdi: "Setujui"). Gate spec lulus 2026-12-09 (tanpa usulan tingkat 2; Q-084 tidak dibangun; Q-085 host `www`). Belum di-commit |
 | Fitur PRD | F-07, F-08 |
 | Tanggal | 2026-12-09 |
 
@@ -147,7 +147,7 @@ Diikuti builder T3, tanpa pilihan lain. Satu `@graph` per halaman; simpul bersam
 | Pola form | tidak berlaku | Tidak ada form |
 | Bentuk tampilan: halaman 404 | Satu seksi kerangka arah A: h1, kalimat, daftar tautan teks lima halaman, tanpa ilustrasi baru | Pengunjung butuh jalan kembali, bukan dekorasi; aset baru tidak sebanding untuk halaman yang jarang dilihat |
 | Copy 404 | Kamus statis `notFound` id dan en, tanpa seksi isi basis data | Sejajar dengan label navigasi dan footer yang juga di kode; menghindari migrasi untuk tiga kalimat |
-| 404 untuk alamat tak dikenal | `[locale]/[...rest]/page.tsx` memanggil `notFound()` sehingga `[locale]/not-found.tsx` dirender di dalam layout situs | `global-not-found` masih eksperimental di Next 16.4 dan melewati layout; alamat tanpa locale sudah dialihkan `proxy.ts` ke berprefiks locale. Alamat bertitik di luar matcher (`/x.php`) tetap 404 bawaan, diterima |
+| 404 untuk alamat tak dikenal | **Diubah saat build (2026-12-09):** `proxy.ts` menulis ulang alamat berprefiks locale yang bukan halaman situs (`isSitePath`) ke `/{locale}/tidak-ditemukan` dengan `NextResponse.rewrite(url, { status: 404 })`; halamannya `app/(site)/[locale]/tidak-ditemukan/page.tsx` dengan `NotFoundPage`. Rancangan awal (`[...rest]` memanggil `notFound()`, `[locale]/not-found.tsx`) dibuang | Terukur di dev dan produksi: di susunan dua layout akar ini galat `notFound()` lolos dari batas `not-found` saat render HTML (juga dengan batas di segmen halaman dan di grup ber-layout), dan Next mengirim `<html id="__next_error__">` tanpa `lang`, header, dan footer. Rewrite merender halaman statis di dalam layout situs; alamat yang diketik tetap di bilah alamat. Akibat: halaman baru di `[locale]` 404 sampai masuk `SITE_ROUTES`. Alamat bertitik di luar matcher (`/x.php`) tetap 404 bawaan, diterima |
 | `x-default` | Versi id tiap halaman | Bahasa bawaan (`DEFAULT_LOCALE`); tidak ada versi netral bahasa selain `/` yang hanya mengalihkan |
 | `og:title` | Judul halaman plus " · Jangkar Coffee Industry", beranda judul `site_seo` apa adanya | Sama dengan `<title>`; kartu berbagi membawa nama merek |
 | Gambar berbagi cadangan | `app/opengraph-image.jpg` dipindah ke `public/og/jangkar.jpg` dan dirujuk mutlak oleh `pageMetadata` | Berkas konvensi di `app/` tidak terpasang karena tidak ada layout akar di sana (terukur); rujukan eksplisit tidak bergantung pada aturan itu |
@@ -253,28 +253,43 @@ Gelombang yang diharapkan: a (T1, T2, T3, T4, T8, T9), b (T5, T7), c (T6), d (T1
 
 | V | Jaminan | Tes | Jenis | Merah | Hijau |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
+| V1 | K1, K2 | `apps/web/i18n/negotiate.test.ts` | unit | 2026-12-09: modul `./negotiate` belum ada, 0 tes | 5 lolos (termasuk `en;q=0, id`, `en;q=abc`, `en;q=1.5`, urutan stabil) |
+| V2 | K3 | `apps/web/shared/constants/site-routes.test.ts` (`isSitePath`), `tools/web/check-seo.mjs` (pengalih 12 halaman dan 404) | unit, HTTP | `isSitePath` belum ada: 2 gagal | 9 lolos; pengalih ke pasangan di 12 halaman, ke beranda bahasa lain di 404 |
+| V3 | K4, K5, K7 | `apps/web/shared/seo/page-metadata.test.ts` | unit | modul belum ada, 0 tes | 9 lolos |
+| V4 | K8 sampai K13 | `apps/web/shared/seo/structured-data.test.ts` | unit | modul belum ada, 0 tes | 22 lolos |
+| V5 | K14 | `apps/web/shared/seo/json-ld.test.ts` | unit | `JsonLd.tsx` belum ada, 0 tes | 4 lolos; `JSON.parse` mengembalikan teks asli |
+| V6 | K6, K7, K20 | `apps/web/shared/seo/crawl.test.ts` | unit | `crawl.ts` belum ada, 0 tes | 6 lolos |
+| V7 | K4, K5, K6, K8, K9, K11, K12, K13, K15, K20 | `node tools/web/check-seo.mjs` terhadap build produksi 3301 | HTTP | sebelum build (2026-12-09 pagi, catatan "Diukur"): tanpa `og:image`, twitter salah halaman, robots dan peta situs 404, nol JSON-LD | API hidup: 374/374 lolos, host `https://www.kopijangkar.com`. API mati (`turbo --force`, fetch-cache dihapus): build lulus dengan peringatan `[produk]`, `[menu]`, `[keliling]`, `[outlet]`, `[tentang]`; 374/374 lolos, judul dari kamus, host jatuh ke `http://localhost:3000` karena `NEXT_PUBLIC_SITE_URL` tidak diisi di lokal |
+| V8 | K16, K17 | `check-seo.mjs` atas `/id/xyz`, `/en/xyz`, `/en/produk`, `/id/products`, `/id/tidak-ditemukan`, `/xyz` | HTTP | build pertama dengan `notFound()`: status 404 tetapi `<html id="__next_error__">` tanpa `lang`, header, dan footer | 404, `lang` benar, header dan footer, satu h1 dan lima tautan, `noindex`, tanpa kanonik; `/xyz` 307 ke `/id/xyz` |
+| V9 | K18 | `check-layout.mjs` 12 halaman dan `/id/xyz` (1440, 360); `measure-lcp.mjs` median tiga kali dari PowerShell; hitung `<script src>` | browser | - | Produk dan Tentang lolos bersih. Butir gagal lain sudah ada di laporan gate sebelumnya dan tidak disentuh diff ini: beranda (sambungan seksi, kontras hero 1440, hero HP, lebar 1920, loop, bayang daun 1,3x; `.screenshots/beranda-cangkir.md`), Menu dan Keliling (`primary-action` tidak ditandai; `.screenshots/best/`), Kontak (ubin peta 1x di DPR 1, dicatat CLAUDE.md). 404: "request gagal" adalah status 404 halaman itu sendiri, dan tanpa tombol utama sesuai keputusan kelas C. LCP (360/1440): beranda 1968/1972 ms (gate 1,96/1,95 s), Produk 920/904, Menu 996/996 (gate 1,05/1,03 s), Keliling 1404/1352 (gate 1,40/1,36 s), Tentang 896/912, Kontak 896/2256 (gate 0,89/2,26 s), 404 832/812; CLS 0 semua. Nol berkas `"use client"` baru; JSON-LD dirender server |
+| V10 | K19 | `apps/web/modules/home/lib/contact-band.test.ts` | unit | `./contact-band` belum ada, 0 tes | 5 lolos |
+| V11 | K16 | Tangkapan `.screenshots/f07/404-*.png` di 360 (DPR 2) dan 1440, gerak dikurangi | browser | - | Ferdi "Setujui" 2026-12-09 |
+
+Review independen (`implementation-reviewer`, 2026-12-09): siap, nol temuan mayor. Empat minor: nama kelompok Keliling di graf
+tetap "Coffee"/"Non-Coffee" padahal papan memakai label isi (dibetulkan di `MenuPage.tsx`), entri `opengraph-image.jpg` mati di
+matcher `proxy.ts` (dihapus), contoh host tanpa `www` di `DEPLOY.md` (dibetulkan di T11), dan catatan spec (diisi di sini).
+Gerbang: `vitest` web 30 berkas 271 tes, `tsc`, `eslint` hijau.
 
 ## Definition of Done
 
-- [ ] Sesuai feature spec dan kriteria penerimaan; usulan tingkat 2 yang disetujui sudah dikerjakan.
-- [ ] Otorisasi dicek di server, query diberi scope pemilik, serta tombol dan menu mengikuti `can`.
-- [ ] Validasi server lengkap, dan error tampil di tempat yang benar sesuai tabel pemetaan error.
-- [ ] Semua state ada: loading (skeleton), kosong, kosong hasil filter, error, dan tanpa akses.
-- [ ] Aturan layout form, drawer, dan tombol dipatuhi; tampilan mobile sudah dicek.
-- [ ] Halaman utama (dashboard per role, list utama, detail utama) sudah melewati visual QA dan satu putaran polish (`skills/visual-qa/SKILL.md`), dan Ferdi menyetujui tampilannya lewat screenshot desktop dan mobile. Catat tanggal dan catatannya di sini.
-- [ ] Komposisi memakai komponen penegak: group horizontal dengan `SectionRow`, panel data yang bisa bertambah dengan `DataPanel`, media + field dengan `MediaFieldGroup`, select orang dengan `entity="user"`, input satu baris berikon, container sesuai tabel di `references/frontend/ui-behavior.md`, dan tanpa angka z-index manual.
-- [ ] Tanggal, uang, dan zona waktu memakai helper.
-- [ ] Tidak ada N+1 query, list memakai pagination atau limit, dan index untuk filter dan sort tersedia.
-- [ ] Upload mengikuti aturan keamanan dan lifecycle.
-- [ ] Ada test untuk jalur utama dan minimal satu jalur gagal; lint dan typecheck hijau.
-- [ ] Keputusan baru dicatat di ADR, dan dokumen yang terdampak sudah diperbarui.
+- [x] Sesuai feature spec dan kriteria penerimaan; usulan tingkat 2 yang disetujui sudah dikerjakan. K1 sampai K20 terbukti (V1 sampai V11); tidak ada usulan tingkat 2 yang dipilih; satu penyimpangan T8 tercatat di keputusan kelas C.
+- [x] Otorisasi dicek di server, query diberi scope pemilik, serta tombol dan menu mengikuti `can`. Tidak relevan: hanya data publik.
+- [x] Validasi server lengkap, dan error tampil di tempat yang benar sesuai tabel pemetaan error. Tidak relevan: tanpa form; URL dari basis data disaring (`https:`, `siteOrigin`).
+- [x] Semua state ada: loading (skeleton), kosong, kosong hasil filter, error, dan tanpa akses. Simpul tanpa data tidak dibuat; API mati jatuh ke cadangan (V7); 404 adalah keadaan galat itu sendiri.
+- [x] Aturan layout form, drawer, dan tombol dipatuhi; tampilan mobile sudah dicek. 404 di 360 (V11).
+- [x] Halaman utama (dashboard per role, list utama, detail utama) sudah melewati visual QA dan satu putaran polish (`skills/visual-qa/SKILL.md`), dan Ferdi menyetujui tampilannya lewat screenshot desktop dan mobile. Catat tanggal dan catatannya di sini. 2026-12-09: halaman 404 "Setujui" apa adanya (360 dan 1440).
+- [x] Komposisi memakai komponen penegak: group horizontal dengan `SectionRow`, panel data yang bisa bertambah dengan `DataPanel`, media + field dengan `MediaFieldGroup`, select orang dengan `entity="user"`, input satu baris berikon, container sesuai tabel di `references/frontend/ui-behavior.md`, dan tanpa angka z-index manual.
+- [x] Tanggal, uang, dan zona waktu memakai helper. Harga menu dibaca dari label `shortPrice` (`parseDisplayPrice`), tanpa tanggal.
+- [x] Tidak ada N+1 query, list memakai pagination atau limit, dan index untuk filter dan sort tersedia. Nol permintaan API baru: loader dan cache fetch yang sama.
+- [x] Upload mengikuti aturan keamanan dan lifecycle. Tidak relevan.
+- [x] Ada test untuk jalur utama dan minimal satu jalur gagal; lint dan typecheck hijau.
+- [x] Keputusan baru dicatat di ADR, dan dokumen yang terdampak sudah diperbarui. Tanpa ADR baru (keputusan kelas C di spec); `CLAUDE.md`, `DEPLOY.md`, PRD, `commands.log`; desain sistem sudah memuat Q-084.
 
 Tambahan proyek:
 
-- [ ] `prefers-reduced-motion` menghasilkan halaman statis bersih (404).
-- [ ] Diuji di 360 px tanpa gulir samping; LCP di bawah 2,5 s di 4G, CLS di bawah 0,1.
-- [ ] Kamus dan cadangan tetap ada dan dipakai saat API mati (`CLAUDE.md`).
-- [ ] Data terstruktur hanya memuat fakta yang ada di basis data dan tampil di halaman (R-085).
-- [ ] Visual QA mengikuti cara review Ferdi: sekali jalan, Ferdi yang menilai besar (`tahap-6-perbaikan.md`).
+- [x] `prefers-reduced-motion` menghasilkan halaman statis bersih (404). Tanpa gerak sama sekali.
+- [x] Diuji di 360 px tanpa gulir samping; LCP di bawah 2,5 s di 4G, CLS di bawah 0,1.
+- [x] Kamus dan cadangan tetap ada dan dipakai saat API mati (`CLAUDE.md`).
+- [x] Data terstruktur hanya memuat fakta yang ada di basis data dan tampil di halaman (R-085).
+- [x] Visual QA mengikuti cara review Ferdi: sekali jalan, Ferdi yang menilai besar (`tahap-6-perbaikan.md`).
 - [ ] Sesudah domain aktif (tahap 8 atau hari rilis): Rich Results Test dan pengiriman peta situs di Search Console dicatat.

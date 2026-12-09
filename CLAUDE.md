@@ -325,6 +325,27 @@ bawah ini adalah SEJARAH; komponennya dicabut dari beranda di F-01.
   201 yang sama tanpa menyimpan, diperiksa sebelum validasi (`contact.routes.test.ts`).
 - **Bayang daun plakat hanya di desktop**: di ponsel gambar itu menjadi elemen LCP (2,4 s di 360).
 
+### Dua bahasa, SEO, dan data terstruktur (F-07, F-08)
+
+- **Kepala dokumen lewat `shared/seo/page-metadata.ts` (`pageMetadata`), SETIAP halaman termasuk beranda** (`page.tsx`).
+  Layout situs hanya memasang dasar (`metadataBase`, templat judul, kata kunci, ikon, `noindex` saat indeks mati). Alasannya
+  aturan gabung Next: `openGraph` halaman menimpa milik layout seutuhnya. Halaman baru wajib memanggil `pageMetadata`.
+- **Satu host kanonik dari `siteOrigin`**: `site_url` di `/seo`, lalu `NEXT_PUBLIC_SITE_URL`, lalu localhost. Host Q-085
+  `https://www.kopijangkar.com`. Gambar berbagi cadangan `public/og/jangkar.jpg` (berkas konvensi di `app/` tidak terpasang
+  karena tidak ada layout akar di sana).
+- **Data terstruktur**: pembangun murni di `shared/seo/structured-data.ts`, dirender `JsonLd` (server, escape `<`, `>`, `&`,
+  U+2028, U+2029). `Organization` dan `WebSite` di layout; `CafeOrCoffeeShop` di beranda dan Kontak (tanpa `geo` selama
+  koordinat perkiraan, tanpa jam buka); `Menu` per tab dengan nama kelompok sama dengan papan; `Product` HANYA yang berharga;
+  `FAQPage` dari `faqItems` yang sama dengan halaman. Tidak ada klaim, rating, atau rentang harga (R-085).
+- **`robots.txt` dan `sitemap.xml`** dari `SITE_ROUTES` (`shared/seo/crawl.ts`): 12 URL berpasangan dengan `x-default`, tanpa
+  `lastmod`. Panel dan `/arah` TIDAK ditolak di robots: keduanya `noindex`, dan menolaknya membuat `noindex` tak terbaca.
+- **Halaman tidak ditemukan dilayani `proxy.ts`, bukan `notFound()`.** Alamat berprefiks locale yang bukan halaman situs
+  (`isSitePath`) ditulis ulang ke `/{locale}/tidak-ditemukan` dengan status 404. `notFound()` di rute tangkap-semua terbukti
+  gagal di susunan dua layout akar ini: galatnya lolos dari batas saat render HTML dan Next mengirim `<html id="__next_error__">`
+  tanpa `lang`, header, dan footer. **Akibatnya halaman baru di `[locale]` 404 sampai ditambahkan ke `SITE_ROUTES`.**
+- **Negosiasi bahasa** `i18n/negotiate.ts` (murni, teruji): `q=0` dan `q` tak sah dibuang.
+- Pemeriksaan: `node tools/web/check-seo.mjs` (kepala, graf, robots, peta situs, 404, negosiasi) terhadap build produksi.
+
 ### Konsep 06 Arus (sejarah)
 
 Prototipe sumber: `prototypes/06-arus.html`, **di luar git repo ini** (repositori sendiri, lihat

@@ -222,15 +222,33 @@ terisi.
 
 ## Domain sendiri
 
-Tambahkan domain **hanya ke proyek WEB**, misalnya `kopijangkar.com`. Proyek API tidak perlu domain
-sendiri: ia tidak pernah dibuka langsung oleh peramban.
+Tambahkan domain **hanya ke proyek WEB**. Proyek API tidak perlu domain sendiri: ia tidak pernah dibuka
+langsung oleh peramban.
+
+**Host kanonik `https://www.kopijangkar.com` (Q-085).** Tambahkan `www.kopijangkar.com` sebagai domain utama
+dan `kopijangkar.com` sebagai pengalihan 308 ke `www` di Vercel. Kanonik, `hreflang`, peta situs, robots, dan
+data terstruktur memakai satu host dari `siteOrigin` (`apps/web/shared/seo/page-metadata.ts`): `site_url` di
+`/seo`, lalu `NEXT_PUBLIC_SITE_URL`, lalu localhost. Variabel itu cadangan saat API mati ketika build, jadi
+nilainya HARUS sama dengan `site_url`; host yang berbeda menerbitkan kanonik ke host yang salah.
 
 Setelah domain aktif, perbarui:
 
-- proyek web: `NEXT_PUBLIC_SITE_URL=https://kopijangkar.com`
-- proyek API: `CORS_ORIGINS=https://kopijangkar.com`
+- proyek web: `NEXT_PUBLIC_SITE_URL=https://www.kopijangkar.com`
+- proyek API: `CORS_ORIGINS=https://www.kopijangkar.com`
 
 `COOKIE_DOMAIN` tetap kosong. Redeploy keduanya.
+
+### Mesin pencari sesudah domain aktif (F-08)
+
+1. Periksa dari luar: `curl -sI https://kopijangkar.com/` menjawab 308 ke `www`; `/robots.txt` dan
+   `/sitemap.xml` 200; `/id/xyz` 404 dengan halaman situs.
+2. Jalankan `node tools/web/check-seo.mjs --base https://www.kopijangkar.com`: semua butir harus lolos.
+3. Rich Results Test (search.google.com/test/rich-results) untuk `/id`, `/id/menu`, `/id/kontak`:
+   `Organization`, `CafeOrCoffeeShop`, `Menu`, `FAQPage`, dan `BreadcrumbList` terbaca tanpa galat.
+4. Owner mendaftarkan properti domain di Google Search Console (gratis) dan mengirim
+   `https://www.kopijangkar.com/sitemap.xml`. Catat tanggalnya di `docs/features/07-bahasa-seo.md`.
+5. Halaman tidak ditemukan dilayani `proxy.ts` sebagai rewrite berstatus 404 ke `/{locale}/tidak-ditemukan`.
+   Periksa sekali di Vercel bahwa statusnya tetap 404 (lokal sudah terbukti di `next start`).
 
 ---
 

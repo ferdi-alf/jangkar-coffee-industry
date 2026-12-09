@@ -353,3 +353,9 @@ Dua yang tersisa tidak menghalangi system design maupun pembangunan mesin hitung
 | Interaksi role | Mengubah setelan dan diuntungkan olehnya | tidak relevan: modal, potongan, dan parameter hanya memengaruhi laporan owner sendiri, tidak ada pihak lain yang dibayar dari angka itu |
 | Interaksi role | Melihat data yang tidak bisa diubah | Staff melihat kategori, menu, produk roastery, dan outlet tanpa mengubahnya (F-14, F-15, F-18, F-19). Staff tidak melihat BI (R-066) |
 | Interaksi role | Data yang disembunyikan dari pengguna lain | Data pribadi pembeli tidak disimpan (glosarium Pembeli). Kredensial platform tidak pernah tampil (input §13G). Pesan kontak dibaca kedua peran seperti sekarang |
+
+**Catatan F-07 dan F-08 (dibangun 2026-12-09, gate 404 lulus).** Tanpa tabel `page_seo` (Q-084): judul per halaman di seksi isi
+`*.meta`, beranda dan gambar berbagi di `/seo`. Host kanonik `https://www.kopijangkar.com` (Q-085). Data terstruktur hanya
+memuat fakta yang tampil di halaman (R-085): tanpa jam buka (Q-081), rating, atau rentang harga; `Product` hanya untuk produk
+berharga, jadi kemasan dan biji baru terbaca mesin pencari setelah owner mengisi harganya (Q-074, Q-075). Halaman tidak
+ditemukan dua bahasa dilayani `proxy.ts` dengan status 404. Usulan ingat pilihan bahasa dan gambar berbagi arah A tidak dipilih.
