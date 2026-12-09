@@ -283,5 +283,6 @@ lama di kode situs lama, dan halaman tetap tampil. Untuk memulihkan teks owner, 
 `backups/` (14 salinan sumber lama, semuanya ada di git), `.playwright-mcp/`, `apps/api/dist/`, `__pycache__`, dan
 `tools/assets-raw/` (289 MB bahan mentah; catatan di `docs/design/asset-manifest.md`). Tiga gambar publik yatim dihapus
 lewat commit `ef0da28`. Yang tetap: `tools/blender/out/`, `tools/blender/hdri/`, `jangkar-roaster-grinder/` (sumber 3D dan
-foto), `prototypes/`, `secrets/`, `jangkar-coffee-reference/`. Terakhir `apps/web/.next`, `.turbo`, dan `node_modules`
-dihapus; jalankan `npm install` dari akar sebelum perintah apa pun berikutnya.
+foto), `prototypes/`, `secrets/`, `jangkar-coffee-reference/`. `apps/web/.next` dan `.turbo` dihapus. `node_modules`
+**belum**: dua proses API lokal lama di :4000 (dijalankan sebelum sesi rilis) masih memakainya, dan menghentikannya
+menunggu Ferdi. Sesudah keduanya berhenti: hapus `node_modules`, lalu `npm install` dari akar sebelum perintah berikutnya.
