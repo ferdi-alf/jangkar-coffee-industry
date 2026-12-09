@@ -107,9 +107,21 @@ export function proxy(request: NextRequest) {
   const segment = pathname.split("/")[1] ?? "";
 
   /* Slice arah desain tahap 5 (`app/(arah)`). Ferdi memilih A dan meminta B
-     tetap ada sebagai bahan evaluasi (gate log 2026-11-27), jadi keduanya tetap
-     dilayani tanpa locale dan tanpa pencatat kunjungan. */
-  if (segment === "arah") return NextResponse.next();
+     tetap ada sebagai bahan evaluasi (gate log 2026-11-27), jadi di lokal ia
+     dilayani tanpa locale dan tanpa pencatat kunjungan. Di PRODUKSI halamannya
+     404 (P7, keputusan Ferdi 2026-12-09): halaman login kedua yang tidak
+     berfungsi di domain publik membingungkan. Aset `/arah/*.webp`, `*.glb`, dan
+     draco yang dipakai halaman Tentang tidak lewat sini, karena matcher di bawah
+     melewati setiap jalur berekstensi. */
+  if (segment === "arah") {
+    if (process.env.NODE_ENV === "production") {
+      const url = request.nextUrl.clone();
+      url.pathname = NOT_FOUND_PATH[pickLocale(request.headers.get("accept-language"))];
+      url.search = "";
+      return NextResponse.rewrite(url, { status: 404 });
+    }
+    return NextResponse.next();
+  }
 
   if (isAdminRoute(segment)) {
     const hasSession = Boolean(request.cookies.get(SESSION_COOKIE)?.value);

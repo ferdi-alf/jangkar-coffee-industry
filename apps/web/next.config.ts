@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 /**
- * Dua hal, dan keduanya menentukan apakah produksi hidup atau mati.
+ * Tiga hal; dua yang pertama menentukan apakah produksi hidup atau mati.
  *
  * 1. REWRITE /api KE EXPRESS.
  *
@@ -25,18 +25,38 @@ import type { NextConfig } from "next";
  * galat, bukan sekadar menampilkan gambar rusak. Tanpa blok di bawah, halaman
  * Produk mati total begitu satu gambar diunggah.
  *
- * Polanya sengaja sempit: hanya jalur objek PUBLIK. Jalur storage lain, termasuk
- * endpoint bertanda tangan dan endpoint unggah, tetap di luar daftar.
+ * Polanya sengaja sempit: hanya proyek Supabase kita dan hanya jalur objek
+ * PUBLIK. Host wildcard `**.supabase.co` membuat pengoptimal gambar Vercel mau
+ * memproses gambar dari bucket publik milik siapa pun, dengan kuota kita (P3).
+ *
+ * 3. HEADER KEAMANAN UNTUK HALAMAN WEB.
+ *
+ * Respons /api sudah membawa header helmet dari Express, halaman Next tidak.
+ * Tanpa blok `headers()` halaman /login bisa dibingkai situs lain (P2). CSP
+ * sengaja hanya `frame-ancestors`: CSP penuh butuh nonce untuk skrip Next dan
+ * itu perubahan terpisah. /api DIKECUALIKAN supaya header helmet tidak ganda;
+ * dua X-Frame-Options yang berbeda bisa membuat peramban mengabaikan keduanya.
  */
+const SECURITY_HEADERS = [
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+];
+
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "**.supabase.co",
+        hostname: "fylxkwqwuaidbfpmdwhu.supabase.co",
         pathname: "/storage/v1/object/public/**",
       },
     ],
+  },
+
+  async headers() {
+    return [{ source: "/:path((?!api(?:/|$)).*)", headers: SECURITY_HEADERS }];
   },
 
   async rewrites() {

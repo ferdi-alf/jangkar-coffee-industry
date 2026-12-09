@@ -113,6 +113,20 @@ export const trackLimiter = rateLimit({
   handler: handler("Terlalu banyak permintaan."),
 });
 
+/**
+ * `/health/ready` berada di atas `generalLimiter` bersama `/health`, tetapi
+ * berbeda dari `/health` ia menjalankan kueri basis data. Batas longgar ini
+ * mencegah siapa pun mengubahnya jadi pengganda kueri tanpa batas; pemantau
+ * yang memanggil tiap beberapa detik tetap jauh di bawahnya.
+ */
+export const readyLimiter = rateLimit({
+  windowMs: 60_000,
+  limit: 30,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  handler: handler("Terlalu banyak permintaan."),
+});
+
 /** Unggahan berkas jauh lebih mahal daripada permintaan biasa. */
 export const uploadLimiter = rateLimit({
   windowMs: 10 * 60_000,
