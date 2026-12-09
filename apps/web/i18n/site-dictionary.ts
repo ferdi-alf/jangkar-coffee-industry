@@ -76,7 +76,7 @@ function assign(target: Record<string, unknown>, path: string[], value: string):
   if (leaf === undefined) return;
   const current = node[leaf];
 
-  /* MEDAN DAFTAR DIPECAH PER BARIS. `about.body` dan `menu.notes` adalah array
+  /* MEDAN DAFTAR DIPECAH PER BARIS. Medan seperti `menus.outlet.notes` adalah array
      di kamus, dan skrip seed menyimpannya sebagai satu string dipisah baris
      baru. Editor panel pun menampilkannya sebagai textarea dengan petunjuk
      "Satu butir per baris", jadi memecahnya di sini menutup lingkarannya. */

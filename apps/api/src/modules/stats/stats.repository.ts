@@ -18,9 +18,9 @@ async function count(
 }
 
 /**
- * Seksi isi yang dibaca situs hari ini (K29). Seksi lama yang diarsipkan (hero, chain, about, contact, outlet, menu,
- * keliling, roastery, origin) menunggu dihapus pada hari rilis dan tidak dihitung: kekurangan di sana tidak pernah
- * terlihat pengunjung. Sama dengan peta `CONTENT_PAGE_OF` di apps/web/modules/content/lib/content-groups.ts.
+ * Seksi isi yang dibaca situs hari ini (K29). Hanya ini yang dihitung: seksi lain tidak pernah terlihat pengunjung.
+ * Sembilan seksi lama dihapus pada hari rilis 2026-12-09 (migrasi 20261209_0100). Sama dengan peta
+ * `CONTENT_PAGE_OF` di apps/web/modules/content/lib/content-groups.ts.
  */
 export const ACTIVE_CONTENT_SECTIONS = ["home", "products", "menus", "company", "contacts"] as const;
 

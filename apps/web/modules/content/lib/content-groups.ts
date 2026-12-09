@@ -17,7 +17,7 @@ export const PAGE_LABEL: Record<ContentPage, string> = {
   menu: "Menu",
   about: "Tentang",
   contact: "Kontak",
-  archive: "Arsip, dihapus saat rilis",
+  archive: "Tidak tampil di situs",
 };
 
 export const PAGE_ORDER: ContentPage[] = [
@@ -29,22 +29,18 @@ export const PAGE_ORDER: ContentPage[] = [
   "archive",
 ];
 
-/** Seksi isi ke halaman situs. Seksi lama yang diarsipkan (Q-072, Q-077, Q-080, Q-082) ke Arsip. */
+/**
+ * Seksi isi ke halaman situs. Sembilan seksi lama (hero, chain, roastery, origin, menu, keliling, about, contact,
+ * outlet) dihapus dari basis data pada hari rilis 2026-12-09 (migrasi 20261209_0100, arsip di
+ * docs/discovery/isi-lama.md). Kunci yang tidak dikenal jatuh ke kelompok "Tidak tampil di situs", supaya seksi
+ * baru yang belum dipetakan tetap terlihat di panel alih-alih hilang.
+ */
 export const CONTENT_PAGE_OF: Record<string, ContentPage> = {
   home: "home",
   products: "products",
   menus: "menu",
   company: "about",
   contacts: "contact",
-  hero: "archive",
-  chain: "archive",
-  roastery: "archive",
-  origin: "archive",
-  menu: "archive",
-  keliling: "archive",
-  about: "archive",
-  contact: "archive",
-  outlet: "archive",
 };
 
 export function pageOf(sectionKey: string): ContentPage {
@@ -59,7 +55,7 @@ const SITE_PAGE: Partial<Record<ContentPage, SitePage>> = {
   contact: "contact",
 };
 
-/** Halaman situs bahasa Indonesia untuk tautan "Lihat di situs" (K31). Seksi arsip: null. */
+/** Halaman situs bahasa Indonesia untuk tautan "Lihat di situs" (K31). Seksi tanpa halaman: null. */
 export function siteHref(sectionKey: string): string | null {
   const page = SITE_PAGE[pageOf(sectionKey)];
   return page ? pathFor(page, "id") : null;
@@ -225,7 +221,7 @@ export const SEGMENT: Record<string, string> = {
   rateLimited: "Terlalu sering",
   privacy: "Catatan privasi",
   website: "Medan jebakan",
-  // kunci seksi lama yang diarsipkan
+  // kunci seksi lama (dihapus di hari rilis; tetap berlabel karena seed 20260903_0100 masih memuatnya)
   accent: "Aksen",
   after: "Sesudah",
   before: "Sebelum",

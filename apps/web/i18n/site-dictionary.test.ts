@@ -148,7 +148,8 @@ describe("getSiteDictionary", () => {
     expect(dict.contacts.form.submit).toBe("Kirim sekarang");
     expect(dict.contacts.faq.wholesale.a).toBe(idDictionary.contacts.faq.wholesale.a);
     expect(dict.contacts.visit.mapPending).toBe("Titik perkiraan");
-    expect(dict.contact).not.toHaveProperty("form");
+    // Seksi lama `contact` sudah dihapus dari basis data dan kamus (hari rilis); jalurnya tidak boleh dibuat ulang.
+    expect(dict).not.toHaveProperty("contact");
   });
 
   it("memakai kamus statis dan mencatat peringatan ketika fetch ditolak", async () => {

@@ -55,7 +55,7 @@ describe("fieldLabel (K16, V15)", () => {
 });
 
 describe("kelompok seksi", () => {
-  it("seksi aktif ke halamannya, seksi lama ke arsip", () => {
+  it("seksi aktif ke halamannya, kunci lain ke kelompok tidak tampil", () => {
     expect(
       ["home", "products", "menus", "company", "contacts"].map(pageOf),
     ).toEqual(["home", "products", "menu", "about", "contact"]);
@@ -74,7 +74,7 @@ describe("kelompok seksi", () => {
       { key: "home", sortOrder: 10 },
     ]);
     expect(groups.map((g) => g.page)).toEqual(["home", "contact", "archive"]);
-    expect(groups.at(-1)!.label).toBe("Arsip, dihapus saat rilis");
+    expect(groups.at(-1)!.label).toBe("Tidak tampil di situs");
   });
 });
 

@@ -4,7 +4,7 @@ import type { ContentSection } from "../hooks/useContent";
 import { groupSections } from "../lib/content-groups";
 
 /**
- * Daftar seksi isi (U20): berkelompok per halaman situs, seksi lama di kelompok Arsip. Desktop: daftar tombol;
+ * Daftar seksi isi (U20): berkelompok per halaman situs, seksi tanpa halaman di kelompok "Tidak tampil di situs". Desktop: daftar tombol;
  * ponsel: satu `<select>` di atas editor (CSS memilih salah satunya, yang lain `display: none`).
  * Titik di samping seksi berarti ada perubahan yang belum disimpan, dan selalu berpasangan dengan teks sr-only.
  */

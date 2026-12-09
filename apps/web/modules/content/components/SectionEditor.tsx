@@ -191,13 +191,13 @@ export function SectionEditor({
             {section.label}
             {archived ? (
               <span className="adm-badge" data-tone="muted">
-                Arsip
+                Tidak tampil
               </span>
             ) : null}
           </h2>
           <p>
             {archived
-              ? "Seksi lama, tidak dibaca situs lagi. Dihapus pada hari rilis."
+              ? "Seksi ini belum dipetakan ke halaman situs mana pun, jadi isinya tidak tampil."
               : `${section.fields.length} medan, dua bahasa.`}
           </p>
         </div>
