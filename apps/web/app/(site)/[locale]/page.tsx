@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { isLocale } from "@/i18n/config";
@@ -16,6 +17,9 @@ import { OriginWheel } from "@/modules/home/sections/OriginWheel";
 import { MenuPreview } from "@/modules/home/sections/MenuPreview";
 import { ProductsPreview } from "@/modules/home/sections/ProductsPreview";
 import { pathFor } from "@/shared/constants/site-routes";
+import { JsonLd } from "@/shared/seo/JsonLd";
+import { pageMetadata, shareImage, siteOrigin } from "@/shared/seo/page-metadata";
+import { graph, hqNode } from "@/shared/seo/structured-data";
 
 /**
  * Beranda arah A "Lantai sangrai" (F-01), dua bahasa.
@@ -35,6 +39,16 @@ import { pathFor } from "@/shared/constants/site-routes";
  * dan seksi tenang hanya disembunyikan setelah HomeReveal memasang `data-reveal`. Proses sangrai
  * panjang pindah ke Tentang (F-05), kodenya di modules/about/process/.
  */
+/** Kepala beranda: judul dan deskripsi dari /seo apa adanya, kamus sebagai cadangan (F-07). */
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const [dict, settings] = await Promise.all([getSiteDictionary(locale), getSiteSettings(locale)]);
+  const title = settings.seo.title.trim() || dict.meta.title;
+  const description = settings.seo.description.trim() || dict.meta.description;
+  return pageMetadata({ page: "home", locale, title, description, settings });
+}
+
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -47,6 +61,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     getSiteSettings(locale),
   ]);
   const home = dict.home;
+  const origin = siteOrigin(settings);
+  const image = shareImage(settings, origin).url;
 
   return (
     <main
@@ -57,6 +73,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       data-style="minimalism"
       data-treatment="grain"
     >
+      <JsonLd graph={graph(hqNode({ outlet, settings, origin, locale, image }))} />
       <HomeOpening hero={home.hero} primaryHref={pathFor("products", locale)} secondaryHref={pathFor("menu", locale)} />
 
       <HomeReveal />

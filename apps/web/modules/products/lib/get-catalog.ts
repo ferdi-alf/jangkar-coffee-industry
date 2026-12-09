@@ -38,6 +38,8 @@ export interface RoasteryCatalog {
   featured: number;
   beans: GroupedBeans;
   source: "api" | "fallback";
+  /** Produk terbit apa adanya (kemasan dan biji), untuk data terstruktur `Product` (F-08). Kosong pada cadangan. */
+  products: CatalogProduct[];
 }
 
 const API = process.env.API_ORIGIN ?? "http://localhost:4000";
@@ -70,6 +72,7 @@ function fallbackCatalog(fallbackLists: {
     ),
     beans: beansFromLists(fallbackLists.robusta, fallbackLists.arabika),
     source: "fallback",
+    products: [],
   };
 }
 
@@ -123,6 +126,7 @@ export async function getRoasteryCatalog(
       featured: pickFeatured(packs),
       beans: grouped,
       source: "api",
+      products: [...packs, ...beans],
     };
   } catch (error) {
     console.warn(

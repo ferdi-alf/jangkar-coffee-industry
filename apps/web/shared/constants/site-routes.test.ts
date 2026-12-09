@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LOCALES } from "@/i18n/config";
-import { SITE_PAGES, SITE_ROUTES, pairOf, pathFor } from "./site-routes";
+import { NOT_FOUND_PATH, SITE_PAGES, SITE_ROUTES, isSitePath, pairOf, pathFor } from "./site-routes";
 
 const EXPECTED = {
   home: { id: "/id", en: "/en" },
@@ -60,5 +60,23 @@ describe("site-routes", () => {
     expect(pairOf("/id/tidak-ada")).toEqual({ page: "home", paths: EXPECTED.home });
     expect(pairOf("/fr/products")).toEqual({ page: "home", paths: EXPECTED.home });
     expect(pairOf("/")).toEqual({ page: "home", paths: EXPECTED.home });
+  });
+});
+
+describe("isSitePath", () => {
+  it("menerima 12 alamat halaman dalam bahasanya, dengan atau tanpa garis miring penutup", () => {
+    for (const page of SITE_PAGES) {
+      expect(isSitePath(SITE_ROUTES[page].id, "id")).toBe(true);
+      expect(isSitePath(SITE_ROUTES[page].en, "en")).toBe(true);
+    }
+    expect(isSitePath("/id/menu/keliling/", "id")).toBe(true);
+  });
+
+  it("menolak slug bahasa lain, alamat tak dikenal, dan alamat halaman 404 itu sendiri", () => {
+    expect(isSitePath("/en/produk", "en")).toBe(false);
+    expect(isSitePath("/id/products", "id")).toBe(false);
+    expect(isSitePath("/id/xyz", "id")).toBe(false);
+    expect(isSitePath("/id/produk/lain", "id")).toBe(false);
+    expect(isSitePath(NOT_FOUND_PATH.id, "id")).toBe(false);
   });
 });

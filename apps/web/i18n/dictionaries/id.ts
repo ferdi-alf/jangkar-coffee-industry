@@ -28,6 +28,8 @@ const id = {
       keliling: "Keliling",
     },
     contact: "Kontak",
+    // Nama pendek beranda: remah roti data terstruktur dan halaman tidak ditemukan (F-07, F-08).
+    homeLabel: "Beranda",
     openMenu: "Buka menu",
     closeMenu: "Tutup menu",
     language: "Pilih bahasa",
@@ -572,6 +574,13 @@ const id = {
       stores: "Toko daring",
       storeVisit: "Kunjungi toko {toko}",
     },
+  },
+  /** Halaman tidak ditemukan (F-07 K16). Kamus statis, tanpa seksi isi: sejajar dengan label navigasi. */
+  notFound: {
+    code: "404",
+    title: "Halaman ini tidak ada",
+    body: "Alamatnya mungkin salah ketik, atau halamannya sudah pindah. Lanjutkan dari salah satu halaman ini.",
+    linksLabel: "Halaman situs",
   },
   meta: {
     title: "Jangkar Coffee Industry, Kopi Robusta Semendo, Palembang",

@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import type { Dictionary } from "@/i18n/dictionaries/id";
 import type { Locale } from "@/i18n/config";
+import { pickInstagram } from "@/modules/home/lib/contact-band";
 import type { OutletInfo } from "@/modules/home/lib/outlet";
 import type { PublicSettings } from "@/modules/home/lib/site-settings";
 import { pathFor } from "@/shared/constants/site-routes";
@@ -39,7 +40,7 @@ function filled(value: string | null | undefined): value is string {
  * sekali, supaya tidak ada dd kosong atau tautan ke alamat kosong.
  */
 export function ContactBand({ copy, outlet, contact, social, locale }: ContactBandProps) {
-  const instagram = social.find((entry) => entry.platform === "instagram" && filled(entry.url));
+  const instagram = pickInstagram(social);
 
   return (
     <section

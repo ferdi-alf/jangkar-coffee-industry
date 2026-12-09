@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 
 import type { Locale } from "@/i18n/config";
-import { LOCALES } from "@/i18n/config";
 import { getSiteDictionary } from "@/i18n/site-dictionary";
+import { JsonLd } from "@/shared/seo/JsonLd";
+import { navLabels } from "@/shared/seo/nav-labels";
+import { pageMetadata, siteOrigin } from "@/shared/seo/page-metadata";
+import { breadcrumbNode, graph, productNodes } from "@/shared/seo/structured-data";
 import { getHeadquarters } from "@/modules/home/lib/outlet";
 import { getSiteSettings } from "@/modules/home/lib/site-settings";
 import { HomeReveal } from "@/modules/home/sections/HomeReveal";
 import { getRoasteryCatalog } from "@/modules/products/lib/get-catalog";
-import { SITE_ROUTES, pathFor } from "@/shared/constants/site-routes";
+import { pathFor } from "@/shared/constants/site-routes";
 
 import { BeanList } from "./sections/BeanList";
 import { BuyWays } from "./sections/BuyWays";
@@ -35,6 +38,7 @@ export async function ProductsPage({ locale }: { locale: Locale }) {
   const copy = dict.products;
   const beansCount = catalog.beans.robusta.length + catalog.beans.arabika.length + catalog.beans.other.length;
   const hasPacks = catalog.packs.length > 0;
+  const origin = siteOrigin(settings);
 
   const jumps: JumpLink[] = [
     ...(hasPacks ? [{ href: "#kemasan", label: copy.packs.title }] : []),
@@ -51,6 +55,12 @@ export async function ProductsPage({ locale }: { locale: Locale }) {
       data-style="minimalism"
       data-treatment="grain"
     >
+      <JsonLd
+        graph={graph(
+          breadcrumbNode({ origin, locale, page: "products", labels: navLabels(dict.nav) }),
+          ...productNodes({ catalog: catalog.products, origin, locale }),
+        )}
+      />
       <ProductsHead copy={copy.head} jumps={jumps} navLabel={copy.head.jumpsLabel} />
       <HomeReveal />
       {hasPacks ? (
@@ -75,24 +85,9 @@ export async function ProductsPage({ locale }: { locale: Locale }) {
   );
 }
 
-/** Metadata halaman: judul dan deskripsi dari `products.meta`, alamat kanonik per bahasa. */
+/** Metadata halaman: judul dan deskripsi dari `products.meta`, kepala lengkap lewat `pageMetadata` (F-07). */
 export async function productsMetadata(locale: Locale): Promise<Metadata> {
-  const dict = await getSiteDictionary(locale);
+  const [dict, settings] = await Promise.all([getSiteDictionary(locale), getSiteSettings(locale)]);
   const { title, description } = dict.products.meta;
-  const url = pathFor("products", locale);
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: Object.fromEntries(LOCALES.map((l) => [l, SITE_ROUTES.products[l]])),
-    },
-    openGraph: {
-      type: "website",
-      locale: locale === "id" ? "id_ID" : "en_US",
-      url,
-      title,
-      description,
-    },
-  };
+  return pageMetadata({ page: "products", locale, title, description, settings });
 }

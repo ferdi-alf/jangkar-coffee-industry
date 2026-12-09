@@ -1,0 +1,50 @@
+/* Halaman tidak ditemukan (F-07 K16): satu seksi kerangka arah A, tanpa gambar dan tanpa gerak. */
+
+.nf {
+  min-height: calc(100svh - 160px);
+  display: flex;
+  align-items: center;
+}
+
+.nf-copy {
+  max-width: 720px;
+}
+
+.nf-copy .aa-place {
+  margin: 0 0 16px;
+}
+
+.nf-title {
+  margin: 0;
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  font-variation-settings: "wdth" 108;
+  text-wrap: balance;
+}
+
+.nf-body {
+  margin: 20px 0 0;
+  max-width: 46ch;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--aa-ink-2);
+}
+
+.nf-links {
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+
+@media (max-width: 640px) {
+  .nf-links {
+    flex-direction: column;
+    gap: 0;
+  }
+}

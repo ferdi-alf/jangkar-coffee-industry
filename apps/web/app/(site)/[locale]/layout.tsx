@@ -11,6 +11,9 @@ import { SiteFooter } from "@/modules/navigation/components/SiteFooter";
 import { SiteHeader } from "@/modules/navigation/components/SiteHeader";
 import { getHeadquarters } from "@/modules/home/lib/outlet";
 import { getSiteSettings } from "@/modules/home/lib/site-settings";
+import { JsonLd } from "@/shared/seo/JsonLd";
+import { SITE_NAME, siteOrigin } from "@/shared/seo/page-metadata";
+import { graph, organizationNode, websiteNode } from "@/shared/seo/structured-data";
 
 /**
  * Layout akar SITUS PUBLIK, dan sekaligus layout locale.
@@ -61,22 +64,17 @@ export function generateStaticParams() {
 }
 
 /**
- * Metadata halaman, KINI DARI BASIS DATA.
+ * Metadata DASAR seluruh situs publik, dari basis data dengan kamus sebagai cadangan.
  *
- * Sebelumnya judul dan deskripsi datang dari `dict.meta`, gambar berbagi hanya
- * berupa satu berkas statis `app/opengraph-image.jpg` yang sama untuk kedua
- * bahasa, dan `openGraph`, `twitter`, serta `robots` tidak diisi sama sekali.
- * Artinya menyunting judul halaman berarti deploy ulang. Sekarang semuanya
- * dikelola di /seo pada panel.
+ * Layout hanya memasang yang benar-benar bersama: `metadataBase` dari host kanonik, templat judul, deskripsi
+ * cadangan, kata kunci, ikon, dan `noindex` saat pengindeksan dimatikan di /seo. Kanonik, `hreflang`, og, dan
+ * twitter ditulis SETIAP HALAMAN lewat `pageMetadata` (shared/seo/page-metadata.ts), termasuk beranda di
+ * `page.tsx`. Alasannya aturan penggabungan Next: `openGraph` halaman menimpa milik layout seutuhnya, jadi
+ * dulu halaman selain beranda kehilangan `og:site_name` dan twitter-nya membawa judul beranda (F-07,
+ * terukur 2026-12-09). Halaman 404 mewarisi bagian ini saja, tanpa kanonik.
  *
- * KAMUS TETAP JADI CADANGAN. `getSiteSettings` memulangkan nilai konstanta bila
- * API tidak bisa dihubungi saat build, dan bila judul dari basis data kosong,
- * baris di bawah menjatuhkannya ke `dict.meta`. Halaman tanpa `<title>` jauh
- * lebih merusak daripada halaman berjudul lama.
- *
- * `robots` HANYA DIPASANG saat pengindeksan dimatikan. Bawaan Next sudah
- * mengizinkan indeks, jadi menuliskannya lagi hanya menambah tag tanpa arti;
- * yang perlu dinyatakan eksplisit justru penolakannya.
+ * Gambar berbagi cadangan ada di `public/og/jangkar.jpg` dan dirujuk eksplisit oleh `pageMetadata`: berkas
+ * konvensi `app/opengraph-image.jpg` tidak pernah terpasang karena tidak ada layout akar di `app/`.
  */
 export async function generateMetadata({
   params,
@@ -92,50 +90,20 @@ export async function generateMetadata({
   ]);
   const { seo } = settings;
 
-  const title = seo.title.trim() || dict.meta.title;
-  const description = seo.description.trim() || dict.meta.description;
-  const base = seo.siteUrl ?? process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-
   return {
-    metadataBase: new URL(base),
-    title: { default: title, template: `%s \u00b7 Jangkar Coffee Industry` },
-    description,
+    metadataBase: new URL(siteOrigin(settings)),
+    title: { default: seo.title.trim() || dict.meta.title, template: `%s · ${SITE_NAME}` },
+    description: seo.description.trim() || dict.meta.description,
     /* Kata kunci disimpan sebagai satu string dipisah koma karena itu yang
-       diketik manusia di satu medan. Next menerima array, jadi diurai di sini,
-       dan potongan kosong dibuang supaya tidak lahir kata kunci hampa. */
+       diketik manusia di satu medan. Potongan kosong dibuang. */
     keywords: seo.keywords
       ? seo.keywords
           .split(",")
           .map((k) => k.trim())
           .filter(Boolean)
       : undefined,
-    /* hreflang timbal balik. Tanpa ini mesin telusur memperlakukan kedua versi
-       sebagai duplikat, bukan sebagai terjemahan satu sama lain. */
-    alternates: {
-      canonical: `/${locale}`,
-      languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}`])),
-    },
-    openGraph: {
-      type: "website",
-      siteName: seo.organizationName ?? "Jangkar Coffee Industry",
-      locale: locale === "id" ? "id_ID" : "en_US",
-      url: `/${locale}`,
-      title: seo.ogTitle ?? title,
-      description: seo.ogDescription ?? description,
-      /* Dibiarkan kosong kalau belum diisi, JANGAN ditebak. Tanpa `images`,
-         Next tetap memakai berkas konvensi app/opengraph-image.jpg sebagai
-         cadangan, jadi tautan yang dibagikan tidak pernah kehilangan
-         gambarnya. */
-      ...(seo.ogImageUrl ? { images: [{ url: seo.ogImageUrl }] } : {}),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: seo.ogTitle ?? title,
-      description: seo.ogDescription ?? description,
-      ...(seo.twitterHandle ? { creator: `@${seo.twitterHandle}` } : {}),
-      ...(seo.ogImageUrl ? { images: [seo.ogImageUrl] } : {}),
-    },
     ...(seo.faviconUrl ? { icons: { icon: seo.faviconUrl } } : {}),
+    /* `robots` hanya dipasang saat pengindeksan dimatikan; bawaan Next sudah mengizinkan indeks. */
     ...(seo.robotsIndex ? {} : { robots: { index: false, follow: false } }),
   };
 }
@@ -180,12 +148,15 @@ export default async function LocaleLayout({
     getHeadquarters(locale),
   ]);
   const { nav, footer } = dict;
+  const origin = siteOrigin(settings);
   const pageLabels = { products: nav.products, menu: nav.menu, about: nav.about, contact: nav.contact, home: nav.home };
 
   return (
     <html lang={locale} data-style="minimalism" className={cn(mono.variable, "font-sans", geist.variable, display.variable)}>
       {/* `.aa` membawa token arah A (modules/navigation/site-shell.css). */}
       <body className="aa">
+        {/* Simpul bersama ditulis sekali di sini; simpul halaman ada di modul halamannya (F-08). */}
+        <JsonLd graph={graph(organizationNode({ settings, origin, locale }), websiteNode({ settings, origin, locale }))} />
         <SiteHeader
           locale={locale as Locale}
           labels={{ ...pageLabels, open: nav.open, close: nav.close, aria: nav.aria, language: nav.language }}

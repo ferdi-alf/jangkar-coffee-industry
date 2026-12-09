@@ -28,6 +28,8 @@ const en: Dictionary = {
       keliling: "Mobile",
     },
     contact: "Contact",
+    // Nama pendek beranda: remah roti data terstruktur dan halaman tidak ditemukan (F-07, F-08).
+    homeLabel: "Home",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     language: "Choose language",
@@ -553,6 +555,12 @@ const en: Dictionary = {
       stores: "Online stores",
       storeVisit: "Visit our {toko} store",
     },
+  },
+  notFound: {
+    code: "404",
+    title: "This page does not exist",
+    body: "The address may have a typo, or the page has moved. Carry on from one of these pages.",
+    linksLabel: "Site pages",
   },
   meta: {
     title: "Jangkar Coffee Industry, Semendo Robusta Coffee, Palembang",

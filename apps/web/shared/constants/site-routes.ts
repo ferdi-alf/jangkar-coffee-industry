@@ -56,3 +56,19 @@ export function pairOf(pathname: string): {
   }
   return { page: "home", paths: SITE_ROUTES.home };
 }
+
+/**
+ * Alamat dalam halaman tidak ditemukan (F-07 K16). `proxy.ts` menulis ulang setiap alamat berprefiks locale
+ * yang bukan halaman situs ke sini DENGAN status 404, jadi pengunjung tetap melihat alamat yang ia ketik.
+ * Alamat ini sendiri tidak ada di daftar, sehingga membukanya langsung juga 404.
+ */
+export const NOT_FOUND_PATH: Record<Locale, string> = {
+  id: "/id/tidak-ditemukan",
+  en: "/en/tidak-ditemukan",
+};
+
+/** Apakah alamat ini salah satu halaman situs DALAM bahasanya sendiri. Garis miring penutup diabaikan. */
+export function isSitePath(pathname: string, locale: Locale): boolean {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return SITE_PAGES.some((page) => SITE_ROUTES[page][locale] === path);
+}

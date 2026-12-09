@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 
 import type { Locale } from "@/i18n/config";
-import { LOCALES } from "@/i18n/config";
 import { getSiteDictionary } from "@/i18n/site-dictionary";
+import { getSiteSettings } from "@/modules/home/lib/site-settings";
+import { JsonLd } from "@/shared/seo/JsonLd";
+import { navLabels } from "@/shared/seo/nav-labels";
+import { pageMetadata, siteOrigin } from "@/shared/seo/page-metadata";
+import { breadcrumbNode, graph, menuNode } from "@/shared/seo/structured-data";
 import { getKelilingMenu } from "@/modules/home/lib/keliling-menu";
 import { getHeadquarters } from "@/modules/home/lib/outlet";
 import { getOutletMenu } from "@/modules/home/lib/outlet-menu";
@@ -10,8 +14,8 @@ import { OUTLET_MENU, type MenuCategory } from "@/modules/home/constants/menu-da
 import { HomeReveal } from "@/modules/home/sections/HomeReveal";
 import { BestSellerStage } from "@/modules/menu/best/BestSellerStage";
 import { pickBestSellers } from "@/modules/menu/best/lib/best-sellers";
-import { countMenuItems, splitRoasteryCorner } from "@/modules/menu/lib/menu";
-import { SITE_ROUTES, pathFor } from "@/shared/constants/site-routes";
+import { NON_COFFEE, countMenuItems, splitRoasteryCorner } from "@/modules/menu/lib/menu";
+import { pathFor } from "@/shared/constants/site-routes";
 
 import { KelilingBoard } from "./sections/KelilingBoard";
 import { MenuHead } from "./sections/MenuHead";
@@ -34,7 +38,9 @@ export type MenuTabKey = "outlet" | "keliling";
  * jumlah di lede dihitung tanpa kelompok itu, sama dengan lede seksi menu beranda.
  */
 export async function MenuPage({ locale, tab }: { locale: Locale; tab: MenuTabKey }) {
-  const dict = await getSiteDictionary(locale);
+  const [dict, settings] = await Promise.all([getSiteDictionary(locale), getSiteSettings(locale)]);
+  const origin = siteOrigin(settings);
+  const labels = navLabels(dict.nav);
   const copy = dict.menus;
   const rowCopy = { soldOut: copy.soldOut, favourite: copy.favourite };
   const tabs: MenuTab[] = [
@@ -52,6 +58,20 @@ export async function MenuPage({ locale, tab }: { locale: Locale; tab: MenuTabKe
           tabs={tabs}
           tabsLabel={copy.tabs.label}
           stage={{ kind: "logo", src: copy.keliling.logo, alt: copy.keliling.logoAlt }}
+        />
+        <JsonLd
+          graph={graph(
+            breadcrumbNode({ origin, locale, page: "keliling", labels }),
+            // Nama kelompok sama dengan judul di papan (label isi `menus.keliling.*Label`), bukan nama tetap dari loader.
+            menuNode({
+              groups: groups.map((g) => ({
+                ...g,
+                name: g.id === NON_COFFEE ? copy.keliling.nonCoffeeLabel : copy.keliling.coffeeLabel,
+              })),
+              title: copy.kelilingMeta.title,
+              locale,
+            }),
+          )}
         />
         <HomeReveal />
         <BestSellers groups={groups} copy={copy} />
@@ -78,6 +98,10 @@ export async function MenuPage({ locale, tab }: { locale: Locale; tab: MenuTabKe
         tabs={tabs}
         tabsLabel={copy.tabs.label}
         stage={{ kind: "grinder", src: "/arah/grinder-kanan.webp", alt: copy.outlet.grinderAlt }}
+      />
+      {/* Kelompok yang tampil saja: Roastery Corner dipisah seperti di papan (K11). */}
+      <JsonLd
+        graph={graph(breadcrumbNode({ origin, locale, page: "menu", labels }), menuNode({ groups: menu, title: copy.meta.title, locale }))}
       />
       <HomeReveal />
       <BestSellers groups={groups} copy={copy} />
@@ -130,25 +154,10 @@ function MenuMain({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Metadata per tab: judul dan deskripsi dari `menus.meta` atau `menus.kelilingMeta`, kanonik per bahasa. */
+/** Metadata per tab: judul dan deskripsi dari `menus.meta` atau `menus.kelilingMeta`, kepala lengkap lewat `pageMetadata` (F-07). */
 export async function menuMetadata(locale: Locale, tab: MenuTabKey): Promise<Metadata> {
-  const dict = await getSiteDictionary(locale);
+  const [dict, settings] = await Promise.all([getSiteDictionary(locale), getSiteSettings(locale)]);
   const page = tab === "keliling" ? "keliling" : "menu";
   const { title, description } = tab === "keliling" ? dict.menus.kelilingMeta : dict.menus.meta;
-  const url = pathFor(page, locale);
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: Object.fromEntries(LOCALES.map((l) => [l, SITE_ROUTES[page][l]])),
-    },
-    openGraph: {
-      type: "website",
-      locale: locale === "id" ? "id_ID" : "en_US",
-      url,
-      title,
-      description,
-    },
-  };
+  return pageMetadata({ page, locale, title, description, settings });
 }

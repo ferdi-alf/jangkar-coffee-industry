@@ -1,7 +1,9 @@
 import { NextResponse, after, type NextRequest } from "next/server";
 
-import { DEFAULT_LOCALE, isLocale } from "@/i18n/config";
+import { isLocale } from "@/i18n/config";
+import { pickLocale } from "@/i18n/negotiate";
 import { isAdminRoute, isPublicAdminRoute } from "@/shared/constants/routes";
+import { NOT_FOUND_PATH, isSitePath } from "@/shared/constants/site-routes";
 
 /**
  * Proxy locale DAN penjaga rute admin.
@@ -99,24 +101,6 @@ function recordVisit(request: NextRequest, locale: string): void {
     }).catch(() => undefined),
   );
 }
-function pickLocale(header: string | null): string {
-  if (!header) return DEFAULT_LOCALE;
-  // Accept-Language: "en-GB,en;q=0.9,id;q=0.8" -> urut menurut q
-  const ranked = header
-    .split(",")
-    .map((part) => {
-      const [tag, ...params] = part.trim().split(";");
-      const q = params.find((p) => p.trim().startsWith("q="));
-      return { tag: tag.toLowerCase(), q: q ? Number(q.split("=")[1]) : 1 };
-    })
-    .sort((a, b) => b.q - a.q);
-
-  for (const { tag } of ranked) {
-    const base = tag.split("-")[0];
-    if (isLocale(base)) return base;
-  }
-  return DEFAULT_LOCALE;
-}
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -156,6 +140,15 @@ export function proxy(request: NextRequest) {
      middleware ini DUA KALI, sekali untuk dialihkan dan sekali untuk halaman
      sungguhannya, dan mencatat di kedua tempat akan melipatgandakan angkanya. */
   if (isLocale(segment)) {
+    /* Alamat yang bukan halaman situs (`/id/xyz`, slug bahasa lain seperti `/en/produk`) ditulis ulang ke halaman
+       tidak ditemukan dengan status 404 (F-07 K16, K17). Bukan `notFound()` di rute tangkap-semua: di susunan dua
+       layout akar ini galat itu lolos dari batas `not-found` saat render HTML, dan Next mengirim cangkang galat
+       tanpa `lang`, header, dan footer (terukur 2026-12-09, dev dan produksi). Tidak dicatat sebagai kunjungan. */
+    if (!isSitePath(pathname, segment)) {
+      const url = request.nextUrl.clone();
+      url.pathname = NOT_FOUND_PATH[segment];
+      return NextResponse.rewrite(url, { status: 404 });
+    }
     recordVisit(request, segment);
     return NextResponse.next();
   }
@@ -173,6 +166,6 @@ export const config = {
    * yang tidak menghasilkan apa pun.
    */
   matcher: [
-    "/((?!api|_next|flags|brand|hero|roastery|rantai|icon.png|opengraph-image.jpg|favicon.ico|.*\\.).*)",
+    "/((?!api|_next|flags|brand|hero|roastery|rantai|icon.png|favicon.ico|.*\\.).*)",
   ],
 };

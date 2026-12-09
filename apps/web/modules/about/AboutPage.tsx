@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 
 import type { Locale } from "@/i18n/config";
-import { LOCALES } from "@/i18n/config";
 import { getSiteDictionary } from "@/i18n/site-dictionary";
+import { JsonLd } from "@/shared/seo/JsonLd";
+import { navLabels } from "@/shared/seo/nav-labels";
+import { pageMetadata, siteOrigin } from "@/shared/seo/page-metadata";
+import { breadcrumbNode, graph } from "@/shared/seo/structured-data";
 import { wholesaleHref } from "@/modules/home/lib/home-preview";
 import { getSiteSettings } from "@/modules/home/lib/site-settings";
 import { HomeReveal } from "@/modules/home/sections/HomeReveal";
-import { SITE_ROUTES, pathFor } from "@/shared/constants/site-routes";
+import { pathFor } from "@/shared/constants/site-routes";
 
 import { getJourney } from "./lib/get-journey";
 import { orderJourney } from "./lib/journey";
@@ -55,6 +58,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
       data-style="minimalism"
       data-treatment="grain"
     >
+      <JsonLd graph={graph(breadcrumbNode({ origin: siteOrigin(settings), locale, page: "about", labels: navLabels(dict.nav) }))} />
       <AboutHead copy={copy.head} />
       <HomeReveal />
       <CraftNote copy={copy.craft} />
@@ -89,24 +93,9 @@ export async function AboutPage({ locale }: { locale: Locale }) {
   );
 }
 
-/** Metadata halaman: judul dan deskripsi dari `company.meta`, alamat kanonik dan pasangan bahasa. */
+/** Metadata halaman: judul dan deskripsi dari `company.meta`, kepala lengkap lewat `pageMetadata` (F-07). */
 export async function aboutMetadata(locale: Locale): Promise<Metadata> {
-  const dict = await getSiteDictionary(locale);
+  const [dict, settings] = await Promise.all([getSiteDictionary(locale), getSiteSettings(locale)]);
   const { title, description } = dict.company.meta;
-  const url = pathFor("about", locale);
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: url,
-      languages: Object.fromEntries(LOCALES.map((l) => [l, SITE_ROUTES.about[l]])),
-    },
-    openGraph: {
-      type: "website",
-      locale: locale === "id" ? "id_ID" : "en_US",
-      url,
-      title,
-      description,
-    },
-  };
+  return pageMetadata({ page: "about", locale, title, description, settings });
 }
