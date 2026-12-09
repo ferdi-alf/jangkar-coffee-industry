@@ -243,3 +243,38 @@ tidak didekripsi): web `API_ORIGIN`, `NEXT_PUBLIC_SITE_URL`, `TRACK_SECRET`; API
 `SUPABASE_SECRET_KEY`, `SUPABASE_MEDIA_BUCKET`, `NODE_ENV`, `CONTACT_IP_SALT`, `CORS_ORIGINS`, `COOKIE_DOMAIN`. Cadangan:
 **tanpa pg_dump, keputusan Ferdi**; seksi lama diarsipkan lebih dulu ke `docs/discovery/isi-lama.md` (9 seksi, 67 medan,
 `execute_sql` baca saja), dicatat di ADR-0011.
+
+**Langkah 1.** `git merge --ff-only revamp-situs` ke `main`, push `8d76f24..4093d77`. Deployment produksi: API
+`dpl_8SJqq7pNqnykojQFTPoqmxgwFhuE` dan web `dpl_4knipjL5VTFih7poiBqVdhsqQyvx`, keduanya READY. `/api/health/ready`
+menjawab `database: "ok"` sekitar 60 detik sesudah push. Web tidak di-Redeploy: halaman ISR menyegarkan datanya sendiri
+dalam 5 menit, dan langkah 4 memicu build web kedua dengan API baru.
+
+**Langkah 2 dan 3.** Nama env lengkap (langkah 0). `curl -sI https://kopijangkar.com/` menjawab 308 ke `https://www.kopijangkar.com/`.
+Kesamaan nilai `TRACK_SECRET` belum terbukti: lihat butir untuk Ferdi di bawah.
+
+**Langkah 5 (dijalankan sebelum langkah 4, supaya rollback masih aman sepenuhnya).** Blok `curl` DEPLOY.md Langkah 4:
+`/id` dan `/en` 200; `Accept-Language: en-GB` dialihkan ke `/en`; `/api/health` `env: production`; `/api/health/ready` ok;
+`/api/stats/overview` `UNAUTHENTICATED`; `/dashboard` 307 ke `/login?next=%2Fdashboard`; login tanpa token `CSRF_INVALID`.
+Keempat header P2 ada di `/id` dan `/login`; `/id/xyz`, `/arah/b`, `/arah/b/login` 404; `/arah/tentang-proses.webp` 200.
+`node tools/web/check-seo.mjs --base https://www.kopijangkar.com`: **374/374**.
+
+**Langkah 4.** Ferdi membaca SQL di dialog lalu menyetujuinya. `supabase/migrations/20261209_0100_drop_old_sections.sql`
+dijalankan lewat `apply_migration`: pemeriksaan 9 seksi dan 67 medan lolos, lalu `delete` dengan cascade. Sesudahnya: lima seksi aktif
+(home 69, products 30, menus 45, company 59, contacts 56 medan, masing-masing dua terjemahan), nol terjemahan yatim, dan
+`/api/content/public` hanya membawa kelima seksi itu. Kode: sembilan cabang kamus lama dibuang, kunci yang tidak dikenal di panel
+kini berlabel "Tidak tampil di situs" (`2bb4a3e`). Gerbang mutu: build `--force`, tipe, dan lint hijau; tes api 43 dan web 271;
+audit 0. Deployment `6a25b1a` READY (API `dpl_3hKSTdbrv1f4DmsRitSeH4YzHbg1`, web `dpl_D3rwa9NqARJXXsEisMLrNB7Qsaoh`); check-seo
+produksi tetap **374/374**, sembilan halaman situs 200.
+
+**Rollback sesudah langkah 4.** Promote web `dpl_2Sbc15VkrS3nc72k3wMDaxjcafEJ` dan API `dpl_A9RWSsKCzay5AQg26HsnMBQdogqm`
+memulihkan situs lama, tetapi situs lama membaca seksi isi lama yang kini sudah tidak ada. Jadi teksnya akan jatuh ke kamus
+lama di kode situs lama, dan halaman tetap tampil. Untuk memulihkan teks owner, tulis migrasi dari `docs/discovery/isi-lama.md`.
+
+**Belum terbukti, butuh Ferdi atau owner (bukan kode):**
+- Langkah peramban: masuk panel di `https://www.kopijangkar.com/login`, matikan satu item di `/keliling` (toast kanan atas),
+  kirim satu pesan dari `/id/kontak` lalu lihat di `/pesan`, kartu kunjungan di dashboard bertambah (bukti `TRACK_SECRET` sama).
+- Rich Results Test untuk `/id`, `/id/menu`, `/id/kontak`; properti domain di Search Console dan kirim `sitemap.xml`
+  (tanggalnya dicatat di `docs/features/07-bahasa-seo.md`).
+- Langkah 6 seluruhnya. Sesudah owner mengganti kata sandi, `ADMIN_BOOTSTRAP_PASSWORD` dihapus dari `apps/api/.env`.
+
+**Skor sesudah rilis: 79, tetap.** Batas 84 masih berlaku sampai langkah peramban di atas dijalankan di produksi.
